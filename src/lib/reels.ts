@@ -143,7 +143,9 @@ export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.verce
 // usa-v2 (27 nov 2026, Director): los tres elementos nuevos en la 5.1, como la v21 (armar_usa2.py). 4:05.
 // usa-v3 y v22 (27 nov 2026, Director): la marca de agua CreaTuActivo.com durante todo el cuerpo, como en
 // los reels, abajo a la IZQUIERDA (a la derecha está el contador del deck). con_marca.py.
-export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v3.mp4'
+// usa-v4 (28 nov 2026, Director: «aprobado»): como la v24 de Colombia — «La propiedad» primero, «recibe»,
+// «como Waze», los cuatro tramos dibujados y la mezcla auditada; el bono sin las sedes ni el viernes de allá. 4:02.
+export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v4.mp4'
 
 // «Los 12 Niveles» para el canal (59,5 s, 720×1280, 8,4 MB). La voz es NIVELES_01
 // sin el precio del Kit; en pantalla, el simulador con su advertencia («Potencial

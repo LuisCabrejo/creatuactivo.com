@@ -18,6 +18,10 @@ El Director, al ver el video «Qué debo hacer yo» v2: nombrar las dos acciones
 
 ## arsenal_socio (solo tenant `dashboard`)
 
+### v1.3 — `GANO_CONTACTO_01`: los canales de atención de Gano Excel en Colombia (28 nov 2026)
+
+El Director pidió verificar y actualizar el celular de Gano Excel, 316 999 9901. Ningún arsenal traía un teléfono de Gano: el 30 ago se sacaron de `FREQ_24` la línea nacional y las oficinas, porque al prospecto solo le sirven para rodearnos, y esa decisión sigue en pie. Por eso los teléfonos viven solo para el socio. Fuente: ganoexcel.com.co (portada y `/contacto`), leída el 28 nov. Allí el 316 999 9901 figura como «En Bogotá D.C.», y el Director confirmó que no recibe WhatsApp: va como «solo llamadas». La línea fija (601) 742 3399 no va porque el Director confirmó que ya no está habilitada. El horario es el que publica el pie de la página. **Sin candado**, igual que `FREQ_39`: queswa.app toma el primer candado entre los cinco fragmentos que recupera, y este aparece cerca de las preguntas de pedidos. Sin `[Concepto Nuclear]`, porque `desplegar-arsenal-socio.mjs` no lo recorta y se serviría. Medido en el tenant `dashboard` con paráfrasis: gana 5 de 7 (el «me pasa el número de gano?» suelto lo jala `COMP_BIN_08`), sale segundo en «poner una queja», y no aparece en el control de los PV del ESP-3. En `arsenal_inicial` se corrigen dos referencias internas que apuntaban a `FREQ_24` como dueño de los teléfonos (`FREQ_33` y `FREQ_34`, solo en el `[Concepto Nuclear]`, que no se sirve).
+
 ### v1.2 — `WAZE_01`: dos cosas, y la contraseña para la experiencia completa (31 oct 2026)
 
 El Director, al revisar el guion de la guía en video: «Su destino» pide dos cosas —de dónde inicia y a dónde va—, no tres. «Por dónde va» sobraba como tercer dato del viaje. La contraseña de Gano queda como lo que completa la experiencia, con su para qué en una línea (ver cómo avanza su sistema y cargarle la compra), porque el índice responde «por qué me pide mi contraseña de Gano». Se suma el acompañamiento: «lo acompaño en todo el camino y le indico el próximo paso». Texto aprobado por el Director.

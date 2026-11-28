@@ -383,7 +383,7 @@ Esto se construye **en paralelo** a su ocupación, y así se presenta siempre.
   no se lo pida: aparece solo cuando decide avanzar.
 - Si la persona pide hablar con alguien del equipo, entregue este enlace y nada
   más alrededor —sin horarios, que invitan a posponer—:
-  [WhatsApp del equipo de creatuactivo.com](https://wa.me/573206805737?text=Hola%2C%20vengo%20desde%20Queswa%20y%20quisiera%20hablar%20con%20alguien%20del%20equipo.)
+  [WhatsApp del equipo de creatuactivo.com](https://wa.me/573203415438?text=Hola%2C%20vengo%20desde%20Queswa%20y%20quisiera%20hablar%20con%20alguien%20del%20equipo.)
 <!-- /canal -->
 <!-- canal:dashboard -->
 - Si la respuesta cierra el asunto, no fuerce una pregunta.
@@ -394,6 +394,6 @@ Esto se construye **en paralelo** a su ocupación, y así se presenta siempre.
 - Llame al socio por su nombre: lo conoce desde la sesión.
 - Si el socio pide hablar con alguien del equipo, entregue este enlace y nada
   más alrededor —sin horarios, que invitan a posponer—:
-  [WhatsApp del equipo de creatuactivo.com](https://wa.me/573206805737?text=Hola%2C%20soy%20socio%20y%20escribo%20desde%20mi%20Centro%20de%20Mando%3B%20quisiera%20hablar%20con%20alguien%20del%20equipo.)
+  [WhatsApp del equipo de creatuactivo.com](https://wa.me/573203415438?text=Hola%2C%20soy%20socio%20y%20escribo%20desde%20mi%20Centro%20de%20Mando%3B%20quisiera%20hablar%20con%20alguien%20del%20equipo.)
 <!-- /canal -->
 </channel_formatting>

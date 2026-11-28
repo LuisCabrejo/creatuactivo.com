@@ -150,21 +150,22 @@ es(/^Le conviene escribirle usted\. Su número es 3143242387\.$/m.test(textoTres
 es(invitacionAEscribirle(BSUID) === '' && invitacionAEscribirle('573143242387') !== '', 'invitacionAEscribirle: vacía sin número');
 
 console.log('\n── 9. El teléfono del equipo no genera avisos (25 oct 2026) ──');
-// El 320 («Crea Tu Activo») probó los enlaces: a Liliana le llegó «🔁 Crea Tu
-// Activo volvió a escribirle a Queswa» y al Director «🎬 … ya vio los tres videos».
-for (const c of ['573206805737', '+57 320 680 5737', 'wa_573206805737', '573215193909']) es(esTelefonoDelEquipo(c), `«${c}» es del equipo`);
-for (const c of ['573203415438', '573143242387', BSUID, 'CA.951546381359010', '', null]) es(!esTelefonoDelEquipo(c as string), `«${c}» no es del equipo`);
+// Un número del equipo («Crea Tu Activo») probó los enlaces: a Liliana le llegó
+// «🔁 Crea Tu Activo volvió a escribirle a Queswa» y al Director «🎬 … ya vio los
+// tres videos». Del equipo: Queswa y los dos que reciben sus avisos (28 nov 2026).
+for (const c of ['573203415438', '+57 320 341 5438', 'wa_573203415438', '573102066593', '573215193909']) es(esTelefonoDelEquipo(c), `«${c}» es del equipo`);
+for (const c of ['573001234567', '573143242387', BSUID, 'CA.951546381359010', '', null]) es(!esTelefonoDelEquipo(c as string), `«${c}» no es del equipo`);
 const salidas: string[] = [];
 const logOriginal = console.log;
 console.log = (...a: unknown[]) => { salidas.push(a.map(String).join(' ')); };
 const sinBase = null;
 try {
-  await avisarLlegada(sinBase, { dest: yina, nombre: 'Crea Tu Activo', contacto: '573206805737', origen: 'por su enlace', primerMensaje: 'Hola Queswa, vengo del enlace de yina-prieto' });
-  await avisarSiRegresa(sinBase, { destino: async () => yina, fingerprint: 'wa_573206805737', nombre: 'Crea Tu Activo', contacto: '573206805737', mensaje: 'Hola', inicioTurno: new Date().toISOString() });
-  await avisarTresVideos(sinBase, { dest: yina, fingerprint: 'wa_573206805737', nombre: 'Crea Tu Activo', contacto: '573206805737' });
-  await revisarDestacado(sinBase, { dest: yina, fingerprint: 'wa_573206805737', nombre: 'Crea Tu Activo', contacto: '573206805737', historial: [{ role: 'user', content: 'hola' }], mensaje: 'Acabo de usar el simulador de renta' });
+  await avisarLlegada(sinBase, { dest: yina, nombre: 'Crea Tu Activo', contacto: '573203415438', origen: 'por su enlace', primerMensaje: 'Hola Queswa, vengo del enlace de yina-prieto' });
+  await avisarSiRegresa(sinBase, { destino: async () => yina, fingerprint: 'wa_573203415438', nombre: 'Crea Tu Activo', contacto: '573203415438', mensaje: 'Hola', inicioTurno: new Date().toISOString() });
+  await avisarTresVideos(sinBase, { dest: yina, fingerprint: 'wa_573203415438', nombre: 'Crea Tu Activo', contacto: '573203415438' });
+  await revisarDestacado(sinBase, { dest: yina, fingerprint: 'wa_573203415438', nombre: 'Crea Tu Activo', contacto: '573203415438', historial: [{ role: 'user', content: 'hola' }], mensaje: 'Acabo de usar el simulador de renta' });
 } finally { console.log = logOriginal; }
-es(salidas.filter((l) => /🔕/.test(l)).length === 4, `los cuatro avisos se callan para el 320 (${salidas.filter((l) => /🔕/.test(l)).length} de 4)`);
+es(salidas.filter((l) => /🔕/.test(l)).length === 4, `los cuatro avisos se callan para el equipo (${salidas.filter((l) => /🔕/.test(l)).length} de 4)`);
 es(!salidas.some((l) => /WA_DRY_RUN\] (aviso|push)/.test(l)), 'y ninguno llega a la entrega');
 
 console.log(fallos ? `\n❌ ${fallos} fallo(s)` : '\n✅ Todo en verde');

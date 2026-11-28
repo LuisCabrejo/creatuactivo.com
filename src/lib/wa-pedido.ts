@@ -38,6 +38,7 @@ import { enlaceCatalogo, distanciaEdicion } from '@/lib/wa-onboarding';
 import { normalizarDuro } from '@/lib/texto-normalizar';
 import { pushAlDashboard, quien as quienConPais } from '@/lib/wa-avisos-contexto';
 import { esBsuid } from '@/lib/paises';
+import { whatsappsDelEquipo, esWhatsappDelEquipo, mismoTelefono } from '@/lib/telefonos-equipo';
 
 /** `recortada`: pidió más promociones de las que Gano deja en un pedido (22 oct 2026). */
 export interface LineaPedido { producto: ProductoWA; cantidad: number; recortada?: boolean }
@@ -641,19 +642,13 @@ export function respuestaOptin(acepta: boolean): string {
 
 // ─── Persistencia y aviso ────────────────────────────────────────────────────
 
-const WHATSAPP_EQUIPO = () => process.env.WHATSAPP_EQUIPO || '573206805737';
-
 /**
  * ¿Es el mismo teléfono? Compara los últimos diez dígitos (con o sin +57).
  * Un aviso al socio o al equipo nunca va al número que hizo el pedido: el 17 oct
- * 2026 el Director probó la compra desde el +57 320 680 5737, que también es el
- * del equipo, y en el mismo chat le llegó «Hola equipo. Efraín Reyes… le hizo un
- * pedido». Un comprador real no lo vería, pero un socio que se compra a sí mismo, sí.
+ * 2026 el Director probó la compra desde un número que también es del equipo,
+ * y en el mismo chat le llegó «Hola equipo. Efraín Reyes… le hizo un pedido». Un comprador real no lo vería, pero un socio que se compra a sí mismo, sí.
  */
-export function mismoNumero(a?: string | null, b?: string | null): boolean {
-  const d = (x?: string | null) => String(x ?? '').replace(/\D/g, '').slice(-10);
-  return d(a).length === 10 && d(a) === d(b);
-}
+export const mismoNumero = mismoTelefono;
 
 /** Número corto del pedido: cinco cifras que el comprador y el socio se dicen. */
 function nuevoCodigo(): string {
@@ -748,7 +743,7 @@ const pesosCortos = (n: number) => '$' + Math.round(n).toString().replace(/\B(?=
 /** «$66», «$47.50»: el corto de los dólares, con coma de miles. */
 const dolaresCortos = (n: number) => usd(n).replace(/ USD$/, '');
 
-/** «+57 320 680 5737» para un celular colombiano; «+1 …» con los dígitos para otro país. */
+/** «+57 300 123 4567» para un celular colombiano; «+1 …» con los dígitos para otro país. */
 export function telefonoLegible(whatsapp: string): string {
   if (esBsuid(whatsapp)) return 'sin número visible';
   const d = String(whatsapp).replace(/\D/g, '');
@@ -878,12 +873,17 @@ export async function avisarPedido(
       console.error('❌ [Pedido WA] No se pudo avisar al socio:', err);
     }
   }
-  if (mismoNumero(WHATSAPP_EQUIPO(), whatsapp) || mismoNumero(WHATSAPP_EQUIPO(), socio?.whatsapp)) return;
-  try {
-    const r = await avisar(WHATSAPP_EQUIPO(), 'equipo', socio ? ` (atiende ${socio.nombre})` : ' (sin socio)');
-    console.log(`📨 [Pedido WA] Aviso al equipo: ${r.ok ? 'enviado' : r.error}`);
-  } catch (err) {
-    console.error('❌ [Pedido WA] No se pudo avisar al equipo:', err);
+  // Si compra alguien del equipo, es una prueba: no se le avisa a nadie más.
+  if (esWhatsappDelEquipo(whatsapp)) return;
+  // Quien ya recibió el aviso de socio no recibe otro como equipo (sería un
+  // duplicado en el mismo chat); los demás del equipo sí lo reciben.
+  for (const equipo of whatsappsDelEquipo().filter((n) => !mismoNumero(n, socio?.whatsapp))) {
+    try {
+      const r = await avisar(equipo, 'equipo', socio ? ` (atiende ${socio.nombre})` : ' (sin socio)');
+      console.log(`📨 [Pedido WA] Aviso al equipo (${equipo.slice(-4)}): ${r.ok ? 'enviado' : r.error}`);
+    } catch (err) {
+      console.error('❌ [Pedido WA] No se pudo avisar al equipo:', err);
+    }
   }
 }
 
@@ -931,7 +931,7 @@ export async function atenderVerPedido(
   opcion?: string,
 ): Promise<string | null> {
   const codigo = opcion?.startsWith(PAYLOAD_VER_PEDIDO) ? opcion.slice(PAYLOAD_VER_PEDIDO.length) : null;
-  const esEquipo = mismoNumero(telefono, WHATSAPP_EQUIPO());
+  const esEquipo = esWhatsappDelEquipo(telefono);
   let consulta = supabase.from('wa_pedidos').select('codigo, nombre, whatsapp, lineas, total_cop, total_usd, constructor_id');
   consulta = codigo ? consulta.eq('codigo', codigo) : consulta.order('creado_at', { ascending: false }).limit(20);
   const { data } = await consulta;
@@ -949,6 +949,20 @@ export async function atenderVerPedido(
     return texto;
   }
   return null;
+}
+
+/**
+ * Los destinos de un aviso sin el número de quien escribe y sin el mismo
+ * teléfono dos veces: si el socio también es del equipo (el enlace de Luis), le
+ * llega uno solo, el de socio.
+ */
+function sinRepetir(destinos: [string, string][], quienEscribe: string): [string, string][] {
+  const vistos: string[] = [];
+  return destinos.filter(([to]) => {
+    if (mismoNumero(to, quienEscribe) || vistos.some((v) => mismoNumero(v, to))) return false;
+    vistos.push(to);
+    return true;
+  });
 }
 
 /** Alguien pidió hablar con una persona: el socio se entera de verdad. */
@@ -973,9 +987,9 @@ export async function avisarPidePersona(
   );
   const destinos: [string, string][] = [];
   if (socio?.whatsapp) destinos.push([socio.whatsapp, socio.nombre?.split(/\s+/)[0] || 'Socio']);
-  destinos.push([WHATSAPP_EQUIPO(), 'equipo']);
+  for (const equipo of whatsappsDelEquipo()) destinos.push([equipo, 'equipo']);
   let algunoOk = false;
-  for (const [to, saludo] of destinos.filter(([to]) => !mismoNumero(to, whatsapp))) {
+  for (const [to, saludo] of sinRepetir(destinos, whatsapp)) {
     try {
       const r = await sendTemplate(to, 'pre_afiliacion_nueva', 'es', [saludo, quien, que, 'contactar por WhatsApp']);
       algunoOk = algunoOk || r.ok;
@@ -1010,9 +1024,9 @@ export async function avisarPedidoAbierto(
   const que   = `Aún no dice qué productos. Escribió: «${mensaje.replace(/\s+/g, ' ').trim().slice(0, 120)}»`;
   const destinos: [string, string][] = [];
   if (socio?.whatsapp) destinos.push([socio.whatsapp, socio.nombre?.split(/\s+/)[0] || 'Socio']);
-  destinos.push([WHATSAPP_EQUIPO(), 'equipo']);
+  for (const equipo of whatsappsDelEquipo()) destinos.push([equipo, 'equipo']);
   let algunoOk = false;
-  for (const [to, saludo] of destinos.filter(([to]) => !mismoNumero(to, whatsapp))) {
+  for (const [to, saludo] of sinRepetir(destinos, whatsapp)) {
     try {
       const como = saludo === 'equipo' && socio?.nombre ? `escribirle para tomar el pedido (atiende ${socio.nombre})`
         : saludo === 'equipo' ? 'escribirle para tomar el pedido — SIN SOCIO'

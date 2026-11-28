@@ -91,7 +91,7 @@ export default function PrivacidadPage() {
               <p><strong className="text-white">Responsable del Tratamiento:</strong> Luis Cabrejo Parra</p>
               <p><strong className="text-white">Domicilio:</strong> Villavicencio, Meta, Colombia</p>
               <p><strong className="text-white">Correo electrónico:</strong> luiscabrejo@creatuactivo.com</p>
-              <p><strong className="text-white">Teléfono de contacto:</strong> +57 320 680 5737</p>
+              <p><strong className="text-white">Teléfono de contacto:</strong> +57 320 341 5438</p>
             </div>
           </section>
 
@@ -293,7 +293,7 @@ export default function PrivacidadPage() {
                   <Phone size={20} strokeWidth={1.5} style={{ color: 'var(--color-success)' }} />
                   Por WhatsApp
                 </h3>
-                <p>Contáctenos al: <strong style={{ color: 'var(--color-success)' }}>+57 320 680 5737</strong></p>
+                <p>Contáctenos al: <strong style={{ color: 'var(--color-success)' }}>+57 320 341 5438</strong></p>
                 <p className="text-sm mt-2">Horario de atención: Lunes a Viernes, 8:00 AM - 8:00 PM (GMT-5)</p>
               </div>
 
@@ -566,7 +566,7 @@ export default function PrivacidadPage() {
                 <div className="p-6 rounded-lg text-center" style={{ background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.08)' }}>
                   <Phone size={32} strokeWidth={1.5} style={{ color: 'var(--color-success)', margin: '0 auto 8px' }} />
                   <h3 className="font-semibold text-white mb-2">WhatsApp</h3>
-                  <p className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>+57 320 680 5737</p>
+                  <p className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>+57 320 341 5438</p>
                 </div>
                 <div className="p-6 rounded-lg text-center" style={{ background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.08)' }}>
                   <MessageCircle size={32} strokeWidth={1.5} style={{ color: 'var(--color-titanium)', margin: '0 auto 8px' }} />

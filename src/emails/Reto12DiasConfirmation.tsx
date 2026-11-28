@@ -395,7 +395,7 @@ export const Reto12DiasConfirmationEmail = ({
                 href="https://wa.me/573215193909"
                 style={{ color: colors.textMuted, textDecoration: 'none' }}
               >
-                WhatsApp: +57 320 680 5737
+                WhatsApp: +57 321 519 3909
               </Link>
             </Text>
           </Section>

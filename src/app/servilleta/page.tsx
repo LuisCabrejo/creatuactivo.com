@@ -171,6 +171,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import GuiaPlanServilleta from './GuiaPlanServilleta';
+import { WHATSAPP_QUESWA } from '@/lib/telefonos-equipo';
 import { paisDeRuta, RUTA_SERVILLETA } from '@/lib/servilleta-pais';
 import CicloPropiedad from './CicloPropiedad';
 import ImagenAmpliable from './ImagenAmpliable';
@@ -189,10 +190,10 @@ const siguienteDe = (n: number) => PANTALLAS[PANTALLAS.indexOf(n) + 1];
 const anteriorDe = (n: number) => PANTALLAS[PANTALLAS.indexOf(n) - 1];
 /** Pantallas que se reportan a la ficha: un tercio, dos tercios y la última. */
 const HITOS_PRESENTACION = [4, 6, TOTAL_SLIDES];
-/** WhatsApp Business del equipo (+57 320 680 5737): el mismo número orgánico de
- *  los reels (`WHATSAPP_ORGANICO_DEFAULT` en [slug]/[destino]). Para quien llega
- *  a la presentación sin el enlace de un socio. */
-const WHATSAPP_EQUIPO = '573206805737';
+/** Quien llega a la presentación sin el enlace de un socio le escribe a Queswa,
+ *  que conversa y madura la decisión (Director, 28 nov 2026): el único número
+ *  público del proyecto es el suyo (src/lib/telefonos-equipo.ts). */
+const WHATSAPP_SIN_SOCIO = WHATSAPP_QUESWA;
 
 /** Beats internos por pantalla. */
 const BEATS: Record<number, number> = { 5: 4, 8: 3 };
@@ -655,7 +656,7 @@ export default function PitchDeckPage() {
       .then((d) => { if (d?.nombre) setSocio({ nombre: d.nombre, whatsapp: d.whatsapp ?? null }); else setSinSocio(true); })
       .catch(() => setSinSocio(true));
   }, []);
-  const waEquipo = `https://wa.me/${WHATSAPP_EQUIPO}?text=${encodeURIComponent('Hola, acabo de ver la presentación de CreaTuActivo.')}`;
+  const waEquipo = `https://wa.me/${WHATSAPP_SIN_SOCIO}?text=${encodeURIComponent('Hola, acabo de ver la presentación de CreaTuActivo.')}`;
 
   // ── Hasta dónde llegó (1 oct 2026) ─────────────────────────────────────────
   // De quien abría la presentación solo se sabía la página: no si pasó de la
@@ -3150,7 +3151,7 @@ export default function PitchDeckPage() {
                   )}
                 </>
               )}
-              {!nombreVisible && sinSocio && ' con el equipo'}
+              {!nombreVisible && sinSocio && ' con Queswa'}
               .
             </p>
             {!waSocio && sinSocio && (
@@ -3161,7 +3162,7 @@ export default function PitchDeckPage() {
                 rel="noopener noreferrer"
                 onClick={(e) => { e.stopPropagation(); reportarAvance({ whatsapp: true }); }}
               >
-                ESCRIBIRLE AL EQUIPO POR WHATSAPP →
+                ESCRIBIRLE A QUESWA POR WHATSAPP →
               </a>
             )}
             {waSocio && (nombreDemo ? (

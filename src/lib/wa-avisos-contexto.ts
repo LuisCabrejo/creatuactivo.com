@@ -44,6 +44,7 @@ import { dentroDeVentana, normalizarWhatsApp } from './wa-onboarding';
 import { avisarPorCorreo } from './wa-radicacion';
 import { esBsuid, nombrePais, paisDeContactoWA, paisesNombrados } from './paises';
 import { nombrePropio } from './texto-normalizar';
+import { WHATSAPP_QUESWA, whatsappsDelEquipo, esWhatsappDelEquipo } from './telefonos-equipo';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Supa = any;
@@ -51,25 +52,24 @@ type Turno = { role: string; content: string };
 
 const DASHBOARD_URL = () => process.env.DASHBOARD_URL || 'https://queswa.app';
 const EQUIPO_CONSTRUCTOR_ID = () => process.env.EQUIPO_CONSTRUCTOR_ID || 'luis-cabrejo-1288';
-const WHATSAPP_EQUIPO = () => process.env.WHATSAPP_EQUIPO || '573206805737';
 const enEnsayo = () => process.env.WA_DRY_RUN === '1';
 
 const HORAS_PARA_REGRESO = 6;
 
 /**
- * Los números del propio equipo: el 320 (WhatsApp Business del Director, la
- * bandeja de los avisos) y el 321 (el de Queswa). Cuando el equipo prueba un
- * enlace, no es un prospecto: el 23 y el 25 oct 2026 el 320 («Crea Tu Activo»)
+ * Los números del propio equipo: el de Queswa y los que reciben los avisos del
+ * equipo (src/lib/telefonos-equipo.ts). Cuando el equipo prueba un enlace, no es
+ * un prospecto: el 23 y el 25 oct 2026 un número del equipo («Crea Tu Activo»)
  * probó los enlaces y a Liliana le llegó «🔁 Crea Tu Activo volvió a escribirle
  * a Queswa», y al Director «🎬 Crea Tu Activo ya vio los tres videos». Misma
  * lista que el Dashboard (`TELEFONOS_DEL_EQUIPO`, src/lib/prospectos-reales.ts).
  */
-export const TELEFONOS_DEL_EQUIPO = ['573206805737', '573215193909'];
+export const TELEFONOS_DEL_EQUIPO = [WHATSAPP_QUESWA];
 
 export function esTelefonoDelEquipo(contacto: string | null | undefined): boolean {
   const digitos = String(contacto ?? '').replace(/^wa_/, '').replace(/\D/g, '');
   if (!digitos || esBsuid(String(contacto ?? '').replace(/^wa_/, ''))) return false;
-  return TELEFONOS_DEL_EQUIPO.includes(digitos) || digitos === WHATSAPP_EQUIPO().replace(/\D/g, '');
+  return TELEFONOS_DEL_EQUIPO.includes(digitos) || esWhatsappDelEquipo(digitos);
 }
 
 /** El aviso que no sale porque quien escribe es el equipo. Siempre en el log. */
@@ -103,7 +103,7 @@ export function destinatarioDe(
       esEquipo: false,
     };
   }
-  return { constructorId: EQUIPO_CONSTRUCTOR_ID(), whatsapp: WHATSAPP_EQUIPO(), esEquipo: true };
+  return { constructorId: EQUIPO_CONSTRUCTOR_ID(), whatsapp: whatsappsDelEquipo()[0], esEquipo: true };
 }
 
 // ─── Piezas del texto ────────────────────────────────────────────────────────
@@ -228,12 +228,14 @@ async function entregar(supabase: Supa, dest: Destinatario, e: Entrega, etiqueta
 
   if (e.push) hecho.push(await pushAlDashboard(dest.constructorId, e.push.titulo, e.push.cuerpo) ? 'push' : 'push falló');
 
+  // Al equipo le llega a cada uno de sus números; al socio, al suyo.
+  const telefonos = dest.esEquipo ? whatsappsDelEquipo() : dest.whatsapp ? [dest.whatsapp] : [];
   let textoSalio = false;
-  if (dest.whatsapp) {
+  for (const telefono of telefonos) {
     try {
-      if (await dentroDeVentana(supabase, dest.whatsapp)) {
-        const r = await sendText(normalizarWhatsApp(dest.whatsapp), e.texto);
-        textoSalio = r.ok;
+      if (await dentroDeVentana(supabase, telefono)) {
+        const r = await sendText(normalizarWhatsApp(telefono), e.texto);
+        textoSalio = textoSalio || r.ok;
         hecho.push(r.ok ? 'whatsapp' : `whatsapp falló: ${r.error}`);
       } else {
         hecho.push('whatsapp fuera de ventana');

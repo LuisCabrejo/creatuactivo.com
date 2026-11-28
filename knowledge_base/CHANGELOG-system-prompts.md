@@ -6,6 +6,10 @@ Extraído del cuerpo de los prompts a partir de v27.1 para reducir overhead de t
 
 ---
 
+## v5.32 — El WhatsApp del equipo es el personal de Luis (28 nov 2026)
+
+Director: el WhatsApp Business que usaba el equipo sale del proyecto. En el proyecto solo se publica el número de Queswa, y cuando se necesita uno del equipo es el personal de Luis Cabrejo. Los dos enlaces «WhatsApp del equipo de creatuactivo.com» (en WhatsApp y web, y en el Dashboard) apuntan ahora a `wa.me/573203415438`, con el mismo texto. Sin cambio de doctrina. Tamaños: web 18.666 · WhatsApp 18.250 · Dashboard 16.129.
+
 ## v5.31 — El resumen del video «Cómo funciona» v8 (27 nov 2026)
 
 Director («aprobado, publica»): el video «Cómo funciona» pasa a la v8, y el resumen que el prompt trae del video dice lo que dice la voz nueva: *se trata de ser dueño de un sistema de distribución que cabe en su celular*, las tres piezas que ya existen —un fabricante · un asistente en línea · saber qué hacer— y *eso es un activo*. Sale Uber. ⏳ `WHY_02` 🔒 y la Presentación siguen con *máquina de ventas* y *herramienta para multiplicar* hasta que el Director decida migrarlos. Tamaños: web 18.666 · WhatsApp 18.250 · Dashboard 16.129.

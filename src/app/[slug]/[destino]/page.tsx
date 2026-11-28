@@ -9,6 +9,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { headers } from 'next/headers'
+import { WHATSAPP_LUIS } from '@/lib/telefonos-equipo'
 import { REEL_NICHOS, REEL_ASSETS, REEL_COPY, REEL_POSTER_OG, REEL_POSTER_OVERRIDE, type ReelNicho } from '@/lib/reels'
 import ReelPage from '@/components/ReelPage'
 import { OG_PRESENTACION } from '@/app/servilleta/og'
@@ -123,9 +124,9 @@ const OG_QUESWA = {
   pestana: 'Hable con Queswa',
 }
 
-// Número orgánico de CreaTuActivo — fallback si el arquitecto no tiene WhatsApp
-// configurado en private_users (mismo default que /productos)
-const WHATSAPP_ORGANICO_DEFAULT = '+573206805737'
+// Si el socio no tiene WhatsApp en private_users, la activación la recibe el
+// equipo: el personal de Luis Cabrejo (src/lib/telefonos-equipo.ts).
+const WHATSAPP_ORGANICO_DEFAULT = `+${WHATSAPP_LUIS}`
 
 /**
  * Resuelve el slug de la URL a su fila de `constructor_slugs`, o NO VUELVE:

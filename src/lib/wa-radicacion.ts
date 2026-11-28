@@ -32,6 +32,7 @@ import { residenciaDeclarada } from './queswa-bitacora';
 import Anthropic from '@anthropic-ai/sdk';
 import { Resend } from 'resend';
 import { sendTemplate } from '@/lib/wa-channel';
+import { whatsappsDelEquipo } from '@/lib/telefonos-equipo';
 
 // ─── El mismo cierre, en la web ──────────────────────────────────────────────
 //
@@ -747,7 +748,6 @@ async function avisarInteresParcial(
   whatsapp: string,
   socio?: string,
 ): Promise<void> {
-  const equipo = process.env.WHATSAPP_EQUIPO || '573206805737';
   const pendiente = faltantes.map((f) => ETIQUETA_CORTA[f]).join(', ') || '—';
   const lineas = [
     socio || 'equipo',
@@ -756,18 +756,19 @@ async function avisarInteresParcial(
     `${datos.ciudad || '—'} — INTERÉS DECLARADO, sigue preguntando; contactar en persona`,
   ];
   let ok = false;
-  try {
-    const r = await sendTemplate(equipo, 'pre_afiliacion_nueva', 'es', lineas);
-    ok = r.ok;
-    console.log(`📨 [Cierre WA] Interés parcial avisado al equipo: ${r.ok ? 'enviado' : r.error}`);
-  } catch (err) {
-    console.error('❌ [Cierre WA] No se pudo avisar el interés parcial:', err);
+  for (const equipo of whatsappsDelEquipo()) {
+    try {
+      const r = await sendTemplate(equipo, 'pre_afiliacion_nueva', 'es', lineas);
+      ok = ok || r.ok;
+      console.log(`📨 [Cierre WA] Interés parcial avisado al equipo (${equipo.slice(-4)}): ${r.ok ? 'enviado' : r.error}`);
+    } catch (err) {
+      console.error('❌ [Cierre WA] No se pudo avisar el interés parcial:', err);
+    }
   }
   if (!ok) await avisarPorCorreo(`[Queswa] Interés declarado — ${datos.nombre || 'sin nombre'}`, lineas);
 }
 
 async function avisarAlEquipo(datos: DatosRadicacion, whatsapp: string): Promise<void> {
-  const equipo = process.env.WHATSAPP_EQUIPO || '573206805737';
   const lineas = [
     'equipo',
     `${datos.nombre} (${whatsapp}) · CC ${datos.cedula}`,
@@ -775,12 +776,14 @@ async function avisarAlEquipo(datos: DatosRadicacion, whatsapp: string): Promise
     `${datos.ciudad} — NO SE PUDO RADICAR, registrar a mano`,
   ];
   let ok = false;
-  try {
-    const r = await sendTemplate(equipo, 'pre_afiliacion_nueva', 'es', lineas);
-    ok = r.ok;
-    console.log(`📨 [Radicación] Aviso de respaldo al equipo: ${r.ok ? 'enviado' : r.error}`);
-  } catch (err) {
-    console.error('❌ [Radicación] Falló hasta el aviso de respaldo:', err);
+  for (const equipo of whatsappsDelEquipo()) {
+    try {
+      const r = await sendTemplate(equipo, 'pre_afiliacion_nueva', 'es', lineas);
+      ok = ok || r.ok;
+      console.log(`📨 [Radicación] Aviso de respaldo al equipo (${equipo.slice(-4)}): ${r.ok ? 'enviado' : r.error}`);
+    } catch (err) {
+      console.error('❌ [Radicación] Falló hasta el aviso de respaldo:', err);
+    }
   }
   if (!ok) await avisarPorCorreo(`[Queswa] NO SE PUDO RADICAR — ${datos.nombre}`, lineas);
 }

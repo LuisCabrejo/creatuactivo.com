@@ -119,8 +119,8 @@ const f1 = await firmaPedido('48213'), f2 = await firmaPedido('48213')
 if (f1 !== f2 || !/^[A-Za-z0-9_-]{10}$/.test(f1) || f1 === await firmaPedido('48214')) falla(`firma del enlace inestable o débil: ${f1}`)
 
 // 6. El aviso nunca va al número que pidió; el resumen no se enreda con «·»
-if (!mismoNumero('573206805737', '+57 320 680 5737') || !mismoNumero('+573203415438', '3203415438')) falla('mismoNumero no reconoce el mismo teléfono con otro formato')
-if (mismoNumero('573206805737', '573203415438') || mismoNumero('', '')) falla('mismoNumero confunde teléfonos distintos o vacíos')
+if (!mismoNumero('573001234567', '+57 300 123 4567') || !mismoNumero('+573203415438', '3203415438')) falla('mismoNumero no reconoce el mismo teléfono con otro formato')
+if (mismoNumero('573001234567', '573203415438') || mismoNumero('', '')) falla('mismoNumero confunde teléfonos distintos o vacíos')
 const luvoco = extraerLineasPedido(mensajePedido([{ id: 'ganocafe-3-en-1', cantidad: 1 }, { id: 'luvoco-medio', cantidad: 1 }, { id: 'luvoco-fuerte', cantidad: 2 }], socio))
 const resumen = resumenLineas(luvoco)
 if (resumen !== '1 × Ganocafé 3 en 1, 1 × Luvoco Medio · 15 cápsulas, 2 × Luvoco Fuerte · 15 cápsulas') falla(`resumen para el socio: «${resumen}»`)
@@ -147,7 +147,7 @@ if (refSocioDelPedidoEnHilo([], 'Hola, vengo del enlace de luis-cabrejo (luis-ca
 
 // 7. El aviso al socio en viñetas (v2, 17 oct 2026)
 const guardado = {
-  codigo: '47004', nombre: 'Efraín Reyes', whatsapp: '573206805737', total_cop: 563500,
+  codigo: '47004', nombre: 'Efraín Reyes', whatsapp: '573001234567', total_cop: 563500,
   lineas: [
     { nombre: 'Ganocafé 3 en 1', cantidad: 1, precio_cop: 110900 },
     { nombre: 'Luvoco Medio · 15 cápsulas', cantidad: 2, precio_cop: 110900 },
@@ -157,8 +157,8 @@ const detalle = detallePedidoSocio(guardado)
 const esperado = '*Pedido N.º 47004 · Efraín Reyes*\n\n• 1 × Ganocafé 3 en 1 · $110.900\n• 2 × Luvoco Medio · 15 cápsulas · $221.800\n\nTotal de productos: *$563.500 COP*'
 if (detalle !== esperado) falla(`detalle para el socio:\n${detalle}`)
 const aviso = avisoPedidoEnTexto(guardado, ' (atiende Luis Cabrejo)')
-if (!aviso.startsWith('*Nuevo pedido N.º 47004 de su catálogo*\n\nCliente: Efraín Reyes, +57 320 680 5737 (atiende Luis Cabrejo)\n\n• 1 × Ganocafé 3 en 1') || !aviso.endsWith('Escríbale hoy para acordar el pago y la entrega.')) falla(`aviso en texto:\n${aviso}`)
-if (telefonoLegible('573206805737') !== '+57 320 680 5737' || telefonoLegible('CO.1497020585516131') !== 'sin número visible' || telefonoLegible('13055550100') !== '+13055550100') falla('telefonoLegible')
+if (!aviso.startsWith('*Nuevo pedido N.º 47004 de su catálogo*\n\nCliente: Efraín Reyes, +57 300 123 4567 (atiende Luis Cabrejo)\n\n• 1 × Ganocafé 3 en 1') || !aviso.endsWith('Escríbale hoy para acordar el pago y la entrega.')) falla(`aviso en texto:\n${aviso}`)
+if (telefonoLegible('573001234567') !== '+57 300 123 4567' || telefonoLegible('CO.1497020585516131') !== 'sin número visible' || telefonoLegible('13055550100') !== '+13055550100') falla('telefonoLegible')
 if (!esBotonVerPedido(`${PAYLOAD_VER_PEDIDO}47004`, 'Ver el pedido') || !esBotonVerPedido(undefined, 'Ver el pedido') || esBotonVerPedido(undefined, 'quiero ver el pedido de café')) falla('esBotonVerPedido')
 
 console.log(`\n${msgTodo.split('\n').slice(0, 6).join('\n')}\n…\n`)

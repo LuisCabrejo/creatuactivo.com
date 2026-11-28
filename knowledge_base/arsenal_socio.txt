@@ -1,6 +1,6 @@
 # Arsenal del Socio — solo Dashboard (queswa.app)
 
-**Versión actual: v1.2** (31 oct 2026). Lo que Queswa le explica al distribuidor sobre cómo trabaja con él, y que no le sirve a un prospecto. Vive **únicamente en el tenant `dashboard`**, igual que `arsenal_ciencia_socio`: al prospecto, lo mismo se le cuenta como lo que recibiría (`WHY_APP_01`, en `arsenal_inicial`), y si las dos versiones vivieran juntas competirían por las mismas palabras. Despliegue: `node scripts/desplegar-arsenal-socio.mjs`.
+**Versión actual: v1.3** (28 nov 2026). Lo que Queswa le explica al distribuidor sobre cómo trabaja con él, y que no le sirve a un prospecto. Vive **únicamente en el tenant `dashboard`**, igual que `arsenal_ciencia_socio`: al prospecto, lo mismo se le cuenta como lo que recibiría (`WHY_APP_01`, en `arsenal_inicial`), y si las dos versiones vivieran juntas competirían por las mismas palabras. Despliegue: `node scripts/desplegar-arsenal-socio.mjs`.
 
 ---
 
@@ -14,5 +14,20 @@ El modo Waze es mi forma de trabajar con usted. Waze le pide dos cosas para marc
 🏁 A dónde va: la vida que quiere, y su razón para ir.
 
 Con su destino claro, lo acompaño en todo el camino y le indico el próximo paso: usted maneja y yo le marco la ruta. Para vivir la experiencia completa, guarde también su código y su contraseña de Gano: con ellos veo cómo avanza su sistema y le cargo la compra cuando la necesite. Todo queda en sus Ajustes de Cuenta de queswa.app.
+
+---
+
+### GANO_CONTACTO_01: "¿Cuál es el teléfono de Gano Excel?"
+**[Índice]:** El número de teléfono de Gano Excel para llamar, el celular de Gano en Bogotá, la línea gratuita 01 8000, servicio al cliente de Gano, el correo de Gano. Llamar a Gano porque mi pedido no ha llegado, poner una queja o un reclamo a Gano Excel.
+
+Para comunicarse con Gano Excel en Colombia:
+
+**Celular en Bogotá (solo llamadas):** 316 999 9901
+
+**Línea nacional gratuita:** 01 8000 184266
+
+**Correo de servicio al cliente:** servicios@ganoexcel.com.co
+
+Atienden de lunes a viernes, de 8:00 a. m. a 7:00 p. m., y los sábados, de 9:00 a. m. a 5:00 p. m.
 
 ---

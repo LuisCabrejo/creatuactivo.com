@@ -45,7 +45,7 @@ const PLANTILLA = {
     {
       type: 'BODY',
       text: '*Pedido N.º {{1}} de su catálogo, con pago directo a Gano Excel*\n\nCliente: {{2}}\n{{3}} · Total: {{4}}\n\nGano Excel se lo despacha al cliente cuando registre el pago. Usted no tiene que hacer nada.',
-      example: { body_text: [['47004', 'Jonatan Cabrejo, +57 320 680 5737', '1 × Ganorico Latte Rico · paga por PSE', '$133.400 COP']] },
+      example: { body_text: [['47004', 'Jonatan Cabrejo, +57 300 123 4567', '1 × Ganorico Latte Rico · paga por PSE', '$133.400 COP']] },
     },
   ],
 };

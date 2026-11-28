@@ -39,7 +39,7 @@ import dotenv from 'dotenv';
 
 dotenv.config({ path: '.env.local' });
 
-const VERSION_LABEL = 'v5.31_video_como_funciona_v8';
+const VERSION_LABEL = 'v5.32_whatsapp_del_equipo';
 const ARCHIVO = 'system-prompt-queswa.md';
 
 export const CANALES = {

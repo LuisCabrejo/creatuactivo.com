@@ -46,6 +46,7 @@
  */
 
 import { sendTemplate } from '@/lib/wa-channel';
+import { whatsappsDelEquipo } from '@/lib/telefonos-equipo';
 import { construirApertura } from '@/lib/wa-apertura';
 import { normalizarSuave } from '@/lib/texto-normalizar';
 
@@ -286,20 +287,23 @@ export async function avisarAlSocioPareja(params: {
   plazo: Plazo;
   nombreSocio?: string;
 }): Promise<boolean> {
-  const equipo = process.env.WHATSAPP_EQUIPO || '573206805737';
-  try {
-    const r = await sendTemplate(equipo, 'pre_afiliacion_nueva', 'es', [
-      nombreCorto(params.nombreSocio) || 'equipo',
-      `${nombreCorto(params.nombreProspecto) || 'Sin nombre'} (${params.whatsapp}) — lo consulta con su pareja; ya tiene el enlace para ella`,
-      '—',
-      `Queswa retoma ${params.plazo}. La pareja puede escribir antes por el enlace`,
-    ]);
-    console.log(`📨 [Pareja WA] Aviso al socio: ${r.ok ? 'enviado' : r.error}`);
-    return r.ok;
-  } catch (err) {
-    console.error('❌ [Pareja WA] No se pudo avisar al socio:', err);
-    return false;
+  const variables = [
+    nombreCorto(params.nombreSocio) || 'equipo',
+    `${nombreCorto(params.nombreProspecto) || 'Sin nombre'} (${params.whatsapp}) — lo consulta con su pareja; ya tiene el enlace para ella`,
+    '—',
+    `Queswa retoma ${params.plazo}. La pareja puede escribir antes por el enlace`,
+  ];
+  let ok = false;
+  for (const equipo of whatsappsDelEquipo()) {
+    try {
+      const r = await sendTemplate(equipo, 'pre_afiliacion_nueva', 'es', variables);
+      ok = ok || r.ok;
+      console.log(`📨 [Pareja WA] Aviso al equipo (${equipo.slice(-4)}): ${r.ok ? 'enviado' : r.error}`);
+    } catch (err) {
+      console.error('❌ [Pareja WA] No se pudo avisar al equipo:', err);
+    }
   }
+  return ok;
 }
 
 /** ¿El último mensaje del bot fue el cierre por opciones de este nodo? */

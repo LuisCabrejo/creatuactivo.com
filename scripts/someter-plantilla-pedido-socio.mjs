@@ -50,7 +50,7 @@ const PLANTILLA = {
     {
       type: 'BODY',
       text: '*Nuevo pedido N.º {{1}} de su catálogo*\n\nCliente: {{2}}\n{{3}} · Total: {{4}}\n\nEscríbale hoy para acordar el pago y la entrega.',
-      example: { body_text: [['47004', 'Efraín Reyes, +57 320 680 5737', '5 productos', '$563.500 COP']] },
+      example: { body_text: [['47004', 'Efraín Reyes, +57 300 123 4567', '5 productos', '$563.500 COP']] },
     },
     {
       type: 'BUTTONS',

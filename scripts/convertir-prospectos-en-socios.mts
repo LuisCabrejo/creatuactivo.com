@@ -8,7 +8,7 @@
  *   npx tsx scripts/convertir-prospectos-en-socios.mts [--dry] [--solo wa_57…]
  *
  *   --solo limita la corrida a UNA huella: el barrido completo también convertiría
- *   la huella de prueba del Director (wa_573206805737), que es prospecto a propósito.
+ *   la huella de prueba del Director, que es prospecto a propósito.
  *
  * Lo mismo que hace el webhook al vuelo (`convertirProspectoEnSocio`), aplicado
  * a los que ya estaban: Patricia y Liliana escribieron como prospectas y

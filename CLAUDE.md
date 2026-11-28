@@ -107,7 +107,7 @@ Una línea por regla; el porqué y el caso de cada una → [REGLAS_CRITICAS.md](
 - ⛔ **Meta clasifica una plantilla por lo que ENTREGA**: no someta otra variante del enlace de canal, porque no hay redacción que la saque de MARKETING. Una plantilla que cambia lleva nombre nuevo, y a números +1 Meta no entrega MARKETING.
 - ⛔ **No toque el nombre visible ni corra `request_code`/`verify_code`** sobre el número que funciona: `name_status: NON_EXISTS` no es un rechazo.
 - ⚠️ **Flows**: descripciones de `NavigationList` de máximo 20 caracteres (el validador no lo revisa; el teléfono sí), sin condiciones sobre dos campos, máximo 10 ramas, ids sin dígitos; actualizar lo devuelve a DRAFT. **Un formulario ya abierto queda guardado en el teléfono**: contenido nuevo es id nuevo.
-- ⚠️ **Tres números**: `+57 321 519 3909` es el WABA · `+57 320 341 5438`, el personal de Luis · `+57 320 680 5737`, su WhatsApp Business.
+- ⚠️ **Números**: en el proyecto solo se publica el de Queswa (`+57 321 519 3909`). El del equipo es el personal de Luis (`+57 320 341 5438`), y los avisos del equipo le llegan a él y a su esposa (`+57 310 206 6593`). Viven en [telefonos-equipo.ts](src/lib/telefonos-equipo.ts).
 - ⚠️ **El cierre no cobra peaje**: los datos de la radicación nunca condicionan una respuesta.
 - ⚠️ **Fotos de producto**: la foto real, nunca generada por IA; 1080×1080; sin precio ni declaración de salud en la imagen. Imagen ≠ catálogo: quien dice «catálogo» recibe el enlace con el ref del socio.
 - ⚠️ **Antes de bloquear un número**, compruebe que no sea socio ni prospecto real; Meta solo deja bloquear a quien escribió en las últimas 24 h.

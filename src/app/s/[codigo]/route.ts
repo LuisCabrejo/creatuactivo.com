@@ -4,7 +4,7 @@
  * /s/{codigo} — EL ENLACE CORTO DE LA PAREJA.
  *
  * Nació el 31 ago 2026 de un accidente aprovechado: el modelo inventó
- * «creatuactivo.com/s/573206805737» en una respuesta (la ruta no existía) y el
+ * «creatuactivo.com/s/<teléfono>» en una respuesta (la ruta no existía) y el
  * Director lo adoptó — es más presentable que un wa.me largo y el dominio dice
  * de dónde viene. Esta ruta lo vuelve real: {codigo} es el teléfono de quien lo
  * comparte, y el clic redirige al wa.me de Queswa con el texto pre-llenado que

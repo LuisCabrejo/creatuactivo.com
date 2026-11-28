@@ -931,7 +931,7 @@ async function procesarEntrante(body: any): Promise<void> {
     // y en segundos esa persona recibe su enlace en su chat, sin instalar nada.
     // Va ANTES del guardarraíl y del registro de prospecto a propósito: quien
     // manda el comando no es un prospecto y no debe pasar por esas capas.
-    const admins = (process.env.WA_ADMIN_NUMBERS || '573203415438,573206805737')
+    const admins = (process.env.WA_ADMIN_NUMBERS || '573203415438')
       .split(',').map((n) => n.trim()).filter(Boolean);
     // Formas aceptadas (el código de Gano es opcional y puede llegar después):
     //   ACTIVAR Julieth Cabrejo 3001234567

@@ -368,7 +368,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         <div className="tienda-ancho">
           <p className="tienda-ceja">Catálogo 2026 · Precios en {esUS ? 'dólares' : 'pesos'}</p>
           <h1 className="tienda-titulo">Catálogo Gano Excel</h1>
-          <p className="tienda-bajada">{pagoGano && socio ? 'Café, bebidas, cápsulas y cuidado personal. Elija aquí y pague directo a Gano Excel.' : 'Café, bebidas, cápsulas y cuidado personal. Elija aquí y termine su pedido por WhatsApp.'}</p>
+          <p className="tienda-bajada">{pagoGano && socio ? 'Café, bebidas, suplementos y cuidado personal. Elija aquí y pague directo a Gano Excel.' : 'Café, bebidas, suplementos y cuidado personal. Elija aquí y termine su pedido por WhatsApp.'}</p>
           <div className="tienda-socio">
             <div className="tienda-socio-foto" aria-hidden="true">
               {socio?.foto

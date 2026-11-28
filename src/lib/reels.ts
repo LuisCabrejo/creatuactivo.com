@@ -61,7 +61,9 @@ export const PLAN_SERVILLETA_POSTER = '/videos/plan-servilleta/poster.webp'
 // carretera», cierra en la propiedad y Gano Excel en una línea; sale «quien se interese en distribuir»
 // (lo cuenta «Los 12 Niveles»)—, los dibujos más grandes y el mapa con su ruta en «saber qué hacer».
 // 57,9 s con el outro. Receta: captions/work/como-funciona/v15/. La v11 queda sin uso.
-export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-funciona-v15.mp4'
+// v16 (28 nov 2026, Director: «aprobados»): en «Un activo» llegan otros dos clientes con su ciclo y sus compras
+// se suman a las fichas (la propiedad se dice primero; la suma se ve después). 57,9 s. La v15 queda sin uso.
+export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-funciona-v16.mp4'
 
 // «Plan servilleta»: la presentación de /servilleta entera en voz (30 oct 2026,
 // Director; 3:03, 720×1280, 7,4 MB). Las nueve pantallas del deck capturadas en
@@ -128,7 +130,12 @@ export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.verc
 // dura 3:43 y se apagaba desde ~3:15. La -v19 queda sin uso.
 // v21 (27 nov 2026, Director: «de acuerdo»): los tres elementos nuevos —un fabricante · un asistente en línea ·
 // saber qué hacer— en la voz de la 5.1 y en sus tarjetas (armar_v21.py). 3:50. La -v20 queda sin uso.
-export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v22.mp4'
+// v24 (28 nov 2026, Director: «aprobados»): la 5.3 dice primero la propiedad y la acumulación después
+// («La propiedad»), «recibe» en la 5.2 y «como Waze» en la 5.1 (voz v23); y cuatro tramos dibujados como los
+// clips de Queswa —las tres piezas y queswa.app, compartir y recibir, los mismos tres elementos y el bono por
+// paquete que paga Gano Excel cada semana—, con una registradora por idea y un whoosh por pieza. 3:48.
+// Receta: captions/work/plan-servilleta/armar_v24.py. La -v22 queda sin uso.
+export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v24.mp4'
 // La de ESTADOS UNIDOS (26 nov 2026, Director: «aprobado»): la misma receta (armar_usa.py) con la voz de
 // Alejandro (mexicano neutro), las cifras de allá (Pew, Reserva Federal), «tres mil / más de diez mil
 // dólares al mes», Blockbuster → Netflix y el centro comercial → Amazon, tres líneas y la regalía en

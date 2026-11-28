@@ -222,7 +222,8 @@ const ELEMENTOS: { label: string; sub: string; icono: 'fabrica' | 'conversa' | '
   // página, así que en Meet sí se ve).
   { label: 'Un asistente en línea', sub: 'Atiende y orienta a cada interesado a toda hora.', icono: 'conversa', boton: 'queswa' },
   // queswa.app por dentro, en una ventana del tamaño de un celular (en el teléfono, pestaña nueva).
-  { label: 'Saber qué hacer', sub: 'Ruta diaria idéntica para todos.', icono: 'celular', boton: 'app' },
+  // «Como Waze» (28 nov 2026, Director): cada día, el siguiente paso, como en el video «Cómo funciona» v15.
+  { label: 'Saber qué hacer', sub: 'Cada día, el siguiente paso.', icono: 'celular', boton: 'app' },
 ];
 
 /** Las dos acciones (Director, 7 nov 2026; título y textos suyos, tomados del ejercicio
@@ -235,7 +236,7 @@ const ACCIONES: { rotulo: string; titulo: string; sub: string; queswa?: boolean;
   { rotulo: '01 · Compartir', titulo: 'Invitación natural', sub: 'Envía un enlace personal.' },
   { rotulo: 'Queswa', titulo: 'Queswa conversa', sub: 'Resuelve dudas sin presión.', queswa: true },
   // La campana con su «1» (Director, 9 nov 2026): la notificación se ve, no se lee.
-  { rotulo: '02 · Recibir', titulo: 'Notificación en su celular', sub: 'Saluda al interesado informado.', campana: true },
+  { rotulo: '02 · Recibir', titulo: 'Notificación en su celular', sub: 'La recibe informada y con interés.', campana: true },   // «recibe», no «saluda» (28 nov 2026)
 ];
 
 /** «La diferencia» en tres puntos (9 nov 2026, Director). El 02 va en oro: es el dinero. */
@@ -2719,7 +2720,9 @@ export default function PitchDeckPage() {
                   DESPUÉS de su causa (Director, 1 nov 2026), y «aunque usted no esté
                   presente», no «sin estar encima»: «presente» cubre al empleado y al
                   empresario. */}
-              <p className="grande pd-grande-blanco">Crecimiento por acumulación</p>
+              {/* «La propiedad» (28 nov 2026, Director): la diferencia es la propiedad; la acumulación es una
+                  ventaja adicional y va después, en la línea de la suma. */}
+              <p className="grande pd-grande-blanco">La propiedad</p>
               <ol className="pd-dif-puntos">
                 {PUNTOS_DIFERENCIA.map((p, i) => (
                   <li key={p.t} className={`pd-dif ${p.oro ? 'oro' : ''} ${etapaDif === i || etapaDif === 4 ? 'on' : ''} ${etapaDif > i && etapaDif !== 4 ? 'antes' : ''}`}>

@@ -159,13 +159,13 @@ const MASTER_WHY_02 = `Con gusto. Funciona así: usted es dueño de un sistema d
 
 1. **Un fabricante**, que empaca y despacha cada pedido hasta la casa del cliente.
 
-2. **Un asistente en línea:** esta conversación es una muestra. Usted envía a quien quiera, y yo atiendo y oriento a cada persona, a cualquier hora: le explico los productos y cómo funciona el negocio.
+2. **Un asistente en línea:** esta conversación es una muestra. Usted le envía su enlace a quien quiera, y yo atiendo y oriento a cada persona, a cualquier hora: le explico los productos y cómo funciona el negocio.
 
-3. **Saber qué hacer:** cada día le marco el siguiente paso, a usted y a quien inicie con usted, como en Waze.
+3. **Saber qué hacer:** como en Waze, cada día le marco el siguiente paso, a usted y a quien inicie con usted.
 
-La diferencia es la propiedad: cada cliente que llega por su enlace queda a su nombre. Por eso, cada vez que vuelve a comprar, a usted le queda un porcentaje. Eso es un activo: sigue produciendo aunque usted no esté presente.
+La diferencia es la propiedad: cada cliente que llega por su enlace queda a su nombre. Por eso, cada vez que vuelve a comprar, a usted le queda un porcentaje. Eso es un activo: sigue produciendo aunque usted no esté presente. Y los clientes de hoy se suman a los de mañana.
 
-Y quien se interese en distribuir recibe estas mismas herramientas y hace lo mismo que usted. Así se arma, a su nombre, todo un sistema de distribución: clientes comprando en América y distribuidores creciendo.
+Y quien se interese en distribuir recibe los mismos tres elementos y hace lo mismo que usted. Así se arma, a su nombre, todo un sistema de distribución: clientes comprando en varios países de América y distribuidores creciendo.
 
 Las comisiones las paga el fabricante: **Gano Excel**, con 30 años en más de 60 países.
 

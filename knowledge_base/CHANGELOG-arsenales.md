@@ -12,6 +12,10 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy:
 
 ## arsenal_inicial
 
+### v6.98 — `WHY_02`: como el video «Cómo funciona» v16 y la Presentación v24 (28 nov 2026)
+
+El Director aprobó los cuatro cambios en el chat: el elemento 2 dice *«Usted le envía su enlace a quien quiera»* (antes «Usted envía a quien quiera», sin objeto, y el enlace aparecía dos párrafos después sin haberse presentado); el 3 abre con Waze (*«como en Waze, cada día le marco el siguiente paso, a usted y a quien inicie con usted»*); el párrafo de la propiedad cierra con *«Y los clientes de hoy se suman a los de mañana»* (la 5.3), después del activo; y quien distribuye recibe *«los mismos tres elementos»* (la 8.1), no «estas mismas herramientas». Y *«clientes comprando en varios países de América»* (antes «en América», que para quien escribe desde Estados Unidos es su país). Sincronizado con `MASTER_WHY_02` (contrato de prefijo verificado). Baterías de salud, negocio y clasificador (65/65) en verde; desplegado sin ventana (`_old`) en los tres tenants; el índice no cambió.
+
 ### v6.97 — `EAM_01`: la cadena en el orden en que pasa (27 nov 2026)
 
 El Director, al ver el video «Qué debo hacer yo» v2: nombrar las dos acciones y después volver por el medio («Entre las dos estoy yo…») le causaba fricción y no se entendía del todo; el video «Cómo funciona» lo dice claro porque va en orden. El candado pasa a: *Compartir: usted le envía su enlace a quien quiera, y yo atiendo y oriento a esa persona, a cualquier hora. Recibir: cuando esa persona está lista para avanzar, le aviso, y usted la recibe informada y con interés.* La línea de la multiplicación no cambia. Cambia con `MASTER_EAM_01` (contrato de prefijo) y el Dashboard deja de llevar su copia a mano: su FAQ_04 sale del candado, como FAQ_01 del de `WHY_02`.

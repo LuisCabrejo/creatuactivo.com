@@ -1,6 +1,6 @@
 # Arsenal del Socio — solo Dashboard (queswa.app)
 
-**Versión actual: v1.3** (28 nov 2026). Lo que Queswa le explica al distribuidor sobre cómo trabaja con él, y que no le sirve a un prospecto. Vive **únicamente en el tenant `dashboard`**, igual que `arsenal_ciencia_socio`: al prospecto, lo mismo se le cuenta como lo que recibiría (`WHY_APP_01`, en `arsenal_inicial`), y si las dos versiones vivieran juntas competirían por las mismas palabras. Despliegue: `node scripts/desplegar-arsenal-socio.mjs`.
+**Versión actual: v1.4** (28 nov 2026). Lo que Queswa le explica al distribuidor sobre cómo trabaja con él, y que no le sirve a un prospecto. Vive **únicamente en el tenant `dashboard`**, igual que `arsenal_ciencia_socio`: al prospecto, lo mismo se le cuenta como lo que recibiría (`WHY_APP_01`, en `arsenal_inicial`), y si las dos versiones vivieran juntas competirían por las mismas palabras. Despliegue: `node scripts/desplegar-arsenal-socio.mjs`.
 
 ---
 
@@ -17,17 +17,45 @@ Con su destino claro, lo acompaño en todo el camino y le indico el próximo pas
 
 ---
 
-### GANO_CONTACTO_01: "¿Cuál es el teléfono de Gano Excel?"
-**[Índice]:** El número de teléfono de Gano Excel para llamar, el celular de Gano en Bogotá, la línea gratuita 01 8000, servicio al cliente de Gano, el correo de Gano. Llamar a Gano porque mi pedido no ha llegado, poner una queja o un reclamo a Gano Excel.
+### GANO_CONTACTO_01: "¿Cuál es el teléfono de Gano Excel en Colombia?"
+**[Índice]:** El número de teléfono de Gano Excel en Colombia para llamar, el celular de Gano en Bogotá, la línea gratuita 01 8000, servicio al cliente de Gano, el correo de Gano. Llamar a Gano porque mi pedido no ha llegado, poner una queja o un reclamo a Gano Excel.
 
 Para comunicarse con Gano Excel en Colombia:
 
-**Celular en Bogotá (solo llamadas):** 316 999 9901
+**Celular en Bogotá (solo llamadas):** [316 999 9901](tel:3169999901)
 
-**Línea nacional gratuita:** 01 8000 184266
+**Línea nacional gratuita:** [01 8000 184266](tel:018000184266)
 
 **Correo de servicio al cliente:** servicios@ganoexcel.com.co
 
 Atienden de lunes a viernes, de 8:00 a. m. a 7:00 p. m., y los sábados, de 9:00 a. m. a 5:00 p. m.
+
+---
+
+### GANO_USA_CONTACTO_01: "¿Cuál es el teléfono de Gano Excel en Estados Unidos?"
+**[Índice]:** El teléfono de Gano Excel en Estados Unidos, el número de Gano USA, servicio al cliente de Gano en Estados Unidos. Llamar a Gano USA desde Colombia, desde Claro, Movistar o Tigo, con los minutos a Estados Unidos de mi plan. A qué hora atiende Gano USA. El correo de Gano USA.
+
+Para comunicarse con Gano Excel en Estados Unidos, toque el número según desde dónde llama:
+
+**Desde Estados Unidos:** [+1 (626) 338-8081](tel:+16263388081)
+
+**Desde Colombia con Claro:** [00444 1 626 338 8081](tel:0044416263388081)
+
+**Desde Colombia con Movistar:** [009 1 626 338 8081](tel:00916263388081)
+
+**Desde Colombia con Tigo:** [00414 1 626 338 8081](tel:0041416263388081)
+
+Cada número ya lleva el prefijo de su operador. Así, si su plan incluye minutos a Estados Unidos, la llamada se descuenta de esos minutos y no se la cobran aparte.
+
+Gano Excel USA queda en California, y atiende de lunes a viernes. En su hora local, puede llamar así:
+
+| Si usted está en | Le contestan |
+|---|---|
+| Colombia | De 9:00 a. m. a 8:00 p. m. (de marzo a noviembre, de 8:00 a. m. a 7:00 p. m.) |
+| La costa este de Estados Unidos (Florida, Nueva York) | De 9:00 a. m. a 8:00 p. m. |
+| El centro de Estados Unidos (Texas, Illinois) | De 8:00 a. m. a 7:00 p. m. |
+| California | De 6:00 a. m. a 5:00 p. m. |
+
+**Correo de servicio al cliente:** support@ganoexcel.us
 
 ---

@@ -27,6 +27,7 @@ import { sendTemplate, sendReplyButtons, sendCtaUrl, sendText, type WAButton } f
 import { dentroDeVentana } from '@/lib/wa-ventana';
 import { destinoDelSocio, enlaceAjustes, TEXTO_BOTON_AJUSTES } from '@/lib/wa-destino-socio';
 import { destinatarios, ultimoMensajeDelSocio, semanaISO, type Destinatario } from '@/lib/wa-lunes-socio';
+import { NODO_PENDIENTES, recordatoriosSinRespuesta, frenaPorSilencio } from '@/lib/wa-recordatorios-socio';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Supa = any;
@@ -34,8 +35,8 @@ type Supa = any;
 export const PLANTILLA_PENDIENTES = 'ruta_pendientes_v1';
 export const BOTON_PENDIENTES = 'pendientes_ver';
 const B_VER: WAButton = { id: BOTON_PENDIENTES, title: 'Ver qué me abre' };
-/** Marca en `nexus_conversations.metadata.nodo`: un envío por socio y semana ISO. */
-export const NODO_PENDIENTES = 'ruta_pendientes';
+/** Marca en `nexus_conversations.metadata.nodo`: un envío por socio y semana ISO (vive en wa-recordatorios-socio.ts). */
+export { NODO_PENDIENTES };
 
 export type Pendiente = 'destino' | 'gano' | 'foto' | 'notificaciones';
 
@@ -129,6 +130,12 @@ export async function decidirPendientes(supabase: Supa, ahora = new Date()): Pro
     if (!pendientes.length) { accion = 'omitir'; motivo = 'no le falta nada'; }
     else if (enviados.has(`wa_${d.telefono}`)) { accion = 'omitir'; motivo = 'ya lo recibió esta semana'; }
     else if (d.telefono.startsWith('1') && !dentroDeVentana(ultimoMensaje, ahora)) { accion = 'omitir'; motivo = 'EE. UU. fuera de ventana: Meta no entrega MARKETING'; }
+    else {
+      // El tope (wa-recordatorios-socio.ts): dos recordatorios sin respuesta, y los jueves pasan a uno al mes.
+      const s = await recordatoriosSinRespuesta(supabase, d.constructorId, d.telefono, ultimoMensaje);
+      const frena = frenaPorSilencio(s.total, s.ultimoJueves, ahora);
+      if (frena) { accion = 'omitir'; motivo = frena; }
+    }
     out.push({ d, pendientes, accion, motivo, ultimoMensaje });
   }
   return out;

@@ -51,6 +51,7 @@ import {
 
 export { destinoDelSocio } from '@/lib/wa-destino-socio';
 import { ultimoMensajeDePersona, dentroDeVentana } from '@/lib/wa-ventana';
+import { recordatoriosSinRespuesta, frenaPorSilencio } from '@/lib/wa-recordatorios-socio';
 
 /**
  * Una plantilla nueva cada semana (Director, 20 sep 2026).
@@ -351,6 +352,10 @@ export async function decidir(supabase: Supa, ahora = new Date(), opts: { todos?
     const ultimoMensajeSocio = await ultimoMensajeDelSocio(supabase, d);
     const ultimoEnvio = ultimoEnvioPor.get(d.constructorId) ?? null;
     const dias = (t: string | null) => (t ? (ahora.getTime() - new Date(t).getTime()) / 864e5 : Infinity);
+    // El tope (wa-recordatorios-socio.ts, 29 nov 2026): quien conversó en los últimos 30 días recibía
+    // el de cada lunes aunque no respondiera ninguno. Dos sin respuesta (lunes y jueves juntos): mensual.
+    const sinRespuesta = await recordatoriosSinRespuesta(supabase, d.constructorId, d.telefono, ultimoMensajeSocio);
+    const frena = frenaPorSilencio(sinRespuesta.total, sinRespuesta.ultimoLunes, ahora);
     let accion: Decision['accion'] = 'enviar';
     let motivo = dias(ultimoMensajeSocio) <= DIAS_CONVERSACION_RECIENTE ? 'conversa: semanal' : 'primer envío';
     if (enviadoEstaSemana.has(d.constructorId)) { accion = 'omitir'; motivo = 'ya recibió el de esta semana'; }
@@ -361,6 +366,9 @@ export async function decidir(supabase: Supa, ahora = new Date(), opts: { todos?
     }
     else if (opts.todos) {
       motivo = dias(ultimoMensajeSocio) <= DIAS_CONVERSACION_RECIENTE ? 'conversa: semanal' : 'envío a todos (5 oct)';
+    }
+    else if (frena) {
+      accion = 'omitir'; motivo = frena;
     }
     else if (dias(ultimoMensajeSocio) > DIAS_CONVERSACION_RECIENTE && dias(ultimoEnvio) < DIAS_ENTRE_ENVIOS_SI_CALLA) {
       accion = 'omitir'; motivo = `sin conversación en ${DIAS_CONVERSACION_RECIENTE} días: mensual (último envío hace ${Math.round(dias(ultimoEnvio))} d)`;

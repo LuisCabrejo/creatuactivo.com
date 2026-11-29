@@ -28,6 +28,7 @@ import { RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { detectarPidePersona, detectarIntencionCompra, esAceptacion } from '../src/lib/wa-pedido.ts';
 import { afirmacionComoSi, gestoAfirmativoComoSi, corregirSiTecleado } from '../src/lib/texto-normalizar.ts';
 import { rechazaElGen5 } from '../src/lib/rechaza-gen5.ts';
+import { frenaPorSilencio, TOPE_SIN_RESPUESTA } from '../src/lib/wa-recordatorios-socio.ts';
 
 let fallos = 0;
 const revisar = (titulo: string, ok: boolean, detalle = '') => {
@@ -137,6 +138,23 @@ for (const [t, espera] of [
 ] as const) revisar(`«${t}»`, rechazaElGen5(t) === espera, `rechaza=${rechazaElGen5(t)}`);
 revisar('el pin del GEN5 consulta el rechazo antes de dictar', /const _rechazaGen5 = rechazaElGen5\(latestUserMessage\)/.test(motor)
   && /const _nombraGen5 = !_rechazaGen5 &&/.test(motor) && /if \(canalDictado && !_rechazaGen5 &&/.test(motor));
+
+// ── 5c. El tope de los recordatorios (auditoría del 29 nov: Brahyam y Carlos, 4 de 4 jueves iguales) ──
+console.log('\n🔕 Dos recordatorios sin respuesta → uno al mes');
+{
+  const ahora = new Date('2026-11-30T13:00:00Z');
+  const hace = (d: number) => new Date(ahora.getTime() - d * 864e5).toISOString();
+  revisar('el tope es dos', TOPE_SIN_RESPUESTA === 2);
+  revisar('uno sin respuesta: sale', frenaPorSilencio(1, hace(7), ahora) === null);
+  revisar('dos sin respuesta y el último de este hace 7 d: no sale', typeof frenaPorSilencio(2, hace(7), ahora) === 'string');
+  revisar('trece sin respuesta y el último hace 21 d: no sale', typeof frenaPorSilencio(13, hace(21), ahora) === 'string');
+  revisar('el último de este hace cuatro semanas (unos minutos menos): sale', frenaPorSilencio(5, hace(27.99), ahora) === null);
+  revisar('dos sin respuesta pero ninguno de este tipo: sale', frenaPorSilencio(2, null, ahora) === null);
+}
+for (const [archivo, patron] of [
+  ['src/lib/wa-lunes-socio.ts', /frenaPorSilencio\(sinRespuesta\.total, sinRespuesta\.ultimoLunes, ahora\)/],
+  ['src/lib/wa-pendientes-socio.ts', /frenaPorSilencio\(s\.total, s\.ultimoJueves, ahora\)/],
+] as const) revisar(`${archivo} aplica el tope`, patron.test(readFileSync(archivo, 'utf8')));
 
 // ── 6. El volcado de auditoría incluye la web ────────────────────────────────
 console.log('\n🔎 auditar-conversaciones.mjs');

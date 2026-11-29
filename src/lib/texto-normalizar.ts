@@ -195,11 +195,18 @@ export function gestoAfirmativoComoSi(texto: string): string {
  * `corregirSiTecleado`: se corrige a la entrada, una vez, y solo cuando el
  * mensaje ENTERO es eso —con «por favor» o «pues» detrás si quiere—;
  * «Muéstreme el catálogo» trae su objeto y pasa intacto.
+ *
+ * «Por favor» solo también es un sí (29 nov 2026, auditoría): Jose respondió
+ * «Por favor...» a «¿Le muestro la estrategia…?» (20 nov) y el turno cayó al
+ * buscador; el modelo compuso la estrategia con «sin que tenga que hacer nada
+ * adicional». Con la frase detrás —«Por favor, recuérdeme la dirección»— trae
+ * su pedido y pasa intacto. Los puntos suspensivos del teléfono («…») cuentan
+ * como puntos.
  */
 export function afirmacionComoSi(texto: string): string {
   if (!texto) return texto;
   // Con el pulgar: «detllame», «dettállame», «muétremelas», «muééstremelas».
   const verbo = 'de?t+[aá]?l+[ae]|mu[eé]+s?tr[ae]|cu[eé]nt[ae]|expl[ií]c[ae]|expl[ií]qu[e]|env[ií][ae]|m[aá]nd[ae]|p[aá]s[ae]';
-  const afirma = new RegExp(`^\\s*(?:s[ií]+p[ieo]?|sim[oó]n|(?:${verbo})(?:me|nos)(?:l[oa]s?)?)(?:,?\\s+(?:por favor|porfa|pues|ya))?\\s*[.!]*\\s*$`, 'i');
+  const afirma = new RegExp(`^\\s*(?:s[ií]+p[ieo]?|sim[oó]n|por\\s?f[aá]+(?:v+o?r)?|porfis|(?:${verbo})(?:me|nos)(?:l[oa]s?)?)(?:,?\\s+(?:por favor|porfa|pues|ya))?\\s*[.!…]*\\s*$`, 'i');
   return afirma.test(texto) ? 'Sí' : texto;
 }

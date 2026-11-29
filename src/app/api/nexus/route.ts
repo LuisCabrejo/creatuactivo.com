@@ -85,6 +85,7 @@ import { mencionaPaqueteComoEleccion } from '@/lib/captura-paquete';
 import { mencionaElReto, noConoceMuchaGenteDel77, preguntaPorElVideoReciente, preguntaPorLasTresCondiciones, preguntaPorRappiNubankDel77, quiereHacerLaSolicitud, RETO_MAS_RECIENTE } from '@/lib/puerta-reto';
 import { preguntaPorCostoDeTecnologia } from '@/lib/puerta-costo-tecnologia';
 import { preguntaPorPlataParaEmpezar } from '@/lib/puerta-plata-para-empezar';
+import { rechazaElGen5 } from '@/lib/rechaza-gen5';
 import { preguntaPorTiempoDeResultados } from '@/lib/puerta-tiempo-resultados';
 import { preguntaPorLaMaquinaDeVentas } from '@/lib/puerta-maquina-ventas';
 import { preguntaPorQueConUstedes } from '@/lib/puerta-otro-equipo';
@@ -6915,6 +6916,10 @@ STOP. Sin preguntas de seguimiento adicionales. Sin cálculos. Sin pasos adicion
 
     const getPinCifrasGEN5 = (): string => {
       if (preguntaSoloPorPrecio || esCadenciaDePago) return '';
+      // «No me interesa el GEN5, quiero trabajar solo con Kit» recibió el ejemplo
+      // del GEN5 con el ESP-3 (Faver, 12 nov 2026): el pin veía «gen5» y no la
+      // negación. Quien lo rechaza no recibe el GEN5; si pide la renta, la renta.
+      const _rechazaGen5 = rechazaElGen5(latestUserMessage);
       // Disparar si la query es sobre cifras/ganancias O si el doc recuperado es de compensación
       const esDocCompensacion = relevantDocuments[0]?.category === 'arsenal_compensacion'
         || relevantDocuments[0]?.category?.startsWith('arsenal_compensacion');
@@ -6969,8 +6974,8 @@ STOP. Sin preguntas de seguimiento adicionales. Sin cálculos. Sin pasos adicion
       // de pasada al explicar las dos formas de venta, y eso volteaba el default
       // a GEN5 — el sesgo exacto que la regla debía impedir (prueba 16:36).
       const _ofertaBot = (_ultimoBotMsg.match(/¿[^?]{5,160}\?/g) || []).pop() || '';
-      const _nombraGen5 = /ge?n[\s.-]?5|paquete/i.test(latestUserMessage)
-        || (_aceptaEjemplo && /ge?n[\s.-]?5|paquete|expansi[oó]n/i.test(_ofertaBot));
+      const _nombraGen5 = !_rechazaGen5 && (/ge?n[\s.-]?5|paquete/i.test(latestUserMessage)
+        || (_aceptaEjemplo && /ge?n[\s.-]?5|paquete|expansi[oó]n/i.test(_ofertaBot)));
       // b[ia]+n[a-z]?r[a-z]?i?o y no "binario" literal: en la prueba del Director
       // "bianrio" —un dedo trocado— no matcheó, el pin no disparó y el modelo
       // compuso una proyección a 18 meses con "de por vida" e "ingreso
@@ -7046,7 +7051,7 @@ STOP. Sin cifras, sin CV, sin ejemplos de números, sin tablas. La pregunta de c
       // aceptó: nadie contesta "¿le muestro un ejemplo con números?" repitiendo
       // la palabra números — contesta "sí". Sin esto, el pin exige un pedido
       // explícito que la conversación acaba de volver innecesario.
-      if (canalDictado && (preguntaSobreCifras.test(latestUserMessage) || _aceptaEjemplo)) {
+      if (canalDictado && !_rechazaGen5 && (preguntaSobreCifras.test(latestUserMessage) || _aceptaEjemplo)) {
         const esCO = visitorCountry === 'CO';
         const c = (cop: number, usd: number) =>
           esCO ? `$${cop.toLocaleString('es-CO')}` : `$${usd.toLocaleString('en-US')}`;
@@ -7091,6 +7096,7 @@ Esa comisión le entra a medida que se compran los paquetes.
 STOP. Empieza DIRECTO con "Le pongo un ejemplo" — sin preámbulo ni encabezado propio. Sin tabla de los tres paquetes, sin proyecciones adicionales, sin diagramas. Si le piden otro escenario, ofrezca revisarlo con el socio.`;
       }
       // Cifras GEN5 país-aware. CO → COP (×$4.500). US/resto → USD. (Colombia = SOLO COP.)
+      if (_rechazaGen5) return '';   // la web tampoco le empuja el GEN5 a quien lo rechazó
       const filasGen5 = visitorCountry === 'CO'
         ? `• ESP-3 Visionario: Gen1=$675.000 | Gen2=$90.000 | Gen3=$90.000 | Gen4=$90.000 | Gen5=$180.000 COP
 • ESP-2 Empresarial: Gen1=$337.500 | Gen2=$45.000 | Gen3=$45.000 | Gen4=$45.000 | Gen5=$90.000 COP

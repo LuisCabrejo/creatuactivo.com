@@ -27,6 +27,7 @@ import { banderasDelHilo, atenderHiloNiveles, RE_OFERTA_VER_PAQUETES } from '../
 import { RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { detectarPidePersona, detectarIntencionCompra, esAceptacion } from '../src/lib/wa-pedido.ts';
 import { afirmacionComoSi, gestoAfirmativoComoSi, corregirSiTecleado } from '../src/lib/texto-normalizar.ts';
+import { rechazaElGen5 } from '../src/lib/rechaza-gen5.ts';
 
 let fallos = 0;
 const revisar = (titulo: string, ok: boolean, detalle = '') => {
@@ -90,12 +91,16 @@ const entrada = (t: string) => afirmacionComoSi(gestoAfirmativoComoSi(corregirSi
 for (const [t, espera] of [
   ['Sip', 'Sí'], ['sip.', 'Sí'], ['Sipi', 'Sí'], ['Simón', 'Sí'], ['Detallame', 'Sí'], ['Detállame por favor', 'Sí'],
   ['Muéstremelas', 'Sí'], ['Muestramelo', 'Sí'], ['Cuénteme', 'Sí'], ['Explíqueme', 'Sí'], ['Envíemelo porfa', 'Sí'], ['Mándemelo', 'Sí'],
+  ['Por favor...', 'Sí'], ['Por favor…', 'Sí'], ['porfa', 'Sí'], ['Porfavor', 'Sí'], ['por favor!', 'Sí'],   // Jose, 20 nov (auditoría del 29 nov)
+  ['Por favor, recuérdeme la ubicación de la oficina', null], ['Por favor, Puebla es que no le llega a Miguel', null],
   ['Muéstrame el catálogo', null], ['Detallame el ESP-2', null], ['Cuéntame cómo funciona', null], ['Simona', null], ['Sipote', null], ['', null],
 ] as const) {
   const r = entrada(t);
   revisar(`«${t}»`, espera === null ? r === t : r === espera, JSON.stringify(r));
 }
 revisar('y el «Sí» resultante es aceptación para los nodos', esAceptacion(entrada('Sip')) && banderasDelHilo(entrada('Detallame'), []).aceptaSola);
+const jose = await hilo(entrada('Por favor...'), [{ role: 'assistant', content: '¿Le muestro la estrategia con la que se construye ese sistema, paso a paso?' }]);
+revisar('«Por favor...» a la oferta de la estrategia → 2.34 (Jose, 20 nov)', /^2\.34/.test(jose?.nodo ?? ''), jose?.nodo ?? 'null');
 
 // ── 4. Rechazar a la IA es pedir una persona (Jhoan) ─────────────────────────
 console.log('\n🙋 «Sin IA» → nodo 2.46 (aviso al socio y al equipo)');
@@ -121,6 +126,17 @@ if (lit) {
 const webhook = readFileSync('src/app/api/whatsapp/webhook/route.ts', 'utf8');
 revisar('el webhook sigue usando «Constructor» como relleno (si cambia, cambie el motor)', /\|\| 'Constructor';/.test(webhook));
 revisar('el webhook aplica `afirmacionComoSi` a la entrada', /afirmacionComoSi\(gestoAfirmativoComoSi\(corregirSiTecleado\(messageText\)\)\)/.test(webhook));
+
+// ── 5b. Quien rechaza el GEN5 no recibe su ejemplo (Faver, 12 nov; auditoría del 29 nov) ──
+console.log('\n🚫 «No me interesa el GEN5» → sin el ejemplo del GEN5');
+for (const [t, espera] of [
+  ['no me interesa el GEN5, quiero trabajar solo con Kit', true], ['El GEN5 no me interesa', true], ['No me interesan los paquetes empresariales', true],
+  ['lo del gen 5 no me llama la atención', true], ['sin el GEN5, ¿cuánto se gana?', true], ['olvídese del gen5', true], ['solo quiero el kit', true],
+  ['¿cuánto se gana con el GEN5?', false], ['no entiendo el GEN5', false], ['dame un ejemplo del gen5', false],
+  ['no quiero comprar el paquete todavía', false], ['no sé si el GEN5 me sirve', false], ['No, quiero ver el GEN5', false],
+] as const) revisar(`«${t}»`, rechazaElGen5(t) === espera, `rechaza=${rechazaElGen5(t)}`);
+revisar('el pin del GEN5 consulta el rechazo antes de dictar', /const _rechazaGen5 = rechazaElGen5\(latestUserMessage\)/.test(motor)
+  && /const _nombraGen5 = !_rechazaGen5 &&/.test(motor) && /if \(canalDictado && !_rechazaGen5 &&/.test(motor));
 
 // ── 6. El volcado de auditoría incluye la web ────────────────────────────────
 console.log('\n🔎 auditar-conversaciones.mjs');

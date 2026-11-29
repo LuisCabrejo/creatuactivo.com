@@ -42,6 +42,7 @@ const { pideEnlaceCatalogo, detectarPideFuncionDashboard, esSoloAgradecimiento }
 import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarIntencionCompra } from '../src/lib/wa-pedido.ts';
 import { RE_ACEPTACION_PELADA, RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
+import { rechazaElGen5 } from '../src/lib/rechaza-gen5.ts';
 import { esSoloSaludo, vieneDelVideoComoFunciona, vieneDelVideoDoceNiveles, videoDeReelVisto, niegaHaberVistoVideo } from '../src/lib/wa-apertura.ts';
 
 // El patrón de la gerente del hogar vive en `patrones_inicial` de route.ts (el
@@ -158,6 +159,10 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
   { nombre: 'el «sí» de otra forma · detállame', fn: (t) => esAceptacion(afirmacionComoSi(t)), frase: 'detállame', llaves: ['detállame'], tope: 1,
     nota: 'Adry, 23 oct 2026: «Detallame» a «¿Le detallo… el Visionario?» recibió «Es el mismo cálculo»' },
   { nombre: 'el «sí» de otra forma · muéstremelas', fn: (t) => esAceptacion(afirmacionComoSi(t)), frase: 'muéstremelas', llaves: ['muéstremelas'], tope: 1 },
+  { nombre: 'el «sí» de otra forma · por favor', fn: (t) => esAceptacion(afirmacionComoSi(t)), frase: 'por favor', llaves: ['favor'], tope: 1,
+    nota: 'el «Por favor...» de Jose (20 nov) cayó al buscador (29 nov 2026); queda «fvaor»' },
+  { nombre: 'rechazaElGen5', fn: rechazaElGen5, frase: 'no me interesa el gen5', llaves: ['interesa', 'gen5'], tope: 2,
+    nota: 'Faver (12 nov) rechazó el GEN5 y recibió su ejemplo (29 nov 2026); quedan «itneresa» y «gne5»' },
 ];
 
 let peor = 0, mejor = 0, base = 0, rotos = 0;

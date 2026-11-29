@@ -148,7 +148,10 @@ export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.verce
 // los reels, abajo a la IZQUIERDA (a la derecha está el contador del deck). con_marca.py.
 // usa-v4 (28 nov 2026, Director: «aprobado»): como la v24 de Colombia — «La propiedad» primero, «recibe»,
 // «como Waze», los cuatro tramos dibujados y la mezcla auditada; el bono sin las sedes ni el viernes de allá. 4:02.
-export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v4.mp4'
+// usa-v5 (28 nov 2026, Director: «aprobado, publícalo»): como la v27 — el puente con Blockbuster → Netflix de
+// tercero, «Késwa punto app» como descubrimiento, la 8.1 «Para tener miles…», las barras como en el deck y el
+// cierre dibujado. 4:10.
+export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v5.mp4'
 
 // «Los 12 Niveles» para el canal (59,5 s, 720×1280, 8,4 MB). La voz es NIVELES_01
 // sin el precio del Kit; en pantalla, el simulador con su advertencia («Potencial

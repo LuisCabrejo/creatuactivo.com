@@ -281,11 +281,13 @@ const PARES_MODERNIZACION: [string, string][] = [
 /** En ESTADOS UNIDOS (Director, 26 nov 2026): Blockbuster es el nombre que allá todos
  *  recuerdan, y el centro comercial que pasó a Amazon pesa más que la llamada al exterior. Los
  *  tres primeros son los que dice la voz del video de allá. */
+// 28 nov 2026 (Director): Hoteles → Airbnb segundo, como en Colombia: la voz dice «Uber no compró los carros, ni
+// Airbnb construyó los hoteles». Los tres primeros siguen siendo los que dice la voz (taxis, hoteles, Blockbuster).
 const PARES_MODERNIZACION_US: [string, string][] = [
   ['Taxis', 'Uber'],
+  ['Hoteles', 'Airbnb'],
   ['Blockbuster', 'Netflix'],
   ['Centro comercial', 'Amazon'],
-  ['Hoteles', 'Airbnb'],
   ['Llamar al exterior', 'WhatsApp'],
 ];
 

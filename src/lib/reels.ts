@@ -138,7 +138,13 @@ export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.verc
 // v27 (28 nov 2026, Director: «aprobado»): el puente «Uber no compró los carros, ni Airbnb construyó los hoteles: se
 // apoyaron en lo que ya existía» → «Por eso, la solución…»; «Késwa punto app» como descubrimiento; las tres piezas fuera
 // del celular; la 8.1 «Para tener miles… no tiene que conectar a miles»; las barras como en el deck; el cierre dibujado. 4:01.
-export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v27.mp4'
+// v34 (29 nov 2026, Director: «súbelo»): la auditoría del guion con las investigaciones (v28-v32) — «Y en tres minutos
+// va a ver cómo», la 2 con dos cifras (sin la informalidad), los costos que corresponden a las tres piezas, Gano Excel
+// con sus 30 años y más de 60 países, «Lo suyo son dos pasos», un silencio antes de «la propiedad», el producto en dos
+// oraciones, la cifra como «el ejemplo del plan», la 7 «¿…para que trabajar, pagar cuentas y repetir no sea su vida
+// entera?» escrita con la voz y sin «al lado de lo que ya hace» en la 8.1; el piano en la apertura; la registradora en
+// cada % de «La propiedad» (v33); y la voz igualada en timbre y en volumen por frase (v34). 4:11. La -v27 queda sin uso.
+export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v34.mp4'
 // La de ESTADOS UNIDOS (26 nov 2026, Director: «aprobado»): la misma receta (armar_usa.py) con la voz de
 // Alejandro (mexicano neutro), las cifras de allá (Pew, Reserva Federal), «tres mil / más de diez mil
 // dólares al mes», Blockbuster → Netflix y el centro comercial → Amazon, tres líneas y la regalía en

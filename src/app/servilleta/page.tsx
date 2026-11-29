@@ -55,9 +55,9 @@
  *                      entero en voz —al terminar salta a la 9— o lo presenta el
  *                      socio. Es el ÚNICO video en ventana del deck.
  *  2 EL DOLOR,       · (la 4 hasta el 7 nov 2026, Director: primero el dolor,
- *    EN CIFRAS         después la oportunidad, y entonces la solución). Tres
+ *    EN CIFRAS         después la oportunidad, y entonces la solución). Dos
  *                      cifras verificadas en fuente primaria (el ingreso que
- *                      no alcanza · la informalidad · la pensión que no llega) y,
+ *                      no alcanza · la pensión que no llega; la informalidad salió el 29 nov 2026) y,
  *                      debajo, la frase en la que la gente asiente: «Hoy, la
  *                      mayoría de las personas siente que tiene que hacer algo»
  *                      (Director, 18 oct 2026). El beat de «dos caminos» se
@@ -85,7 +85,8 @@
  *                      beat 1, «Tres elementos en Queswa.app», las tres tarjetas
  *                      con la unión en el titular (antes: cada pieza a solas, las
  *                      tres quietas y la unión con el clip del celular, cinco
- *                      beats) · beat 2, «Experiencia sin fricción en dos pasos», tres
+ *                      beats) · beat 2, «Lo suyo son dos pasos» (hasta el 29 nov 2026,
+ *                      «Experiencia sin fricción en dos pasos»), tres
  *                      tarjetas Compartir · Queswa · Recibir con una luz que
  *                      recorre el flujo (antes: la escena de los dos teléfonos,
  *                      tres toques) · beat 3, la propiedad con su porcentaje: la
@@ -94,8 +95,8 @@
  *                      → ENCUADRE_CLIMAX_TRES_ELEMENTOS_OCT2026.md
  *  6 EL PRODUCTO     · la del deck del 23 sep, sin cambios. Gano se nombra aquí
  *                      por primera vez, como quien lo fabrica.
- *  7 LA PREGUNTA     · «¿Y usted, qué plan tiene para construir un activo?» sola
- *                      (caso Marlon; «para salir del ciclo» hasta el 1 nov 2026).
+ *  7 LA PREGUNTA     · «¿Y usted, qué plan tiene para que trabajar, pagar cuentas y
+ *                      repetir no sea su vida entera?» sola (caso Marlon; 29 nov 2026).
  *  8 CÓMO SE GANA    · beat 0 (1 nov 2026), la respuesta corta del Director: «Se
  *                      gana por las compras que hacen sus clientes y
  *                      distribuidores: de producto y de paquetes
@@ -227,7 +228,8 @@ const ELEMENTOS: { label: string; sub: string; icono: 'fabrica' | 'conversa' | '
 ];
 
 /** Las dos acciones (Director, 7 nov 2026; título y textos suyos, tomados del ejercicio
- *  de Vélez: «Experiencia sin fricción en dos pasos»), en tarjetas en lugar de la escena animada
+ *  de Vélez: «Experiencia sin fricción en dos pasos»; desde el 29 nov 2026, «Lo suyo son dos pasos»,
+ *  lo que dice la voz), en tarjetas en lugar de la escena animada
  *  de los dos teléfonos (3-6 nov 2026, tres toques): quien entiende que son dos pasos
  *  siente que puede, y le da curiosidad de verlo en la app. La del centro es el trabajo
  *  que no hace usted, en el cian de «Queswa en línea»; una luz recorre el flujo. */
@@ -430,15 +432,13 @@ const TARIFAS_12 = [
 /** El titular del credo, en palabras para escribirlo a máquina (pantalla 1). */
 const CREDO_PALABRAS = 'Creemos que nadie debería entregar su vida entera al ciclo de trabajar, pagar cuentas y repetir.'.split(' ');
 
-/** Las cifras del dolor (las dos primeras aprobadas por el Director el 26 sep 2026;
- *  la de informalidad, el 9 oct 2026). Cuentan una sola historia: el ingreso de hoy
- *  no alcanza → así se trabaja hoy → así termina. Cada una se verificó en su fuente
- *  primaria; si se cambia una, se vuelve a la fuente — no a un artículo que la cite.
- *  · DANE, Empleo informal y seguridad social (GEIH): proporción de ocupación
- *    informal 54,6 % para el total nacional, trimestre móvil may–jul 2026 (un año
- *    antes: 55,0 %). ⚠️ El dato ROTA cada mes: al tocar esta pantalla, re-verificar
- *    el trimestre vigente y actualizar cifra + rótulo de fuente juntos.
- *    https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/empleo-informal-y-seguridad-social
+/** Las cifras del dolor en Colombia: DOS desde el 29 nov 2026 (Director, auditoría de la
+ *  Presentación con las investigaciones). Cuentan una sola historia: el ingreso de hoy no
+ *  alcanza → así termina. La de la informalidad (DANE, GEIH, 54,6 %) salió: habla de otros
+ *  y el espectador no se reconoce en ella; la de la pensión se queda porque preocupa, y el
+ *  mercado natural del Director tiene más de la mitad de 40 años hacia arriba. Cada una se
+ *  verificó en su fuente primaria; si se cambia una, se vuelve a la fuente — no a un
+ *  artículo que la cite.
  *  · DANE, Encuesta Nacional de Calidad de Vida 2025 (anexo, cuadro 35): el 31,3 %
  *    de los hogares dice que su ingreso «no alcanza para cubrir los gastos mínimos»
  *    y el 61,0 % que «alcanza para cubrir los gastos mínimos»; solo el 7,7 % que
@@ -477,12 +477,6 @@ const CIFRAS_PROBLEMA: {
     texto: 'Hogares a los que no les sobra al final del mes',
     fuente: 'DANE · Encuesta de Calidad de Vida 2025',
     icono: { tipo: 'casa', de: 10, en: 9 },
-  },
-  {
-    n: '54,6 %',
-    texto: 'Trabajadores en la informalidad',
-    fuente: 'DANE · GEIH, may–jul 2026',
-    icono: { tipo: 'barra', pct: 54.6 },
   },
   {
     n: '3 de cada 4',
@@ -1675,6 +1669,8 @@ export default function PitchDeckPage() {
         /* ── 2 · El dolor, en cifras ────────────────────────────────────── */
         .pd-cifras-lista { display: grid; grid-template-columns: repeat(3, 1fr);
           gap: clamp(16px, 3vw, 32px); margin-top: 0.4rem; }
+        /* Colombia lleva dos cifras desde el 29 nov 2026; Estados Unidos, tres. */
+        .pd-cifras-lista--dos { grid-template-columns: repeat(2, 1fr); }
         .pd-cifra { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 1.1rem; }
         .pd-cifra .n { font-family: var(--font-sans); font-weight: 700; color: #FFFFFF;
           font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.1; margin: 0 0 0.6rem; }
@@ -2491,9 +2487,10 @@ export default function PitchDeckPage() {
             al que gana bien (solo el 7,7 % dice que le sobra). */}
         <section className={`pd-slide pd-movil-arriba ${slide === 2 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap pd-cifras" style={{ maxWidth: 1040 }}>
-            {/* Tres cifras, una historia: hoy no alcanza → así se trabaja → así termina. */}
+            {/* Una historia: hoy no alcanza → así termina (Colombia, dos cifras); en
+                Estados Unidos, tres tiempos. */}
             <p className="pd-eyebrow">El dolor, en cifras</p>
-            <div className="pd-cifras-lista pd-cifras-lista--tres">
+            <div className={`pd-cifras-lista pd-cifras-lista--tres ${enUS ? '' : 'pd-cifras-lista--dos'}`}>
               {(enUS ? CIFRAS_PROBLEMA_US : CIFRAS_PROBLEMA).map((c, ci) => (
                 <div className="pd-cifra" key={c.n}
                   style={{ ['--c' as string]: ci, ['--n' as string]: c.icono.tipo === 'barra' ? 0 : c.icono.en } as React.CSSProperties}>
@@ -2670,12 +2667,12 @@ export default function PitchDeckPage() {
           </div>
 
           {/* Beat 2: LAS DOS ACCIONES (Director, 7 nov 2026; ver ACCIONES): Compartir y
-              Recibir, y entre las dos, quién hace el trabajo. El título es del Director
-              («Experiencia sin fricción en dos pasos»), elegido sobre «Su día se resume
-              en dos acciones», la frase del video. */}
+              Recibir, y entre las dos, quién hace el trabajo. El título dice lo que dice la
+              voz: «Lo suyo son dos pasos» (Director, 29 nov 2026; «sin fricción» era jerga
+              y la sencillez se muestra, no se adjetiva). */}
           <div className={`pd-beat ${slide === 5 && beat === 2 ? 'on' : ''}`}>
             <div className="pd-tarjetas-wrap">
-              <p className="pd-tarjetas-titulo">Experiencia sin fricción en dos pasos</p>
+              <p className="pd-tarjetas-titulo">Lo suyo son dos pasos</p>
               <div className="pd-flujo">
                 {ACCIONES.map((ac, i) => (
                   <div key={ac.rotulo} className="pd-flujo-paso">
@@ -2821,10 +2818,15 @@ export default function PitchDeckPage() {
             contesta. Las cifras ya se dieron con el problema, en la 2. */}
         <section className={`pd-slide ${slide === 7 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap pd-pregunta">
-            {/* «Para construir un activo» desde el 1 nov 2026 (Director): la persona
-                ya dijo por qué le serviría uno, y la pregunta le muestra que no tiene
-                cómo; la 8 le entrega el plan. Hasta ese día, «para salir del ciclo». */}
-            <p className="pd-bisagra">¿Y usted, qué plan tiene para construir un activo?</p>
+            {/* 29 nov 2026 (Director, tras la investigación «Pregunta bisagra y definición
+                del activo»): la pregunta vuelve al villano de la pantalla 1 con las palabras
+                del credo, y llega cuando la salida ya está a la vista, que es cuando confrontar
+                mueve en vez de frenar. «Para construir un activo» (1 nov–29 nov) preguntaba
+                por una meta nueva y abstracta, repetía «construir» después de «usted no
+                construye las piezas» y dejaba «activo» suelto; «para salir del ciclo» (hasta
+                el 1 nov) puede oírse como «dejar el trabajo», una promesa implícita para la
+                FTC. Esta va igual en Colombia y en Estados Unidos. */}
+            <p className="pd-bisagra">¿Y usted, qué plan tiene para que trabajar, pagar cuentas y repetir no sea su vida entera?</p>
           </div>
         </section>
 

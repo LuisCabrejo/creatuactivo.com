@@ -181,8 +181,7 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
             </p>
             <p>
               La presentación lo pone en cifras: 9 de cada 10 hogares colombianos dicen que su ingreso no
-              alcanza o alcanza solo para lo mínimo (DANE, Encuesta de Calidad de Vida 2025); el 54,6 % de
-              las personas que trabajan lo hacen en la informalidad (DANE, mayo a julio de 2026), y 3 de
+              alcanza o alcanza solo para lo mínimo (DANE, Encuesta de Calidad de Vida 2025), y 3 de
               cada 4 colombianos en edad de pensionarse no reciben una pensión (Colpensiones y Universidad
               Javeriana, 2022).
             </p>

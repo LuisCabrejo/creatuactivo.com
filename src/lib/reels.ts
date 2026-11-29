@@ -135,7 +135,10 @@ export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.verc
 // clips de Queswa —las tres piezas y queswa.app, compartir y recibir, los mismos tres elementos y el bono por
 // paquete que paga Gano Excel cada semana—, con una registradora por idea y un whoosh por pieza. 3:48.
 // Receta: captions/work/plan-servilleta/armar_v24.py. La -v22 queda sin uso.
-export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v24.mp4'
+// v27 (28 nov 2026, Director: «aprobado»): el puente «Uber no compró los carros, ni Airbnb construyó los hoteles: se
+// apoyaron en lo que ya existía» → «Por eso, la solución…»; «Késwa punto app» como descubrimiento; las tres piezas fuera
+// del celular; la 8.1 «Para tener miles… no tiene que conectar a miles»; las barras como en el deck; el cierre dibujado. 4:01.
+export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v27.mp4'
 // La de ESTADOS UNIDOS (26 nov 2026, Director: «aprobado»): la misma receta (armar_usa.py) con la voz de
 // Alejandro (mexicano neutro), las cifras de allá (Pew, Reserva Federal), «tres mil / más de diez mil
 // dólares al mes», Blockbuster → Netflix y el centro comercial → Amazon, tres líneas y la regalía en

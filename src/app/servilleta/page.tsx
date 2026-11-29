@@ -267,11 +267,14 @@ function IconoElemento({ cual }: { cual: 'fabrica' | 'conversa' | 'celular' }) {
 // que dice la voz del video. Hasta ese día: Domicilios → Rappi, Taxis → Uber, La fila
 // del banco → Nequi, Comprar DVDs → Netflix, Adpostal → WhatsApp. ⚠️ La columna de la
 // izquierda no parte línea: rótulos de 18 caracteres como máximo.
+// 28 nov 2026 (Director): Hoteles → Airbnb pasa al segundo lugar, porque la voz dice «Uber no compró
+// los carros, ni Airbnb construyó los hoteles: se apoyaron en lo que ya existía» (el eco de «se apoya
+// en tres que ya existen» en la 5.0). Netflix sigue en pantalla.
 const PARES_MODERNIZACION: [string, string][] = [
   ['Taxis', 'Uber'],
-  ['Alquilar películas', 'Netflix'],
-  ['Llamar al exterior', 'WhatsApp'],
   ['Hoteles', 'Airbnb'],
+  ['Llamar al exterior', 'WhatsApp'],
+  ['Alquilar películas', 'Netflix'],
   ['Ir a la tienda', 'Amazon'],
 ];
 

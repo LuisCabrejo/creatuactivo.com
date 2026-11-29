@@ -162,6 +162,14 @@ El archivo del video del día 58 (martes 3 nov), aprobado por el Director el 3 n
 
 ---
 
+## arsenal_compensacion v8.18: el Kit de Inicio tiene su respuesta (29 nov 2026)
+
+En la auditoría de las conversaciones del 5 al 29 nov, Faver preguntó por WhatsApp si «el paquete de cuatro productos» le dejaba generar ingresos y cobrar bonos. El buscador trajo `COMP_BIN_05` (el calendario de pagos) y el modelo compuso que el Kit no lleva Binario; tres turnos después le dijo que sí, con «lado menor». El arsenal tenía el dato, pero solo en tablas (`COMP_BIN_02`, `COMP_PAQ_01`) y en el título de `COMP_GEN5_09`.
+
+- **`COMP_KIT_01`** (nuevo, en los tres tenants), aprobado por el Director en el chat: *«Sí. Con el Kit de Inicio su código queda abierto y usted cobra la Regalía de Equipo al 10 %, que es el Bono Binario…»*, y el GEN5 desde el ESP-1. Cierra con la pregunta del simulador con la tarifa del Kit, la misma de `NIVELES_06`.
+- Medido antes de desplegar, con el arnés de borrador contra los fragmentos de WhatsApp: gana las seis paráfrasis de «¿con el Kit se gana?» (margen 0,03–0,10) y no se lleva «cuánto cuesta el kit», «qué trae el kit» ni «con el kit cobro el gen5».
+- Cifras del plan sin tocar.
+
 ## arsenal_compensacion v8.17: el precio público sugerido es el oficial y se da (6 nov 2026)
 
 El Director le pidió a la Queswa del Dashboard el valor consolidado de los productos del ESP-3, y ella respondió dos veces que «Gano no publica precio individual de cada ítem del paquete». Recuperó `COMP_PAQ_04`, que traía solo cantidades, y no volvió a buscar los precios. Decisión del Director: el precio público sugerido es el oficial y se da a quien lo pregunte.

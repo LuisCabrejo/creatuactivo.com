@@ -88,9 +88,19 @@ function getAnthropicClient(): Anthropic {
  * Verificado contra 26 frases (20 que deben disparar, 16 que no): 26/26.
  * Al ampliarlo, volver a correr esa comprobación — un falso positivo aquí es
  * más caro que un falso negativo.
+ *
+ * ⚠️ AMPLIADO — 29 nov 2026 (auditoría del Director). Ruth escribió **«Me quiero
+ * registrar»** el 11 nov: el pronombre va ANTES del verbo y el patrón solo
+ * conocía «quiero registrarme». El cierre no corrió, el modelo le pidió los
+ * datos por su cuenta y le dijo tres veces que su socio «ya queda notificado»;
+ * ningún aviso salió y la registraron a mano dos días después. Ahora también
+ * «me quiero vincular / inscribir / afiliar / anotar / unir / activar», «quiero unirme», «quiero activarme» y
+ * los dedos torpes más comunes («quiro», «régistrar», «registar»). Y la negación delante ya no dispara: «no quiero
+ * comprar» y «no me interesa iniciar» abrían el cierre. Casos en
+ * scripts/prueba-radicacion-y-persona.mts y scripts/prueba-typos.mts.
  */
 export const RE_VOLICION =
-  /(quiero|deseo|quisiera|me gustar[ií]a|me interesa|voy a|listo para|lista para|necesito)\s+(arrancar|ini?[cs]i?ar|empe[zs]ar|comen[zs]ar|activar|entrar|vincularme|inscribirme|registrarme|afiliarme|anotarme|participar|comprar)\b(?!\s+a\s+(entender|ver|conocer|saber|aprender|mirar))|arranquemos|empecemos|comencemos|ini?[cs]i[eé]mos|hag[aá]moslo|me decido|ya me decid[ií]|me apunto|me anoto|me lanzo|cuente conmigo|(?<!\bno\s)estoy list[oa]\b|d[oó]nde\s+(pago|consigno|transfiero|deposito|me inscribo|me registro)|c[oó]mo\s+(pago|consigno|hago el pago)|quiero (el |ese |ese paquete|comprar)/i;
+  /(?<!\bno\s+(?:me\s+)?)(q[uú][ií]+e?ro|qiuero|kiero|deseo|quisiera|me gustar[ií]a|me interesa|voy a|listo para|lista para|necesito)\s+(arrancar|ini?[cs]i?ar|empe[zs]ar|comen[zs]ar|activar(?:me)?|entrar|vincularme|inscri[bv]irme|r[eé]g+i?s?tr?arme|afiliarme|anotarme|unirme|participar|comprar)\b(?!\s+a\s+(entender|ver|conocer|saber|aprender|mirar))|(?<!\bno\s+)\bme\s+(q[uú][ií]+e?ro|qiuero|kiero|quisiera|deseo|voy\s+a)\s+(vincular|inscri[bv]ir|r[eé]g+i?s?tr?ar|afiliar|anotar|unir|activar)(?![a-záéíóúñ])|arranquemos|empecemos|comencemos|ini?[cs]i[eé]mos|hag[aá]moslo|me decido|ya me decid[ií]|me apunto|me anoto|me lanzo|cuente conmigo|(?<!\bno\s)estoy list[oa]\b|d[oó]nde\s+(pago|consigno|transfiero|deposito|me inscribo|me registro)|c[oó]mo\s+(pago|consigno|hago el pago)|(?<!\bno\s+)quiero (el |ese |ese paquete|comprar)/i;
 
 /**
  * El bot ya pidió datos — lo que llegue ahora pertenece al cierre.

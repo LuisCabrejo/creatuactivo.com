@@ -41,6 +41,11 @@ const historialPatricia = [
 ];
 es(!RE_VOLICION.test('sí. Quiero ver cómo se vería en mi caso'), '«quiero ver cómo se vería en mi caso» no es volición');
 es(!RE_VOLICION.test('armeme el guión'), '«armeme el guión» no es volición');
+// 29 nov 2026 (auditoría): el «Me quiero registrar» de Ruth (11 nov) no abrió el cierre; y la negación delante sí lo abría.
+for (const t of ['Me quiero registrar', 'me quiero vincular', 'Me quiero inscribir ya', 'me quiero afiliar', 'Me quiero unir a su equipo', 'quiero unirme', 'quiero registarme', 'Me quiero activar', 'quiero activarme'])
+  es(RE_VOLICION.test(t), `«${t}» es volición`);
+for (const t of ['No me quiero registrar todavía', 'no quiero comprar nada', 'No me interesa iniciar', 'Ya no me quiero inscribir', 'no quiero activarme todavía', 'me registré la semana pasada', 'me quiero informar primero'])
+  es(!RE_VOLICION.test(t), `«${t}» no es volición`);
 const base = { whatsapp: '573128586701', fingerprintId: 'wa_prueba_patricia', socio: 'Ganocafé Online' };
 const sinBackend = await gestionarCierre({ ...base, mensajeActual: 'armeme el guión', historial: historialPatricia, pedidosDelBackend: [] });
 es(sinBackend === null, 'bloque copiado por el modelo + «armeme el guión» → al motor (no pide el nombre)');

@@ -40,7 +40,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { pideEnlaceCatalogo, detectarPideFuncionDashboard, esSoloAgradecimiento } = require('../src/lib/wa-onboarding.ts') as typeof import('../src/lib/wa-onboarding.ts');
 import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarIntencionCompra } from '../src/lib/wa-pedido.ts';
-import { RE_ACEPTACION_PELADA } from '../src/lib/wa-radicacion.ts';
+import { RE_ACEPTACION_PELADA, RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
 import { esSoloSaludo, vieneDelVideoComoFunciona, vieneDelVideoDoceNiveles, videoDeReelVisto, niegaHaberVistoVideo } from '../src/lib/wa-apertura.ts';
 
@@ -72,6 +72,8 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
   { nombre: 'pideEnlaceCatalogo',      fn: pideEnlaceCatalogo,    frase: 'mándame el catálogo', llaves: ['catálogo'], tope: 0,
     nota: '«Catalago» de Sidney (29 oct): desde el 5 nov, distancia de edición ≤ 2 a «catalogo» (`mencionaCatalogo`)' },
   { nombre: 'esAceptacion',            fn: esAceptacion,          frase: 'sí, claro', llaves: ['claro'], tope: 0 },
+  { nombre: 'volición · me quiero registrar', fn: (t) => RE_VOLICION.test(t), frase: 'me quiero registrar', llaves: ['quiero', 'registrar'], tope: 1,
+    nota: 'el «Me quiero registrar» de Ruth (11 nov) no abrió el cierre: el pronombre iba antes del verbo (29 nov 2026); queda «rgeistrar»' },
   { nombre: 'aceptación pelada · porfavor', fn: (t) => RE_ACEPTACION_PELADA.test(t.trim()), frase: 'si porfavor', llaves: ['porfavor'], tope: 4,
     nota: 'el «Si porfavor» de Isabella (22 sep) cayó al CQR y recibió la tabla de suplementos — la cola `por\\s?fa[a-z]*` cubre porfa/porfavor/por favor; misma cola en `_aceptacionPelada` de route.ts' },
   { nombre: 'esSoloAgradecimiento', fn: esSoloAgradecimiento, frase: 'muchas gracias', llaves: ['gracias', 'muchas'], tope: 6,

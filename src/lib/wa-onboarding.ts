@@ -281,6 +281,16 @@ export function enlacePresentacion(slug: string, pantalla?: number, pais?: strin
 }
 
 /**
+ * El video «Cómo funciona» del socio, solo (29 nov 2026): una página con el video y
+ * nada más (`/{slug}/funciona`, DESTINO_MAP). Para un grupo de gente que no lo conoce
+ * y para la persona de su equipo que se reactiva, que no debe entrar por su enlace de
+ * prospecto. Trae el video de Colombia.
+ */
+export function enlaceVideoComoFunciona(slug: string): string {
+  return `${SITIO}/${slug}/funciona`;
+}
+
+/**
  * El país de la CUENTA del socio (27 nov 2026): el de su inscripción en Gano
  * (`private_users.pais`, que llena el Dashboard y corrige la administración) y, sin
  * dato, el que dice el árbol de Gano. Nunca el del teléfono: Susana Sánchez tiene

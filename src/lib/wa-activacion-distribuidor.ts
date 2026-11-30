@@ -21,6 +21,22 @@
  *
  * El socio que pide su propio acceso lo recibe sin vuelta (2.226): escribe desde
  * el número con que está registrado, y eso es la identidad.
+ *
+ * ── QUIÉN QUIERE: ELLA O EL SOCIO (Miguel y Neaydi, 26 nov 2026) ──────────────
+ *
+ * El mensaje de los lunes invita a reactivar a «esa persona de su equipo que tiene
+ * su código y nunca arrancó» y promete redactarle el mensaje. Miguel escribió
+ * «quiero hablar con Neaydi… no tiene tiempo… ya tiene código… ¿cómo le digo?»,
+ * contestó «sí, conmigo» a la pregunta del código, y este nodo le pidió los datos
+ * de la cuenta en vez del mensaje. Se fue sin nada.
+ *
+ * Desde el 29 nov (Director): si ELLA ya quiere trabajar («quiere generar»), es la
+ * cuenta; si es el SOCIO quien quiere que vuelva («¿cómo le digo?», «quiero que se
+ * active»), es el mensaje para reactivar, y lo redacta el esqueleto. Y la cuenta
+ * sale con el código activo: «le estamos activando el acceso a la aplicación si
+ * está activo; lo que buscamos es que se active para que tenga los beneficios».
+ * Con los datos en la mano, se mira su compra en la organización leída de Gano
+ * (`estadoCodigoEnGano`): sin compra de 50 PV en el ciclo, primero va su compra.
  */
 
 import { Resend } from 'resend';
@@ -45,9 +61,12 @@ const RE_TIENE_CODIGO_CONMIGO =
 /** «Mi distribuidora», «lo inscribí yo». */
 const RE_MI_DISTRIBUIDOR =
   /\b(?:mi|una?)\s+(?:distribuidor[a]?|socia?|afiliad[oa]|inscrit[oa])\b(?!\s+de\s+gano)|\b(?:l[oa]s?)\s+(?:inscrib[ií]|afili[eé]|registr[eé]|met[ií]|vincul[eé])\s+yo\b|\byo\s+(?:l[oa]s?\s+)?(?:inscrib[ií]|afili[eé]|registr[eé]|vincul[eé])\b/i;
-/** Y quiere trabajar el negocio. */
+/**
+ * Y ELLA quiere trabajar el negocio. «Quiero que se active» no cuenta desde el
+ * 29 nov: es el socio quien lo quiere, y eso es reactivar (el mensaje), no la cuenta.
+ */
 const RE_QUIERE_TRABAJAR =
-  /\b(?:q[uúü]?(?:[iu]+e*|e+)r[ea]n?|quisiera|desea|le interesa|est[aá] interesad[oa] en|tiene ganas de|decidi[oó]|va a|quiero que)\b[^.?!\n]{0,30}?\b(?:generar|trabajar|activ[a-záéíóú]*|arrancar|empezar|empesar|comenzar|iniciar|volver|retomar|mover|desarrollar|crecer|ganar|hacer (?:el|este) (?:proyecto|negocio)|montar|producir)\b/i;
+  /\b(?:q[uúü]?(?:[iu]+e*|e+)r[ea]n?|quisiera|desea|le interesa|est[aá] interesad[oa] en|tiene ganas de|decidi[oó]|va a)\b[^.?!\n]{0,30}?\b(?:generar|trabajar|activ[a-záéíóú]*|arrancar|empezar|empesar|comenzar|iniciar|volver|retomar|mover|desarrollar|crecer|ganar|hacer (?:el|este) (?:proyecto|negocio)|montar|producir)\b/i;
 
 /**
  * Por la FORMA, no por la frase exacta (10 oct 2026): el modelo la escribió
@@ -65,15 +84,30 @@ export function botPreguntoCodigoConUsted(ultimoBot: string): boolean {
  * También el «sí» o «conmigo» a la pregunta del modelo. Lo que no dice de quién
  * es el código («tiene código en Gano y quiere volver») NO cae aquí: lo atiende el
  * esqueleto, que pregunta primero.
+ *
+ * @param pedidoAnterior lo que el socio escribió antes de la pregunta del código
+ *   (`pedidoAntesDelUltimoBot`). Con él, el «sí» abre el nodo solo si ELLA quiere
+ *   trabajar; si no lo dijo, el socio está pidiendo el mensaje para reactivarla y
+ *   sigue al esqueleto (Miguel y Neaydi, 26 nov 2026). Sin él, como antes.
  */
-export function detectarDistribuidorQuiereActivarse(texto: string, ultimoBot: string): boolean {
+export function detectarDistribuidorQuiereActivarse(texto: string, ultimoBot: string, pedidoAnterior?: string): boolean {
   const t = (texto || '').trim();
   if (!t) return false;
   if (botPreguntoCodigoConUsted(ultimoBot)) {
     if (/^\s*no\b/i.test(t)) return false;
-    return esAceptacion(t) || /\b(?:c[oó]?n*[oó]?m?i?g[oó]|con ?migo|en mi (?:sistema|red|equipo|canal))\b/i.test(t);
+    const esSuyo = esAceptacion(t) || /\b(?:c[oó]?n*[oó]?m?i?g[oó]|con ?migo|en mi (?:sistema|red|equipo|canal))\b/i.test(t);
+    if (!esSuyo) return false;
+    return pedidoAnterior === undefined || RE_QUIERE_TRABAJAR.test(pedidoAnterior) || RE_QUIERE_TRABAJAR.test(t);
   }
   return (RE_TIENE_CODIGO_CONMIGO.test(t) || RE_MI_DISTRIBUIDOR.test(t)) && RE_QUIERE_TRABAJAR.test(t);
+}
+
+/** Lo que el socio escribió justo antes del último turno del bot (el pedido que esa respuesta atendió). */
+export function pedidoAntesDelUltimoBot(historial: { role: string; content: string }[]): string {
+  let i = historial.length - 1;
+  while (i >= 0 && historial[i].role !== 'assistant') i--;
+  for (i--; i >= 0; i--) if (historial[i].role === 'user') return historial[i].content || '';
+  return '';
 }
 
 export const FRASE_DATOS_DISTRIBUIDOR = 'su nombre completo, su WhatsApp y su código de Gano';
@@ -130,6 +164,66 @@ export function extraerDatosDistribuidor(texto: string): DatosDistribuidor {
   return { nombre, whatsapp, codigo, faltan };
 }
 
+// ─── La cuenta sale con el código activo (Director, 29 nov 2026) ──────────────
+
+/** «Activo»: una compra de 50 PV o más en el ciclo vigente, la compra mensual mínima. */
+export const PV_CODIGO_ACTIVO = 50;
+/** Una lectura más vieja que esto no frena: pasa a administración con la nota. */
+const DIAS_LECTURA_VALIDA = 7;
+
+export interface EstadoCodigoGano {
+  /** PV del ciclo vigente según la organización leída (`gano_downline_nodes.pv_ciclo`). */
+  pv: number;
+  ultimaCompra: string | null;
+  /** Cuándo se leyó ese código en Gano (ISO). */
+  leido: string;
+  activo: boolean;
+}
+
+/** Lo que la organización leída de Gano sabe de ese código; `null` si no aparece o no se pudo leer. Nunca lanza. */
+export async function estadoCodigoEnGano(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any, codigo: string,
+): Promise<EstadoCodigoGano | null> {
+  const id = Number(String(codigo || '').replace(/\D/g, ''));
+  if (!id) return null;
+  try {
+    const { data } = await supabase.from('gano_downline_nodes').select('pv_ciclo, ultima_compra, actualizado_at')
+      .eq('dist_id', id).order('actualizado_at', { ascending: false }).limit(1);
+    const n = data?.[0];
+    if (!n?.actualizado_at) return null;
+    const pv = Number(n.pv_ciclo) || 0;
+    return { pv, ultimaCompra: n.ultima_compra ?? null, leido: n.actualizado_at, activo: pv >= PV_CODIGO_ACTIVO };
+  } catch {
+    return null;
+  }
+}
+
+/** ¿Frena la solicitud? Solo con una lectura reciente que diga que no tiene la compra del ciclo. */
+export function frenaPorCodigoInactivo(estado: EstadoCodigoGano | null, ahora = new Date()): boolean {
+  if (!estado || estado.activo) return false;
+  return (ahora.getTime() - new Date(estado.leido).getTime()) / 864e5 <= DIAS_LECTURA_VALIDA;
+}
+
+/** «hoy a las 9:35 a. m.», «ayer a las 8:05 p. m.» o «el 25 de noviembre», en hora de Bogotá. */
+export function cuandoSeLeyo(iso: string, ahora = new Date()): string {
+  const dia = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+  const f = new Date(iso);
+  const hora = f.toLocaleTimeString('es-CO', { timeZone: 'America/Bogota', hour: 'numeric', minute: '2-digit', hour12: true })
+    .replace(/\s+/g, ' ').replace(/a\.?\s?m\.?/i, 'a. m.').replace(/p\.?\s?m\.?/i, 'p. m.');
+  if (dia(f) === dia(ahora)) return `hoy a las ${hora}`;
+  if (dia(f) === dia(new Date(ahora.getTime() - 864e5))) return `ayer a las ${hora}`;
+  return `el ${f.toLocaleDateString('es-CO', { timeZone: 'America/Bogota', day: 'numeric', month: 'long' })}`;
+}
+
+/** Sin la compra del ciclo: primero va su compra, y se ofrece el mensaje para reactivarla. */
+export function textoCodigoSinCompra(nombre: string, estado: EstadoCodigoGano, ahora = new Date()): string {
+  const primero = (nombre || '').trim().split(/\s+/)[0] || 'esa persona';
+  return `En Gano, el código de ${primero} todavía no tiene su compra de este ciclo (lo revisé ${cuandoSeLeyo(estado.leido, ahora)}). `
+    + 'Primero va su compra, y la cuenta sale cuando esté activa: en cuanto la haga, me vuelve a mandar estos datos y el equipo de creatuactivo.com se la activa.\n\n'
+    + `¿Le redacto el mensaje para ${primero}?`;
+}
+
 /** Faltan el nombre o el WhatsApp: se piden solo esos, en una línea. El código no frena. */
 export function textoFaltanDatos(d: DatosDistribuidor): string {
   const faltan = d.faltan.filter((f) => f !== 'el código de Gano');
@@ -145,15 +239,21 @@ export const TEXTO_SOLICITUD_NO_ENVIADA =
   'No logré pasarle los datos al equipo ahora mismo. Escríbale a sistema@creatuactivo.com con el nombre completo, el WhatsApp y el código de Gano de esa persona, y administración la activa.';
 
 /** El correo a administración, con el comando listo para copiar. Exportado para probarlo sin enviar. */
-export function cuerpoSolicitudActivacion(socio: Pick<SocioIdentificado, 'nombre' | 'slug' | 'constructorId'>, telefonoSocio: string, d: DatosDistribuidor, mensajeOriginal: string): { asunto: string; texto: string } {
+export function cuerpoSolicitudActivacion(socio: Pick<SocioIdentificado, 'nombre' | 'slug' | 'constructorId'>, telefonoSocio: string, d: DatosDistribuidor, mensajeOriginal: string, estado?: EstadoCodigoGano | null): { asunto: string; texto: string } {
   const comando = `ACTIVAR ${d.nombre} ${d.whatsapp}${d.codigo ? ` ${d.codigo}` : ''}`;
   const asunto = `[Activación] ${d.nombre} — distribuidor de ${socio.nombre}`;
+  // La cuenta sale con el código activo (29 nov 2026): el correo dice lo que vio Queswa.
+  const enGano = !d.codigo ? null
+    : !estado ? 'En Gano: el código no aparece en la organización leída (puede ser nuevo) — verificar su compra antes de activar.'
+    : estado.activo ? `En Gano: activo, ${estado.pv} PV en el ciclo (última compra ${estado.ultimaCompra ?? 'sin fecha'}).`
+    : `En Gano: ${estado.pv} PV en el ciclo (última compra ${estado.ultimaCompra ?? 'sin fecha'}), con una lectura de hace más de ${DIAS_LECTURA_VALIDA} días — verificar su compra antes de activar.`;
   const texto = [
     `${socio.nombre} (/${socio.slug}, ${socio.constructorId}, WhatsApp ${telefonoSocio}) pide por Queswa que se active a un distribuidor que ya tiene código en su sistema.`,
     '',
     `Nombre: ${d.nombre}`,
     `WhatsApp: ${d.whatsapp}`,
     `Código de Gano: ${d.codigo || '(no lo dio — pedírselo o buscarlo en el back office)'}`,
+    ...(enGano ? [enGano] : []),
     '',
     'Si administración aprueba, el comando desde el número del Director al WABA:',
     comando,
@@ -170,10 +270,11 @@ export async function solicitarActivacionDistribuidor(
   telefonoSocio: string,
   d: DatosDistribuidor,
   mensajeOriginal: string,
+  estado?: EstadoCodigoGano | null,
 ): Promise<{ ok: boolean; error?: string }> {
   try {
     if (!process.env.RESEND_API_KEY) return { ok: false, error: 'sin RESEND_API_KEY' };
-    const { asunto, texto } = cuerpoSolicitudActivacion(socio, telefonoSocio, d, mensajeOriginal);
+    const { asunto, texto } = cuerpoSolicitudActivacion(socio, telefonoSocio, d, mensajeOriginal, estado);
     const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: FROM_EMAIL, to: [EQUIPO_EMAIL], subject: asunto, text: texto,
     });

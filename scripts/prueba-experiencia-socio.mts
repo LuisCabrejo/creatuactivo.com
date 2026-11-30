@@ -363,6 +363,48 @@ es(['sí, conmigo', 'Si', 'conmigo', 'sí señora, en mi sistema'].every((m) => 
    'el «sí» a la pregunta del modelo cae en el nodo; el «no» sigue al esqueleto');
 es(ESQUELETO_REDACCION_SOCIO.includes(act.PREGUNTA_CODIGO_CON_USTED) && /YA TUVO CÓDIGO/.test(ESQUELETO_REDACCION_SOCIO),
    'el esqueleto trae la pregunta literal y el estado del PASO 1');
+// Miguel y Neaydi (26 nov 2026): respondió al mensaje de los lunes («vale reactivar…»),
+// dijo «sí, conmigo» a la pregunta del código y recibió la petición de los datos de la
+// cuenta. Desde el 29 nov el «sí» va a la cuenta solo si ELLA quiere trabajar; si el socio
+// pidió cómo decirle, es reactivar y redacta el esqueleto. Y la cuenta sale con el código activo.
+const d0 = () => act.extraerDatosDistribuidor('Se llama Carolina Pérez, su número es 300 123 4567 y el código de Gano es 7020588');
+const pedidoMiguel = 'Hola Queswa quiero hablar con Neaydi ella es enfermera y no tiene tiempo ella ya tiene código en Gano Excel como le digo';
+const preguntaMiguel = `Entendido, Miguel. Antes de redactar, una cosa: ${act.PREGUNTA_CODIGO_CON_USTED.charAt(0).toLowerCase()}${act.PREGUNTA_CODIGO_CON_USTED.slice(1)}`;
+es(!act.detectarDistribuidorQuiereActivarse('Si claro conmigo', preguntaMiguel, pedidoMiguel)
+   && !act.detectarDistribuidorQuiereActivarse('sí', preguntaMiguel, 'tiene código conmigo y quiero que se active, ¿cómo le digo?')
+   && !act.detectarDistribuidorQuiereActivarse('sí, conmigo', preguntaModelo, 'Tengo a alguien en mi equipo que nunca arrancó'),
+   'el «sí» de Miguel (él quiere que vuelva) ya no pide los datos de la cuenta: sigue al esqueleto');
+es(act.detectarDistribuidorQuiereActivarse('sí, conmigo', preguntaModelo, 'Tengo una persona que tiene código en Gano Excel y quiere volver hacer este proyecto como le digo')
+   && act.detectarDistribuidorQuiereActivarse('Si', preguntaModelo, 'ella ya tiene código y quiere generar')
+   && act.detectarDistribuidorQuiereActivarse('sí, conmigo, y ella quiere arrancar ya', preguntaModelo, 'tiene código en Gano'),
+   'si ELLA quiere trabajar, el «sí» sigue pidiendo los datos de su cuenta');
+es(!act.detectarDistribuidorQuiereActivarse('tengo una distribuidora conmigo y quiero que se active', ''),
+   '«quiero que se active» es el socio quien lo quiere: reactivar, no la cuenta');
+es(act.pedidoAntesDelUltimoBot([{ role: 'assistant', content: 'Hola Miguel 👋, iniciamos semana…' }, { role: 'user', content: pedidoMiguel }, { role: 'assistant', content: preguntaMiguel }]) === pedidoMiguel
+   && act.pedidoAntesDelUltimoBot([{ role: 'assistant', content: 'hola' }]) === '' && act.pedidoAntesDelUltimoBot([]) === '',
+   'el pedido que la pregunta del código atendió se lee del historial');
+const ahoraPrueba = new Date('2026-11-29T20:00:00Z');
+const leidaHoy = { pv: 0, ultimaCompra: '2026-09-15', leido: '2026-11-29T14:35:00Z', activo: false };
+es(act.frenaPorCodigoInactivo(leidaHoy, ahoraPrueba)
+   && !act.frenaPorCodigoInactivo({ ...leidaHoy, pv: 62, activo: true }, ahoraPrueba)
+   && !act.frenaPorCodigoInactivo({ ...leidaHoy, leido: '2026-09-07T10:00:00Z' }, ahoraPrueba)
+   && !act.frenaPorCodigoInactivo(null, ahoraPrueba),
+   'frena solo una lectura reciente sin la compra del ciclo; activo, lectura vieja o código que no aparece pasan');
+const sinCompra = act.textoCodigoSinCompra('Neaydi Pérez Ruiz', leidaHoy, ahoraPrueba);
+es(/código de Neaydi todavía no tiene su compra de este ciclo \(lo revisé hoy a las 9:35 a\. m\.\)/.test(sinCompra)
+   && /Primero va su compra, y la cuenta sale cuando esté activa/.test(sinCompra) && /¿Le redacto el mensaje para Neaydi\?$/.test(sinCompra)
+   && !act.botPidioDatosDistribuidor(sinCompra),
+   'sin la compra del ciclo: primero va su compra, con la hora de la lectura, y se ofrece el mensaje (el «sí» no se lee como datos)');
+const correoActivo = act.cuerpoSolicitudActivacion({ nombre: 'Miguel Barahona', slug: 'miguel-barahona', constructorId: 'miguel-barahona-7020577' }, '573188292631', d0(), 'x', { ...leidaHoy, pv: 62, activo: true });
+es(/En Gano: activo, 62 PV/.test(correoActivo.texto)
+   && /no aparece en la organización leída/.test(act.cuerpoSolicitudActivacion({ nombre: 'M', slug: 'm', constructorId: 'm' }, '57', d0(), 'x', null).texto),
+   'el correo a administración dice lo que Queswa vio en Gano');
+const esqReact = ESQUELETO_REDACCION_SOCIO.replace(/\s+/g, ' ');
+es(esqReact.includes('Usted ya tiene su código en Gano Excel conmigo, y ahora el negocio trae algo nuevo.')
+   && esqReact.includes('Con su código activo, hoy todo se maneja desde el celular.')
+   && esqReact.includes('Lo ideal es que lo hablemos cinco minutos y le cuento cómo activar su código, o le mando un video corto para que lo vea usted misma y después lo comentamos.')
+   && /REACTIVAR A ALGUIEN DE SU EQUIPO/.test(esqReact) && /SON CUATRO/.test(esqReact) && !/administración \(sistema@creatuactivo\.com\) activa la cuenta/.test(esqReact),
+   'el esqueleto trae el mensaje para reactivar, palabra por palabra, y la cuenta ya no se pide sin mirar la compra');
 // Jonathan (4 oct 2026): 23 años, empleado de una mueblería, «quiere emprender»;
 // recibió la línea de la ferretería. Dos líneas aprobadas por el Director el 5 oct.
 const esqPlano = ESQUELETO_REDACCION_SOCIO.replace(/\s+/g, ' '); // las líneas del esqueleto se parten a 80 columnas

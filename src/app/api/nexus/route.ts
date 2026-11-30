@@ -4791,7 +4791,7 @@ export async function POST(req: Request) {
     });
 
   try {
-    const { messages: _messagesEntrada, sessionId, fingerprint: _fingerprintEntrada, constructorId, consentGiven, isReturningUser, pageContext: pageContextEntrada, paisPagina, socioEnlace, socioEnlaceProductos, modoCatalogo: modoCatalogoEntrada } = await req.json();
+    const { messages: _messagesEntrada, sessionId, fingerprint: _fingerprintEntrada, constructorId, consentGiven, isReturningUser, pageContext: pageContextEntrada, paisPagina, socioEnlace, socioEnlaceProductos, socioEnlaceVideo, modoCatalogo: modoCatalogoEntrada } = await req.json();
     // ⛔ El chat de la web en localhost no escribe fichas (Director, 11 oct 2026):
     // sin huella el motor responde igual —así llega parte del tráfico web real—
     // pero no crea ni actualiza el prospecto, y el Dashboard no anuncia una prueba
@@ -6454,11 +6454,12 @@ explicarle el modelo, nada de ofrecerle los paquetes: eso ya pasó.
   LISTO PARA COPIAR, siguiendo el esqueleto que va al final de estas
   instrucciones. ⚠️ El enlace NO va en ese primer mensaje — se comparte cuando
   el amigo diga «sí, mándemelo».
-• Sus dos enlaces. Déle tal cual el que corresponde cuando lo pida o cuando le
+• Sus enlaces. Déle tal cual el que corresponde cuando lo pida o cuando le
   cuente que alguien ya dijo que sí:
   – El del NEGOCIO, para quien recibió el mensaje del proyecto: ${typeof socioEnlace === 'string' && socioEnlace ? socioEnlace : '(no disponible en este turno)'}
   – El de PRODUCTOS, para quien recibió el mensaje de bienestar o de producto: ${typeof socioEnlaceProductos === 'string' && socioEnlaceProductos ? socioEnlaceProductos : '(no disponible en este turno)'}
-  El que va es el del mensaje que esa persona recibió. Si lo pide sin decir para
+${typeof socioEnlaceVideo === 'string' && socioEnlaceVideo ? `  – El del VIDEO «Cómo funciona» (una página con el video y nada más), para un grupo o una publicación de gente que no lo conoce, y para la persona de su equipo que se reactiva: ${socioEnlaceVideo}
+` : ''}  El que va es el del mensaje que esa persona recibió. Si lo pide sin decir para
   qué, déle los dos, cada uno con su uso en una línea.
 • Prepararlo para lo que le van a preguntar: cuánto invirtió, si es pirámide, si
   a él le está funcionando. Se le da la respuesta que ÉL puede dar, no la nuestra.

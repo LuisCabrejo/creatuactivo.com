@@ -102,7 +102,7 @@ import {
   mensajeDeBienvenida,
   enlaceDeCanal,
   enlaceCatalogo,
-  enlacePresentacion,
+  enlacePresentacion, enlaceVideoComoFunciona,
   paqueteDelSocio,
   identificarSocio, paisDeCuentaSocio,
   saludoDeSocio,
@@ -124,6 +124,7 @@ import { normalizarParaSlug, normalizarLetrasDecorativas, corregirSiTecleado, ge
 import {
   detectarDistribuidorQuiereActivarse, botPidioDatosDistribuidor, extraerDatosDistribuidor, PIDE_DATOS_DISTRIBUIDOR,
   textoFaltanDatos, textoSolicitudEnviada, TEXTO_SOLICITUD_NO_ENVIADA, solicitarActivacionDistribuidor, detectarPideAcceso,
+  pedidoAntesDelUltimoBot, estadoCodigoEnGano, frenaPorCodigoInactivo, textoCodigoSinCompra,
 } from '@/lib/wa-activacion-distribuidor';
 import {
   detectarEmergencia,
@@ -2118,7 +2119,10 @@ async function procesarEntrante(body: any): Promise<void> {
       // una invitación. Queswa pide los tres datos y la solicitud va a
       // administración (sistema@creatuactivo.com); nadie activa por fuera de
       // ella. Motivo y copy → wa-activacion-distribuidor.ts.
-      if (detectarDistribuidorQuiereActivarse(messageText, _ultimoBotSocio)) {
+      // Desde el 29 nov el «sí» a la pregunta del código abre el nodo solo si ELLA
+      // quiere trabajar; si el socio pidió cómo decirle, es reactivar y redacta el
+      // esqueleto (Miguel y Neaydi, 26 nov). Y la cuenta sale con el código activo.
+      if (detectarDistribuidorQuiereActivarse(messageText, _ultimoBotSocio, pedidoAntesDelUltimoBot(historial))) {
         await sendWhatsAppMessage(phoneNumber, PIDE_DATOS_DISTRIBUIDOR, { wamid });
         await persistirTurnoDictado(supabase, waFingerprint, messageText, PIDE_DATOS_DISTRIBUIDOR, '2.225 distribuidor del socio: pide los datos');
         console.log(`🪪 [WA Webhook] 2.225 el socio /${socioQueEscribe.slug} tiene un distribuidor que quiere activarse — se piden los datos`);
@@ -2127,7 +2131,16 @@ async function procesarEntrante(body: any): Promise<void> {
       if (botPidioDatosDistribuidor(_ultimoBotSocio) && !/[?¿]/.test(messageText)) {
         const datos = extraerDatosDistribuidor(messageText);
         if (datos.nombre && datos.whatsapp) {
-          const envio = await solicitarActivacionDistribuidor(socioQueEscribe, phoneNumber, datos, messageText);
+          // Sin la compra del ciclo, primero va su compra (Director, 29 nov 2026).
+          const estadoGano = datos.codigo ? await estadoCodigoEnGano(supabase, datos.codigo) : null;
+          if (frenaPorCodigoInactivo(estadoGano)) {
+            const texto = textoCodigoSinCompra(datos.nombre, estadoGano!);
+            await sendWhatsAppMessage(phoneNumber, texto, { wamid });
+            await persistirTurnoDictado(supabase, waFingerprint, messageText, texto, '2.225 distribuidor del socio: sin la compra del ciclo');
+            console.log(`🪪 [WA Webhook] 2.225 el código de esa persona no tiene la compra del ciclo (${estadoGano!.pv} PV) — /${socioQueEscribe.slug} recibe «primero va su compra»`);
+            return;
+          }
+          const envio = await solicitarActivacionDistribuidor(socioQueEscribe, phoneNumber, datos, messageText, estadoGano);
           const texto = envio.ok ? textoSolicitudEnviada(datos.nombre) : TEXTO_SOLICITUD_NO_ENVIADA;
           if (!envio.ok) console.warn(`⚠️ [WA Webhook] 2.225 la solicitud de activación NO salió: ${envio.error}`);
           await sendWhatsAppMessage(phoneNumber, texto, { wamid });
@@ -3278,6 +3291,10 @@ Si algo le llama la atención mientras mira, me escribe por aquí — o toca el 
           ...(socioQueEscribe ? {
             socioEnlace:          enlaceDeCanal(socioQueEscribe.slug),
             socioEnlaceProductos: enlaceCatalogo(socioQueEscribe.slug),
+            // El video «Cómo funciona» (29 nov 2026): para un grupo de desconocidos y
+            // para la persona del equipo que se reactiva. Esa página trae el video de
+            // Colombia: al socio de Estados Unidos no se le da (igual que el Dashboard).
+            socioEnlaceVideo:     paisQueEscribe === 'US' ? null : enlaceVideoComoFunciona(socioQueEscribe.slug),
           } : {}),
         }),
       });

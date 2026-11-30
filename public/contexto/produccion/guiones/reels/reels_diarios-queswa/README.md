@@ -1,5 +1,7 @@
 # Reels Diarios Queswa — carpeta única
 
+> ⛔ **LÍNEA RETIRADA (30 nov 2026, Director).** Los seis reels producidos aquí se auditaron contra la investigación del ajá ([REELS_60S_AJA_Y_ASPIRACION_CLAUDE_NOV2026.md](../../../../../../docs/investigaciones/resultados/REELS_60S_AJA_Y_ASPIRACION_CLAUDE_NOV2026.md)) y ninguno sobrevivió: se eliminaron del Dashboard con sus videos, y se hacen solo nuevos. Esta carpeta es historia, no fuente de copy: su léxico, su palabra clave por mensaje directo y su duración ya no rigen. La serie vigente son los reels de 60 s del ajá (`scripts/dankoe-video/captions/work/reel-*/`).
+
 Todo lo de la línea de **reels diarios de Queswa** (faceless, 3D, keyword→DM) vive aquí. Un solo lugar.
 
 ## Índice

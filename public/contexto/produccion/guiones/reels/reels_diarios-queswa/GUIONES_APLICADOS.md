@@ -1,5 +1,7 @@
 # Guiones aplicados — Reels Diarios Queswa
 
+> ⛔ **LÍNEA RETIRADA (30 nov 2026, Director).** Los seis reels producidos aquí se auditaron contra la investigación del ajá ([REELS_60S_AJA_Y_ASPIRACION_CLAUDE_NOV2026.md](../../../../../../docs/investigaciones/resultados/REELS_60S_AJA_Y_ASPIRACION_CLAUDE_NOV2026.md)) y ninguno sobrevivió: se eliminaron del Dashboard con sus videos, y se hacen solo nuevos. Esta carpeta es historia, no fuente de copy: su léxico, su palabra clave por mensaje directo y su duración ya no rigen. La serie vigente son los reels de 60 s del ajá (`scripts/dankoe-video/captions/work/reel-*/`).
+
 Texto **exacto** de la VO de cada reel que hemos trabajado (Andres Felipe, speed 1.05 salvo los dos
 primeros). Un keyword único por reel (dispara la respuesta por DM). Este es el registro canónico de
 lo producido; los borradores/banco de ideas viven en `REELS_PROSPECCION_3D.md` y `DOLORES_REALES_Y_HOOKS.md`.

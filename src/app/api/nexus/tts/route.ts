@@ -9,11 +9,12 @@
  */
 
 import { normalizarParaVoz } from '@/lib/tts-normalize';
+import { VOZ_QUESWA_ID } from '@/lib/voz-queswa';
 
 export const runtime     = 'edge';
 export const maxDuration = 30;
 
-const ELEVENLABS_VOICE_ID = process.env.ELEVENLABS_VOICE_ID ?? 'EXAVITQu4vr4xnSDxMaL';
+// La voz de Queswa (Mauricio, latino neutro, 30 nov 2026): src/lib/voz-queswa.ts.
 const OPENAI_TTS_VOICE    = 'onyx';
 
 // ─── Caché en memoria — evita llamadas duplicadas a ElevenLabs ────────────────
@@ -79,7 +80,7 @@ function truncarEnFrase(text: string, max = 600): string {
 
 async function elevenLabsTTS(text: string, apiKey: string): Promise<ArrayBuffer | null> {
   const res = await fetch(
-    `https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_VOICE_ID}`,
+    `https://api.elevenlabs.io/v1/text-to-speech/${VOZ_QUESWA_ID}`,
     {
       method: 'POST',
       headers: {

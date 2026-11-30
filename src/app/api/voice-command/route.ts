@@ -20,6 +20,7 @@ import OpenAI                         from 'openai'
 import Anthropic                      from '@anthropic-ai/sdk'
 import { createClient }               from '@supabase/supabase-js'
 import { normalizarParaVoz }          from '@/lib/tts-normalize'
+import { VOZ_QUESWA_ID }              from '@/lib/voz-queswa'
 import { vectorSearchVoyage }         from '@/lib/vectorSearch'
 import type { DocumentWithEmbedding }  from '@/lib/vectorSearch'
 
@@ -45,7 +46,7 @@ const supabase = createClient(
 )
 
 const ELEVENLABS_KEY      = process.env.ELEVENLABS_API_KEY ?? ''
-const ELEVENLABS_VOICE_ID = process.env.ELEVENLABS_VOICE_ID ?? 'EXAVITQu4vr4xnSDxMaL'
+// La voz de Queswa (Mauricio, latino neutro, 30 nov 2026): src/lib/voz-queswa.ts.
 const VOYAGE_API_KEY      = process.env.VOYAGE_API_KEY ?? ''
 
 // ─── Caché de módulo por tenant ───────────────────────────────────────────────
@@ -396,7 +397,7 @@ async function elevenLabsStream(text: string): Promise<ReadableStream<Uint8Array
   if (!ELEVENLABS_KEY) return null
   try {
     const res = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_VOICE_ID}/stream?optimize_streaming_latency=3`,
+      `https://api.elevenlabs.io/v1/text-to-speech/${VOZ_QUESWA_ID}/stream?optimize_streaming_latency=3`,
       {
         method: 'POST',
         headers: { 'xi-api-key': ELEVENLABS_KEY, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },

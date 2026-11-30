@@ -1,10 +1,6 @@
 # Arsenal Conversacional: Los 12 Niveles — la versión vigente está en «Versión actual», abajo
 
-**Versión actual: v6.26** (29 oct 2026) — **`INV_00` abre validando sin calificar la pregunta**: «Cuidar con cuánto se empieza es lo correcto: en cualquier negocio es la primera decisión» (antes «Buena pregunta, y de buen criterio…»; la red que quita el elogio se llevaba la frase entera). **v6.25** (16 oct 2026) — **`INV_02` dice que la tecnología viene sin costo.** «Incluidos» dejaba creer que hacía parte del precio del paquete (Director). Sin más cambios.
-
-**v6.24** (27 sep 2026) — **`INV_03` deja de ser un atractor: su índice se acota al paquete.** *«Qué me llega cuando compro»* le ganaba las preguntas de la entrega y del inventario en casa, que son de `FREQ_33` (arsenal_inicial v6.55, auditoría del guion del video). Cuerpo sin tocar; conserva su pregunta canónica en el puesto 1. Sin más cambios.
-
-**v6.23** (26 sep 2026) — **`NIVELES_01` 🔒 dice sobre qué corre el 10 %: el volumen comisionable (GCV).** Referido a lo que se vende, el porcentaje se calcula sobre la venta bruta, y el plan no paga eso (Director). Mismas frases que el video de Los 12 Niveles. Sin más cambios.
+**Versión actual: v6.27** (29 nov 2026) — **`NIVELES_01` 🔒 dice lo mismo que el video «Los 12 Niveles» v4** (Director: «de acuerdo con todo»): *la forma más pequeña de iniciar es el Kit de Inicio* (el verbo es iniciar, veto del 3 sep), la cifra como *en el ejemplo del plan*, contada en compras (*con cuatro cajas al mes cada uno*), y sin la frase que después de la cifra sugería ganar más que ella. **v6.26** (29 oct 2026) — **`INV_00` abre validando sin calificar la pregunta**: «Cuidar con cuánto se empieza es lo correcto: en cualquier negocio es la primera decisión» (antes «Buena pregunta, y de buen criterio…»; la red que quita el elogio se llevaba la frase entera). **v6.25** (16 oct 2026) — **`INV_02` dice que la tecnología viene sin costo.** «Incluidos» dejaba creer que hacía parte del precio del paquete (Director). Sin más cambios.
 
 **Historial anterior** → [CHANGELOG-arsenales.md](CHANGELOG-arsenales.md) (aquí solo la versión actual y las dos previas).
 
@@ -26,9 +22,9 @@ La primera duda que suele surgir es si le toca conseguir cientos de clientes ust
 
 Los 12 Niveles es nuestra estrategia para construirlo paso a paso. La lógica es la duplicación 2×2: usted conecta mínimo dos distribuidores, ellos conectan a otros dos, y así se multiplica el sistema.
 
-La entrada es el Kit de Inicio ([PRECIO_KIT]), la más baja de todas: usted recibe cuatro cajas de producto, abre su código y empieza a cobrar el 10% del volumen comisionable de su sistema.
+La forma más pequeña de iniciar es el Kit de Inicio ([PRECIO_KIT]): usted recibe cuatro cajas de producto, abre su código y empieza a cobrar el 10% del volumen comisionable de su sistema.
 
-Al nivel 12, su sistema llega a 8.190 distribuidores consumiendo, y la regalía mensual supera los **$103 millones COP**: exactamente el 10% del GCV, el volumen comisionable grupal. Y ese nivel es la base, no el techo.
+En el ejemplo del plan, al nivel 12 su sistema llega a 8.190 distribuidores, con cuatro cajas al mes cada uno, y la regalía mensual supera los **$103 millones COP**: exactamente el 10% del GCV, el volumen comisionable grupal.
 </verbatim_lock>
 
 **Pregunta de seguimiento:** ¿Quiere verlo en el simulador, con la cifra de cada nivel?

@@ -616,6 +616,15 @@ Es decir: hay **dos** problemas opuestos, y el ejemplo numérico resuelve el seg
 
 ## arsenal_12_niveles
 
+### v6.27 — `NIVELES_01` 🔒 dice lo mismo que el video «Los 12 Niveles» v4 (29 nov 2026)
+
+La auditoría de los reels del Dashboard con las investigaciones (la misma vara de la Presentación v28-v34; Director: «de acuerdo con todo»). Tres cambios en el candado, los mismos de la voz del video:
+- *«La entrada es el Kit de Inicio ([PRECIO_KIT]), la más baja de todas:»* → *«La forma más pequeña de iniciar es el Kit de Inicio ([PRECIO_KIT]):»*. A una cadena se *entra*; el verbo que quedó del veto del 3 sep es *iniciar*.
+- *«Al nivel 12, su sistema llega a 8.190 distribuidores consumiendo…»* → *«En el ejemplo del plan, al nivel 12 su sistema llega a 8.190 distribuidores, con cuatro cajas al mes cada uno…»*: la cifra queda como ejemplo (como la nota de la Presentación desde la v28) y el supuesto se cuenta en compras, no en cabezas que consumen. Los 8.190 se quedan: responden el «¿usted solo?» del arranque.
+- Sale *«Y ese nivel es la base, no el techo.»*: dicha después de los $103 millones, sugiere ganar más que eso; era la insinuación de ingreso más fuerte de los tres reels (la investigación de reels pone el ajá pegado a una cifra entre lo que más daña, y la FTC cuenta las afirmaciones implícitas).
+
+Lo mismo en `notaVideoDoceNivelesVisto()` (`src/lib/wa-apertura.ts`, lo que dice la voz del video) y, para Estados Unidos, en `NIVELES_01_US` (`src/lib/doce-niveles-usa.ts`: sin «consumiendo» ni «la base, no el techo»). Desplegado con el orden sin ventana.
+
 ### v6.26 — `INV_00` sin «Buena pregunta» (29 oct 2026)
 
 *«Buena pregunta, y de buen criterio: en cualquier negocio la primera decisión es con cuánto se empieza.»* → *«Cuidar con cuánto se empieza es lo correcto: en cualquier negocio es la primera decisión.»* El prompt prohíbe calificar la pregunta y, desde el 28 oct, `quitarElogioInicial` (creatuactivo.com y el Dashboard) quita del envío la primera frase que empiece con «Buena pregunta». En este fragmento esa frase traía también la validación que pide el Concepto Nuclear, así que la red la borraba con el elogio. Texto aprobado por el Director en el chat. Con la red, la respuesta arrancaba en seco con «Lo estándar son los tres paquetes».

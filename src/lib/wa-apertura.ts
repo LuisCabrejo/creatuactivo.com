@@ -567,7 +567,9 @@ export function aperturaRetornoTrasVideoNiveles(nombreProspecto?: string, pais?:
 }
 
 /**
- * Lo que dice la voz del video «Los 12 Niveles» publicado (v2 del 6 oct 2026: el
+ * Lo que dice la voz del video «Los 12 Niveles» publicado (v4 del 29 nov 2026, Director: «la forma más pequeña de
+ * iniciar», «En el ejemplo del plan… con cuatro cajas al mes cada uno…», sin «la base, no el techo»; fuente:
+ * `scripts/dankoe-video/captions/work/doce-niveles/v4/stamps.json`). Antes, la v2 del 6 oct 2026: el
  * del chat, Blob doce-niveles-v2.mp4, y el compartible del Centro de Expansión), con
  * cifras en vez de palabras. ⚠️ La fuente es
  * `scripts/dankoe-video/captions/work/doce-niveles/stamps_v2_a.json` (lo que de verdad
@@ -579,15 +581,15 @@ export function aperturaRetornoTrasVideoNiveles(nombreProspecto?: string, pais?:
  */
 export function notaVideoDoceNivelesVisto(): string {
   return [
-    '[La persona llegó por el enlace del reel: antes de escribir vio el video «Los 12 Niveles», 59 s. Lo que dice la voz:]',
+    '[La persona llegó por el enlace del reel: antes de escribir vio el video «Los 12 Niveles», 1 min. Lo que dice la voz:]',
     '',
     'La primera duda que suele surgir es si le toca conseguir cientos de clientes usted solo. No. Su sistema factura con lo que compran sus clientes, sus distribuidores y los clientes de ellos. Y de todo eso, a usted le queda un porcentaje.',
     '',
     'Los 12 Niveles es nuestra estrategia para construirlo paso a paso. La lógica es la duplicación 2×2: usted conecta mínimo dos distribuidores, ellos conectan a otros dos, y así se multiplica el sistema.',
     '',
-    'La entrada es el Kit de Inicio, la más baja de todas: usted recibe cuatro cajas de producto, abre su código y empieza a cobrar el 10% del volumen comisionable de su sistema.',
+    'La forma más pequeña de iniciar es el Kit de Inicio: usted recibe cuatro cajas de producto, abre su código y empieza a cobrar el 10% del volumen comisionable de su sistema.',
     '',
-    'Al nivel 12, su sistema llega a 8.190 distribuidores consumiendo, y la regalía mensual supera los 103 millones de pesos: el mismo 10% que empezó a cobrar con el Kit. Y ese nivel es la base, no el techo.',
+    'En el ejemplo del plan, al nivel 12 su sistema llega a 8.190 distribuidores, con cuatro cajas al mes cada uno, y la regalía mensual supera los 103 millones de pesos: el mismo 10% que empezó a cobrar con el Kit.',
   ].join('\n');
 }
 

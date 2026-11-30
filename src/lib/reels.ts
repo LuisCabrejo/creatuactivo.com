@@ -63,7 +63,10 @@ export const PLAN_SERVILLETA_POSTER = '/videos/plan-servilleta/poster.webp'
 // 57,9 s con el outro. Receta: captions/work/como-funciona/v15/. La v11 queda sin uso.
 // v16 (28 nov 2026, Director: «aprobados»): en «Un activo» llegan otros dos clientes con su ciclo y sus compras
 // se suman a las fichas (la propiedad se dice primero; la suma se ve después). 57,9 s. La v15 queda sin uso.
-export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-funciona-v16.mp4'
+// v17 (29 nov 2026, Director: «de acuerdo con todo», «súbelos»): la auditoría de los reels con las investigaciones (la misma vara de la Presentación v28-v34): la voz igualada (timbre por toma y LUFS por frase, captions/work/nivelar_reel.py), sin el rótulo de marca (la tarjeta de entrada del compartible ya lo dice) y la registradora —solo su «ching»— cada vez que un % le llega a usted. Además, 0,8 s de silencio
+// después de «La diferencia es la propiedad:» (el ajá). 58,6 s con el outro. Receta: captions/work/como-funciona/v17/.
+// La v16 queda sin uso.
+export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-funciona-v17.mp4'
 
 // «Plan servilleta»: la presentación de /servilleta entera en voz (30 oct 2026,
 // Director; 3:03, 720×1280, 7,4 MB). Las nueve pantallas del deck capturadas en
@@ -177,7 +180,11 @@ export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.ve
 // v3 (27 nov 2026, Director): la misma voz con escenas dibujadas (nada de árbol: la duplicación es un
 // campo de puntos y lo que se mueve son compras), el rótulo de marca y la marca de agua; 59,5 s con la
 // marca al final. Sale de scripts/dankoe-video/captions/work/doce-niveles/v3/armar.py. La v2 queda sin uso.
-export const VIDEO_DOCE_NIVELES_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/doce-niveles-v3.mp4'
+// v4 (29 nov 2026, Director: «de acuerdo con todo», «súbelos»): la voz nueva desde el Kit —«La forma más pequeña de
+// iniciar es el Kit de Inicio», «En el ejemplo del plan… con cuatro cajas al mes cada uno…», sin «Y ese nivel es la base,
+// no el techo» (NIVELES_01 v6.27 y `notaVideoDoceNivelesVisto()` dicen lo mismo)— y la auditoría de los reels con las investigaciones (la misma vara de la Presentación v28-v34): la voz igualada (timbre por toma y LUFS por frase, captions/work/nivelar_reel.py), sin el rótulo de marca (la tarjeta de entrada del compartible ya lo dice) y la registradora —solo su «ching»— cada vez que un % le llega a usted.
+// 59,9 s con la marca. Receta: captions/work/doce-niveles/v4/ (voz.py → tiempos.py → armar.py). La v3 queda sin uso.
+export const VIDEO_DOCE_NIVELES_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/doce-niveles-v4.mp4'
 
 // «Los 12 Niveles» para ESTADOS UNIDOS (27 nov 2026, Director: «aprobado»). La voz es
 // NIVELES_01_US palabra por palabra (src/lib/doce-niveles-usa.ts: 6 cajas al mes por
@@ -203,7 +210,10 @@ export const VIDEO_DOCE_NIVELES_US_WA = 'https://tydh3stq7cgynabr.public.blob.ve
 // La -v2 queda sin uso. Receta: captions/work/como-entra-el-dinero/opcion-2/armar_opcion2.py.
 // v4 (27 nov 2026, Director): la v3 con el rótulo de marca de los reels del reto en los primeros 3,8 s
 // («CREATUACTIVO.COM / CÓMO ENTRA EL DINERO»): se comparte como historia. La v3 queda sin uso.
-export const VIDEO_COMO_ENTRA_EL_DINERO_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-entra-el-dinero-v4.mp4'
+// v9 (29 nov 2026, Director: «de acuerdo con todo», «súbelos»): la auditoría de los reels con las investigaciones (la misma vara de la Presentación v28-v34): la voz igualada (timbre por toma y LUFS por frase, captions/work/nivelar_reel.py), sin el rótulo de marca (la tarjeta de entrada del compartible ya lo dice) y la registradora —solo su «ching»— cada vez que un % le llega a usted. Antes la registradora sonaba con
+// las cajas que llegan al comprador. Además, 0,8 s de silencio después de «Y no es una sola vez:» (el ajá). 50,9 s con
+// el outro. Receta: captions/work/como-entra-el-dinero/v9/ (voz.py → armar.py). La v4 queda sin uso.
+export const VIDEO_COMO_ENTRA_EL_DINERO_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-entra-el-dinero-v9.mp4'
 
 // «Qué debo hacer yo» para el canal (42 s, 720×1280, 6,4 MB; 28 sep 2026). La voz es
 // EAM_01 palabra por palabra, sin los emojis ni la pregunta de cierre, que va como

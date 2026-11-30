@@ -37,7 +37,7 @@ export const NIVELES_01_US = [
   '',
   'El ejemplo se calcula con 6 cajas de producto al mes por distribuidor y el 10 % base del Binario.',
   '',
-  'Al nivel 12, su sistema llega a 8,190 distribuidores consumiendo, y la regalía mensual supera los **$47,000 USD**: exactamente el 10 % del GCV, el volumen comisionable grupal. Y ese nivel es la base, no el techo.',
+  'Al nivel 12, su sistema llega a 8,190 distribuidores, y la regalía mensual supera los **$47,000 USD**: exactamente el 10 % del GCV, el volumen comisionable grupal.',
 ].join('\n');
 
 /** La pregunta de cierre de NIVELES_01 en Estados Unidos: ofrece la tabla, que el

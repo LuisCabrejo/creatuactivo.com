@@ -156,7 +156,9 @@ import { detectarPreguntaDeDosSalidas, podarPreguntaDeDosSalidas } from '@/lib/g
 import {
   destinatarioDe, origenDeLlegada, avisarLlegada, avisarIlegible, avisarSiRegresa, revisarDestacado, avisarTresVideos, TEMAS_TRES_VIDEOS,
   detectarPromesaDeAviso, avisarPromesa, extraerHuellaWeb, limpiarHuellaWeb, atarHuellaWeb, extraerCookieWeb, limpiarCookieWeb, atarCookieWeb, pushAlDashboard,
+  avisarSocioPideEquipo,
 } from '@/lib/wa-avisos-contexto';
+import { socioPideEquipo } from '@/lib/wa-socio-pide-equipo';
 import { nombrePais, paisDeContactoWA } from '@/lib/paises';
 import { promocionesVigentesIds } from '@/lib/promociones-gano';
 import { gestoAfirma, preguntaFinalSiNo, ESPERA_GESTO_S, VIGENCIA_PREGUNTA_H } from '@/lib/wa-gestos';
@@ -2039,6 +2041,28 @@ async function procesarEntrante(body: any): Promise<void> {
     // Motivo de fondo → wa-onboarding.ts, «Lo que es del Centro de Mando».
     if (socioQueEscribe) {
       const _ultimoBotSocio = [...historial].reverse().find((m) => m.role === 'assistant')?.content ?? '';
+      // ─── 2.228 El socio pide al equipo (Director, 29 nov 2026) ─────────────
+      // Edwin, 16 nov: no lo dejaba entrar al taller, pidió hablar con Luis y a
+      // los 42 minutos preguntó cómo salirse de Queswa. El modelo le prometió dos
+      // veces «le aviso al equipo» y no salió nada. Va primero, antes que
+      // cualquier otro nodo del socio, y el aviso sale ANTES de responderle que
+      // ya salió. Detectores y textos aprobados → wa-socio-pide-equipo.ts.
+      const _pideEquipo = messageText ? socioPideEquipo(messageText, _ultimoBotSocio, pedidoAntesDelUltimoBot(historial)) : null;
+      if (_pideEquipo) {
+        const aviso = await avisarSocioPideEquipo(supabase, {
+          fingerprint: waFingerprint,
+          nombre: socioQueEscribe.nombreCompleto ?? socioQueEscribe.nombre,
+          contacto: phoneNumber,
+          slug: socioQueEscribe.slug,
+          motivo: _pideEquipo.motivo,
+          loQueEscribio: _pideEquipo.loQueEscribio,
+          deviceInfo: existingProspect?.device_info,
+        });
+        await sendWhatsAppMessage(phoneNumber, _pideEquipo.texto, { wamid });
+        await persistirTurnoDictado(supabase, waFingerprint, messageText!, _pideEquipo.texto, _pideEquipo.nodo);
+        console.log(`🙋 [WA Webhook] ${_pideEquipo.nodo} · /${socioQueEscribe.slug} → aviso al equipo: ${aviso}`);
+        return;
+      }
       // 2.20 Su cumpleaños (9 oct 2026, Director): el mensaje que lo pide dice
       // «escríbamelo aquí y yo lo guardo». La fecha la lee el Dashboard (el mismo
       // código de Ajustes); aquí solo se decide si el mensaje es la respuesta. Si

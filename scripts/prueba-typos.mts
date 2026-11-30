@@ -43,6 +43,7 @@ import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarInte
 import { RE_ACEPTACION_PELADA, RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
 import { rechazaElGen5 } from '../src/lib/rechaza-gen5.ts';
+import { detectarSocioNoEntraReunion, detectarSocioQuiereSalir, detectarSocioPidePersona } from '../src/lib/wa-socio-pide-equipo.ts';
 import { esSoloSaludo, vieneDelVideoComoFunciona, vieneDelVideoDoceNiveles, videoDeReelVisto, niegaHaberVistoVideo } from '../src/lib/wa-apertura.ts';
 
 // El patrón de la gerente del hogar vive en `patrones_inicial` de route.ts (el
@@ -163,6 +164,12 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
     nota: 'el «Por favor...» de Jose (20 nov) cayó al buscador (29 nov 2026); queda «fvaor»' },
   { nombre: 'rechazaElGen5', fn: rechazaElGen5, frase: 'no me interesa el gen5', llaves: ['interesa', 'gen5'], tope: 2,
     nota: 'Faver (12 nov) rechazó el GEN5 y recibió su ejemplo (29 nov 2026); quedan «itneresa» y «gne5»' },
+  // 2.228 El socio pide al equipo (Edwin, 16 nov 2026): sus tres mensajes, por voz.
+  { nombre: 'socio no puede entrar a la reunión (2.228)', fn: detectarSocioNoEntraReunion, frase: 'no me deja ingresar a la reunión', llaves: ['deja', 'ingresar', 'reunión'], tope: 0,
+    nota: 'Edwin, 16 nov 2026: tenía su silla en el taller de las 8:00 y Queswa le dijo que lo resolviera quien lo organizó' },
+  { nombre: 'socio se quiere salir (2.228)', fn: detectarSocioQuiereSalir, frase: 'cómo hago para no pertenecer más a queswa', llaves: ['pertenecer', 'queswa'], tope: 0,
+    nota: 'Edwin, 16 nov 2026: el modelo le ofreció avisar y él no respondió; nadie se enteró' },
+  { nombre: 'socio pide una persona (2.228)', fn: detectarSocioPidePersona, frase: 'necesito que me comunique con luis cabrejo', llaves: ['comunique', 'luis'], tope: 0 },
 ];
 
 let peor = 0, mejor = 0, base = 0, rotos = 0;

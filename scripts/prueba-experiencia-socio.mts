@@ -476,5 +476,66 @@ es(!negocio.detectarPromesaDeIngreso(plataCO) && !negocio.detectarModeloInventad
    && !negocio.mezclaPrecioYComision(negocio.normalizarNegocio(plataCO)),
    'pasa los guardarraíles de negocio');
 
+// ── 15. El socio pide al equipo (Edwin, 16 nov 2026; Director, 29 nov) ──
+// No lo dejaba entrar al taller de las 8:00, pidió hablar con Luis y a los 42
+// minutos preguntó cómo salirse de Queswa. El modelo le prometió el aviso dos
+// veces y no salió nada. Sus cinco mensajes, tal cual, y lo que no es suyo.
+console.log('\n── 15. El socio pide al equipo (nodo 2.228) ──');
+const eq = require('../src/lib/wa-socio-pide-equipo.ts') as typeof import('../src/lib/wa-socio-pide-equipo.ts');
+const av = require('../src/lib/wa-avisos-contexto.ts') as typeof import('../src/lib/wa-avisos-contexto.ts');
+const motivo = (m: string, bot = '', antes?: string) => eq.socioPideEquipo(m, bot, antes)?.motivo ?? null;
+const ofertaEdwin1 = 'Entiendo. Eso es algo que le toca resolver directamente con el equipo o con quien organizó la reunión.\n\n¿Sabe si le llegó un enlace de invitación, o necesita que le ayude a contactar a alguien del equipo?';
+const ofertaEdwin2 = 'Con gusto le ayudo en lo que pueda, Edwin. Lo que sí está en mi mano es avisarle al equipo que usted necesita contactar a Luis.\n\n¿Le digo al equipo que es por la reunión, o hay algo más que quiera que les transmita?';
+es(motivo('Hola no me deja ingresar ala reunión') === 'reunion'
+   && motivo('Necesito que me comunique con Luis Cabrejo') === 'persona'
+   && motivo('Cómo hago para no pertenece más a quesua') === 'salida',
+   'los tres mensajes de Edwin abren el nodo, cada uno con su motivo');
+es(motivo('Luis Cabrejo', ofertaEdwin1, 'Hola no me deja ingresar ala reunión') === 'reunion'
+   && motivo('Si por favor', ofertaEdwin2, 'Necesito que me comunique con Luis Cabrejo') === 'persona'
+   && eq.socioPideEquipo('Si por favor', ofertaEdwin2, 'Necesito que me comunique con Luis Cabrejo')!.loQueEscribio === 'Necesito que me comunique con Luis Cabrejo → Si por favor',
+   'su «Luis Cabrejo» y su «Si por favor» a la oferta también: el aviso cita lo que pidió antes');
+es(motivo('sí', '¿Quiere que le avise al equipo de creatuactivo.com?') === 'persona'
+   && motivo('dale', '¿Quiere que el equipo de creatuactivo.com le escriba?') === 'persona'
+   && motivo('sí', 'Le aviso al equipo que usted quiere salir.\n\n¿Quiere que les transmita eso ahora mismo?', 'quiero salirme') === 'salida',
+   'el «sí» a las ofertas de avisarle al equipo, con el motivo de lo que pidió antes');
+es(['no puedo entrar al taller', 'el meet no me deja entrar', 'el link de la reunión no abre', 'estoy en la sala de espera y no me admiten',
+    'no he podido conectarme a la llamada', 'no me han admitido', 'tengo un problema, no me deja entrar a la reunión']
+     .every((m) => motivo(m) === 'reunion'),
+   'no poder entrar a la reunión, dicho de siete maneras');
+es(['quiero darme de baja', 'quiero salirme de Queswa', 'ya no quiero seguir', 'cómo cierro... quiero cerrar mi cuenta',
+    'no quiero ser parte de esto', 'me quiero retirar del negocio', 'kesua ya no quiero pertenecer']
+     .every((m) => motivo(m) === 'salida'),
+   'salirse, dicho de siete maneras (también por voz: «kesua»)');
+es(['quiero hablar con una persona', 'páseme el número de Luis', 'necesito soporte', 'que me llame alguien del equipo',
+    'comuníqueme con el equipo de creatuactivo', 'quiero hablar con don Luis']
+     .every((m) => motivo(m) === 'persona'),
+   'pedir una persona, dicho de seis maneras');
+es([
+    // Miguel y la redacción: personas del socio, no del equipo
+    'Hola Queswa quiero hablar con Neaydi ella es enfermera y no tiene tiempo ella ya tiene código en Gano Excel como le digo',
+    'quiero hablar con Luis Fernando, mi vecino, ¿qué le digo?', 'escríbale a don Hernando, tiene su código conmigo',
+    'redácteme un mensaje para el equipo de soñadores', 'quiero agendar una reunión con un cliente',
+    'mi distribuidora se quiere salir, ¿qué le digo?', 'si un cliente quiere darse de baja, ¿qué hago?',
+    'voy a hablar con el equipo sobre el viaje', 'quiero salir de deudas', 'quiero retirarme joven',
+    'voy a salir de aquí a las cinco, ¿me recuerda?', 'no puedo entrar a la reunión del martes porque estoy trabajando',
+    'no puedo entrar al centro de mando', 'la presentación es muy buena', 'eliminar mi cuenta de instagram',
+    'sí', 'Si claro conmigo',
+  ].every((m) => motivo(m) === null),
+   'lo que no es suyo sigue su camino: redactar, sus clientes, sus salidas, el Centro de Mando y un «sí» sin oferta');
+es(motivo('sí', '¿Le redacto el mensaje para contactar a alguien de su equipo?') === null
+   && motivo('sí', 'Hola Miguel 👋, iniciamos semana…\n\n🔄 Y también vale reactivar: esa persona de su equipo…\n\n💬 Soy todo oídos.') === null
+   && motivo('sí', '¿Le mando el acceso?') === null,
+   'el «sí» a redactarle a alguien de SU equipo, al lunes o al acceso no avisa al equipo');
+es(eq.TEXTO_SOCIO_PIDE_PERSONA === 'Ya le avisé al equipo de creatuactivo.com, y se comunica con usted por este mismo medio.\n\nMientras tanto cuente conmigo: ¿hay algo que le pueda ir resolviendo?'
+   && eq.TEXTO_SOCIO_NO_ENTRA_REUNION === 'Ya le avisé al equipo de creatuactivo.com para que le ayuden a entrar, y le escriben por este mismo medio.'
+   && eq.TEXTO_SOCIO_QUIERE_SALIR === 'Ya le avisé al equipo de creatuactivo.com, y se comunica con usted por este mismo medio.\n\nMientras tanto, ¿me cuenta qué pasó?',
+   'los tres textos son los aprobados (Director, 29 nov 2026)');
+const avisoSalida = av.textoAvisoSocioPideEquipo('salida', 'Pedro Pérez', '573001112233', 'pedro-perez', 'Cómo hago para no pertenece más a quesua');
+es(avisoSalida.includes('QUIERE SALIR DE QUESWA') && avisoSalida.includes('/pedro-perez') && avisoSalida.includes('3001112233')
+   && avisoSalida.includes('«Cómo hago para no pertenece más a quesua»'),
+   'el aviso al equipo dice quién, su enlace, su número, lo que escribió y «QUIERE SALIR DE QUESWA»');
+es(!negocio.detectarPromesaDeIngreso(eq.TEXTO_SOCIO_QUIERE_SALIR) && !av.detectarPromesaDeAviso('Mientras tanto, ¿me cuenta qué pasó?'),
+   'los textos pasan el guardarraíl de negocio');
+
 console.log(`\n${fallos ? `❌ ${fallos} fallo(s)` : '✅ Experiencia del socio en verde'}`);
 process.exit(fallos ? 1 : 0);

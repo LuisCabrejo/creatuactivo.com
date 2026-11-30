@@ -23,6 +23,9 @@
  *                   solo le llegó el aviso de llegada.)
  *   4. PROMESA    — el modelo le escribió a la persona «le aviso al equipo»: el
  *                   aviso sale de verdad. A Aldo se lo prometió tres veces.
+ *   5. SOCIO      — el socio pide una persona, no puede entrar a la reunión o se
+ *                   quiere salir (nodo 2.228, 29 nov 2026): sale antes de que
+ *                   Queswa le diga «ya le avisé».
  *
  * Sin socio, el destinatario es el EQUIPO (`EQUIPO_CONSTRUCTOR_ID`, el Director).
  *
@@ -33,7 +36,7 @@
  *   · texto de WhatsApp, solo dentro de la ventana de 24 h (fuera de ella Meta lo
  *     acepta y lo descarta después: ver wa-ventana.ts);
  *   · correo al equipo, si el texto no pudo salir y el aviso pide acción
- *     (destacado y promesa).
+ *     (destacado, promesa y socio).
  *
  * Nunca lanza: un aviso que falla no puede tumbar el turno de la persona.
  * En ensayo (`WA_DRY_RUN=1`) solo escribe en el log.
@@ -642,6 +645,64 @@ export async function avisarPromesa(
     }, 'promesa');
   } catch (err) {
     console.error('⚠️ [Avisos] Promesa:', err);
+  }
+}
+
+// ─── 5. El socio pide al equipo (nodo 2.228, 29 nov 2026) ───────────────────
+//
+// Lo que antes solo salía si el modelo escribía la promesa: el socio pide una
+// persona, no puede entrar a la reunión o se quiere salir, y el aviso sale antes
+// de que Queswa le diga «ya le avisé». Motivo y textos → wa-socio-pide-equipo.ts.
+
+type MotivoAvisoSocio = 'persona' | 'reunion' | 'salida';
+
+const ASUNTO_AVISO_SOCIO: Record<MotivoAvisoSocio, { icono: string; asunto: string; enTexto: string }> = {
+  persona: { icono: '🙋', asunto: 'pide hablar con el equipo', enTexto: 'pide hablar con el equipo' },
+  reunion: { icono: '🎥', asunto: 'no puede entrar a la reunión', enTexto: 'no puede entrar a la reunión' },
+  // El asunto lo pidió el Director en mayúsculas: que no se lea como una consulta cualquiera.
+  salida:  { icono: '🚪', asunto: 'QUIERE SALIR DE QUESWA', enTexto: '*QUIERE SALIR DE QUESWA*' },
+};
+
+/** Un aviso por motivo cada media hora: el socio que escribe tres veces «no me deja entrar» ya está avisado. */
+const MINUTOS_ENTRE_AVISOS_DE_SOCIO = 30;
+
+export function textoAvisoSocioPideEquipo(
+  motivo: MotivoAvisoSocio, nombre: string | null | undefined, contacto: string, slug: string, loQueEscribio: string,
+): string {
+  return [
+    `${ASUNTO_AVISO_SOCIO[motivo].icono} El socio ${quien(nombre, contacto)} (/${slug}) ${ASUNTO_AVISO_SOCIO[motivo].enTexto}.`,
+    `Lo que escribió: «${citar(loQueEscribio, 200)}»`,
+    'Queswa ya le dijo que el equipo le escribe por WhatsApp.',
+    lineaContacto(contacto),
+  ].join('\n\n');
+}
+
+export async function avisarSocioPideEquipo(
+  supabase: Supa,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  args: { fingerprint: string; nombre?: string | null; contacto: string; slug: string; motivo: MotivoAvisoSocio; loQueEscribio: string; deviceInfo?: Record<string, any> | null },
+): Promise<string> {
+  try {
+    const { fingerprint, nombre, contacto, slug, motivo, loQueEscribio, deviceInfo } = args;
+    if (callarSiEsElEquipo(contacto, `socio pide al equipo (${motivo})`)) return 'es el equipo';
+    const ultimo = deviceInfo?.[`aviso_socio_${motivo}_en`] as string | undefined;
+    if (ultimo && (Date.now() - new Date(ultimo).getTime()) / 6e4 < MINUTOS_ENTRE_AVISOS_DE_SOCIO) {
+      console.log(`🔕 [Avisos] «socio pide al equipo (${motivo})» ya salió hace menos de ${MINUTOS_ENTRE_AVISOS_DE_SOCIO} min · /${slug}`);
+      return 'ya avisado';
+    }
+    const ahora = new Date().toISOString();
+    // `aviso_promesa_en` también: si en el turno siguiente el modelo escribe «ya
+    // le avisé al equipo», la red de la promesa no manda un segundo aviso.
+    await marcarFicha(supabase, fingerprint, { [`aviso_socio_${motivo}_en`]: ahora, aviso_promesa_en: ahora });
+    const a = ASUNTO_AVISO_SOCIO[motivo];
+    return await entregar(supabase, destinatarioDe(null), {
+      push: { titulo: `${a.icono} El socio ${quien(nombre, contacto, false)} ${a.asunto}`, cuerpo: `«${citar(loQueEscribio, 140)}»` },
+      texto: textoAvisoSocioPideEquipo(motivo, nombre, contacto, slug, loQueEscribio),
+      correo: { asunto: `[Queswa] Socio ${quien(nombre, contacto, false)} · ${a.asunto}` },
+    }, `socio pide al equipo (${motivo})`);
+  } catch (err) {
+    console.error('⚠️ [Avisos] Socio pide al equipo:', err);
+    return 'falló';
   }
 }
 

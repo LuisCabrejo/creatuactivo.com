@@ -486,11 +486,18 @@ const CIFRAS_PROBLEMA: {
   },
 ];
 
-/** Las cifras del dolor en ESTADOS UNIDOS (Director, 26 nov 2026), la misma historia
- *  en tres tiempos para el latino de allá: no hay colchón → trabajar completo no
- *  basta → el retiro no cierra. Investigación y candidatas descartadas:
- *  docs/investigaciones/resultados/DOLOR_LATINO_USA_NOV2026.md. Las tres, verificadas
- *  en la fuente primaria el 24 nov 2026:
+/** Las cifras del dolor en ESTADOS UNIDOS (Director, 26 nov 2026): DOS desde el 29 nov
+ *  2026, como Colombia (Director: «mantén solo 2»), y la misma historia: hoy no hay
+ *  colchón → así termina. Salió «3 de cada 10, con trabajo de tiempo completo, pasaron
+ *  apuros para pagar la renta»: es la única de las tres que describe a una minoría (el
+ *  30 %), y el que no se ve en ella se excluye («ese no es mi caso»), justo en la
+ *  pantalla que abre «Y no le pasa solo a usted»; las otras dos son mayorías (2 de 3 y
+ *  3 de 4), que son las que validan por consenso. Lo que decía —trabajar más no basta—
+ *  ya lo cuenta la 1 como escena (la bicicleta estática). Se quedan el presente y el
+ *  final, como en Colombia (9 de cada 10 y la pensión). Investigación y candidatas
+ *  descartadas: docs/investigaciones/resultados/DOLOR_LATINO_USA_NOV2026.md. Las dos,
+ *  verificadas en la fuente primaria el 24 nov 2026 (la de la renta, con su cita, queda
+ *  abajo por si vuelve):
  *  · Pew Research Center, «The state of Latinos' finances» (National Survey of
  *    Latinos, 6-16 oct 2025, bilingüe, 4.923 adultos): «One-in-three Latinos (33%)
  *    say they have emergency or rainy-day funds that would cover their expenses for
@@ -505,20 +512,14 @@ const CIFRAS_PROBLEMA: {
  *  latina allá es mayor que la del promedio), «sin pensión» (casi todo el que
  *  cotiza recibe Seguro Social) y «dos trabajos» (el BLS lo desmiente: los
  *  hispanos son el grupo con menos personas en dos empleos). Lo migratorio nunca
- *  entra a la pantalla. La comparación con el desempleado (30 % contra 33 %) va
- *  en la voz del socio y en la guía, no en la tarjeta. */
+ *  entra a la pantalla. La renta con trabajo de tiempo completo (30 % contra el 33 %
+ *  del desempleado) queda para la voz del socio en la mesa, no en la tarjeta. */
 const CIFRAS_PROBLEMA_US: typeof CIFRAS_PROBLEMA = [
   {
     n: '2 de cada 3',
     texto: 'Latinos sin ahorros para cubrir tres meses de gastos',
     fuente: 'Pew Research Center · Encuesta Nacional de Latinos, 2025',
     icono: { tipo: 'persona', de: 3, en: 2 },
-  },
-  {
-    n: '3 de cada 10',
-    texto: 'Latinos con trabajo de tiempo completo que pasaron apuros para pagar la renta',
-    fuente: 'Pew Research Center · 2025',
-    icono: { tipo: 'persona', de: 10, en: 3 },
   },
   {
     n: '3 de cada 4',
@@ -1669,7 +1670,7 @@ export default function PitchDeckPage() {
         /* ── 2 · El dolor, en cifras ────────────────────────────────────── */
         .pd-cifras-lista { display: grid; grid-template-columns: repeat(3, 1fr);
           gap: clamp(16px, 3vw, 32px); margin-top: 0.4rem; }
-        /* Colombia lleva dos cifras desde el 29 nov 2026; Estados Unidos, tres. */
+        /* Colombia y Estados Unidos llevan dos cifras desde el 29 nov 2026. */
         .pd-cifras-lista--dos { grid-template-columns: repeat(2, 1fr); }
         .pd-cifra { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 1.1rem; }
         .pd-cifra .n { font-family: var(--font-sans); font-weight: 700; color: #FFFFFF;
@@ -2487,10 +2488,10 @@ export default function PitchDeckPage() {
             al que gana bien (solo el 7,7 % dice que le sobra). */}
         <section className={`pd-slide pd-movil-arriba ${slide === 2 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap pd-cifras" style={{ maxWidth: 1040 }}>
-            {/* Una historia: hoy no alcanza → así termina (Colombia, dos cifras); en
-                Estados Unidos, tres tiempos. */}
+            {/* Una historia en dos cifras: hoy no alcanza → así termina (Colombia y
+                Estados Unidos, desde el 29 nov 2026). */}
             <p className="pd-eyebrow">El dolor, en cifras</p>
-            <div className={`pd-cifras-lista pd-cifras-lista--tres ${enUS ? '' : 'pd-cifras-lista--dos'}`}>
+            <div className="pd-cifras-lista pd-cifras-lista--tres pd-cifras-lista--dos">
               {(enUS ? CIFRAS_PROBLEMA_US : CIFRAS_PROBLEMA).map((c, ci) => (
                 <div className="pd-cifra" key={c.n}
                   style={{ ['--c' as string]: ci, ['--n' as string]: c.icono.tipo === 'barra' ? 0 : c.icono.en } as React.CSSProperties}>

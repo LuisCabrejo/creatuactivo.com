@@ -166,10 +166,8 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
             <p>
               La presentación lo pone en cifras: 2 de cada 3 latinos en Estados Unidos no tienen
               ahorros para cubrir tres meses de gastos (Pew Research Center, Encuesta Nacional de
-              Latinos, 2025); el 30 % de los latinos con trabajo de tiempo completo pasó apuros para
-              pagar la renta en el último año, casi lo mismo que quienes no tienen trabajo (33 %), y 3
-              de cada 4 latinos que aún no se jubilan no ven su ahorro para el retiro por buen camino
-              (Reserva Federal, 2025).
+              Latinos, 2025), y 3 de cada 4 latinos que aún no se jubilan no ven su ahorro para el
+              retiro por buen camino (Reserva Federal, 2025).
             </p>
           </>
         ) : (

@@ -157,7 +157,12 @@ export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.verce
 // usa-v5 (28 nov 2026, Director: «aprobado, publícalo»): como la v27 — el puente con Blockbuster → Netflix de
 // tercero, «Késwa punto app» como descubrimiento, la 8.1 «Para tener miles…», las barras como en el deck y el
 // cierre dibujado. 4:10.
-export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v5.mp4'
+// usa-v6 (29 nov 2026, Director: «aprobado, publica»): como la v34 — la promesa «en tres minutos», los costos por pieza,
+// Gano Excel con su credencial, «Lo suyo son dos pasos», el silencio antes de «la propiedad», el producto en dos
+// oraciones, la cifra como «el ejemplo del plan», la 7 nueva escrita con la voz, la 8.1 sin «al lado de lo que ya
+// hace», el piano en la apertura, la registradora en cada % de la propiedad y la voz igualada; y la 2 con dos cifras
+// (sale la renta). armar_usa5.py (gen_armar_usa5.py). 4:15. La -usa-v5 queda sin uso.
+export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v6.mp4'
 
 // «Los 12 Niveles» para el canal (59,5 s, 720×1280, 8,4 MB). La voz es NIVELES_01
 // sin el precio del Kit; en pantalla, el simulador con su advertencia («Potencial

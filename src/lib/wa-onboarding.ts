@@ -257,6 +257,9 @@ export function pideEnlaceCatalogo(texto: string): boolean {
   // del socio, no una foto (decisión del Director, 22 ago 2026). La foto de
   // una línea o del portafolio se pide con "muéstreme / foto de las bebidas /
   // de todos los productos", y esa va por wa-productos.ts.
+  // Quien pide que le escriban algo que nombra el catálogo no pide el enlace:
+  // pide el texto, y lo redacta el modelo (`pideRedaccion`, 30 nov 2026).
+  if (pideRedaccion(texto)) return false;
   if (mencionaCatalogo(t)) return true;
   const medio  = /enlace|link|url|p[aá]gina|sitio|web\b|creatuactivo/.test(t);
   const objeto = /producto/.test(t);
@@ -790,6 +793,39 @@ export function cortesiaDeSocio(nombreCorto: string): string {
 /** Verbo de escribir + la cosa que se escribe. Tolerante al pulgar (`prueba-typos.mts`). */
 const RE_PIDE_REDACCION =
   /\b(red[aá]ct|escr[ií]b|arm|prep[aá]r|h[aá]g|haz|cre|gener|dise[ñn]|ay[uú]d)[a-záéíóúñ]*\b[^.?!]{0,50}?\b(mensajes?|textos?|correos?|e-?mails?|cartas?|invitaci[oó]n(es)?|notas?|escritos?|contenidos?|comunicaci[oó]n|propuestas?)\b|\b(necesito|quiero|quisiera|me gustar[ií]a|dame|deme|env[ií][ae]me|m[aá]nd[ae]me)\b[^.?!]{0,30}?\b(un|el|una|la)\s+(mensaje|texto|correo|carta|invitaci[oó]n)\b|\bescr[ií]b[ae]le a\b/i;
+
+/**
+ * ¿Pide que le escriban algo? (30 nov 2026). El pedido de redacción que nombra el
+ * catálogo no es un pedido del catálogo: el 25 nov alguien escribió en la web
+ * «haga una invitación atractiva… a mirar el catálogo» y recibió el enlace solo,
+ * tres veces, la segunda después de «¡Qué impersonal!». También cuenta «invite a
+ * un distribuidor a…», que es pedir la invitación escrita.
+ */
+export function pideRedaccion(texto: string): boolean {
+  const t = corregirClavesDeRedaccion(texto || '');
+  return RE_PIDE_REDACCION.test(t) || /\binv[ií]t[ea](?:le|les)?\s+a\b/i.test(t);
+}
+
+/**
+ * «hgaa una invtación», «ivnite a…»: las tres palabras de este pedido se
+ * reconocen mal escritas (`prueba-typos.mts`). Las largas, a una edición; «haga»,
+ * solo con dos letras cambiadas de lugar, porque a una letra hay muchas palabras.
+ */
+const CLAVES_REDACCION = ['invitacion', 'invite', 'haga'];
+function corregirClavesDeRedaccion(texto: string): string {
+  return texto.replace(/[a-záéíóúñü]+/gi, (palabra) => {
+    const p = palabra.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    if (CLAVES_REDACCION.includes(p)) return palabra;
+    const sinDobles = p.replace(/(.)\1+/g, '$1');
+    for (const clave of CLAVES_REDACCION) {
+      if (sinDobles === clave) return clave;
+      if (Math.abs(p.length - clave.length) > 1) continue;
+      const transpuesta = p.length === clave.length && [...p].sort().join('') === [...clave].sort().join('');
+      if (clave.length >= 6 ? distanciaEdicion(p, clave) <= 1 : (transpuesta && distanciaEdicion(p, clave) === 1)) return clave;
+    }
+    return palabra;
+  });
+}
 
 /** Cargar una compra, ver su lista o su avance: todo eso vive en su Centro de Mando. */
 const RE_PIDE_FUNCION_DASHBOARD =

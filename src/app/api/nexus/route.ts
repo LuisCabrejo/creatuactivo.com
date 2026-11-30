@@ -59,6 +59,7 @@ import { construirBitacora, renovarOfertaVista, yaLoRecibio, residenciaDeclarada
 import { envolverTextoAprobado, armarTurno, sinElogioSiNoPregunto, quitarElogioInicial } from '@/lib/queswa-envoltura';
 import { parametrosDeRedaccion } from '@/lib/modelo-redaccion';
 import { fichaDeUso, pinProductoDelHilo } from '@/lib/ficha-producto';
+import { mencionaCatalogo, pideRedaccion, enlaceCatalogo } from '@/lib/wa-onboarding';
 import { revisarBorrador, notaDeRevision, type VeredictoSupervisor } from '@/lib/queswa-supervisor';
 
 /**
@@ -7730,8 +7731,20 @@ const _instruccionPromociones = _hablaDePromocion
       pr.contenido.reduce((suma, c) => suma + (PRODUCTOS_PRECIO.find((x) => x.slug === c.slug)?.precioCOP ?? 0) * c.cantidad, 0)) ?? '')
   : '';
 
+// El enlace del catálogo, para la redacción que lo nombra (30 nov 2026). El nodo
+// 2.24 ya no lo dicta cuando le piden escribir algo; si el texto lo lleva, el
+// modelo lo copia de aquí en vez de inventarlo. En WhatsApp el socio lo trae en
+// `socioEnlaceProductos`; en la web sale del ref, como el de WHY_PROD_01.
+let _instruccionEnlaceCatalogo = '';
+if (canalDictado && typeof latestUserMessage === 'string' && mencionaCatalogo(latestUserMessage) && pideRedaccion(latestUserMessage)) {
+  const _urlCatalogo = typeof socioEnlaceProductos === 'string' && socioEnlaceProductos
+    ? socioEnlaceProductos
+    : enlaceCatalogo(await slugDelSocio(getSupabaseClient(), _socioCodigo || constructorId || (mergedProspectData as any)?.invited_by || null));
+  _instruccionEnlaceCatalogo = `\n🔗 EL ENLACE DEL CATÁLOGO: ${_urlCatalogo}\nSi lo que le pidieron escribir lleva el catálogo, este es su enlace, tal cual.`;
+}
+
 const sessionInstructions = `
-${getMicroPromptApertura()}${messageCount > 1 ? `📍 ${getMessageContext()}` : ''}${_instruccionHiloDoceNiveles}${_instruccionDiaspora}${_instruccionDistribuidorOtroEquipo}${_instruccionPromociones ? `\n${_instruccionPromociones}` : ''}
+${getMicroPromptApertura()}${messageCount > 1 ? `📍 ${getMessageContext()}` : ''}${_instruccionHiloDoceNiveles}${_instruccionDiaspora}${_instruccionDistribuidorOtroEquipo}${_instruccionPromociones ? `\n${_instruccionPromociones}` : ''}${_instruccionEnlaceCatalogo}
 ${visitorCountry ? `🌎 UBICACIÓN DEL VISITANTE (estimada por IP/teléfono, best-effort): ${COUNTRY_NAMES[visitorCountry] || visitorCountry}. Aplica la regla de cotización en su moneda local. Si el usuario menciona que vive o se registrará en otro país (caso diáspora), ESE país define su moneda y sus reglas de registro — confírmalo, no asumas por la ubicación detectada.` : ''}
 ${marchaInteres ? `🌉 PUENTE SUAVE (Marcha 2 — interés sin decisión): el usuario mostró interés en un paquete o preguntó por el proceso, pero NO declaró que quiere iniciar. (1) Responde con SUSTANCIA lo que preguntó —contenido del paquete, cómo se gana con él, los pasos— usando el contexto del arsenal. (2) CIERRA con un puente suave, sin pedir datos ni asumir compra: "Cuando quiera dar el paso, coordinamos su activación. Si prefiere, seguimos viendo lo que necesite." PROHIBIDO pedir nombre o WhatsApp en este turno. PROHIBIDO decir "lo registramos". Espera una señal clara de intención antes de avanzar al registro.` : ''}
 ${getPageContextInstructions()}

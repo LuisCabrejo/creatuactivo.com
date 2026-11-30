@@ -417,6 +417,14 @@ export function textoSimuladorWeb(sim: SimuladorDictado, pais: PaisConductor = '
  * (5 sep 2026) dijo «Si mi diamante» a la variante «con precios», el turno
  * cayó al motor y el modelo prometió un catálogo que nunca llegó.
  */
+/**
+ * El último mensaje del bot ya traía el enlace del catálogo entero
+ * (`enlaceCatalogo`: `/productos` o `/productos/{slug}`). El de un producto
+ * (`/productos/{slug}/{producto}`) no cuenta: quien lo recibió y pide el
+ * catálogo completo, lo recibe.
+ */
+export const RE_ENLACE_CATALOGO_DADO = /creatuactivo\.com\/productos(?:\/[a-z0-9-]+)?(?![\/a-z0-9-])/i;
+
 export async function atenderEnlaceCatalogo(
   mensaje: string,
   historial: Turno[],
@@ -425,6 +433,10 @@ export async function atenderEnlaceCatalogo(
   const ultimoBot = [...historial].reverse().find((m) => m.role === 'assistant')?.content || '';
   const aceptaCatalogo = RE_OFERTA_CATALOGO.test(ultimoBot.trim()) && esAceptacion(mensaje);
   if (!pideEnlaceCatalogo(mensaje) && !aceptaCatalogo) return null;
+  // El mismo enlace no sale dos veces seguidas (30 nov 2026), como un candado:
+  // quien vuelve sobre el catálogo justo después de recibirlo está pidiendo otra
+  // cosa, y lo atiende el modelo, que ve el enlace en el hilo.
+  if (!aceptaCatalogo && RE_ENLACE_CATALOGO_DADO.test(ultimoBot)) return null;
   // Quien ya está pidiendo («quiero pedir 2 cajas del 3 en 1 que vi en el catálogo»)
   // no necesita el enlace: el pedido lo atiende el nodo 2.45 (17 oct 2026).
   if (!aceptaCatalogo && detectarIntencionCompra(mensaje) && extraerLineasPedido(mensaje).length > 0) return null;

@@ -77,5 +77,41 @@ for (const a of NO_ACEPTA) {
   else mal(`"${a}" abrió el hilo de los 12 Niveles`);
 }
 
+// ─── Un pedido de redacción no recibe el enlace, y el enlace no se repite ───
+// 25 nov 2026, en la web: tres pedidos de invitación que nombraban el catálogo
+// recibieron el enlace solo, sin modelo, la segunda vez después de «¡Qué
+// impersonal!» (auditoría del 29 nov). Desde el 30 nov los redacta el modelo.
+console.log('\n── Un pedido de redacción que nombra el catálogo va al modelo ──');
+const { pideEnlaceCatalogo, pideRedaccion } = await import('../src/lib/wa-onboarding');
+const DIO_CATALOGO = 'Con gusto. Aquí está el catálogo completo, con fotos, presentaciones y precios:\n\nhttps://creatuactivo.com/productos/pedro-perez\n\nSi algo le llama la atención mientras lo mira, me escribe por aquí y lo vemos.\n\n¿Le muestro las bebidas de la línea?';
+const REDACCION = [
+  'invite a un distribuidor de productos naturales a inluir dentro de su catálogo nuestros productos',
+  'haga una invitación sugestiva. No se trata únicamente de enviar un catálogo. Qué impersonal!',
+  'haga una invitación atractiva, sugestiva y ganadora a mirar el catálogo',
+  'redácteme un mensaje para mi prima con el catálogo',
+  'escríbale a mi vecina que mire el catálogo',
+];
+for (const t of REDACCION) {
+  const n = await atenderEnlaceCatalogo(t, [{ role: 'assistant', content: '¿En qué le ayudo?' }], async () => 'pedro-perez');
+  n ? mal(`«${t}» recibió el enlace solo`) : ok(`«${t}» va al modelo`);
+}
+// Lo que sigue recibiendo el enlace: todo lo que se dictó bien desde septiembre.
+const PIDE_ENLACE = ['me pasa el catálogo', 'Quiero ver el catálogo de ganoexel', 'Cómo envío el link del catálogo de los productos de Ganoexcel a otra persona?', 'Quiero ver el catálogo con precios', 'Muéstrame el catálogo', 'Necesito el catalogo de los productos', 'Catalago', 'dame el catálogo para enviárselo a mi hermana', 'quiero compartir el catálogo con mis clientes', 'envíeme el catálogo'];
+for (const t of PIDE_ENLACE) {
+  if (pideRedaccion(t)) { mal(`«${t}» se tomó por redacción`); continue; }
+  const n = await atenderEnlaceCatalogo(t, [{ role: 'assistant', content: '¿En qué le ayudo?' }], async () => 'pedro-perez');
+  n?.texto?.includes('creatuactivo.com/productos/pedro-perez') ? ok(`«${t}» → enlace`) : mal(`«${t}» ya no recibe el enlace`);
+}
+console.log('\n── El mismo enlace no sale dos veces seguidas ──');
+const rep = await atenderEnlaceCatalogo('haga algo más personal con el catálogo, por favor', [{ role: 'assistant', content: DIO_CATALOGO }], async () => 'pedro-perez');
+rep ? mal('volver sobre el catálogo justo después de recibirlo repitió el enlace') : ok('volver sobre el catálogo justo después de recibirlo va al modelo');
+const rep2 = await atenderEnlaceCatalogo('me pasa el catálogo', [{ role: 'assistant', content: DIO_CATALOGO }], async () => 'pedro-perez');
+rep2 ? mal('«me pasa el catálogo» repitió el enlace que acababa de salir') : ok('«me pasa el catálogo» recién dado: lo atiende el modelo, que ve el enlace');
+const rep3 = await atenderEnlaceCatalogo('me pasa el catálogo', [{ role: 'assistant', content: DIO_CATALOGO }, { role: 'user', content: '¿y el 3 en 1 qué trae?' }, { role: 'assistant', content: 'El 3 en 1 trae café, crema y azúcar.' }], async () => 'pedro-perez');
+rep3?.texto?.includes('creatuactivo.com/productos/pedro-perez') ? ok('dos turnos después, el enlace sale otra vez') : mal('dos turnos después ya no sale el enlace');
+const rep4 = await atenderEnlaceCatalogo('y el catálogo completo?', [{ role: 'assistant', content: 'Aquí está el Ganocafé 3 en 1:\n\nhttps://creatuactivo.com/productos/pedro-perez/ganocafe-3-en-1' }], async () => 'pedro-perez');
+rep4?.texto?.includes('creatuactivo.com/productos/pedro-perez') ? ok('después del enlace de UN producto, el catálogo completo sí sale') : mal('el enlace de un producto bloqueó el catálogo completo');
+pideEnlaceCatalogo('mándame el catálogo') ? ok('«mándame el catálogo» sigue siendo pedido del enlace') : mal('«mándame el catálogo» dejó de ser pedido del enlace');
+
 console.log(fallos ? `\n❌ ${fallos} fallo(s)\n` : '\n✅ Todo en orden\n');
 process.exit(fallos ? 1 : 0);

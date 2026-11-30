@@ -38,7 +38,7 @@ import { detectarPideAcceso, detectarDistribuidorQuiereActivarse } from '../src/
 // posterior en orden alfabético «no existe» para un import con llaves.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { pideEnlaceCatalogo, detectarPideFuncionDashboard, esSoloAgradecimiento } = require('../src/lib/wa-onboarding.ts') as typeof import('../src/lib/wa-onboarding.ts');
+const { pideEnlaceCatalogo, pideRedaccion, detectarPideFuncionDashboard, esSoloAgradecimiento } = require('../src/lib/wa-onboarding.ts') as typeof import('../src/lib/wa-onboarding.ts');
 import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarIntencionCompra } from '../src/lib/wa-pedido.ts';
 import { RE_ACEPTACION_PELADA, RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
@@ -73,6 +73,9 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
     nota: 'el «Redácta» de Patricia (11 sep) sí está cubierto; el verbo y el sustantivo, no' },
   { nombre: 'pideEnlaceCatalogo',      fn: pideEnlaceCatalogo,    frase: 'mándame el catálogo', llaves: ['catálogo'], tope: 0,
     nota: '«Catalago» de Sidney (29 oct): desde el 5 nov, distancia de edición ≤ 2 a «catalogo» (`mencionaCatalogo`)' },
+  { nombre: 'pideRedaccion · invitación', fn: pideRedaccion, frase: 'haga una invitación para mirar el catálogo', llaves: ['haga', 'invitación'], tope: 0,
+    nota: 'el pedido de redacción que nombra el catálogo no recibe el enlace solo (25 nov, web; auditoría del 29 nov)' },
+  { nombre: 'pideRedaccion · invite a', fn: pideRedaccion, frase: 'invite a un distribuidor a ver el catálogo', llaves: ['invite'], tope: 0 },
   { nombre: 'esAceptacion',            fn: esAceptacion,          frase: 'sí, claro', llaves: ['claro'], tope: 0 },
   { nombre: 'volición · me quiero registrar', fn: (t) => RE_VOLICION.test(t), frase: 'me quiero registrar', llaves: ['quiero', 'registrar'], tope: 1,
     nota: 'el «Me quiero registrar» de Ruth (11 nov) no abrió el cierre: el pronombre iba antes del verbo (29 nov 2026); queda «rgeistrar»' },

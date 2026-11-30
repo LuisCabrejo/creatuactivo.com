@@ -115,7 +115,7 @@ import {
   // apertura de productos la usaba sin importarla, y como marketing construye
   // con ignoreBuildErrors el error no frenó nada — el turno se caía al ejecutarse
   // y el prospecto se quedaba sin respuesta. Lo destapó el compilador el 14 sep.
-  mensajeEnlaceCatalogo, mencionaCatalogo,
+  mensajeEnlaceCatalogo, mencionaCatalogo, pideRedaccion,
   OFERTA_REDACTAR, detectarPideFuncionDashboard, invitacionAlDashboard, botInvitoAlDashboard, enviarAccesoDashboard, ACCESO_NO_ENVIADO,
   esSoloAgradecimiento, cortesiaDeSocio,
   detectarAccesoInventado, TEXTO_ACCESO_ENVIADO,
@@ -164,7 +164,7 @@ import { promocionesVigentesIds } from '@/lib/promociones-gano';
 import { gestoAfirma, preguntaFinalSiNo, ESPERA_GESTO_S, VIGENCIA_PREGUNTA_H } from '@/lib/wa-gestos';
 import { motivoParaCallar, type TurnoReciente } from '@/lib/wa-remitente-automatico';
 import {
-  atenderEnlaceCatalogo, atenderHiloNiveles, atenderFoto, atenderSocio, atenderPidePieza, detectarPidePieza, atenderCubrirCompra,
+  atenderEnlaceCatalogo, RE_ENLACE_CATALOGO_DADO, atenderHiloNiveles, atenderFoto, atenderSocio, atenderPidePieza, detectarPidePieza, atenderCubrirCompra,
   slugDelSocio, textoDeCandado, paisDeTelefono, preguntaPorModoWaze, atenderModoWaze,
   atenderDistribuidorActivo, esSocioNuestroPorNombre,
 } from '@/lib/queswa-conductor';
@@ -3025,8 +3025,12 @@ async function procesarEntrante(body: any): Promise<void> {
     //
     // ⚠️ Esto NO contradice la decisión de no sacar a la persona del canal: esa
     // página lleva el orbe de Queswa, así que la conversación continúa allá.
+    // Ni el pedido de redacción que nombra el catálogo, ni el enlace dos veces
+    // seguidas: los dos los atiende el modelo (30 nov 2026, como el nodo 2.24).
+    const _yaDioCatalogo = RE_ENLACE_CATALOGO_DADO.test([...historial].reverse().find((m) => m.role === 'assistant')?.content || '');
     const _pideCatalogo = (mencionaCatalogo(messageText) || /d[oó]nde[^.?]{0,25}(ver|veo|encuentro|consulto|miro)[^.?]{0,25}productos|ver (todos )?los productos/i.test(messageText))
-      && !/paquete|esp[\s-]?[123]/i.test(messageText);
+      && !/paquete|esp[\s-]?[123]/i.test(messageText)
+      && !pideRedaccion(messageText) && !_yaDioCatalogo;
     if (_pideCatalogo && socio?.constructorId) {
       const slug = await slugDelSocio(supabase, socio.constructorId);
       const url = slug

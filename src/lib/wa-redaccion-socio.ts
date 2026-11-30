@@ -311,8 +311,8 @@ idéntico para todo el mundo. Mire cuáles ya le dieron:
   UNA diferencia, en el tiempo 2: la línea del porqué él es la historia, no el
   oficio —«Sé que usted ya conoce Gano Excel, y por eso me acordé de usted: estoy
   en un proyecto nuevo y me gustaría que lo revisara.»— y siguen los tiempos 3 y 4
-  tal cual. Nada de convencerla de que se equivocó ni de contarle qué cambió: no
-  cambió nada, hay tecnología nueva encima, y eso lo ve al entrar.
+  tal cual, sin una línea más: Gano Excel es el mismo, encima hay tecnología
+  nueva, y eso lo ve al entrar.
   "Tiene código en Gano Excel y quiere volver a hacer este proyecto, ¿cómo le
    digo?" · "Estuvo en Gano hace años y no le fue bien."
   ⚠️ Señales: «tiene código», «tuvo código», «estuvo en Gano», «fue

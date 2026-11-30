@@ -1,6 +1,6 @@
 # Arsenal del Socio — solo Dashboard (queswa.app)
 
-**Versión actual: v1.4** (28 nov 2026). Lo que Queswa le explica al distribuidor sobre cómo trabaja con él, y que no le sirve a un prospecto. Vive **únicamente en el tenant `dashboard`**, igual que `arsenal_ciencia_socio`: al prospecto, lo mismo se le cuenta como lo que recibiría (`WHY_APP_01`, en `arsenal_inicial`), y si las dos versiones vivieran juntas competirían por las mismas palabras. Despliegue: `node scripts/desplegar-arsenal-socio.mjs`.
+**Versión actual: v1.5** (29 nov 2026). Lo que Queswa le explica al distribuidor sobre cómo trabaja con él, y que no le sirve a un prospecto. Vive **únicamente en el tenant `dashboard`**, igual que `arsenal_ciencia_socio`: al prospecto, lo mismo se le cuenta como lo que recibiría (`WHY_APP_01`, en `arsenal_inicial`), y si las dos versiones vivieran juntas competirían por las mismas palabras. Despliegue: `node scripts/desplegar-arsenal-socio.mjs`.
 
 ---
 
@@ -57,5 +57,20 @@ Gano Excel USA queda en California, y atiende de lunes a viernes. En su hora loc
 | California | De 6:00 a. m. a 5:00 p. m. |
 
 **Correo de servicio al cliente:** support@ganoexcel.us
+
+---
+
+### NERVIOS_01: "¿Cómo manejo los nervios al contactar y la reacción de la otra persona?"
+**[Índice]:** Los nervios al invitar a alguien: me pongo nervioso, me da pena o miedo escribirles a mis conocidos, a mis amigos y a mi familia, miedo a que me digan que no, al rechazo, a ofrecer. Cómo manejo las emociones a la hora de contactar y la reacción de la otra persona. Qué hago si no me responden.
+
+Lo que pesa antes de escribirle a alguien es creer que el resultado depende de usted. No depende.
+
+El mensaje no le pide nada a esa persona: le cuenta que usted está en un proyecto nuevo y le pregunta si lo revisaría. Explicarle, resolverle las dudas y madurar su decisión es mi trabajo, a la hora que llegue. Usted comparte, y cuando la persona decide, usted la recibe.
+
+Por eso la respuesta habla del momento de la otra persona, no de usted. El silencio casi nunca es un no: el mensaje le llegó en un día ocupado. Y quien hoy dice que no sigue siendo su amigo.
+
+El primer mensaje es el que más cuesta; el tercero ya sale solo.
+
+¿Le redacto el mensaje para la primera persona que tiene en mente?
 
 ---

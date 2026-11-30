@@ -6,6 +6,10 @@ Extraído del cuerpo de los prompts a partir de v27.1 para reducir overhead de t
 
 ---
 
+## v5.33 — En el Dashboard, «ya decidió» en positivo (29 nov 2026)
+
+Director («aprobados»): la línea del Dashboard que decía que Queswa no convence al socio de nada y que no es su vendedor dice ahora *«Ya decidió, y tú trabajas a su lado.»* Nombrar «convencer» se lo dictaba al modelo: en noviembre salió tres veces en el Centro de Mando, siempre con el botón «Las emociones al contactar», que no tenía respuesta en el arsenal (ahora `NERVIOS_01`, en `arsenal_socio` v1.5). El mismo día salieron del bloque de herramientas del Dashboard «convencer», «andar detrás de nadie» y «rogar», y del esqueleto de redacción «nada de convencerla». La web y WhatsApp no cambian: la línea es solo del canal `dashboard`.
+
 ## v5.32 — El WhatsApp del equipo es el personal de Luis (28 nov 2026)
 
 Director: el WhatsApp Business que usaba el equipo sale del proyecto. En el proyecto solo se publica el número de Queswa, y cuando se necesita uno del equipo es el personal de Luis Cabrejo. Los dos enlaces «WhatsApp del equipo de creatuactivo.com» (en WhatsApp y web, y en el Dashboard) apuntan ahora a `wa.me/573203415438`, con el mismo texto. Sin cambio de doctrina. Tamaños: web 18.666 · WhatsApp 18.250 · Dashboard 16.129.

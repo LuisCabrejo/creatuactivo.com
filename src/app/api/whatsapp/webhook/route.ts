@@ -2989,6 +2989,7 @@ async function procesarEntrante(body: any): Promise<void> {
       yaRadicadoEnBD: !!radicacionPrevia,
       hiloDoceNiveles,
       pedidosDelBackend,
+      enUS:           paisDeTelefono(phoneNumber) === 'US',
     });
 
     if (cierre) {

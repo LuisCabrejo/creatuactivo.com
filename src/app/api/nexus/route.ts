@@ -18,7 +18,7 @@
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { esPeticionLocal } from '@/lib/entorno-local';
-import { PRECIO_ESP_US, MIX_ESP_US, COMPOSICIONES_US, type CodigoEsp } from '@/lib/paquetes-usa';
+import { PRECIO_ESP_US, MIX_ESP_US, COMPOSICIONES_US, KIT_US, type CodigoEsp } from '@/lib/paquetes-usa';
 import { candadoEstadosUnidos, PIN_KIT_US } from '@/lib/doce-niveles-usa';
 import Anthropic from '@anthropic-ai/sdk';
 import { AnthropicStream, StreamingTextResponse } from 'ai';
@@ -4603,9 +4603,9 @@ function precioPaqueteLinea(esp: 'ESP-1' | 'ESP-2' | 'ESP-3' | 'KIT', country: s
   const usd: Record<string, string> = { KIT: '$98 USD', 'ESP-1': '$200 USD', 'ESP-2': '$500 USD', 'ESP-3': '$1,000 USD' };
   const cop: Record<string, string> = { KIT: '$443.600 COP', 'ESP-1': '$900.000 COP', 'ESP-2': '$2.250.000 COP', 'ESP-3': '$4.500.000 COP' };
   if (country === 'CO') return cop[esp];
-  // Estados Unidos con su lista (26 nov 2026). El Kit no existe allá: su cifra sigue
-  // la de los demás países hasta que el Director decida la entrada menor de allá.
-  if (country === 'US' && esp !== 'KIT') return PRECIO_ESP_US[esp];
+  // Estados Unidos con su lista (26 nov 2026); en el lugar del Kit, la
+  // Personalización Propia (Director, 30 nov 2026; paquetes-usa.ts).
+  if (country === 'US') return esp === 'KIT' ? KIT_US.precio : PRECIO_ESP_US[esp];
   return usd[esp];
 }
 
@@ -4651,7 +4651,7 @@ function getPaquetesPricingPin(country: string): string {
 • ESP-1 Inicial = ${usd.e1}
 • ESP-2 Empresarial = ${usd.e2}
 • ESP-3 Visionario = ${usd.e3}
-${country === 'US' ? '• En Estados Unidos no hay Kit de Inicio: las formas de empezar son estos tres paquetes. Solo si preguntan por la inversión mínima, hay un kit de material de afiliado de $25 USD, sin producto, que abre el código.' : '• Kit de Inicio (la entrada menor, solo si viene al caso) = $98 USD'}
+${country === 'US' ? `• ${KIT_US.nombre} (la cuarta forma de empezar: en Estados Unidos no hay Kit de Inicio; es el kit de afiliado de $25 más ${KIT_US.cajas} cajas que la persona elige) = ${KIT_US.precio}. Solo si preguntan por la inversión mínima: ${KIT_US.minimo}` : '• Kit de Inicio (la entrada menor, solo si viene al caso) = $98 USD'}
 🌎 COTIZA EN USD limpio. NO muestres COP (fuera de Colombia los pesos no le dicen nada al visitante).${otroPais ? ` El visitante parece estar en ${otroPais}: la oficina local de Gano Excel maneja el precio en su moneda — ofrécele confirmarlo.` : ''} Si el usuario indica que se registra en Colombia, cotiza en COP. NUNCA uses precios de tu entrenamiento (son datos 2023, incorrectos).\n\n⚠️ SI EL CONTEXTO TRAE UN FRAGMENTO CON CANDADO Y MARCADORES «[PRECIO]»: entregue ESE texto tal cual y reemplace cada «[PRECIO]» por el valor de arriba. NO componga su propia lista de paquetes, NO agregue líneas descriptivas bajo cada nivel, NO agregue comisiones ni proyecciones.`;
 }
 
@@ -5539,6 +5539,7 @@ ${summaryParts.join('\n')}
         socio:           _socioNombre,
         constructorId:   _socioCodigo || constructorId || undefined,
         hiloDoceNiveles: _hiloDoceNivelesWeb,
+        enUS:            visitorCountry === 'US',
       });
 
       if (_cierreWeb) {

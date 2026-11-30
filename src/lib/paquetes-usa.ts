@@ -12,9 +12,9 @@
  * Los demás países fuera de Colombia siguen con la cifra en dólares de Colombia:
  * no hay lista oficial de cada uno.
  *
- * ⚠️ El Kit de Inicio NO existe en Estados Unidos (USA_2026.md §1.3). Su cifra
- * sigue saliendo de route.ts y del conductor mientras el Director decide cuál es
- * la entrada menor de allá: no se agrega aquí.
+ * ⚠️ El Kit de Inicio NO existe en Estados Unidos (USA_2026.md §1.3). La cuarta
+ * forma de empezar de allá es la Personalización Propia (Director, 30 nov 2026):
+ * ver `KIT_US`, al final.
  */
 
 export type CodigoEsp = 'ESP-1' | 'ESP-2' | 'ESP-3';
@@ -107,3 +107,48 @@ export const COMPOSICIONES_US: Record<CodigoEsp, string> = {
   'ESP-2': tablaEsp('ESP-2'),
   'ESP-3': tablaEsp('ESP-3'),
 };
+
+/**
+ * La cuarta forma de empezar en Estados Unidos (Director, 30 nov 2026). Allá no
+ * existe el Kit de Inicio de cuatro cajas; su lugar lo ocupa la «Personalización
+ * Propia» del formulario de inscripción de Gano: el kit de afiliado de $25, sin
+ * producto, más las cajas que la persona elige a precio de mayorista. Con las 6
+ * cajas de Ganocafé 3 en 1 de la estrategia de los 12 Niveles ($25 cada una,
+ * 17 PV), son $175 USD y 102 PV. Como el Kit de Colombia, abre el código con la
+ * Regalía de Equipo al 10 %, sin el Bono GEN5, y se cotiza sin porcentaje.
+ * Verificado en la oficina virtual el 30 nov 2026 (USA_2026.md §1.3).
+ */
+export const KIT_US = {
+  nombre: 'Personalización Propia',
+  precio: '$175 USD',
+  cajas: 6,
+  pv: 102,
+  /** La línea de datos, en el formato de FREQ_03. */
+  linea: 'El kit de afiliado y 6 cajas de producto que usted elige · su código y su sistema abiertos desde el primer día',
+  /** La inversión mínima, solo si la preguntan (Director, 30 nov 2026). */
+  minimo: 'El kit de afiliado cuesta $25 USD, sin producto, y abre su código; con él compra a precio de mayorista las cajas que quiera.',
+} as const;
+
+/**
+ * FREQ_03 para Estados Unidos: las cuatro formas de empezar con las cifras de allá.
+ * El candado de Colombia trae «35 productos» y el Kit de Inicio, y sus [PRECIO]
+ * los llenaba el modelo; aquí el texto sale entero del backend.
+ */
+export const FREQ_03_US = [
+  'El fabricante despacha cada pedido y la tecnología no tiene costo, así que su dinero no se va en montar una empresa: se convierte en producto, el portafolio premium de bienestar de Gano Excel que usted recibe. Son cuatro formas de empezar:',
+  '',
+  `**ESP-3 — Visionario** · ${PRECIO_ESP_US['ESP-3']}`,
+  `> ${UNIDADES_ESP_US['ESP-3']} productos · Binario 17% por 6 meses · Bono GEN5 activo`,
+  '',
+  `**ESP-2 — Empresarial** · ${PRECIO_ESP_US['ESP-2']}`,
+  `> ${UNIDADES_ESP_US['ESP-2']} productos · Binario 16% por 4 meses · Bono GEN5 activo`,
+  '',
+  `**ESP-1 — Inicial** · ${PRECIO_ESP_US['ESP-1']}`,
+  `> ${UNIDADES_ESP_US['ESP-1']} productos · Binario 15% por 2 meses · Bono GEN5 activo`,
+  '',
+  `**${KIT_US.nombre}** · ${KIT_US.precio}`,
+  `> ${KIT_US.linea}`,
+].join('\n');
+
+/** La pregunta de cierre de FREQ_03, la misma de Colombia. */
+export const CIERRE_FREQ_03_US = '¿Con cuál quiere arrancar?';

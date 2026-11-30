@@ -25,7 +25,10 @@
  * calcula con 6 cajas.
  */
 
+import { FREQ_03_US, CIERRE_FREQ_03_US, KIT_US, PRECIO_ESP_US } from './paquetes-usa';
+
 /** Los fragmentos de Colombia que en Estados Unidos se reemplazan por su texto. */
+export const ID_FREQ_03 = 'arsenal_inicial_FREQ_03';
 export const ID_NIVELES_01 = 'arsenal_12_niveles_NIVELES_01';
 export const ID_NIVELES_02 = 'arsenal_12_niveles_NIVELES_02';
 
@@ -78,14 +81,18 @@ export const CIERRE_NIVELES_02_US = '¿Le muestro las ganancias por la compra de
 export function candadoEstadosUnidos(idFragmento: string): string | null {
   if (idFragmento === ID_NIVELES_01) return `${NIVELES_01_US}\n\n${CIERRE_NIVELES_01_US}`;
   if (idFragmento === ID_NIVELES_02) return `${NIVELES_02_US}\n\n${CIERRE_NIVELES_02_US}`;
+  // Las cuatro formas de empezar de allá (Director, 30 nov 2026; paquetes-usa.ts).
+  if (idFragmento === ID_FREQ_03) return `${FREQ_03_US}\n\n${CIERRE_FREQ_03_US}`;
   return null;
 }
 
 /** Lo que Queswa sabe del Kit en Estados Unidos: allá no existe el Kit de Inicio de
- *  cuatro cajas. La entrada menor es el kit de material de afiliado, $25, sin
- *  producto (Director, 26 nov 2026): dato de referencia, no la entrada de la
- *  estrategia de los 12 niveles. */
-export const PIN_KIT_US = `🎒 KIT EN ESTADOS UNIDOS — el material recuperado es de Colombia:
-• En Estados Unidos no hay Kit de Inicio de cuatro cajas. Si el contexto lo nombra o trae [PRECIO_KIT], no lo ofrezcas ni lo cotices.
-• Las formas de empezar allá son los tres paquetes empresariales: ESP-1 Inicial $205 USD · ESP-2 Empresarial $510 USD · ESP-3 Visionario $1,020 USD.
-• Solo si preguntan por la inversión mínima: existe un kit de material de afiliado de $25 USD, sin producto, que abre el código. No es la entrada de la estrategia de los 12 niveles.`;
+ *  cuatro cajas. Su lugar lo ocupa la Personalización Propia, la cuarta forma de
+ *  empezar (Director, 30 nov 2026; `KIT_US` en paquetes-usa.ts). Los fragmentos del
+ *  Kit (INV_00, INV_01, NIVELES_03, NIVELES_06) son de Colombia y los redacta el
+ *  modelo: este pin le dice qué cambia. */
+export const PIN_KIT_US = `🎒 LA CUARTA FORMA DE EMPEZAR EN ESTADOS UNIDOS — el material recuperado es de Colombia:
+• En Estados Unidos no hay Kit de Inicio de cuatro cajas. Su lugar lo ocupa la ${KIT_US.nombre}: el kit de afiliado de $25 USD más las cajas de producto que la persona elige, a precio de mayorista. Con ${KIT_US.cajas} cajas, ${KIT_US.precio}.
+• Donde el contexto diga «Kit de Inicio», di «${KIT_US.nombre}»; donde traiga [PRECIO_KIT], pon ${KIT_US.precio}. Lo que el contexto diga del contenido del Kit de Colombia (cuatro cajas, 60 PV, My Gano Plan) no aplica: allá son ${KIT_US.cajas} cajas de producto que la persona elige. Igual que el Kit, abre el código con la Regalía de Equipo al 10%, sin el Bono GEN5.
+• Las formas de empezar allá son cuatro: ESP-3 Visionario ${PRECIO_ESP_US['ESP-3']} · ESP-2 Empresarial ${PRECIO_ESP_US['ESP-2']} · ESP-1 Inicial ${PRECIO_ESP_US['ESP-1']} · ${KIT_US.nombre} ${KIT_US.precio}.
+• Solo si preguntan por la inversión mínima: ${KIT_US.minimo}`;

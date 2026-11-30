@@ -28,6 +28,7 @@
  * Al editar uno, editar el otro.
  */
 
+import { KIT_US } from './paquetes-usa';
 import { residenciaDeclarada } from './queswa-bitacora';
 import Anthropic from '@anthropic-ai/sdk';
 import { Resend } from 'resend';
@@ -221,6 +222,9 @@ function normalizarPaquete(raw: string | null | undefined): string | null {
   const k = raw.toLowerCase().trim().replace(/[·.]/g, '').replace(/\s+/g, ' ');
   if (PAQUETES[k]) return PAQUETES[k];
   if (/(?<![a-z])kit(?![a-z])/.test(k)) return 'KIT';
+  // La cuarta forma de Estados Unidos ocupa el lugar del Kit (30 nov 2026): el
+  // Dashboard la guarda igual, como plan_type 'kit'.
+  if (/personali[zs]aci[oó]n/.test(k)) return 'KIT';
   const m = k.match(/esp\s*-?\s*([123])/);
   return m ? PAQUETES[`esp-${m[1]}`] : null;
 }
@@ -562,9 +566,9 @@ function enumerar(xs: string[]): string {
  */
 export function pedirUnDato(
   clave: ClaveRadicacion,
-  opciones: { reintento?: boolean; socio?: string; enElExterior?: boolean } = {},
+  opciones: { reintento?: boolean; socio?: string; enElExterior?: boolean; enUS?: boolean } = {},
 ): string {
-  const { reintento, enElExterior } = opciones;
+  const { reintento, enElExterior, enUS } = opciones;
 
   switch (clave) {
     case 'nombre':
@@ -607,7 +611,9 @@ export function pedirUnDato(
         '• *ESP-3 Visionario* — 35 productos',
         '• *ESP-2 Empresarial* — 18 productos',
         '• *ESP-1 Inicial* — 7 productos',
-        '• *Kit de Inicio* — 4 cajas de producto',
+        // En Estados Unidos no hay Kit: su lugar lo ocupa la Personalización Propia
+        // (Director, 30 nov 2026; KIT_US en paquetes-usa.ts).
+        enUS ? `• *${KIT_US.nombre}* — el kit de afiliado y ${KIT_US.cajas} cajas que usted elige` : '• *Kit de Inicio* — 4 cajas de producto',
       ].join('\n');
 
     case 'whatsapp':
@@ -837,6 +843,9 @@ export async function gestionarCierre(params: {
    * guión». Sin la lista (la web, que no persiste metadata) se cae al regex.
    */
   pedidosDelBackend?: string[];
+  /** Quien escribe es de Estados Unidos: la cuarta forma es la Personalización
+   *  Propia, no el Kit de Inicio (30 nov 2026). */
+  enUS?: boolean;
 }): Promise<ResultadoCierre | null> {
   const { mensajeActual, historial, socio } = params;
   // Vive fuera de su país: el dato de la ciudad pasa a ser el país de América
@@ -1019,7 +1028,7 @@ export async function gestionarCierre(params: {
     const esBloqueDePedirDatos = /necesito (cuatro|cinco) datos|me falta(n)? (un dato|estos datos|\w+ datos)|ya tengo:|^a usted\.|quedo pendiente/i.test(ultimoBot);
     const reintento = !esBloqueDePedirDatos && pidioEsteDato(ultimoBot, siguiente);
 
-    return { texto: pedirUnDato(siguiente, { reintento, socio, enElExterior }), radicado: false };
+    return { texto: pedirUnDato(siguiente, { reintento, socio, enElExterior, enUS: params.enUS }), radicado: false };
   }
 
   const ok = await radicarPreAfiliacion(datos, {

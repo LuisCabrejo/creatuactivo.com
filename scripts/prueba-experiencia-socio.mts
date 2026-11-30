@@ -464,16 +464,21 @@ es(preguntaPorPlataParaEmpezar('Me preguntaron con cuánta plata se arranca, ¿q
 const plataCO = respuestaPlataParaElSocio('CO');
 const plataUS = respuestaPlataParaElSocio('US');
 es(plataCO.includes('$4.500.000 COP') && plataCO.includes('$443.600 COP') && !plataCO.includes('USD')
-   && plataUS.includes('$1,000 USD') && plataUS.includes('$98 USD') && !plataUS.includes('COP'),
-   'las cifras van en la moneda de su país: Colombia en pesos, otro país en dólares');
+   && plataUS.includes('$1,020 USD') && plataUS.includes('$205 USD') && !plataUS.includes('COP'),
+   'las cifras van en la moneda de su país: Colombia en pesos, Estados Unidos en dólares de su lista (26 nov 2026)');
+const plataOtro = respuestaPlataParaElSocio('XX');
+es(!/Kit/.test(plataUS) && plataUS.includes('con el ESP-1') && plataUS.includes('las tres formas de empezar')
+   && plataCO.includes('con el Kit de Inicio') && plataCO.includes('las cuatro formas de empezar')
+   && plataOtro.includes('$1,000 USD') && plataOtro.includes('$98 USD con el Kit de Inicio'),
+   'a Estados Unidos no le ofrece el Kit, que allá no existe: arranca con el ESP-1 y son tres formas (Director, 30 nov 2026)');
 const partesPlata = partesConBorradorAparte(plataCO);
 es(!!partesPlata && partesPlata.length === 2 && partesPlata[1].startsWith('El paquete más completo')
    && partesPlata[1].endsWith('las cuatro formas de empezar?'),
    'lo que va a copiar sale en burbuja propia, sin la frase de entrada');
 es(!/plata|50 ?PV|mensual/i.test(partesPlata?.[1] ?? 'plata'),
    'dice «dinero» y no nombra la compra mensual (Director, 20 oct 2026)');
-es(!negocio.detectarPromesaDeIngreso(plataCO) && !negocio.detectarModeloInventado(plataCO)
-   && !negocio.mezclaPrecioYComision(negocio.normalizarNegocio(plataCO)),
+es([plataCO, plataUS].every((t) => !negocio.detectarPromesaDeIngreso(t) && !negocio.detectarModeloInventado(t)
+   && !negocio.mezclaPrecioYComision(negocio.normalizarNegocio(t))),
    'pasa los guardarraíles de negocio');
 
 // ── 15. El socio pide al equipo (Edwin, 16 nov 2026; Director, 29 nov) ──

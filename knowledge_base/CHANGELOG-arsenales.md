@@ -12,6 +12,14 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy:
 
 ## arsenal_inicial
 
+### v6.99 — `WHY_MOD_01` y `FREQ_40`: la forma de hacer empresa, como la Presentación (29 nov 2026)
+
+El Director aprobó los cinco cambios en el chat («aprobados los 5»). Quedaron pendientes desde el 9 nov, cuando la Presentación sacó la pantalla de los dos sectores y cerró la oportunidad con *«Ahora le toca a la forma de hacer empresa»* (*«yo no me siento dentro de la industria del network marketing, me siento haciendo empresa»*):
+
+- **`WHY_MOD_01`** responde *«Son dos: la forma de hacer empresa y la forma de ganarse la vida»*. La primera va con la frase canónica del 26 nov (*ser dueña de un sistema de distribución que cabe en su celular*); la segunda conserva el relato del sector laboral (los dos caminos, la inestabilidad, *«al que gana dos millones y al que gana más de veinte»*). Antes: *«Son dos: la industria del network marketing y el sector laboral»*, con el párrafo de la fama de difícil. El índice no cambia, así que la recuperación tampoco: el fragmento sigue atendiendo a quien recibió el mensaje viejo y pregunta «¿cuáles?».
+- **`FREQ_40` 🔒** cierra en *«En CreaTuActivo hacemos lo mismo con el mercadeo en red.»* (antes: *«…, uno de los dos sectores que estamos modernizando»*). El «sí» en la primera palabra no cambia.
+- Fuera del arsenal, el mismo día: el tiempo 3 del mensaje que Queswa le redacta al socio dice *«Veo una oportunidad enorme en modernizar la forma de hacer empresa, como hizo Rappi con los domicilios, o como cuando pasamos de hacer fila en el banco a usar una aplicación.»*; la línea que se le deja al socio responde *«¿de qué se trata?»* (`wa-redaccion-socio.ts`; en el Dashboard, `trato-socio.ts`), y la guía en texto de la Presentación cierra con *«Ahora le toca a la forma de hacer empresa.»*.
+
 ### v6.98 — `WHY_02`: como el video «Cómo funciona» v16 y la Presentación v24 (28 nov 2026)
 
 El Director aprobó los cuatro cambios en el chat: el elemento 2 dice *«Usted le envía su enlace a quien quiera»* (antes «Usted envía a quien quiera», sin objeto, y el enlace aparecía dos párrafos después sin haberse presentado); el 3 abre con Waze (*«como en Waze, cada día le marco el siguiente paso, a usted y a quien inicie con usted»*); el párrafo de la propiedad cierra con *«Y los clientes de hoy se suman a los de mañana»* (la 5.3), después del activo; y quien distribuye recibe *«los mismos tres elementos»* (la 8.1), no «estas mismas herramientas». Y *«clientes comprando en varios países de América»* (antes «en América», que para quien escribe desde Estados Unidos es su país). Sincronizado con `MASTER_WHY_02` (contrato de prefijo verificado). Baterías de salud, negocio y clasificador (65/65) en verde; desplegado sin ventana (`_old`) en los tres tenants; el índice no cambió.

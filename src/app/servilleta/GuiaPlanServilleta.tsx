@@ -191,8 +191,8 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
           Muchas industrias se modernizaron frente a nuestros ojos: los taxis pasaron a Uber,
           {enUS
             ? ' Blockbuster a Netflix y el centro comercial a Amazon.'
-            : ' alquilar películas a Netflix y las llamadas al exterior a WhatsApp.'} La presentación ve esa misma oportunidad en dos
-          sectores: la industria del network marketing y el sector laboral.
+            : ' alquilar películas a Netflix y las llamadas al exterior a WhatsApp.'} Ahora le toca a la forma de
+          hacer empresa.
         </p>
 
         <h3>3. La solución: los tres elementos</h3>

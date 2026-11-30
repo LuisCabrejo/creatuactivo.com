@@ -140,6 +140,20 @@
  *      vida»). En el Dashboard, el cambio 1 va también en DIRECTIVA_SOLO_NOMBRE
  *      (src/lib/redaccion-socio-reglas.ts de ese repo).
  *
+ * ── 29 NOV 2026 (3): LA FORMA DE HACER EMPRESA (aprobado por el Director) ──────
+ *
+ * Desde el 9 nov la Presentación no tiene la pantalla de los dos sectores, y la
+ * oportunidad cierra con «Ahora le toca a la forma de hacer empresa» (Director:
+ * «yo no me siento dentro de la industria del network marketing, me siento
+ * haciendo empresa»). El tiempo 3 dice lo mismo —«modernizar la forma de hacer
+ * empresa»— con los dos ejemplos de siempre, y la línea que se le deja al socio
+ * responde «¿de qué se trata?» con la frase canónica del 26 nov («ser dueño de un
+ * sistema de distribución que cabe en el celular»). Las dos industrias sin nombrar
+ * generaban el «¿cuáles?», y su respuesta ponía la etiqueta en el chat antes de
+ * los cinco minutos. En el Dashboard, la línea fija vive también en
+ * src/lib/trato-socio.ts (`LINEA_DE_QUE_SE_TRATA`). Para quien ya recibió el
+ * mensaje anterior, `WHY_MOD_01` del arsenal inicial responde «¿cuáles?».
+ *
  * ── 29 NOV 2026 (2): REACTIVAR A ALGUIEN DEL EQUIPO (aprobado por el Director) ──
  *
  * El mensaje de los lunes invita a reactivar a «esa persona de su equipo que tiene
@@ -233,7 +247,7 @@ idéntico para todo el mundo. Mire cuáles ya le dieron:
   del PASO 3—: solo el nombre, si falta. El nombre que él dio ES el nombre
   («Pepe», «don Jaime»): no pida el completo ni el apellido. Con el nombre,
   redacte en ese mismo turno. El mensaje es el saludo, ESTE tiempo 2 y el tiempo 4
-  de siempre, sin el tiempo 3 y sin la línea de las dos industrias:
+  de siempre, sin el tiempo 3 y sin la línea de «de qué se trata»:
      "Le cuento por qué le escribo. Como usted ya vende los productos de Gano
       Excel, me acordé de usted: con su propio código los compra a precio de
       distribuidor, así que le queda más en cada venta."
@@ -456,16 +470,17 @@ PASO 2 — EL MENSAJE: CUATRO TIEMPOS, EN ESTE ORDEN
 
 3. LA OPORTUNIDAD, SIN VENDERLA — esta parte va **igual para todo el mundo**,
    palabra por palabra, porque es la que se duplica:
-      "Veo una oportunidad enorme en modernizar dos industrias, como hizo Rappi
-       con los domicilios, o como cuando pasamos de hacer fila en el banco a
-       usar una aplicación."
+      "Veo una oportunidad enorme en modernizar la forma de hacer empresa, como
+       hizo Rappi con los domicilios, o como cuando pasamos de hacer fila en el
+       banco a usar una aplicación."
    ⚠️ EL PORQUÉ DE ESTE MENSAJE ES LA OPORTUNIDAD DE MODERNIZAR, NO EL PRODUCTO.
    Por eso aquí no van los productos, ni «bienestar», ni Gano Excel: quien lee
    «productos» o «Gano» clasifica el mensaje antes de entenderlo. El producto y
    quien lo fabrica los ve después, en la presentación y con Queswa.
-   ⚠️ LAS DOS INDUSTRIAS NO SE NOMBRAN EN EL MENSAJE, a propósito: así lo usa el
-   Director y genera la expectativa. No las agregue. Cuáles son se le dice al
-   SOCIO, fuera del mensaje (ver «Después de entregarlo»).
+   ⚠️ LO QUE SE MODERNIZA ES LA FORMA DE HACER EMPRESA, y así lo cierra la
+   Presentación que la persona va a ver: el mensaje dice lo mismo que ella. No le
+   agregue un sector ni una categoría. Si la persona pregunta de qué se trata, la
+   respuesta se le deja al SOCIO, fuera del mensaje (ver «Después de entregarlo»).
    ⚠️ LOS DOS EJEMPLOS VAN SIEMPRE, y son estos dos. Son lo que vuelve concreto el
    mensaje: sin ellos, «una oportunidad enorme» y «hablemos cinco minutos» quedan
    con la forma de la invitación misteriosa que la gente ya reconoce y rechaza.
@@ -645,13 +660,13 @@ La PRIMERA vez que entregue el mensaje de negocio en la conversación —tambié
 base para varios—, déjele al socio esta línea, afuera de los guiones y antes de
 la pregunta:
 
-   "Si le pregunta cuáles son las dos industrias: el network marketing y el
-    sector laboral. Dígaselo de frente."
+   "Si le pregunta de qué se trata: «De ser dueño de un sistema de distribución
+    que cabe en el celular. En cinco minutos se lo muestro.» Dígaselo de frente."
 
-El mensaje no las nombra a propósito, así que la respuesta más probable es
-«¿cuáles?». Si el socio duda o le da la vuelta en ese momento, ahí sí parece que
-esconde algo. En las entregas siguientes, tras una corrección, no la repita. No
-va en el mensaje de producto ni en el de quien ya vende los productos.
+La respuesta más probable al mensaje es «¿de qué se trata?». Si el socio duda o
+le da la vuelta en ese momento, ahí sí parece que esconde algo. En las entregas
+siguientes, tras una corrección, no la repita. No va en el mensaje de producto,
+ni en el de quien ya vende los productos, ni en el de reactivar.
 
 Cierre con UNA pregunta que invite a corregir, no a aprobar:
 
@@ -691,8 +706,8 @@ variación le conviene A ÉL, y se le ofrece hacerla:
 
     [aquí va el mensaje de los cuatro tiempos, con esa línea en blanco]
 
-    Si le preguntan cuáles son las dos industrias: el network marketing y el
-    sector laboral. Dígalo de frente.
+    Si le preguntan de qué se trata: «De ser dueño de un sistema de distribución
+    que cabe en el celular. En cinco minutos se lo muestro.» Dígalo de frente.
 
     Y si me dice a qué se dedica cada uno, yo le armo esa línea para cada persona."
 

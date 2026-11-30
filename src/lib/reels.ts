@@ -191,7 +191,13 @@ export const VIDEO_DOCE_NIVELES_WA = 'https://tydh3stq7cgynabr.public.blob.verce
 // distribuidor, el 10 % base, más de $47,000 USD, sin Kit), con la voz de Alejandro de
 // la Presentación de allá, y el simulador en dólares. 58 s. Sale de
 // scripts/dankoe-video/captions/work/doce-niveles-usa/armar.py.
-export const VIDEO_DOCE_NIVELES_US_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/doce-niveles-usa-v1.mp4'
+// v2 (29 nov 2026, Director: «para 12 niveles usa debemos aplicar el mismo estilo gráfico de 12 niveles colombia»,
+// «aprobado, súbelo»): las escenas dibujadas de Colombia v4 con lo de allá —«El ejemplo» (6 cajas al mes por distribuidor y
+// el 10 % base del Binario) en lugar del Kit, 8,190 distribuidores, más de $47,000 USD, «exactamente el 10 % del GCV» y la
+// tabla en dólares en la invitación—, la cifra sin «consumiendo» y sin «Y ese nivel es la base, no el techo» (NIVELES_01_US),
+// la voz de Alejandro igualada y sin rótulo. 54,9 s con la marca. Receta: captions/work/doce-niveles-usa/armar_vo_v3.py →
+// doce-niveles-usa/v4/ (tiempos.py → armar.py). La v1 queda sin uso.
+export const VIDEO_DOCE_NIVELES_US_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/doce-niveles-usa-v2.mp4'
 
 // «Cómo entra el dinero» para el canal (50 s, 720×1280, 7,7 MB; 27 sep 2026). La voz
 // es WHY_04 palabra por palabra, sin la pregunta de cierre, que va como pie. Lo

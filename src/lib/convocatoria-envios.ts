@@ -10,6 +10,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { sendTemplate } from '@/lib/wa-channel';
+import { comoPausa, detiene, llaveTelefono, pausasPorWhatsapp } from '@/lib/wa-pausa-mensajes';
 import {
   CONVOCATORIAS_WA,
   PLANTILLA_CONFIRMACION,
@@ -128,18 +129,22 @@ export async function planRecordatorio(
 
   const { data: reservas } = await db.from('reservas_mesa').select('whatsapp, nombre').eq('evento', eventoId);
   const yaRecordados = await recibieron(db, eventoId, PLANTILLA_RECORDATORIO);
+  // Quien pidió no recibir mensajes (wa-pausa-mensajes.ts, 30 nov 2026): el
+  // recordatorio de lo que reservó lo detiene solo la pausa total; la última
+  // llamada, cualquier pausa.
+  const pausas = await pausasPorWhatsapp(db);
   const inscritosWa = new Set<string>();
   const inscritos: DestinoEnvio[] = [];
   for (const r of (reservas || []) as { whatsapp: string; nombre: string }[]) {
     const w = digitosWa(r.whatsapp);
     if (inscritosWa.has(w)) continue;
     inscritosWa.add(w);
-    if (!yaRecordados.has(w)) inscritos.push({ whatsapp: w, nombre: r.nombre, constructor_id: null });
+    if (!yaRecordados.has(w) && !detiene(pausas.get(llaveTelefono(w) ?? ''), 'aviso')) inscritos.push({ whatsapp: w, nombre: r.nombre, constructor_id: null });
   }
 
   const { data: socios } = await db
     .from('private_users')
-    .select('constructor_id, name, whatsapp')
+    .select('constructor_id, name, whatsapp, mensajes_pausados')
     .eq('role', 'constructor')
     .eq('status', 'active')
     .not('whatsapp', 'is', null);
@@ -156,11 +161,12 @@ export async function planRecordatorio(
   const vistos = new Set<string>();
   const noInscritos: DestinoEnvio[] = [];
   const aMano: DestinoEnvio[] = [];
-  for (const u of (socios || []) as { constructor_id: string | null; name: string | null; whatsapp: string | null }[]) {
+  for (const u of (socios || []) as { constructor_id: string | null; name: string | null; whatsapp: string | null; mensajes_pausados: string | null }[]) {
     const w = digitosWa(u.whatsapp);
     if (w.length < 10 || vistos.has(w) || u.constructor_id === anfitrion) continue;
     vistos.add(w);
     if (inscritosWa.has(w) || excluidos.has(w) || yaLlamados.has(w)) continue;
+    if (detiene(comoPausa(u.mensajes_pausados), 'recordatorio')) continue;
     const d = { whatsapp: w, nombre: u.name || '', constructor_id: u.constructor_id };
     (w.startsWith('1') ? aMano : noInscritos).push(d);
   }

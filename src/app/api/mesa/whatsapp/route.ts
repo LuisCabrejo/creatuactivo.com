@@ -95,11 +95,14 @@ async function inscritos(eventoId: string): Promise<{ whatsapp: string; nombre: 
   return ((data || []) as { whatsapp: string; nombre: string }[]).map((r) => ({ whatsapp: digitos(r.whatsapp), nombre: r.nombre }));
 }
 
-/** Distribuidores para la invitación: activos, con WhatsApp, sin inscribirse y sin haberla recibido. */
+/**
+ * Distribuidores para la invitación: activos, con WhatsApp, sin inscribirse, sin
+ * haberla recibido y sin pausa de mensajes (wa-pausa-mensajes.ts, 30 nov 2026).
+ */
 async function destinosInvitacion(eventoId: string, anfitrion: string) {
   const { data } = await db()
     .from('private_users')
-    .select('constructor_id, name, whatsapp')
+    .select('constructor_id, name, whatsapp, mensajes_pausados')
     .eq('role', 'constructor')
     .eq('status', 'active')
     .not('whatsapp', 'is', null);
@@ -109,11 +112,11 @@ async function destinosInvitacion(eventoId: string, anfitrion: string) {
   const enviar: Destino[] = [];
   const aMano: Destino[] = [];
   let omitidos = 0;
-  for (const u of (data || []) as { constructor_id: string | null; name: string | null; whatsapp: string | null }[]) {
+  for (const u of (data || []) as { constructor_id: string | null; name: string | null; whatsapp: string | null; mensajes_pausados: string | null }[]) {
     const w = digitos(u.whatsapp);
     if (w.length < 10 || vistos.has(w) || u.constructor_id === anfitrion) continue;
     vistos.add(w);
-    if (inscritosWa.has(w) || enviados.has(w)) { omitidos++; continue; }
+    if (inscritosWa.has(w) || enviados.has(w) || u.mensajes_pausados) { omitidos++; continue; }
     const d = { whatsapp: w, nombre: u.name || '', constructor_id: u.constructor_id };
     (w.startsWith('1') ? aMano : enviar).push(d);
   }

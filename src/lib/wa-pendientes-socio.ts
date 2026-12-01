@@ -28,6 +28,7 @@ import { dentroDeVentana } from '@/lib/wa-ventana';
 import { destinoDelSocio, enlaceAjustes, TEXTO_BOTON_AJUSTES } from '@/lib/wa-destino-socio';
 import { destinatarios, ultimoMensajeDelSocio, semanaISO, type Destinatario } from '@/lib/wa-lunes-socio';
 import { NODO_PENDIENTES, recordatoriosSinRespuesta, frenaPorSilencio } from '@/lib/wa-recordatorios-socio';
+import { detiene, motivoPausa } from '@/lib/wa-pausa-mensajes';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Supa = any;
@@ -127,7 +128,8 @@ export async function decidirPendientes(supabase: Supa, ahora = new Date()): Pro
     const pendientes = await pendientesDelSocio(supabase, d.constructorId);
     const ultimoMensaje = await ultimoMensajeDelSocio(supabase, d);
     let accion: DecisionPendientes['accion'] = 'enviar', motivo = listaPendientes(pendientes);
-    if (!pendientes.length) { accion = 'omitir'; motivo = 'no le falta nada'; }
+    if (detiene(d.pausa, 'recordatorio')) { accion = 'omitir'; motivo = motivoPausa(d.pausa!); }
+    else if (!pendientes.length) { accion = 'omitir'; motivo = 'no le falta nada'; }
     else if (enviados.has(`wa_${d.telefono}`)) { accion = 'omitir'; motivo = 'ya lo recibió esta semana'; }
     else if (d.telefono.startsWith('1') && !dentroDeVentana(ultimoMensaje, ahora)) { accion = 'omitir'; motivo = 'EE. UU. fuera de ventana: Meta no entrega MARKETING'; }
     else {
@@ -142,6 +144,7 @@ export async function decidirPendientes(supabase: Supa, ahora = new Date()): Pro
 }
 
 export async function enviarPendientesA(supabase: Supa, x: DecisionPendientes, ahora = new Date()): Promise<{ ok: boolean; via: 'texto' | 'plantilla'; error?: string }> {
+  if (detiene(x.d.pausa, 'recordatorio')) return { ok: false, via: 'texto', error: motivoPausa(x.d.pausa!) };
   const texto = cuerpoPendientes(x.d.primerNombre, x.pendientes);
   const enVentana = dentroDeVentana(x.ultimoMensaje, ahora);
   let via: 'texto' | 'plantilla' = enVentana ? 'texto' : 'plantilla';

@@ -110,6 +110,7 @@ Una línea por regla; el porqué y el caso de cada una → [REGLAS_CRITICAS.md](
 - ⚠️ **Números**: en el proyecto solo se publica el de Queswa (`+57 321 519 3909`). El del equipo es el personal de Luis (`+57 320 341 5438`), y los avisos del equipo le llegan a él y a su esposa (`+57 310 206 6593`). Viven en [telefonos-equipo.ts](src/lib/telefonos-equipo.ts).
 - ⚠️ **El cierre no cobra peaje**: los datos de la radicación nunca condicionan una respuesta.
 - ⚠️ **Fotos de producto**: la foto real, nunca generada por IA; 1080×1080; sin precio ni declaración de salud en la imagen. Imagen ≠ catálogo: quien dice «catálogo» recibe el enlace con el ref del socio.
+- ⛔ **Quien pide no recibir mensajes, no los recibe** (nodo 1.3857, [wa-pausa-mensajes.ts](src/lib/wa-pausa-mensajes.ts)): `private_users.mensajes_pausados` es `recordatorios` o `todos`, y todo envío proactivo nuevo al socio la lee con `detiene()`. Detalle → [QUESWA.md](docs/claude/QUESWA.md).
 - ⚠️ **Antes de bloquear un número**, compruebe que no sea socio ni prospecto real; Meta solo deja bloquear a quien escribió en las últimas 24 h.
 
 ### Cumplimiento

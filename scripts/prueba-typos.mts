@@ -44,6 +44,7 @@ import { RE_ACEPTACION_PELADA, RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
 import { rechazaElGen5 } from '../src/lib/rechaza-gen5.ts';
 import { detectarSocioNoEntraReunion, detectarSocioQuiereSalir, detectarSocioPidePersona } from '../src/lib/wa-socio-pide-equipo.ts';
+import { pedidoDePausa, pideReanudar } from '../src/lib/wa-pausa-mensajes.ts';
 import { esSoloSaludo, vieneDelVideoComoFunciona, vieneDelVideoDoceNiveles, videoDeReelVisto, niegaHaberVistoVideo } from '../src/lib/wa-apertura.ts';
 
 // El patrón de la gerente del hogar vive en `patrones_inicial` de route.ts (el
@@ -173,6 +174,12 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
   { nombre: 'socio se quiere salir (2.228)', fn: detectarSocioQuiereSalir, frase: 'cómo hago para no pertenecer más a queswa', llaves: ['pertenecer', 'queswa'], tope: 0,
     nota: 'Edwin, 16 nov 2026: el modelo le ofreció avisar y él no respondió; nadie se enteró' },
   { nombre: 'socio pide una persona (2.228)', fn: detectarSocioPidePersona, frase: 'necesito que me comunique con luis cabrejo', llaves: ['comunique', 'luis'], tope: 0 },
+  // 1.3857 Pide no recibir más mensajes (Director, 30 nov 2026): la política de WhatsApp exige respetarlo.
+  { nombre: 'pausa · recordatorios (1.3857)', fn: (t) => pedidoDePausa(t) === 'recordatorios', frase: 'no me manden más los mensajes de los lunes', llaves: ['manden', 'mensajes', 'lunes'], tope: 0 },
+  { nombre: 'pausa · todo (1.3857)', fn: (t) => pedidoDePausa(t) === 'todos', frase: 'dejen de escribirme', llaves: ['dejen', 'escribirme'], tope: 0 },
+  { nombre: 'pausa · no quiero recibir (1.3857)', fn: (t) => pedidoDePausa(t) === 'todos', frase: 'no quiero recibir más mensajes', llaves: ['recibir', 'mensajes'], tope: 0 },
+  { nombre: 'pausa · stop (1.3857)', fn: (t) => pedidoDePausa(t) === 'todos', frase: 'stop', llaves: ['stop'], tope: 0 },
+  { nombre: 'pausa · actívelos (1.3857)', fn: pideReanudar, frase: 'actívelos', llaves: ['actívelos'], tope: 0 },
 ];
 
 let peor = 0, mejor = 0, base = 0, rotos = 0;

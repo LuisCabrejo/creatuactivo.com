@@ -26,6 +26,9 @@
  *   5. SOCIO      — el socio pide una persona, no puede entrar a la reunión o se
  *                   quiere salir (nodo 2.228, 29 nov 2026): sale antes de que
  *                   Queswa le diga «ya le avisé».
+ *   6. PAUSA      — el socio pidió no recibir mensajes (nodo 1.3857, 30 nov 2026).
+ *                   Y si la pausa es total, a ese socio ningún aviso le llega por
+ *                   WhatsApp: solo el push.
  *
  * Sin socio, el destinatario es el EQUIPO (`EQUIPO_CONSTRUCTOR_ID`, el Director).
  *
@@ -48,6 +51,7 @@ import { avisarPorCorreo } from './wa-radicacion';
 import { esBsuid, nombrePais, paisDeContactoWA, paisesNombrados } from './paises';
 import { nombrePropio } from './texto-normalizar';
 import { WHATSAPP_QUESWA, whatsappsDelEquipo, esWhatsappDelEquipo } from './telefonos-equipo';
+import { pausaDelSocio, type NivelPausa } from './wa-pausa-mensajes';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Supa = any;
@@ -231,8 +235,12 @@ async function entregar(supabase: Supa, dest: Destinatario, e: Entrega, etiqueta
 
   if (e.push) hecho.push(await pushAlDashboard(dest.constructorId, e.push.titulo, e.push.cuerpo) ? 'push' : 'push falló');
 
-  // Al equipo le llega a cada uno de sus números; al socio, al suyo.
-  const telefonos = dest.esEquipo ? whatsappsDelEquipo() : dest.whatsapp ? [dest.whatsapp] : [];
+  // Al equipo le llega a cada uno de sus números; al socio, al suyo. El socio que
+  // pidió no recibir mensajes (wa-pausa-mensajes.ts, 30 nov 2026) no recibe el
+  // texto: el push del Dashboard sigue, porque no es WhatsApp.
+  const pausaTotal = !dest.esEquipo && dest.whatsapp && (await pausaDelSocio(supabase, dest.constructorId)) === 'todos';
+  if (pausaTotal) hecho.push('whatsapp: pidió no recibir mensajes');
+  const telefonos = dest.esEquipo ? whatsappsDelEquipo() : dest.whatsapp && !pausaTotal ? [dest.whatsapp] : [];
   let textoSalio = false;
   for (const telefono of telefonos) {
     try {
@@ -702,6 +710,38 @@ export async function avisarSocioPideEquipo(
     }, `socio pide al equipo (${motivo})`);
   } catch (err) {
     console.error('⚠️ [Avisos] Socio pide al equipo:', err);
+    return 'falló';
+  }
+}
+
+// ─── 6. El socio pausa sus mensajes (nodo 1.3857, 30 nov 2026) ──────────────
+//
+// Que un socio pida no recibir mensajes es una señal, como lo fue Edwin: el
+// equipo se entera con una línea. Detector, niveles y textos → wa-pausa-mensajes.ts.
+
+/** «⏸️ {nombre} pausó {los recordatorios | todos los mensajes} — {enlace} · escribió: «{mensaje}»» (aprobado el 30 nov 2026). */
+export function textoAvisoPausa(nivel: NivelPausa, nombre: string | null | undefined, contacto: string, slug: string | null, como: { escribio: string } | { meta: true }): string {
+  const que = nivel === 'todos' ? 'todos los mensajes' : 'los recordatorios';
+  const enlace = slug ? `creatuactivo.com/${slug}` : lineaContacto(contacto);
+  const cola = 'meta' in como ? 'tocó «Detener promociones» en WhatsApp' : `escribió: «${citar(como.escribio, 200)}»`;
+  return `⏸️ ${quien(nombre, contacto, false)} pausó ${que} — ${enlace} · ${cola}`;
+}
+
+export async function avisarPausaDeMensajes(
+  supabase: Supa,
+  args: { nivel: NivelPausa; nombre?: string | null; contacto: string; slug: string | null; como: { escribio: string } | { meta: true } },
+): Promise<string> {
+  try {
+    const { nivel, nombre, contacto, slug, como } = args;
+    if (callarSiEsElEquipo(contacto, 'pausa de mensajes')) return 'es el equipo';
+    const texto = textoAvisoPausa(nivel, nombre, contacto, slug, como);
+    return await entregar(supabase, destinatarioDe(null), {
+      push: { titulo: `⏸️ ${quien(nombre, contacto, false)} pausó ${nivel === 'todos' ? 'todos los mensajes' : 'los recordatorios'}`, cuerpo: texto },
+      texto,
+      correo: { asunto: `[Queswa] ${quien(nombre, contacto, false)} pausó ${nivel === 'todos' ? 'todos los mensajes' : 'los recordatorios'}` },
+    }, `pausa de mensajes (${nivel})`);
+  } catch (err) {
+    console.error('⚠️ [Avisos] Pausa de mensajes:', err);
     return 'falló';
   }
 }

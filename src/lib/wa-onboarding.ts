@@ -37,6 +37,7 @@ import { sendText } from '@/lib/wa-channel';
 import { normalizarParaSlug } from '@/lib/texto-normalizar';
 import { SEMANA_EN_SALUDO_SOCIO } from '@/lib/wa-lunes-socio';
 import { ultimoMensajeDePersona, dentroDeVentana as ventanaAbierta } from '@/lib/wa-ventana';
+import { pausaDelSocio } from '@/lib/wa-pausa-mensajes';
 
 /**
  * Cada hito se avisa UNA vez por prospecto — no hay cupo numérico.
@@ -1023,9 +1024,11 @@ export async function avisarSocioNuevoProspecto(
   constructorId: string | null | undefined,
   nombreProspecto: string,
   telefonoProspecto: string,
-): Promise<'enviado' | 'fuera_de_ventana' | 'sin_dueño' | 'error'> {
+): Promise<'enviado' | 'fuera_de_ventana' | 'sin_dueño' | 'pausado' | 'error'> {
   if (!constructorId) return 'sin_dueño';
   try {
+    // El socio que pidió no recibir mensajes (wa-pausa-mensajes.ts): lo ve en su Centro de Mando.
+    if ((await pausaDelSocio(supabase, constructorId)) === 'todos') return 'pausado';
     const { data: canal } = await supabase
       .from('constructor_slugs')
       .select('slug, whatsapp, display_name')
@@ -1063,8 +1066,9 @@ export async function notificarDueño(
   supabase: any,
   constructorId: string | null | undefined,
   evento: EventoDueño,
-): Promise<'enviado' | 'tope' | 'fuera_de_ventana' | 'sin_dueño' | 'error'> {
+): Promise<'enviado' | 'tope' | 'fuera_de_ventana' | 'sin_dueño' | 'pausado' | 'error'> {
   if (!constructorId) return 'sin_dueño';
+  if ((await pausaDelSocio(supabase, constructorId)) === 'todos') return 'pausado';
 
   try {
     const { data: canal } = await supabase

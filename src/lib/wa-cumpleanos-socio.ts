@@ -91,7 +91,8 @@ export async function sociosSinCumple(supabase: Supa): Promise<Destinatario[]> {
   const { data, error } = await supabase.from('private_users').select('constructor_id').not('cumple_dia', 'is', null);
   if (error) throw error;
   const tienen = new Set((data ?? []).map((x: { constructor_id: string }) => x.constructor_id));
-  return lista.filter((d) => !tienen.has(d.constructorId));
+  // Quien pausó los mensajes no recibe el pedido (wa-pausa-mensajes.ts, 30 nov 2026).
+  return lista.filter((d) => !tienen.has(d.constructorId) && !d.pausa);
 }
 
 /**
@@ -100,6 +101,7 @@ export async function sociosSinCumple(supabase: Supa): Promise<Destinatario[]> {
  * webhook reconozca la respuesta.
  */
 export async function pedirCumpleA(supabase: Supa, d: Destinatario, ahora = new Date()): Promise<{ via: 'texto' | 'plantilla' | null; ok: boolean; error?: string }> {
+  if (d.pausa) return { via: null, ok: false, error: 'pausó los mensajes' };
   const texto = cuerpoCumple(d.primerNombre);
   const enVentana = dentroDeVentana(await ultimoMensajeDelSocio(supabase, d), ahora);
   let via: 'texto' | 'plantilla' = enVentana ? 'texto' : 'plantilla';

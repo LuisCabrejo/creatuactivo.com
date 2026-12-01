@@ -156,9 +156,13 @@ import { detectarPreguntaDeDosSalidas, podarPreguntaDeDosSalidas } from '@/lib/g
 import {
   destinatarioDe, origenDeLlegada, avisarLlegada, avisarIlegible, avisarSiRegresa, revisarDestacado, avisarTresVideos, TEMAS_TRES_VIDEOS,
   detectarPromesaDeAviso, avisarPromesa, extraerHuellaWeb, limpiarHuellaWeb, atarHuellaWeb, extraerCookieWeb, limpiarCookieWeb, atarCookieWeb, pushAlDashboard,
-  avisarSocioPideEquipo,
+  avisarSocioPideEquipo, avisarPausaDeMensajes,
 } from '@/lib/wa-avisos-contexto';
 import { socioPideEquipo } from '@/lib/wa-socio-pide-equipo';
+import {
+  pedidoDePausa, pideReanudar, pausaDelSocio, pausaDeLaFicha, pausarSocio, reanudarSocio, pausarProspecto, reanudarProspecto,
+  cancelarAcuerdosPendientes, pausarPorStopDeMeta, textoPausa, textoPausaProspecto, textoReanudar, type NivelPausa,
+} from '@/lib/wa-pausa-mensajes';
 import { nombrePais, paisDeContactoWA } from '@/lib/paises';
 import { promocionesVigentesIds } from '@/lib/promociones-gano';
 import { gestoAfirma, preguntaFinalSiNo, ESPERA_GESTO_S, VIGENCIA_PREGUNTA_H } from '@/lib/wa-gestos';
@@ -444,6 +448,17 @@ async function procesarEntrante(body: any): Promise<void> {
             detalle: e?.message ?? null,
           });
         } catch { /* nunca tumbar el webhook por el registro de un fallo */ }
+        // #131050: la persona tocó «Detener promociones». Es la pausa de los
+        // recordatorios, y el equipo se entera (wa-pausa-mensajes.ts, 30 nov 2026).
+        if (e?.code === 131050) {
+          const pausado = await pausarPorStopDeMeta(getSupabase(), st.recipient_id);
+          if (pausado && 'constructorId' in pausado) {
+            await avisarPausaDeMensajes(getSupabase(), {
+              nivel: 'recordatorios', nombre: pausado.nombre, contacto: st.recipient_id ?? '', slug: pausado.slug, como: { meta: true },
+            });
+          }
+          console.warn(`⏸️ [WA Webhook] #131050 ${st.recipient_id}: ${pausado ? 'pausa registrada' : 'ya tenía pausa o no se pudo registrar'}`);
+        }
       }
       return;
     }
@@ -1192,6 +1207,52 @@ async function procesarEntrante(body: any): Promise<void> {
       const _callar = motivoParaCallar(messageText, await mensajesRecientesDePersona(supabase, waFingerprint));
       if (_callar) {
         console.warn(`🤖 [WA Webhook] 1.3855 ${waFingerprint} — no se contesta (${_callar}): «${messageText.slice(0, 60)}»`);
+        return;
+      }
+    }
+
+    // ─── 1.3857 Pide no recibir más mensajes (Director, 30 nov 2026) ──────────
+    // La política de WhatsApp Business exige respetarlo. El socio elige el nivel
+    // con lo que escribe: los recordatorios («no me manden los mensajes de los
+    // lunes») o todo («dejen de escribirme», «STOP»). Al prospecto se le cancela lo
+    // agendado. «Actívelos» lo deshace, solo si hay una pausa. Va antes del aviso
+    // de regreso y de cualquier nodo del socio: el 2.228 se llevaría el turno.
+    // Niveles, textos aprobados y quién lee la marca → wa-pausa-mensajes.ts.
+    if (messageText) {
+      const _pidePausa = pedidoDePausa(messageText);
+      const _pausaActual: NivelPausa | null = socioQueEscribe
+        ? await pausaDelSocio(supabase, socioQueEscribe.constructorId)
+        : pausaDeLaFicha(existingProspect?.device_info);
+      let _textoPausa: string | null = null;
+      let _nodoPausa = '';
+      if (_pidePausa && socioQueEscribe) {
+        // La pausa total no se baja a la de los recordatorios.
+        const nivel: NivelPausa = _pausaActual === 'todos' ? 'todos' : _pidePausa;
+        await pausarSocio(supabase, socioQueEscribe.constructorId, nivel);
+        const cancelados = nivel === 'todos' ? await cancelarAcuerdosPendientes(supabase, waFingerprint) : 0;
+        if (_pausaActual !== nivel) {
+          waitUntil(avisarPausaDeMensajes(supabase, {
+            nivel, nombre: socioQueEscribe.nombreCompleto ?? socioQueEscribe.nombre, contacto: phoneNumber,
+            slug: socioQueEscribe.slug, como: { escribio: messageText },
+          }));
+        }
+        _textoPausa = textoPausa(nivel, socioQueEscribe.nombre);
+        _nodoPausa = `1.3857 el socio pausó ${nivel === 'todos' ? 'todos los mensajes' : 'los recordatorios'}${cancelados ? ` (${cancelados} acuerdo cancelado)` : ''}`;
+      } else if (_pidePausa) {
+        await pausarProspecto(supabase, waFingerprint);
+        const cancelados = await cancelarAcuerdosPendientes(supabase, waFingerprint);
+        _textoPausa = textoPausaProspecto(contactName);
+        _nodoPausa = `1.3857 el prospecto pidió no recibir mensajes${cancelados ? ` (${cancelados} acuerdo cancelado)` : ''}`;
+      } else if (_pausaActual && pideReanudar(messageText)) {
+        if (socioQueEscribe) await reanudarSocio(supabase, socioQueEscribe.constructorId);
+        else await reanudarProspecto(supabase, waFingerprint);
+        _textoPausa = textoReanudar(socioQueEscribe ? socioQueEscribe.nombre : contactName);
+        _nodoPausa = `1.3857 ${socioQueEscribe ? 'el socio' : 'el prospecto'} reactivó sus mensajes`;
+      }
+      if (_textoPausa) {
+        await sendWhatsAppMessage(phoneNumber, _textoPausa, { wamid });
+        await persistirTurnoDictado(supabase, waFingerprint, messageText, _textoPausa, _nodoPausa);
+        console.log(`⏸️ [WA Webhook] ${_nodoPausa} · ${socioQueEscribe ? `/${socioQueEscribe.slug}` : waFingerprint}`);
         return;
       }
     }

@@ -52,6 +52,7 @@ import {
 export { destinoDelSocio } from '@/lib/wa-destino-socio';
 import { ultimoMensajeDePersona, dentroDeVentana } from '@/lib/wa-ventana';
 import { recordatoriosSinRespuesta, frenaPorSilencio } from '@/lib/wa-recordatorios-socio';
+import { comoPausa, detiene, motivoPausa, type NivelPausa } from '@/lib/wa-pausa-mensajes';
 
 /**
  * Una plantilla nueva cada semana (Director, 20 sep 2026).
@@ -276,6 +277,8 @@ export interface Destinatario {
   primerNombre: string;
   telefono: string;
   email: string;
+  /** Pidió no recibir mensajes (wa-pausa-mensajes.ts): cualquier pausa detiene los recordatorios. */
+  pausa: NivelPausa | null;
 }
 
 export interface Decision {
@@ -292,7 +295,7 @@ type Supa = any;
 export async function destinatarios(supabase: Supa): Promise<Destinatario[]> {
   const { data, error } = await supabase
     .from('private_users')
-    .select('constructor_id, name, whatsapp, email, role')
+    .select('constructor_id, name, whatsapp, email, role, mensajes_pausados')
     .eq('status', 'active')
     .eq('role', 'constructor')
     .not('whatsapp', 'is', null)
@@ -308,7 +311,7 @@ export async function destinatarios(supabase: Supa): Promise<Destinatario[]> {
     // saludo los repetiría a gritos. Solo la primera letra, con tildes intactas.
     const crudo = nombre.split(' ')[0] || 'buenas';
     const primerNombre = crudo.charAt(0).toLocaleUpperCase('es') + crudo.slice(1).toLocaleLowerCase('es');
-    out.push({ constructorId: u.constructor_id, nombre, primerNombre, telefono, email: u.email });
+    out.push({ constructorId: u.constructor_id, nombre, primerNombre, telefono, email: u.email, pausa: comoPausa(u.mensajes_pausados) });
   }
   return out;
 }
@@ -358,7 +361,9 @@ export async function decidir(supabase: Supa, ahora = new Date(), opts: { todos?
     const frena = frenaPorSilencio(sinRespuesta.total, sinRespuesta.ultimoLunes, ahora);
     let accion: Decision['accion'] = 'enviar';
     let motivo = dias(ultimoMensajeSocio) <= DIAS_CONVERSACION_RECIENTE ? 'conversa: semanal' : 'primer envío';
-    if (enviadoEstaSemana.has(d.constructorId)) { accion = 'omitir'; motivo = 'ya recibió el de esta semana'; }
+    // La pausa va primero, y ni `todos` la salta: la pidió él (wa-pausa-mensajes.ts).
+    if (detiene(d.pausa, 'recordatorio')) { accion = 'omitir'; motivo = motivoPausa(d.pausa!); }
+    else if (enviadoEstaSemana.has(d.constructorId)) { accion = 'omitir'; motivo = 'ya recibió el de esta semana'; }
     else if (d.telefono.startsWith('1') && !dentroDeVentana(ultimoMensajeSocio, ahora)) {
       // Meta no entrega plantillas de MARKETING a números de EE. UU.: la acepta con
       // 200 y la tumba después. Dentro de la ventana sí le llega el texto libre.
@@ -398,6 +403,8 @@ export async function enviarLunesA(
   supabase: Supa, d: Destinatario, ahora = new Date(), ultimoMensajeSocio?: string | null,
   opts: { variante?: 'gancho'; forzarPlantilla?: boolean } = {},
 ): Promise<ResultadoEnvio> {
+  // También a mano (`?solo=`): la pausa la pidió él (wa-pausa-mensajes.ts).
+  if (detiene(d.pausa, 'recordatorio')) return { constructorId: d.constructorId, nombre: d.nombre, via: null, ok: false, error: motivoPausa(d.pausa!) };
   const semana = semanaISO(ahora);
   const ultimo = ultimoMensajeSocio === undefined ? await ultimoMensajeDelSocio(supabase, d) : ultimoMensajeSocio;
   const enVentana = opts.forzarPlantilla ? false : dentroDeVentana(ultimo, ahora);

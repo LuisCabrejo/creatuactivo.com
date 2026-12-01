@@ -4,7 +4,7 @@
     captions/.venv/bin/python pildora.py <entrada.mp4> [--lut] [--sin-musica] [--outro]
                                          [--guion <texto.txt>]
                                          [--sin-recorte] [--sin-compuerta]
-                                         [--musica-lufs -26] [--musica-vol 0.85] [--sin-halo]
+                                         [--musica-lufs -26] [--musica-vol 0.85] [--sin-halo] [--sub-y 0.76] [--duck-suave]
 
 Hace sola lo que en el video Top se decide a mano: recorta silencios, arma el
 montaje, alinea subtítulos, pone marca de agua y atmósfera, y normaliza a -14 LUFS.
@@ -66,10 +66,19 @@ def main():
     mus_lufs = float(sys.argv[sys.argv.index("--musica-lufs")+1]) if "--musica-lufs" in sys.argv else -26.0
     mus_vol  = float(sys.argv[sys.argv.index("--musica-vol")+1])  if "--musica-vol"  in sys.argv else 0.85
     sin_duck = "--sin-duck" in sys.argv
+    # --duck-suave: la cama se aparta MENOS de la voz. Con ratio 12 la música queda ~10 dB bajo la voz
+    # mientras se habla y solo asoma en las pausas: el día 86 (1 dic 2026) el Director pidió subirla
+    # +10 % y +15 % y «sigue sin sentirse» — 1 dB más no mueve nada contra 9 dB de atenuación.
+    # Umbral 0.08 · ratio 2.5 la deja ~5 dB bajo la voz, sin bombeo (ataque 40 ms, suelta 600 ms).
+    DUCK = ("threshold=0.08:ratio=2.5:attack=40:release=600" if "--duck-suave" in sys.argv
+            else "threshold=0.03:ratio=12:attack=15:release=350")
     # --sin-halo: sin halation. El halo (altos > 0.70 desenfocados y mezclados en screen) asume un fondo
     # oscuro; con un cielo grande detrás (8 nov 2026, balcón a contraluz) la nube de luz se mete en el
     # pelo y lava los negros de toda la toma. Viñeta y grano se mantienen.
     sin_halo = "--sin-halo" in sys.argv
+    # --sub-y: altura de los subtítulos (fracción del alto). 0.76 por defecto; el día 86 (1 dic 2026)
+    # las gráficas ocuparon la franja de abajo, sobre el saco negro, y los subtítulos subieron a 0.60.
+    sub_y = float(sys.argv[sys.argv.index("--sub-y")+1]) if "--sub-y" in sys.argv else 0.76
     guion_ext = None
     if "--guion" in sys.argv:
         i = sys.argv.index("--guion")
@@ -153,7 +162,11 @@ def main():
     # 5 · subtítulos sobre la línea de tiempo montada
     # los nombres propios que Whisper siempre parte o deforma
     FUSION = [(("Crea","tu","Activo"),"CreaTuActivo"), (("crea","tu","activo"),"CreaTuActivo"),
-              (("Gano","Excel"),"Gano Excel")]
+              (("Gano","Excel"),"Gano Excel"),
+              # el número del día va en letras en el --guion (el alineador MMS no lee cifras:
+              # «86» se pegó a «día» y corrió todo lo demás, día 86) y en pantalla sale en cifras
+              (("ochenta","y","seis"),"86"), (("ochenta","y","siete"),"87"),
+              (("ochenta","y","ocho"),"88"), (("ochenta","y","nueve"),"89"), (("noventa",),"90")]
     SUELTO = {"aquesua":"Queswa","queso":"Queswa","queso,":"Queswa,","quesua":"Queswa",
               "quesgua":"Queswa","queswa":"Queswa"}
     def arreglar(g):
@@ -184,7 +197,7 @@ def main():
     json.dump({"words":out}, open(f"{W}/stamps_edl.json","w"), ensure_ascii=False)
     os.makedirs(f"{W}/frames")
     sh(PY, os.path.join(BASE,"captions/render_captions.py"), f"{W}/stamps_edl.json", f"{W}/frames",
-       "--fps","24","--dur",str(dur),"--mode","karaoke","--maxwords","3","--y","0.76")
+       "--fps","24","--dur",str(dur),"--mode","karaoke","--maxwords","3","--y",str(sub_y))
 
     # 6 · atmósfera + subtítulos + marca
     sh("ffmpeg","-y","-v","error","-i",f"{W}/cuerpo.mp4","-framerate","24","-i",f"{W}/frames/f%05d.png",
@@ -244,8 +257,8 @@ def main():
            # El loudnorm final sobre la mezcla sí se queda (ahí no hay rama paralela).
            (f"[1:a]aformat=fltp:48000:stereo,volume={ganancia_voz:.2f}dB,"
             "alimiter=limit=0.84:level=disabled,asplit[v][sc];"
-            "[2:a]aformat=fltp:48000:stereo[c];[c][sc]sidechaincompress=threshold=0.03:ratio=12:"
-            "attack=15:release=350:makeup=1[d];[v][d]amix=inputs=2:duration=first:normalize=0,"
+            "[2:a]aformat=fltp:48000:stereo[c];[c][sc]sidechaincompress="
+            + DUCK + ":makeup=1[d];[v][d]amix=inputs=2:duration=first:normalize=0,"
             "loudnorm=I=-14:TP=-1.5:LRA=11[a]"),
            "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k",f"{W}/mix.mp4")
         _da = float(sh("ffprobe","-v","error","-select_streams","a:0","-show_entries","stream=duration",

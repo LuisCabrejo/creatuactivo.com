@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// Día 86 · «…siento satisfacción: por el trabajo de esta jornada, por el increíble equipo con el que
+// trabajamos, por las puertas que se han abierto, y por un avance en nuestra tecnología fuera de
+// toda lógica.» Una tarjeta por cada «por», en una sola palabra (el subtítulo ya dice la frase).
+// La tecnología va en cian —el color de Queswa— y sus ondas se abren en «fuera de toda lógica».
+const W = { ini: 35.55, satis: 36.04, jornada: 36.84, equipo: 39.04, puertas: 41.38, tecno: 43.76, tecnologia: 45.2, fuera: 45.94, fin: 47.35 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montar86(svg);
+const cab = txt('Siento satisfacción por', { class: 'mono', x: 540, y: 1290, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+const CY = 1440, TAM = 190;
+const T = [
+  { ic: 'reloj', r: 'Jornada', x: 180, t: W.jornada },
+  { ic: 'gente', r: 'Equipo', x: 420, t: W.equipo },
+  { ic: 'puerta', r: 'Puertas', x: 660, t: W.puertas },
+  { ic: 'ondas', r: 'Tecnología', x: 900, t: W.tecno, cian: true },
+].map(p => {
+  const o = tarjeta(svg, p.ic, TAM, p.r, 52);
+  o.rot.setAttribute('style', 'font-size:22px;letter-spacing:3px');
+  if (p.cian) { o.icon.setAttribute('stroke', CIAN); o.rot.style.fill = CIAN; }
+  return { ...p, ...o };
+});
+const tec = T[3];
+// las ondas que se abren desde la tarjeta de tecnología
+const ondas = [0, 1, 2].map(() => el('circle', { cx: 0, cy: 0, r: 100, fill: 'none', stroke: CIAN, 'stroke-width': 2, style: 'opacity:0' }, tec.g));
+tec.g.insertBefore(ondas[0], tec.card); tec.g.insertBefore(ondas[1], tec.card); tec.g.insertBefore(ondas[2], tec.card);
+
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  cab.style.opacity = cl((t - W.satis) / 0.35).toFixed(3);
+  T.forEach(p => {
+    const v = cl((t - p.t + 0.1) / 0.3);
+    pon(p.g, p.x, CY + lerp(26, 0, sale((t - p.t + 0.1) / 0.3)), 1, v);
+    // al llegar, el borde se aviva un instante y vuelve al vidrio
+    const u = (t - p.t) / 0.7, luz = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0;
+    const base = p.cian ? 'rgba(34,211,238,' : 'rgba(148,163,184,';
+    p.card.setAttribute('stroke', luz > 0.02 ? base + (0.25 + 0.6 * luz).toFixed(2) + ')' : (p.cian ? 'rgba(34,211,238,0.35)' : 'rgba(255,255,255,0.1)'));
+  });
+  const a = t - W.tecnologia;
+  tec.card.setAttribute('filter', a > 0 ? 'url(#brilloCian)' : '');
+  ondas.forEach((c, k) => {
+    const u = ((t - W.fuera) / 1.2 - k / 3);
+    const f = u > 0 ? u % 1 : -1;
+    c.setAttribute('r', (100 + 75 * Math.max(0, f)).toFixed(1));
+    c.style.opacity = f >= 0 ? (0.55 * (1 - f)).toFixed(3) : 0;
+  });
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.8, 1.6, 3.8, 6.2, 8.5, 10.0, 10.8, 11.4];
+pintar(0);
+</script></body></html>

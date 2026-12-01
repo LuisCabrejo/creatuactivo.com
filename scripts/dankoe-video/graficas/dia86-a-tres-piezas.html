@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// Día 86 · «Sin guía, sin tecnología y sin alianzas estratégicas, es casi imposible. De ahí nació
+// CreaTuActivo.» Las tres piezas aparecen AUSENTES (borde punteado, ícono apagado) con cada «sin»;
+// en «nació» se encienden, se juntan en el centro y de la unión sale el emblema: la causa se ve.
+// Tiempos en segundos del cuerpo (stamps de la píldora).
+const W = { ini: 13.75, guia: 14.34, tecno: 14.84, alianza: 15.8, imposible: 17.42, nacio: 19.0, cta: 19.42, fin: 20.85 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montar86(svg);
+const CY = 1415, TAM = 200;
+const P = [
+  { ic: 'guia', r: 'Guía', x: 250, t: W.guia },
+  { ic: 'tecno', r: 'Tecnología', x: 540, t: W.tecno },
+  { ic: 'alianza', r: 'Alianzas', x: 830, t: W.alianza },
+].map(p => ({ ...p, ...tarjeta(svg, p.ic, TAM, p.r, 58) }));
+const emb = el('g', {}, svg);
+el('image', { href: '../motion/assets/emblema.png', x: -95, y: -95, width: 190, height: 190, filter: 'url(#brillo)' }, emb);
+const nom = txt('CreaTuActivo', { class: 'fila', x: 540, y: CY + 185, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  const enc = cl((t - W.nacio) / 0.35);          // se encienden
+  const junta = suave((t - W.nacio - 0.3) / 0.6); // se juntan
+  P.forEach(p => {
+    const v = cl((t - p.t + 0.12) / 0.3);
+    const x = lerp(p.x, 540, junta), s = lerp(1, 0.55, junta);
+    pon(p.g, x, CY + lerp(24, 0, sale((t - p.t + 0.12) / 0.3)), s, v * (1 - cl((junta - 0.75) / 0.25)));
+    p.card.setAttribute('stroke-dasharray', enc < 0.5 ? '10 9' : 'none');
+    p.card.setAttribute('stroke', enc < 0.5 ? 'rgba(148,163,184,0.35)' : 'rgba(255,255,255,0.18)');
+    p.icon.setAttribute('stroke', enc < 0.5 ? TENUE : TIT);
+    p.rot.style.opacity = (1 - junta).toFixed(3);
+  });
+  const e = sale((t - W.nacio - 0.65) / 0.45);
+  pon(emb, 540, CY - 10, lerp(0.6, 1, e), e);
+  nom.style.opacity = cl((t - W.cta - 0.35) / 0.3).toFixed(3);
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.4, 0.75, 1.3, 2.4, 5.3, 5.7, 6.0, 6.4, 6.9];
+pintar(0);
+</script></body></html>

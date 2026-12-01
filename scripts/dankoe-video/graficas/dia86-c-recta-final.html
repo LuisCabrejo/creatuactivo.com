@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// Día 86 · «Estamos en la recta final.» El reto entero en una rejilla de 90 casillas (15 × 6): se
+// llenan hasta la 86 —la de hoy, en oro— y quedan cuatro libres. Sostiene en «…lejos del objetivo
+// que me había planteado» y sale antes de «siento satisfacción».
+const W = { ini: 30.95, estamos: 31.34, recta: 32.06, fin: 35.45 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montar86(svg);
+const C = 15, F = 6, L = 50, G = 8, X0 = 540 - (C * (L + G) - G) / 2, Y0 = 1300;
+txt('El reto · 90 días', { class: 'mono', x: X0, y: 1262 }, svg);
+const cuenta = txt('0 / 90', { x: X0 + C * (L + G) - G, y: 1264, 'text-anchor': 'end', style: 'font-family:RM,monospace;font-size:34px;letter-spacing:2px;fill:#C5A059' }, svg);
+const cas = [];
+for (let i = 0; i < 90; i++) {
+  const x = X0 + (i % C) * (L + G), y = Y0 + Math.floor(i / C) * (L + G);
+  cas.push(el('rect', { x, y, width: L, height: L, rx: 8, fill: 'none', stroke: 'rgba(255,255,255,0.14)', 'stroke-width': 1.5 }, svg));
+}
+const hoy = cas[85];
+// la cascada termina justo en «recta final»
+const enc = i => W.estamos - 0.2 + (i / 85) * (W.recta + 0.2 - (W.estamos - 0.2));
+
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  let n = 0;
+  cas.forEach((r, i) => {
+    if (i > 85) return;
+    const u = cl((t - enc(i)) / 0.12);
+    if (u > 0) n = i + 1;
+    if (i < 85) { r.setAttribute('fill', `rgba(148,163,184,${(0.5 * u).toFixed(3)})`); r.setAttribute('stroke', u > 0 ? 'rgba(148,163,184,0.6)' : 'rgba(255,255,255,0.14)'); }
+  });
+  const h = cl((t - enc(85)) / 0.2);
+  hoy.setAttribute('fill', h > 0 ? ORO : 'none'); hoy.style.fillOpacity = h;
+  hoy.setAttribute('stroke', h > 0 ? ORO : 'rgba(255,255,255,0.14)');
+  hoy.setAttribute('filter', h > 0.5 ? 'url(#brillo)' : '');
+  cuenta.textContent = `${n} / 90`;
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.3, 0.8, 1.2, 1.6, 2.5, 4.0];
+pintar(0);
+</script></body></html>

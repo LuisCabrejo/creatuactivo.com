@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="dia86-mapa-datos.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// Día 86 · «Hoy ya trabajamos con personas en Estados Unidos, Colombia y Bolivia, y estamos
+// preparando la entrada a Brasil.» América en puntos con fronteras reales (Natural Earth 110m,
+// malla de dia86-mapa-datos.js). Cada país se enciende en oro cuando se nombra, desde su centro;
+// Brasil late en titanio: se está preparando, todavía no está encendido.
+const W = { ini: 21.05, usa: 22.14, col: 22.84, bol: 23.36, prep: 24.34, bra: 25.2, fin: 26.2 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montar86(svg);
+const capa = el('g', {}, svg), lin = el('g', {}, svg);
+const pts = MAPA.map(([x, y, iso]) => ({ x, y, iso, c: el('circle', { cx: x, cy: y, r: 3.3, fill: TENUE }, capa) }));
+const centro = iso => { const p = pts.filter(q => q.iso === iso); return [p.reduce((a, q) => a + q.x, 0) / p.length, p.reduce((a, q) => a + q.y, 0) / p.length]; };
+const PAIS = [
+  { iso: 'USA', r: 'Estados Unidos', t: W.usa, ly: 1290 },
+  { iso: 'COL', r: 'Colombia', t: W.col, ly: 1420 },
+  { iso: 'BOL', r: 'Bolivia', t: W.bol, ly: 1535 },
+  { iso: 'BRA', r: 'Brasil', t: W.bra, ly: 1625, sub: 'en preparación' },
+].map(p => {
+  const [cx, cy] = centro(p.iso);
+  const pp = pts.filter(q => q.iso === p.iso).map(q => ({ ...q, d: Math.hypot(q.x - cx, q.y - cy) }));
+  const dmax = Math.max(...pp.map(q => q.d));
+  const ln = el('path', { d: `M${cx.toFixed(0)} ${cy.toFixed(0)} L470 ${p.ly - 9} L505 ${p.ly - 9}`, fill: 'none', stroke: 'rgba(148,163,184,0.45)', 'stroke-width': 1.5 }, lin);
+  const largo = ln.getTotalLength(); ln.setAttribute('stroke-dasharray', largo); ln.setAttribute('stroke-dashoffset', largo);
+  const tx = txt(p.r, { class: 'fila', x: 525, y: p.ly + 8, style: 'opacity:0;font-size:40px' }, svg);
+  const sb = p.sub ? txt(p.sub, { class: 'mono', x: 527, y: p.ly + 50, style: 'opacity:0;font-size:22px;letter-spacing:4px' }, svg) : null;
+  return { ...p, cx, cy, pp, dmax, ln, largo, tx, sb };
+});
+const mezcla = (a, b, u) => '#' + [0, 1, 2].map(i => Math.round(lerp(parseInt(a.substr(1 + 2 * i, 2), 16), parseInt(b.substr(1 + 2 * i, 2), 16), u)).toString(16).padStart(2, '0')).join('');
+
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  capa.style.opacity = cl((t - T0) / 0.4) * 0.999;
+  pts.forEach(q => { q.c.setAttribute('fill', TENUE); q.c.setAttribute('r', 3.3); });
+  PAIS.forEach(p => {
+    const bra = p.iso === 'BRA';
+    if (bra) {
+      // late desde «preparando»: titanio que respira, nunca oro
+      const u = cl((t - W.prep) / 0.4), lat = 0.5 + 0.5 * Math.sin((t - W.prep) * Math.PI * 2 / 1.1);
+      p.pp.forEach(q => q.c.setAttribute('fill', mezcla(TENUE, TIT, u * (0.45 + 0.55 * lat))));
+    } else {
+      p.pp.forEach(q => {
+        const u = sale((t - p.t - (q.d / Math.max(p.dmax, 1)) * 0.35) / 0.25);
+        q.c.setAttribute('fill', mezcla(TENUE, ORO, u)); q.c.setAttribute('r', (3.3 + 0.7 * u).toFixed(2));
+      });
+    }
+    const v = cl((t - p.t + 0.05) / 0.35);
+    p.ln.setAttribute('stroke-dashoffset', (p.largo * (1 - sale(v))).toFixed(1));
+    p.tx.style.opacity = cl((t - p.t - 0.1) / 0.3).toFixed(3);
+    if (p.sb) p.sb.style.opacity = cl((t - p.t - 0.3) / 0.3).toFixed(3);
+  });
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.5, 1.4, 2.0, 2.6, 3.5, 4.4, 4.9];
+pintar(0);
+</script></body></html>

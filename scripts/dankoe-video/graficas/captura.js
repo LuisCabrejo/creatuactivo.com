@@ -1,7 +1,12 @@
-const { chromium } = require('playwright');
+// Sin `playwright` (la limpieza de disco del 23 nov 2026 lo borró), cae a `playwright-core` con el
+// Chrome del sistema: NODE_PATH=<carpeta node_modules que tenga playwright-core> node captura.js …
+let chromium, opciones = {};
+try { ({ chromium } = require('playwright')); }
+catch { ({ chromium } = require('playwright-core'));
+        opciones = { executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }; }
 (async () => {
   const [html, out, modo] = process.argv.slice(2);
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const b = await chromium.launch(opciones); const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await p.goto('file://' + html); await p.evaluate(() => document.fonts.ready);
   const dur = await p.evaluate(() => window.DUR);
   const claves = await p.evaluate(() => window.CLAVES || null);

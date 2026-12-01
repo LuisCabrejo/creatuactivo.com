@@ -398,6 +398,19 @@ se mete en el pelo y lava los negros de toda la toma. Con `--sin-halo` quedan la
 necesita calentarse, la temperatura no va global: calentar solo fuera del cielo con `maskedmerge` por luminancia
 (cadena en `~/Downloads/reels-equipo/1108/work/cadena-ads.sh`), porque el 4400 K global vuelve el cielo crema.
 
+⭐ **Si la música «no se siente», no se sube: se atenúa menos — `--duck-suave`** (1 dic 2026, día 86). Con el
+sidechain de siempre (ratio 12) la cama queda ~10 dB bajo la voz mientras se habla y solo asoma en las pausas; el
+Director pidió +10 % y +15 % y siguió sin oírla, porque 1 dB no mueve nada contra 9 dB de atenuación. `--duck-suave`
+(umbral 0.08 · ratio 2.5 · ataque 40 · suelta 600) la deja ~5 dB bajo la voz, sin bombeo, y la transcripción sigue
+completa. Se mide la cama atenuada bajo un tramo de habla, no la sonoridad global: la final queda en −14 LUFS igual.
+
+⚠️ **El número del día va en LETRAS en el `--guion`** («ochenta y seis»): el alineador MMS no lee cifras y «86» corrió
+toda la alineación. `pildora.py` lo devuelve en cifras al subtítulo (lista `FUSION`, del 86 al 90). Y **con gráficas en
+la franja de abajo, los subtítulos suben con `--sub-y 0.60`** (por defecto 0.76) → `graficas/README.md`, día 86.
+
+⚠️ **Fuente a 48 fps con `color` por clip: `fps=24000/1001` al final de la cadena de color** (día 86). Sin eso, la
+conversión sobre la unión de los segmentos metió dos cuadros de más (video 83 ms más largo que el audio).
+
 ⚠️ **Con ruido de fondo, el subtítulo hay que dárselo escrito: `--guion <texto.txt>`.** Se salta a
 whisper y la alineación forzada solo resuelve tiempos, así que en pantalla salen las palabras del
 guion y no las que el modelo creyó oír. El día 4 se grabó en un centro comercial y whisper escribió

@@ -18,7 +18,7 @@ ffmpeg -i retocado-sin-graf.mov -i grafica.mov \
   -map "[v]" -map 0:a -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a copy retocado.mov
 ```
 
-`captura.js` usa el Playwright instalado (`require('playwright')`).
+`captura.js` usa el Playwright instalado (`require('playwright')`); si falta (la limpieza de disco del 23 nov 2026 lo borró), cae a `playwright-core` con el Chrome del sistema: `NODE_PATH=<node_modules con playwright-core> node captura.js …` (hay uno en la caché de npx: `find ~/.npm/_npx -maxdepth 3 -name playwright-core`).
 
 - **Día 74 («Amapola»):** la empresa normal (usted hace todo: fabrica, atiende, despacha, mil cosas) se convierte en la empresa moderna (alguien fabrica, alguien atiende, una herramienta digital, y su empresa se multiplica de 1 a 2 y de 2 a 4).
 
@@ -27,3 +27,5 @@ ffmpeg -i retocado-sin-graf.mov -i grafica.mov \
 - **Día 77 («El Ranchero»):** cuatro escenas. `dia77-a-negocio` (el local, la cocina, las mesas, la gente; ¿hasta dónde llega?: tres cuadras, y otro restaurante) · `dia77-b-internet` (el local físico se tacha; en internet, toda Colombia y toda América; sin local, sin abrir y cerrar, 24 horas) · `dia77-c-creatuactivo` (la infraestructura arma su negocio, a su nombre; el cliente compra y cada vuelta deja un % sobre usted, el ciclo del deck; 16 países; en paralelo con lo que hace hoy) · `dia77-d-condiciones` (al menos una de tres; con «si tiene al menos una» se encienden por turno). Los tres elementos no se desglosan: el Director no los quiere en este video.
 
 - **Día 79 («El tablero del rey»):** dos escenas. `dia79-a-tablero` (el tablero de 8×8 se llena con la leyenda; en «no había trigo suficiente» sale el total de las 64 casillas y se sostiene unos 4,6 s para que se alcance a leer) · `dia79-b-casilla-doce` (usted ayuda a dos → cada una hace lo mismo → casilla doce: doce casillas en rejilla de 4×3, nunca en triángulo, cada una un celular con su cuenta, y el 8.190 en oro). Sin pesos.
+
+- **Día 86 (recta final) — formato nuevo: la gráfica en la FRANJA DE ABAJO, sobre el saco negro** (`dia86-comun.js`: panel y = 1205…1715 que se funde arriba y abajo, sin el fondo de pantalla completa). La cara sigue a la vista; los subtítulos suben con `pildora.py --sub-y 0.60`. Cuatro escenas: `dia86-a-tres-piezas` (GUÍA · TECNOLOGÍA · ALIANZAS llegan apagadas con cada «sin» y en «nació» encajan en el emblema) · `dia86-b-mapa` (América en puntos con fronteras reales, Natural Earth 110m → `dia86-mapa-datos.js`; cada país en oro al nombrarlo, Brasil late en titanio «en preparación») · `dia86-c-recta-final` (90 casillas, llenas hasta la 86 en oro) · `dia86-d-satisfaccion` (JORNADA · EQUIPO · PUERTAS · TECNOLOGÍA, esta en cian con ondas). El cierre va sin gráfica, a propósito.

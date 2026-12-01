@@ -4,11 +4,11 @@
  * Taller de Voz — práctica diaria de pronunciación (uso interno, noindex).
  * Compañero diario: una cosa por pantalla, rutina fija + la tarea del día.
  * Las frases de práctica salen del léxico VIVO: los candados del arsenal
- * (`knowledge_base/arsenal_inicial.txt`), la Home y el cierre del guion de la
- * servilleta. Auditada el 5 sep 2026 contra la doctrina vigente; el criterio es
+ * (`knowledge_base/arsenal_inicial.txt`), la Home y la Presentación
+ * (`/servilleta`). Re-auditada el 1 dic 2026 contra lo publicado; el criterio es
  * que una frase que se ensaya cien veces se aprende de memoria, así que aquí
  * solo va copy que hoy se le diría a un prospecto. Cuando el arsenal cambie
- * una frase con candado, esta página se actualiza con él (y `PROGRAMA_VERSION`
+ * una frase con candado, o la Home o la Presentación, esta página se actualiza con él (y `PROGRAMA_VERSION`
  * sube, para que el progreso guardado no mezcle frases viejas con nuevas).
  */
 
@@ -48,45 +48,45 @@ const PROGRAMA: Semana[] = [
   {
     titulo: 'La R', sub: 'simple y trino',
     dias: [
-      { dia: 'Lun', foco: 'La R suave entre vocales', pista: 'Un solo toque de la lengua, como en "quie-ra".', sonidos: ['ra-re-ri-ro-ru', 'quiera', 'interés', 'dinero', 'ahora'], frase: 'Su día a día se resume en dos acciones. Compartir: usted pasa un enlace a quien quiera. Recibir: usted saluda a quien llega con interés.', origen: 'Arsenal · EAM_01 (candado)' },
+      { dia: 'Lun', foco: 'La R suave entre vocales', pista: 'Un solo toque de la lengua, como en "quie-ra".', sonidos: ['ra-re-ri-ro-ru', 'quiera', 'interés', 'compartir', 'recibir'], frase: 'Su día a día se resume en dos acciones: compartir su enlace con quien quiera y recibir a quien llega con interés.', origen: 'Presentación · las dos acciones (EAM_01)' },
       { dia: 'Mar', foco: 'La R al final (pagar, repetir)', pista: 'No se la coma: el toque va aunque cierre la sílaba.', sonidos: ['trabajar', 'pagar', 'repetir', 'compartir', 'recibir'], frase: 'Es un ciclo de trabajar, pagar cuentas y repetir.', origen: 'Arsenal · STORY_03 (candado) · Home' },
-      { dia: 'Mié', foco: 'El trino al inicio (rr)', pista: 'Lengua suelta + aire de moto. No fuerce la garganta.', sonidos: ['resuelve', 'recibe', 'repite', 'recurrente', 'respaldo'], frase: 'Conversa por WhatsApp con cada persona interesada, le resuelve las dudas y madura su decisión de avanzar, a toda hora.', origen: 'Home · Queswa' },
+      { dia: 'Mié', foco: 'El trino al inicio (rr)', pista: 'Lengua suelta + aire de moto. No fuerce la garganta.', sonidos: ['resuelve', 'recibe', 'repite', 'recurrente', 'respaldo'], frase: 'Conversa con cada persona que llega, resuelve sus dudas y madura su decisión de avanzar. Cuando alguien está listo, le avisa.', origen: 'Home · Queswa' },
       { dia: 'Jue', foco: 'La doble RR (arriendo, error)', pista: 'Varias vibraciones. Es el sonido que más le cuesta: despacio.', sonidos: ['arriendo', 'error', 'recurrente', 'carro', 'ahorra'], frase: 'En un negocio tradicional usted paga arriendo, nómina, inventario y transporte.', origen: 'Arsenal · EMPRESA_DIGITAL_01 (candado)' },
-      { dia: 'Vie', foco: 'Oído fino: pero / perro', pista: 'Una vibración cambia el significado. Escuche la diferencia — y la frase de hoy arranca justo con "pero".', sonidos: ['pero / perro', 'caro / carro', 'ahora / ahorra', 'entero / entierro'], frase: 'Usted trabaja el mes entero, pero al día siguiente de que le entra la plata, ese dinero ya tiene dueño: el banco, las cuotas, los recibos.', origen: 'Arsenal · STORY_03 (candado) · Servilleta · Slide 1' },
-      { dia: 'Sáb', foco: 'Pasaje completo + grábese', pista: 'Hoy junta todo. Compare esta grabación con la del próximo sábado.', sonidos: ['lea despacio, marcando cada R'], frase: 'Gano Excel, con treinta años y presencia en más de sesenta países, pone las fábricas, el inventario y la logística: fabrica, almacena y despacha cada pedido directo a la casa del cliente.', origen: 'Arsenal · WHY_02 (candado)' },
+      { dia: 'Vie', foco: 'Oído fino: pero / perro', pista: 'Una vibración cambia el significado. Escuche la diferencia — y la frase de hoy arranca justo con "pero".', sonidos: ['pero / perro', 'caro / carro', 'ahora / ahorra', 'entero / entierro'], frase: 'Usted trabaja el mes entero, pero al día siguiente de que le entra la plata, ese dinero ya tiene dueño: el banco, las cuotas, los recibos.', origen: 'Arsenal · STORY_03 (candado) · Presentación' },
+      { dia: 'Sáb', foco: 'Pasaje completo + grábese', pista: 'Hoy junta todo. Compare esta grabación con la del próximo sábado.', sonidos: ['lea despacio, marcando cada R'], frase: 'El producto es concreto —café, bebidas y suplementos premium con Ganoderma— y lo fabrica y lo despacha Gano Excel, una empresa con más de treinta años y presencia en más de sesenta países. Usted no compra inventario ni entrega pedidos.', origen: 'Home · de dónde sale el dinero' },
     ],
   },
   {
     titulo: 'Los grupos', sub: 'tr · gr · pr · br · cr',
     dias: [
-      { dia: 'Lun', foco: 'El grupo GR (ingreso)', pista: 'No meta vocal: es "gre", no "ge-re".', sonidos: ['in-gre-so', 'ingreso', 'gracias', 'logra', 'genérica'], frase: 'Construye un ingreso que corre en paralelo a su actividad actual, y que sale del consumo que se repite cada mes entre sus clientes y sus distribuidores.', origen: 'Arsenal · WHY_05 (candado)' },
-      { dia: 'Mar', foco: 'El grupo TR (tres, distribuir)', pista: 'Consonante + R pegadas: "tres", no "te-res". Y "dis-tri-buir" lleva el grupo en medio.', sonidos: ['tres', 'otro', 'nuestro', 'distribuir', 'distribución'], frase: 'Tres cosas hacen falta para distribuir en serio. Las tres ya están resueltas.', origen: 'Servilleta · Slide 2 (deck)' },
-      { dia: 'Mié', foco: 'Los grupos PR y BR', pista: 'propio · cobra. Pegado y limpio.', sonidos: ['propio', 'producto', 'premium', 'prueba', 'cobra'], frase: 'Sea dueño de su propio sistema de distribución. Lo maneja desde el celular, y cobra cada vez que mueve producto.', origen: 'Home · titular' },
-      { dia: 'Jue', foco: 'Los grupos CR y FR', pista: 'crecer · fricción. La R va dentro del grupo.', sonidos: ['crecer', 'concreto', 'CreaTuActivo', 'fricción', 'fábrica'], frase: 'Lo que le queda es decidir con quién lo comparte y ver crecer su sistema.', origen: 'Arsenal · WHY_05 (candado)' },
-      { dia: 'Vie', foco: 'Los grupos PL y CL (clave · clientes)', pista: 'La C de "clave" y "clientes" suena K+L pegadas: "cla-ve". No meta vocal.', sonidos: ['aplicación', 'clic', 'clave', 'clientes', 'plata'], frase: 'Y aquí está la clave de la estabilidad: quien prueba el producto nota la diferencia en su energía y no vuelve a la marca genérica.', origen: 'Arsenal · WHY_02 (candado)' },
-      { dia: 'Sáb', foco: 'Pasaje completo + grábese', pista: 'Todos los grupos juntos en un solo párrafo.', sonidos: ['lea despacio, sin meter vocales'], frase: 'Todo parte de algo concreto: usted monta su propio sistema de distribución, apoyado en una línea premium de café y suplementos con Ganoderma. La ganancia sale de ahí, y es simple: por cada producto que se compra a través de su sistema, a usted le queda un porcentaje.', origen: 'Arsenal · WHY_02 (candado)' },
+      { dia: 'Lun', foco: 'El grupo GR (ingreso)', pista: 'No meta vocal: es "gre", no "ge-re".', sonidos: ['in-gre-so', 'ingreso', 'gracias', 'logra', 'genérico'], frase: 'El ingreso sale del consumo que se repite cada mes entre sus clientes y sus distribuidores, corre en paralelo a lo suyo, y no depende de su presencia para generarse.', origen: 'Arsenal · WHY_05 (candado)' },
+      { dia: 'Mar', foco: 'El grupo TR (tres, distribución)', pista: 'Consonante + R pegadas: "tres", no "te-res". Y "dis-tri-bu-ción" lleva el grupo en medio.', sonidos: ['tres', 'entregamos', 'nuestro', 'distribuir', 'distribución'], frase: 'Por eso le entregamos ensamblados los tres elementos que hacen falta para crear un sistema de distribución.', origen: 'Arsenal · WHY_05 (candado)' },
+      { dia: 'Mié', foco: 'Los grupos PR y BR (propio · nombre)', pista: 'propio · nombre. Pegado y limpio.', sonidos: ['propio', 'producto', 'premium', 'prueba', 'nombre'], frase: 'Cree su propio activo: un sistema de distribución a su nombre, que cabe en su celular.', origen: 'Home · titular (H1)' },
+      { dia: 'Jue', foco: 'Los grupos CR y PR (creciendo · comprando)', pista: 'creciendo · comprando. La R va dentro del grupo.', sonidos: ['crecer', 'creciendo', 'CreaTuActivo', 'comprando', 'fábrica'], frase: 'Así se arma, a su nombre, todo un sistema de distribución: clientes comprando en varios países de América y distribuidores creciendo.', origen: 'Arsenal · WHY_02 (candado)' },
+      { dia: 'Vie', foco: 'Los grupos CL y GR (cliente · genérico)', pista: 'La C de "cliente" suena K+L pegadas: "clien-te". No meta vocal.', sonidos: ['aplicación', 'clic', 'clave', 'cliente', 'plata'], frase: 'El cliente que nota la diferencia no vuelve al producto genérico: vuelve a pedir el mismo.', origen: 'Home · el producto' },
+      { dia: 'Sáb', foco: 'Pasaje completo + grábese', pista: 'Todos los grupos juntos en un solo párrafo.', sonidos: ['lea despacio, sin meter vocales'], frase: 'La diferencia es la propiedad: cada cliente que llega por su enlace queda a su nombre. Por eso, cada vez que vuelve a comprar, a usted le queda un porcentaje. Eso es un activo: sigue produciendo aunque usted no esté presente.', origen: 'Arsenal · WHY_02 (candado)' },
     ],
   },
   {
     titulo: 'La S y las palabritas', sub: 'lo que se le cae',
     dias: [
       { dia: 'Lun', foco: 'La S nítida (sus socios)', pista: 'Que no se apague ni se vuelva "h". Ojo con las dos eses pegadas de "sus socios" y "dos formas".', sonidos: ['sus socios', 'dos formas', 'sedes', 'sesenta', 'sistema'], frase: 'Se vende de dos formas: al detal, a quien solo quiere consumirlo, y en paquetes empresariales, a quien arranca su propio sistema.', origen: 'Arsenal · WHY_04 (candado)' },
-      { dia: 'Mar', foco: '"sesenta" — sola sale, en la frase se cae', pista: 'Aislada la dice perfecta. El truco es el bloque: "con presencia / en más de sesenta / países". Baje la velocidad justo en la unión. Y ojo: son tres eses seguidas.', sonidos: ['sesenta', 'más de sesenta', 'sesenta países', 'con presencia en más de sesenta países'], frase: 'Una empresa con más de treinta años y presencia en más de sesenta países.', origen: 'Arsenal · WHY_01 (candado) · Home' },
-      { dia: 'Mié', foco: 'No omitir las palabritas', pista: 'de · en · y · el · su · lo también suenan. Toque cada una.', sonidos: ['de', 'en', 'y', 'el', 'un', 'su', 'lo'], frase: 'Su sistema se maneja desde una aplicación, y buena parte desde WhatsApp.', origen: 'Home · lo que antes era complicado' },
-      { dia: 'Jue', foco: 'Unir sin tragar + cadena de eses', pista: 'Una las vocales sin tragarlas. "esa compra que se repite es la que le sostiene el ingreso" lleva seis eses: que suenen todas.', sonidos: ['esa compra que se repite', 'es la que le sostiene', 'se sostiene', 'está a un clic'], frase: 'Esa compra que se repite es la que le sostiene el ingreso.', origen: 'Arsenal · WHY_02 (candado)' },
-      { dia: 'Vie', foco: '"desde el celular" / "y cobrar"', pista: 'Sus frases marcadas: ninguna sílaba muda.', sonidos: ['desde el celular', 'en su celular', 'y cobrar', 'a toda hora'], frase: 'A usted le quedan dos acciones, y las hace desde el celular: compartir su enlace con quien decida, y cobrar cada vez que su sistema factura.', origen: 'Arsenal · WHY_02 (candado)' },
+      { dia: 'Mar', foco: '"sesenta" — sola sale, en la frase se cae', pista: 'Aislada la dice perfecta. El truco es el bloque: "con presencia / en más de sesenta / países". Baje la velocidad justo en la unión. Y ojo: son tres eses seguidas.', sonidos: ['sesenta', 'más de sesenta', 'sesenta países', 'con presencia en más de sesenta países'], frase: 'Una empresa con más de treinta años y presencia en más de sesenta países.', origen: 'Home · el producto' },
+      { dia: 'Mié', foco: 'No omitir las palabritas', pista: 'de · en · y · el · su · le · a también suenan. Toque cada una.', sonidos: ['de', 'en', 'y', 'el', 'a', 'su', 'le'], frase: 'Su herramienta le marca cada día el siguiente paso, como en Waze: a usted y a quien inicie con usted.', origen: 'Home · saber qué hacer' },
+      { dia: 'Jue', foco: 'Unir sin tragar + cadena de eses', pista: 'Una las vocales sin tragarlas. "Esa repetición es la que vuelve su sistema un activo" lleva una cadena de eses: que suenen todas.', sonidos: ['esa repetición', 'es la que', 'su sistema', 'no esté presente'], frase: 'Esa repetición es la que vuelve su sistema un activo: produce aunque usted no esté presente.', origen: 'Arsenal · WHY_04 (candado)' },
+      { dia: 'Vie', foco: '"su celular" / "en su lugar"', pista: 'Sus frases marcadas: ninguna sílaba muda.', sonidos: ['su celular', 'lo suyo', 'en su lugar', 'a otro nivel'], frase: 'Se trata de ponerle un ingreso en paralelo a su actividad actual — como cuando actualiza su celular: todo lo suyo sigue en su lugar, y su generación de ingresos pasa a otro nivel.', origen: 'Home · el problema' },
       { dia: 'Sáb', foco: 'Pasaje completo + grábese', pista: 'Cuide la S y no se coma ninguna palabrita.', sonidos: ['lea tocando cada monosílabo'], frase: 'Quien le consigna es Gano Excel, y lo hace en su cuenta bancaria cada viernes. Producto que sale de una fábrica y llega a una dirección; plata que sale de una empresa de treinta años y llega a su banco.', origen: 'Arsenal · WHY_04 (candado)' },
     ],
   },
   {
     titulo: 'Ritmo y anglicismos', sub: 'integración',
     dias: [
-      { dia: 'Lun', foco: 'link · app · WhatsApp · queswa.app', pista: 'Alargue la K: "lin-K". "WhatsApp" es "guats-ap", sin vocal de apoyo al final. Si "link" queda forzado, diga "mi enlace".', sonidos: ['link', 'app', 'WhatsApp', 'queswa.app', 'Gano Excel'], frase: 'Lo que antes era complicado de desarrollar, hoy es sencillo: una inteligencia artificial explica y atiende a cada interesado por WhatsApp, a toda hora.', origen: 'Home · lo que antes era complicado' },
-      { dia: 'Mar', foco: 'Respire por bloques', pista: 'Una respiración por idea, nunca en mitad de una frase.', sonidos: ['marque las pausas con / antes de leer'], frase: 'Usted trabaja el mes entero, pero al día siguiente de que le entra la plata, ese dinero ya tiene dueño: el banco, las cuotas, los recibos. Es un ciclo de trabajar, pagar cuentas y repetir.', origen: 'Arsenal · STORY_03 (candado) · Servilleta · Slide 1' },
-      { dia: 'Mié', foco: 'Velocidad controlada', pista: 'Dígala al 60%, luego 80%, luego 100% — sin perder palabras. Es la frase más larga del mes.', sonidos: ['lento → medio → natural'], frase: 'Hoy, la estabilidad económica de la mayoría depende de variables que no controla, donde basta un recorte de personal, un mal trimestre en su sector o una semana de poco trabajo para que todo tambalee.', origen: 'Arsenal · WHY_05 (candado)' },
+      { dia: 'Lun', foco: 'Queswa.app · link · WhatsApp', pista: '"Queswa" se dice "Kés-wa", y "Queswa.app", "kés-wa punto ap", sin vocal de apoyo al final. Alargue la K de "link"; si queda forzado, diga "mi enlace".', sonidos: ['Queswa', 'Queswa.app', 'link', 'WhatsApp', 'Gano Excel'], frase: 'Los tres llegan armados en una sola aplicación, Queswa.app. Y cada cliente que llega a su empresa queda a su nombre.', origen: 'Presentación · los tres elementos' },
+      { dia: 'Mar', foco: 'Respire por bloques', pista: 'Una respiración por idea, nunca en mitad de una frase.', sonidos: ['marque las pausas con / antes de leer'], frase: 'Usted trabaja el mes entero, pero al día siguiente de que le entra la plata, ese dinero ya tiene dueño: el banco, las cuotas, los recibos. Es un ciclo de trabajar, pagar cuentas y repetir.', origen: 'Arsenal · STORY_03 (candado) · Presentación' },
+      { dia: 'Mié', foco: 'Velocidad controlada', pista: 'Dígala al 60%, luego 80%, luego 100% — sin perder palabras. Es la frase más larga del mes.', sonidos: ['lento → medio → natural'], frase: 'Porque hoy la estabilidad económica de la mayoría depende de variables que no controla: basta un recorte de personal, un mal trimestre en su sector o una semana de poco trabajo para que todo tambalee.', origen: 'Arsenal · WHY_05 (candado)' },
       { dia: 'Jue', foco: 'Imítese a sí mismo (shadowing)', pista: 'Grabe una versión lenta, reprodúzcala y hable encima. Cuide "exactamente igual": la X suena "ks" y la G de "gana" e "igual" es dura.', sonidos: ['gana', 'igual', 'exactamente igual', 'grábese lento y acompáñese'], frase: 'Y no pasa por falta de capacidad ni de esfuerzo: le pasa exactamente igual al que gana dos millones y al que gana más de veinte.', origen: 'Arsenal · STORY_03 (candado)' },
       { dia: 'Vie', foco: 'Integración total', pista: 'Aplique TODO lo del mes en un candado completo, de corrido.', sonidos: ['elija WHY_02 o EAM_01 y dígalo entero'], frase: 'Y quien inicia con usted hace exactamente lo mismo, con las mismas dos acciones. De ahí salen la multiplicación de su negocio y el aumento de su facturación.', origen: 'Arsenal · EAM_01 (candado)' },
-      { dia: 'Sáb', foco: 'Reto final + grábese', pista: 'Compare con su grabación del Sábado de la Semana 1. Mida cuánto avanzó.', sonidos: ['velocidad natural, sin papel'], frase: 'Lo que hace es empezar a construirle una parte que sí sea suya: un viernes en que entra algo que no le debe nada a nadie. CreaTuActivo.com ya existe.', origen: 'Servilleta · cierre (v6.8)' },
+      { dia: 'Sáb', foco: 'Reto final + grábese', pista: 'Compare con su grabación del Sábado de la Semana 1. Mida cuánto avanzó.', sonidos: ['velocidad natural, sin papel'], frase: 'Creemos que nadie debería entregar su vida entera al ciclo de trabajar, pagar cuentas y repetir. Creemos que el trabajo de cada persona debería convertirse en un activo.', origen: 'La frase de identidad · WHY_01 (candado) · Home' },
     ],
   },
 ]
@@ -115,12 +115,12 @@ const BIBLIOTECA = [
     palabra: 'sus socios · se sostiene', icono: '∿',
     porque: 'Cuando la S se repite muy seguida, la lengua quiere saltarse una. "sus clientes y sus socios" tiene cinco eses; "se sos-tie-ne" tiene dos pegadas.',
     como: ['Marque cada S y que ninguna se apague ni se vuelva "h".', '1 · "sus —— so-cios" (dos eses pegadas, las dos suenan)', '2 · "se · sos · tie · ne", despacio', '3 · "se-sen-ta" (tres eses en una sola palabra)'],
-    familia: ['sus clientes y sus socios', 'se sostiene el ingreso', 'sesenta países', 'sistema · semana · sedes'],
+    familia: ['sus clientes y sus socios', 'se suman a los de mañana', 'sesenta países', 'sistema · semana · sedes'],
   },
 ]
 
 // Cambia cuando cambian las frases: el progreso guardado deja de tener sentido.
-const PROGRAMA_VERSION = '2026-09-07'
+const PROGRAMA_VERSION = '2026-12-01'
 
 const REGLAS = [
   'Su mente corre: baje el ritmo interno un 20%.',
@@ -210,7 +210,7 @@ export default function LexicoPage() {
           </p>
           <p style={{ margin: 0, fontSize: 14, color: C.muted, lineHeight: 1.9, fontFamily: 'var(--font-mono, monospace)' }}>
             con presencia&nbsp;/&nbsp;en más de sesenta&nbsp;/&nbsp;países<br />
-            esa compra que se repite&nbsp;/&nbsp;es la que le sostiene&nbsp;/&nbsp;el ingreso<br />
+            esa repetición&nbsp;/&nbsp;es la que vuelve su sistema&nbsp;/&nbsp;un activo<br />
             le pasa exactamente igual&nbsp;/&nbsp;al que gana dos millones&nbsp;/&nbsp;y al que gana más de veinte
           </p>
         </div>

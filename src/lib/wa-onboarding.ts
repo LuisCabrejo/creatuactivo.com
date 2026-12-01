@@ -34,7 +34,7 @@
  */
 
 import { sendText } from '@/lib/wa-channel';
-import { normalizarParaSlug } from '@/lib/texto-normalizar';
+import { normalizarParaSlug, nombrePropio } from '@/lib/texto-normalizar';
 import { SEMANA_EN_SALUDO_SOCIO } from '@/lib/wa-lunes-socio';
 import { ultimoMensajeDePersona, dentroDeVentana as ventanaAbierta } from '@/lib/wa-ventana';
 import { pausaDelSocio } from '@/lib/wa-pausa-mensajes';
@@ -368,6 +368,23 @@ export function mensajeDeBienvenida(nombreCorto: string, slug: string): string {
   );
 }
 
+/**
+ * El nombre con que se le habla al socio: el que pidió en el Dashboard
+ * («dime Maru» → `private_users.nombre_preferido`), si no el primero de su
+ * cuenta, y solo al final el del enlace (30 nov 2026). Hasta hoy salía de
+ * `constructor_slugs.display_name`, que se fija al crear el enlace y no sigue
+ * los cambios: el lunes le llegó «Hola Maru» y por la tarde «Ese enlace es el
+ * suyo, Maria».
+ */
+export function nombreDeTrato(
+  usuario: { name?: string | null; nombre_preferido?: string | null } | null | undefined,
+  displayName?: string | null,
+): string {
+  const preferido = (usuario?.nombre_preferido || '').trim();
+  if (preferido) return nombrePropio(preferido);
+  return nombrePropio((usuario?.name || displayName || '').trim().split(/\s+/)[0] || '');
+}
+
 export interface SocioIdentificado {
   slug: string;
   nombre: string;
@@ -523,13 +540,13 @@ export async function identificarSocio(
       // El `id` de private_users es el que el Dashboard escribe en
       // `prospects.user_id` para saber que esa persona ya tiene su sistema.
       const { data: pu } = await supabase
-        .from('private_users').select('id').eq('constructor_id', fila.constructor_id).maybeSingle();
+        .from('private_users').select('id, name, nombre_preferido').eq('constructor_id', fila.constructor_id).maybeSingle();
       return {
         slug: fila.slug,
-        nombre: (fila.display_name || '').split(/\s+/)[0] || '',
+        nombre: nombreDeTrato(pu, fila.display_name),
         constructorId: fila.constructor_id,
         userId: pu?.id ?? null,
-        nombreCompleto: fila.display_name || undefined,
+        nombreCompleto: pu?.name || fila.display_name || undefined,
       };
     }
 
@@ -549,7 +566,7 @@ export async function identificarSocio(
     // el discurso de prospecto con el trámite de vinculación incluido.
     const { data: porPrivate } = await supabase
       .from('private_users')
-      .select('id, name, constructor_id, whatsapp')
+      .select('id, name, nombre_preferido, constructor_id, whatsapp')
       .not('whatsapp', 'is', null);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -568,10 +585,10 @@ export async function identificarSocio(
     console.log(`🔁 [WA Onboarding] Socio identificado por respaldo en private_users: ${usuario.constructor_id}`);
     return {
       slug,
-      nombre: (slugFila?.display_name || usuario.name || '').split(/\s+/)[0] || '',
+      nombre: nombreDeTrato(usuario, slugFila?.display_name),
       constructorId: usuario.constructor_id,
       userId: usuario.id ?? null,
-      nombreCompleto: slugFila?.display_name || usuario.name || undefined,
+      nombreCompleto: usuario.name || slugFila?.display_name || undefined,
     };
   } catch (err) {
     console.error('⚠️ [WA Onboarding] Error identificando al socio:', err);
@@ -720,6 +737,21 @@ export function mensajeSocioEnlace(socio: SocioIdentificado, slugDelEnlace: stri
   );
 }
 
+/**
+ * ¿El socio TOCÓ un enlace, o está mostrando un mensaje que lo lleva? (30 nov 2026)
+ * Maru pegó «Aquí te lo dejo para que lo veas tú misma. https://creatuactivo.com/maria-fonseca/queswa»
+ * —la línea que Queswa le acababa de proponer para Carolina— y recibió «Ese
+ * enlace es el suyo… A usted no le abro esa conversación». Tocar el enlace deja
+ * «Vengo del enlace de…» o la dirección casi sola; con más de cuatro palabras
+ * alrededor es un borrador, y lo atiende el motor.
+ */
+export function socioTocoElEnlace(texto: string): boolean {
+  const t = texto || '';
+  if (/vengo del enlace|vengo de creatuactivo/i.test(t)) return true;
+  const sinDirecciones = t.replace(/\S*(creatuactivo\.com|queswa\.app)\S*/gi, ' ');
+  return sinDirecciones.split(/\s+/).filter((w) => /[a-záéíóúñ]/i.test(w)).length <= 4;
+}
+
 /** La oferta con que el canal cierra con el socio: redactarle el mensaje para alguien. */
 export const OFERTA_REDACTAR = '¿Le redacto el mensaje para enviárselo a alguien?';
 
@@ -832,6 +864,10 @@ function corregirClavesDeRedaccion(texto: string): string {
 const RE_PIDE_FUNCION_DASHBOARD =
   /\b(c[aá]rg|sub|mont|registr|ingres|hac|pon|cre)[a-záéíóúñ]*\s+(una?\s+|la\s+|el\s+|mi\s+)?(compra|pedido|orden)\b|\b(mi|mis)\s+(lista|prospectos|contactos|metas?|objetivos?|avance|pipeline|estad[ií]sticas)\b|\b(c[oó]mo (va|van)|qui[eé]n(es)? (ha|han) llegado|cu[aá]nt[oa]s (han )?llegado)\b/i;
 
+/** «X y Y son mis contactos», «mis contactos de la semana son X»: nombra personas, no pide la lista. */
+const RE_NOMBRA_SUS_CONTACTOS =
+  /\b(son|es|ser[aá]n?)\s+(mis|mi)\s+(contactos?|prospectos?)\b|\b(mis|mi)\s+(contactos?|prospectos?)(\s+(de|para)\s+(esta|la|este)\s+(semana|mes))?\s+(son|es|ser[aá]n?)\b/gi;
+
 /** El destinatario es un NEGOCIO: el establecimiento, su cargo, o varios de ellos. */
 const RE_DESTINO_NEGOCIO =
   /\b(restaurantes?|tiendas?|negocios?|empresas?|empresari[oa]s?|comercios?|locales?|almac[eé]n(es)?|supermercados?|cafeter[ií]as?|hoteles?|hotel|cl[ií]nicas?|spas?|gimnasios?|drogue?r[ií]as?|farmacias?|naturistas?|panader[ií]as?|oficinas?|compa[ñn][ií]as?|corporativ[oa]s?|proveedor(es)?|gerentes?|due[ñn][oa]s? de|encargad[oa]s? de|administrador(es|a|as)? de|propietari[oa]s? de|b2b)\b/i;
@@ -850,7 +886,11 @@ export type MotivoDashboard = 'redaccion' | 'funcion';
 export function detectarPideFuncionDashboard(texto: string): MotivoDashboard | null {
   const t = texto || '';
   if (RE_PIDE_REDACCION.test(t) && RE_DESTINO_NEGOCIO.test(t) && !RE_DESTINO_PERSONA.test(t)) return 'redaccion';
-  if (RE_PIDE_FUNCION_DASHBOARD.test(t)) return 'funcion';
+  // «Selva y Andrés son mis contactos de esta semana» (Victor, 30 nov 2026) le
+  // contesta al mensaje de los lunes («Dígame a quién tiene en mente»): nombra a
+  // las personas, no pide ver su lista. Recibió «Eso lo tiene en su Centro de
+  // Mando» y nunca le preguntaron por Andrés. Ese tramo se quita antes de mirar.
+  if (RE_PIDE_FUNCION_DASHBOARD.test(t.replace(RE_NOMBRA_SUS_CONTACTOS, ' '))) return 'funcion';
   return null;
 }
 

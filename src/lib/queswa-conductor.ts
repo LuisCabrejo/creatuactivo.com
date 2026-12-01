@@ -1063,6 +1063,52 @@ export function detectarPidePiezaPublico(texto: string): boolean {
   return RE_PIDE_PIEZA_PUBLICO.test(texto || '');
 }
 
+/**
+ * El SOCIO pide un flyer o una pieza de productos que nombra (30 nov 2026).
+ * Tadys: «quiero un flyer de ganas chocolate y de mocha rico». Recibió la
+ * negativa —«Eso no lo hago por aquí… ¿Le mando la del portafolio?»—, dijo
+ * «independiente cada uno», le preguntaron «¿Con cuál arrancamos?» y se fue sin
+ * nada. Lo que la negativa ofrece es justo la imagen aprobada de cada producto
+ * con su enlace, y aquí sale sin preguntar: una por producto nombrado (hasta
+ * tres), o la de la línea si nombra una línea y ningún producto. Guion, video,
+ * reel y diapositivas siguen en 2.49: son texto para publicar.
+ */
+const RE_PIEZA_IMAGEN = /\b(flyers?|fl[aá]yer|volantes?|piezas?|afiches?|carteles?|banners?|posts?|publicaci[oó]n(es)?|historias?|estados?|im[aá]gen(es)?|fotos?|publicidad)\b/i;
+const RE_PIEZA_TEXTO = /\b(gui[oó]n(es)?|v[ií]deos?|reels?|diapositivas?|slides?|textos?|mensajes?|copys?)\b/i;
+
+export function atenderPiezaDeProductosSocio(mensaje: string, slugSocio: string): FotoDictada[] | null {
+  const m = mensaje || '';
+  if (!RE_PIEZA_IMAGEN.test(m) || RE_PIEZA_TEXTO.test(m)) return null;
+  if (!detectarPidePieza(m) && !pideImagen(m)) return null;
+  // Cada tramo entre «y», comas u «o» nombra a lo sumo un producto.
+  const productos = [...new Map(
+    m.split(/,|;|\s+y\s+|\s+e\s+|\s+o\s+|\s+junto\s+con\s+|\s+adem[aá]s\s+de\s+/i)
+      .map((tramo) => detectarProducto(tramo))
+      .filter((p): p is NonNullable<typeof p> => !!p)
+      .map((p) => [p.slug, p] as const),
+  ).values()].slice(0, 3);
+  if (productos.length) {
+    return productos.map((p) => ({
+      nodo: `2.49b pieza del socio: foto de ${p.slug}`,
+      url: urlImagen(p),
+      pie: pieDeFotoSocio(slugSocio, { producto: p }),
+      nombre: p.nombre,
+      cierraTurno: true,
+    }));
+  }
+  const familia = detectarFamilia(m);
+  if (familia) {
+    return [{
+      nodo: `2.49b pieza del socio: foto de la línea ${familia}`,
+      url: urlImagenFamilia(familia),
+      pie: pieDeFotoSocio(slugSocio, { familia }),
+      nombre: FAMILIAS_WA[familia].titulo,
+      cierraTurno: true,
+    }];
+  }
+  return null;
+}
+
 export function atenderPidePieza(mensaje: string, ultimoBot = '', socio = false): RespuestaConductor | null {
   if (detectarPidePieza(mensaje) || detectarPidePiezaPublico(mensaje)) {
     const yaDijoQueNo = ultimoBot.startsWith(TEXTO_NO_PIEZAS.slice(0, 40));

@@ -111,6 +111,7 @@ import {
   extraerVinculoSocio,
   vincularSocioPorToken,
   mensajeSocioEnlace,
+  socioTocoElEnlace,
   // ⚠️ Faltaba desde el 9 sep 2026 (09244d9): el botón «Lista de precios» de la
   // apertura de productos la usaba sin importarla, y como marketing construye
   // con ignoreBuildErrors el error no frenó nada — el turno se caía al ejecutarse
@@ -168,7 +169,7 @@ import { promocionesVigentesIds } from '@/lib/promociones-gano';
 import { gestoAfirma, preguntaFinalSiNo, ESPERA_GESTO_S, VIGENCIA_PREGUNTA_H } from '@/lib/wa-gestos';
 import { motivoParaCallar, type TurnoReciente } from '@/lib/wa-remitente-automatico';
 import {
-  atenderEnlaceCatalogo, RE_ENLACE_CATALOGO_DADO, atenderHiloNiveles, atenderFoto, atenderSocio, atenderPidePieza, detectarPidePieza, atenderCubrirCompra,
+  atenderEnlaceCatalogo, RE_ENLACE_CATALOGO_DADO, atenderHiloNiveles, atenderFoto, atenderSocio, atenderPidePieza, atenderPiezaDeProductosSocio, detectarPidePieza, atenderCubrirCompra,
   slugDelSocio, textoDeCandado, paisDeTelefono, preguntaPorModoWaze, atenderModoWaze,
   atenderDistribuidorActivo, esSocioNuestroPorNombre,
 } from '@/lib/queswa-conductor';
@@ -1699,7 +1700,7 @@ async function procesarEntrante(body: any): Promise<void> {
     // le vendió el negocio durante once turnos, con un método inventado. Si el
     // saludo de socio acaba de salir en este mismo turno, ya dijo lo que había que
     // decir y no se le encima otro mensaje.
-    if (socioQueEscribe && _vieneDelEnlace) {
+    if (socioQueEscribe && _vieneDelEnlace && socioTocoElEnlace(messageText)) {
       if (!existingProspect?.device_info?.saludo_socio_en) return;
       const slugEnlace = (/vengo del enlace de\s+([a-z0-9-]+)/i.exec(messageText)
         ?? /creatuactivo\.com\/([a-z0-9-]+)/i.exec(messageText))?.[1]?.toLowerCase() ?? null;
@@ -2451,6 +2452,25 @@ async function procesarEntrante(body: any): Promise<void> {
     // ─── 2.49 Pide una pieza publicitaria ─────────────────────────────────────
     // Queswa no redacta guiones, videos ni diapositivas desde WhatsApp (Director,
     // 9 sep 2026); ofrece las imágenes aprobadas. El «sí» va por 2.25a.
+    // 2.49b — Al SOCIO que pide un flyer de productos que nombra, la foto de cada
+    // uno con su enlace (Tadys, 30 nov 2026; ver atenderPiezaDeProductosSocio).
+    if (socioQueEscribe) {
+      const fotos = atenderPiezaDeProductosSocio(messageText, socioQueEscribe.slug);
+      if (fotos?.length) {
+        await pisoDeEscritura();
+        const enviadas: string[] = [];
+        for (const foto of fotos) {
+          const r = await sendImage(phoneNumber, foto.url, foto.pie);
+          if (r.ok) enviadas.push(foto.pie);
+          else console.warn(`⚠️ [WA Webhook] ${foto.nodo} no se pudo enviar: ${r.error}`);
+        }
+        if (enviadas.length) {
+          await persistirTurnoDictado(supabase, waFingerprint, messageText, enviadas.join('\n\n'), fotos[0].nodo);
+          console.log(`📷 [WA Webhook] 2.49b ${enviadas.length} foto(s) al socio /${socioQueEscribe.slug} — turno cerrado sin motor`);
+          return;
+        }
+      }
+    }
     {
       const _ultimoBotPieza = [...historial].reverse().find((m) => m.role === 'assistant')?.content ?? '';
       const nodoPieza = atenderPidePieza(messageText, _ultimoBotPieza, !!socioQueEscribe);

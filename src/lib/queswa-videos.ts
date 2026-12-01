@@ -49,31 +49,35 @@ export interface VideoQueswa {
   tema: string;
 }
 
+// Las portadas (30 nov 2026): la tarjeta de entrada de los reels (CREATUACTIVO.COM + el título), copia de
+// Dashboard/public/videos/reels-equipo/. Los cortes del chat no tienen un cuadro limpio para portada: abren
+// con el subtítulo ya encima. Las anteriores eran escenas de versiones viejas (la figura y la esfera 3D de
+// septiembre, «Tres piezas que ya existen», «Un activo»). La de 12 Niveles sirve a los dos países.
 export const VIDEOS_QUESWA: Record<VideoQueswaId, VideoQueswa> = {
   'como-funciona': {
     id: 'como-funciona', titulo: 'Cómo funciona', duracion: 58,
-    url: VIDEO_COMO_FUNCIONA_WA, poster: '/videos/queswa/como-funciona-poster-v2.jpg',
+    url: VIDEO_COMO_FUNCIONA_WA, poster: '/videos/queswa/como-funciona-poster-v3.jpg',
     entrada: 'Con gusto. Funciona así:', candado: 'arsenal_inicial_WHY_02', tema: 'como_funciona',
   },
   'como-entra-el-dinero': {
     id: 'como-entra-el-dinero', titulo: 'Cómo entra el dinero', duracion: 50,
-    url: VIDEO_COMO_ENTRA_EL_DINERO_WA, poster: '/videos/queswa/como-entra-el-dinero-poster-v2.jpg',
+    url: VIDEO_COMO_ENTRA_EL_DINERO_WA, poster: '/videos/queswa/como-entra-el-dinero-poster-v3.jpg',
     entrada: 'Con gusto. Se lo muestro en menos de un minuto:', candado: 'arsenal_inicial_WHY_04', tema: 'dinero',
   },
   'que-debo-hacer-yo': {
     id: 'que-debo-hacer-yo', titulo: 'Qué debo hacer yo', duracion: 37,
-    url: VIDEO_QUE_DEBO_HACER_YO_WA, poster: '/videos/queswa/que-debo-hacer-yo-poster.jpg',
+    url: VIDEO_QUE_DEBO_HACER_YO_WA, poster: '/videos/queswa/que-debo-hacer-yo-poster-v2.jpg',
     entrada: 'Con gusto. Se lo muestro:', candado: 'arsenal_inicial_EAM_01', tema: 'dia_a_dia',
   },
   'doce-niveles': {
     id: 'doce-niveles', titulo: 'Los 12 Niveles', duracion: 59,
-    url: VIDEO_DOCE_NIVELES_WA, poster: '/videos/queswa/doce-niveles-poster.jpg',
+    url: VIDEO_DOCE_NIVELES_WA, poster: '/videos/queswa/doce-niveles-poster-v2.jpg',
     entrada: 'Con gusto. Esta es la estrategia:', candado: 'arsenal_12_niveles_NIVELES_01', tema: 'estrategia',
   },
   // Estados Unidos (27 nov 2026): su voz es NIVELES_01_US (src/lib/doce-niveles-usa.ts).
   'doce-niveles-us': {
     id: 'doce-niveles-us', titulo: 'Los 12 Niveles', duracion: 58,
-    url: VIDEO_DOCE_NIVELES_US_WA, poster: '/videos/queswa/doce-niveles-poster.jpg',
+    url: VIDEO_DOCE_NIVELES_US_WA, poster: '/videos/queswa/doce-niveles-poster-v2.jpg',
     entrada: 'Con gusto. Esta es la estrategia:', candado: 'arsenal_12_niveles_NIVELES_01', tema: 'estrategia',
   },
 };

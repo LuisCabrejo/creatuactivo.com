@@ -137,5 +137,29 @@ if (conv.length) {
   console.log(`\nLas ${conv.length} conversaciones que más costaron (gente, no pruebas):`);
   for (const [k, c] of conv) console.log(`    ${k.padEnd(28)} ${c.origen.padEnd(9)} ${String(c.turnos).padStart(3)} turnos · ${usd(c.dolares)}`);
 }
+// De qué está hecha la entrada de la respuesta (filas desde el 1 dic 2026, con
+// `metadata.tamanos`). Caracteres, no tokens: en español, ~3,2 caracteres por
+// token. «sesion» es el bloque 3, el que viaja sin caché en cada turno.
+const mediana = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
+const tamPorOrigen = {};
+for (const fila of filas) {
+  const t = fila.metadata?.tamanos;
+  if (!t || t.ruta !== 'sonnet') continue;
+  const g = (tamPorOrigen[origenDe(fila)] ??= { n: 0, bloques: {}, piezas: {} });
+  g.n++;
+  for (const k of ['prompt', 'arsenal', 'sesion', 'historial']) (g.bloques[k] ??= []).push(t[k] ?? 0);
+  for (const [k, v] of Object.entries(t.piezas ?? {})) (g.piezas[k] ??= []).push(v);
+}
+if (Object.keys(tamPorOrigen).length) {
+  console.log('\nDe qué está hecha la entrada de Sonnet (caracteres, mediana por turno):');
+  for (const [o, g] of Object.entries(tamPorOrigen)) {
+    console.log(`▸ ${o.padEnd(10)} ${g.n} turnos · ` + Object.entries(g.bloques).map(([k, v]) => `${k} ${mediana(v).toLocaleString('es-CO')}`).join(' · '));
+    const piezas = Object.entries(g.piezas)
+      .map(([k, v]) => ({ k, veces: v.length, med: mediana(v), total: v.reduce((a, b) => a + b, 0) }))
+      .sort((a, b) => b.total - a.total);
+    for (const p of piezas) console.log(`    ${p.k.padEnd(12)} en ${String(Math.round((p.veces / g.n) * 100)).padStart(3)} % de los turnos · mediana ${p.med.toLocaleString('es-CO').padStart(7)} caracteres · ${Math.round(p.total / g.n).toLocaleString('es-CO').padStart(7)} por turno en promedio`);
+  }
+}
+
 if (desconocidos.size) console.log(`\n⚠️ Modelos sin precio en la tabla (contados en $0): ${[...desconocidos].join(', ')}`);
 console.log('\n⚠️ No incluye lo que los scripts le piden a Anthropic por su cuenta (el juez de auditar-guion) ni el Haiku del webhook: eso está en la consola.\n');

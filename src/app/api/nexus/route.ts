@@ -4778,6 +4778,9 @@ export async function POST(req: Request) {
   // sabe cuánto cuesta una conversación y cuánto del gasto es gente. Informe:
   // `node scripts/consumo-anthropic.mjs`. Ver `consumo-anthropic.ts`.
   const _consumo: Consumo[] = [];
+  // De qué está hecha la entrada de la respuesta, en caracteres (1 dic 2026).
+  // Los tokens de `_consumo` dicen cuánto costó; esto dice qué bloque lo pesó.
+  let _tamanos: Record<string, unknown> | null = null;
   const _esPrueba = esPeticionDePrueba(req);
   const _clientePruebas = _esPrueba ? clienteParaPruebas() : null;
   const anthropic = _clientePruebas || anthropicPrincipal;
@@ -4788,6 +4791,7 @@ export async function POST(req: Request) {
     logConversationHibridaBase(u, a, d, m, s, f, p, {
       ...(extra ?? {}),
       ...(_consumo.length ? { consumo: [..._consumo] } : {}),
+      ...(_tamanos ? { tamanos: _tamanos } : {}),
       ...(_esPrueba ? { origen: 'prueba', clave: _clave } : {}),
     });
 
@@ -7744,17 +7748,38 @@ if (canalDictado && typeof latestUserMessage === 'string' && mencionaCatalogo(la
   _instruccionEnlaceCatalogo = `\n🔗 EL ENLACE DEL CATÁLOGO: ${_urlCatalogo}\nSi lo que le pidieron escribir lleva el catálogo, este es su enlace, tal cual.`;
 }
 
+// Las piezas que más pesan van con nombre, para medirlas (1 dic 2026): la
+// auditoría de tokens encontró ~9.600 tokens sin caché en cada turno de
+// WhatsApp, y el historial pone apenas ~500. Lo demás viaja aquí, en el bloque
+// que no tiene presupuesto. Se calculan en el mismo orden en que la plantilla
+// las llamaba: el texto que recibe el modelo no cambia.
+const _pzApertura = getMicroPromptApertura();
+const _pzContexto = messageCount > 1 ? `📍 ${getMessageContext()}` : '';
+const _pzPagina = getPageContextInstructions();
+const _pzCierre = getMicroPromptCierre();
+const _pzEstado4 = getCierreEstado4();
+const _pzComisiones = _pinDictaEjemplo || _saludCompuesta ? '' : getTablasComisiones();
+const _pzComposicion = _pinDictaEjemplo || _saludCompuesta ? '' : getPinComposicionPaquetes();
+const _pzProducto = _pinDictaEjemplo ? '' : getPinProducto();
+const _pzPaquetes = (/paquete|esp[-\s]?[123]|inversi[oó]n.*paquete|precio.*paquete|cu[aá]nto.*paquete|paquete.*empresar|conformad[ao]s?|c[oó]mo\s+(se\s+)?(inici[ao]|empies[ao]|empiez[ao])|para\s+(empezar|iniciar|activar|entrar)|c[oó]mo.*empez|diferencia|compar|cu[aá]l (me |le )?(conviene|recomienda|elijo|sirve)|entre (ellos|los|las|esos|estos)|niveles?|valor(es)?|cu[aá]nto (cuesta|vale|sale)/i.test(latestUserMessage) || _botMostroPaquetes || _contextoTraeFREQ03) ? getPaquetesPricingPin(visitorCountry) : '';
+const _pzGen5 = relevantDocuments.some((d) =>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  d.id === 'arsenal_compensacion_COMP_GEN5_01' || (d.metadata as any)?.fragment_categories?.includes?.('arsenal_compensacion_COMP_GEN5_01'))
+  ? getPinComisionGEN5(visitorCountry) : '';
+const _pzKit = relevantDocuments.some((d) => typeof d.content === 'string' && d.content.includes('[PRECIO_KIT]'))
+  ? getPinKitInicio(visitorCountry) : '';
+
 const sessionInstructions = `
-${getMicroPromptApertura()}${messageCount > 1 ? `📍 ${getMessageContext()}` : ''}${_instruccionHiloDoceNiveles}${_instruccionDiaspora}${_instruccionDistribuidorOtroEquipo}${_instruccionPromociones ? `\n${_instruccionPromociones}` : ''}${_instruccionEnlaceCatalogo}
+${_pzApertura}${_pzContexto}${_instruccionHiloDoceNiveles}${_instruccionDiaspora}${_instruccionDistribuidorOtroEquipo}${_instruccionPromociones ? `\n${_instruccionPromociones}` : ''}${_instruccionEnlaceCatalogo}
 ${visitorCountry ? `🌎 UBICACIÓN DEL VISITANTE (estimada por IP/teléfono, best-effort): ${COUNTRY_NAMES[visitorCountry] || visitorCountry}. Aplica la regla de cotización en su moneda local. Si el usuario menciona que vive o se registrará en otro país (caso diáspora), ESE país define su moneda y sus reglas de registro — confírmalo, no asumas por la ubicación detectada.` : ''}
 ${marchaInteres ? `🌉 PUENTE SUAVE (Marcha 2 — interés sin decisión): el usuario mostró interés en un paquete o preguntó por el proceso, pero NO declaró que quiere iniciar. (1) Responde con SUSTANCIA lo que preguntó —contenido del paquete, cómo se gana con él, los pasos— usando el contexto del arsenal. (2) CIERRA con un puente suave, sin pedir datos ni asumir compra: "Cuando quiera dar el paso, coordinamos su activación. Si prefiere, seguimos viendo lo que necesite." PROHIBIDO pedir nombre o WhatsApp en este turno. PROHIBIDO decir "lo registramos". Espera una señal clara de intención antes de avanzar al registro.` : ''}
-${getPageContextInstructions()}
-${getMicroPromptCierre()}
-${getCierreEstado4()}
+${_pzPagina}
+${_pzCierre}
+${_pzEstado4}
 ${_pinCifras}
-${_pinDictaEjemplo || _saludCompuesta ? '' : getTablasComisiones()}
-${_pinDictaEjemplo || _saludCompuesta ? '' : getPinComposicionPaquetes()}
-${_pinDictaEjemplo ? '' : getPinProducto()}
+${_pzComisiones}
+${_pzComposicion}
+${_pzProducto}
 ${conversationSummary}<prospect_state>
 ${mergedProspectData.name ? `  <nombre>${mergedProspectData.name}</nombre>` : '  <nombre>no_capturado</nombre>'}
 ${mergedProspectData.archetype ? `  <arquetipo>${mergedProspectData.archetype}</arquetipo>` : ''}
@@ -7765,13 +7790,9 @@ ${mergedProspectData.interest_level ? `  <nivel_interes>${mergedProspectData.int
 </prospect_state>
 
 ${relevantDocuments[0]?.metadata?.is_pv_table ? `📊 TABLA OFICIAL PRECIOS — COMP_PV_06: Copia la tabla EXACTAMENTE como aparece en el contexto. NO inventes categorías ni nombres de sección ("Cafés con Ganoderma", "Bebidas Premium", etc.) — esas categorías no existen en la tabla oficial. NO uses precios de tu entrenamiento. Los precios correctos para Colombia 2026 están en la columna "Precio COP" del contexto recuperado.` : relevantDocuments[0]?.category === 'catalogo_productos' ? `🛒 CATÁLOGO ACTIVO: Presenta SOLO los productos y categorías que aparecen en el fragmento recuperado. No inventes categorías, no agregues productos que no estén en el texto, no estimes precios. Copia los precios COP exactamente como aparecen en las tablas.` : ''}
-${(/paquete|esp[-\s]?[123]|inversi[oó]n.*paquete|precio.*paquete|cu[aá]nto.*paquete|paquete.*empresar|conformad[ao]s?|c[oó]mo\s+(se\s+)?(inici[ao]|empies[ao]|empiez[ao])|para\s+(empezar|iniciar|activar|entrar)|c[oó]mo.*empez|diferencia|compar|cu[aá]l (me |le )?(conviene|recomienda|elijo|sirve)|entre (ellos|los|las|esos|estos)|niveles?|valor(es)?|cu[aá]nto (cuesta|vale|sale)/i.test(latestUserMessage) || _botMostroPaquetes || _contextoTraeFREQ03) ? getPaquetesPricingPin(visitorCountry) : ''}
-${relevantDocuments.some((d) =>
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  d.id === 'arsenal_compensacion_COMP_GEN5_01' || (d.metadata as any)?.fragment_categories?.includes?.('arsenal_compensacion_COMP_GEN5_01'))
-  ? getPinComisionGEN5(visitorCountry) : ''}
-${relevantDocuments.some((d) => typeof d.content === 'string' && d.content.includes('[PRECIO_KIT]'))
-  ? getPinKitInicio(visitorCountry) : ''}
+${_pzPaquetes}
+${_pzGen5}
+${_pzKit}
 ${pideListaPreciosEarly ? `🚨 LISTA PRECIOS: Usa catálogo completo, ignora límites de concisión.` : isQuickReplyChip ? `🎯 RESPUESTA CANÓNICA EXTENSA — Esta consulta proviene de uno de los 4 chips iniciales del saludo Queswa. El fragmento del arsenal recuperado contiene la respuesta arquitectónica completa (tres fuerzas/socios, El Método Comprobado, productos, monetización). DEBES entregarlo VERBATIM con TODO su formato Markdown intacto: negritas con **, viñetas con -, numeración con 1./2./3., saltos de línea entre párrafos. NO resumas. NO improvises. NO apliques límite de 150 palabras — esta es excepción documentada en el SP. La legibilidad visual es crítica para que el avatar de primera visita procese la arquitectura del modelo.` : `🎯 CONCISIÓN: Responde solo lo preguntado.`}
 ${messageCount >= 14 ? `⚠️ LÍMITE: NO continuar después de este mensaje.` : ''}
 ${/* El bloque <instrucciones_absolutas_finales> vivía aquí: cuatro reglas en
@@ -7867,6 +7888,33 @@ ${conversationSummary ? `MEMORIA: ${conversationSummary.substring(0, 300)}` : ''
 ESTADO: ${getMessageContext()}`;
 
     console.log(`⚡ [ROUTER] Query clasificada como: ${isSimpleQuery ? 'SIMPLE → Haiku' : 'COMPLEJA → Sonnet'} (msg #${messages.length}, "${latestUserMessage.substring(0, 40)}")`);
+
+    // Qué pesa la entrada, en caracteres: lo lee `scripts/consumo-anthropic.mjs`.
+    // Solo las piezas que vinieron, para no llenar la fila de ceros.
+    {
+      const _piezas: Record<string, number> = {};
+      const _charsHistorial = (recentMessages as Array<{ content?: unknown }>).reduce((s, m) => s + String(m?.content ?? '').length, 0);
+      for (const [k, v] of Object.entries({
+        apertura: _pzApertura, contexto: _pzContexto, pagina: _pzPagina, cierre: _pzCierre,
+        estado4: _pzEstado4, cifras: _pinCifras, comisiones: _pzComisiones, composicion: _pzComposicion,
+        producto: _pzProducto, paquetes: _pzPaquetes, gen5: _pzGen5, kit: _pzKit,
+        resumen: conversationSummary, promociones: _instruccionPromociones,
+      })) {
+        const n = typeof v === 'string' ? v.length : 0;
+        if (n > 0) _piezas[k] = n;
+      }
+      _tamanos = isSimpleQuery
+        ? { ruta: 'haiku', prompt: HAIKU_SYSTEM_PROMPT.length, historial: _charsHistorial, mensajes: recentMessages.length }
+        : {
+            ruta: 'sonnet',
+            prompt: baseSystemPrompt.length,
+            arsenal: arsenalParaCierre.length,
+            sesion: sessionInstructions.length,
+            historial: _charsHistorial,
+            mensajes: recentMessages.length,
+            piezas: _piezas,
+          };
+    }
 
     // ✅ Generar respuesta con Claude usando Prompt Caching + Optimizaciones FASE 1 + FASE 1.5
     // 🔁 Retry automático en overloaded_error (HTTP 529)

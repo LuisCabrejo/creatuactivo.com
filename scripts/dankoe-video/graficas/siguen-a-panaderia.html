@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «Las que siguen» · «Imagine que usted es dueño de una panadería. Su pan es muy bueno, y el cliente
+// camina unas cuadras para comprarlo. Pero hasta ahí llega su negocio. Y si ese cliente se muda a otra
+// ciudad, o a otro país, se le fue, aunque le encante su pan.» La panadería y su radio de unas cuadras;
+// el cliente camina, compra (el hilo que los une) y, al mudarse, sale del radio y el hilo se corta.
+const W = { ini: 10.2, pana: 11.62, pan: 12.64, camina: 14.66, compra: 15.6, llega: 17.34, muda: 20.64, pais: 22.34, fue: 23.30, fin: 25.1 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const barrio = el('g', { stroke: '#2A2F38', 'stroke-width': 2, fill: 'none' }, svg);
+for (let i = -1; i < 12; i++) for (let j = 0; j < 5; j++)
+  el('rect', { x: i * 95 - 10, y: 1238 + j * 95, width: 75, height: 75, rx: 6 }, barrio);
+const S = [330, 1470], R = 205;
+const circ = el('circle', { cx: S[0], cy: S[1], r: 0, fill: 'rgba(148,163,184,0.06)', stroke: TIT, 'stroke-width': 2.5, 'stroke-dasharray': '6 9' }, svg);
+const rotCuadras = txt('Unas cuadras', { class: 'mono', x: S[0], y: S[1] - R - 18, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+const rotHasta = txt('Hasta aquí llega', { class: 'mono', x: S[0], y: S[1] - R - 18, 'text-anchor': 'middle', style: 'opacity:0;fill:#FFFFFF' }, svg);
+const hilo = el('line', { x1: S[0], y1: S[1], x2: S[0], y2: S[1], stroke: TIT, 'stroke-width': 2, 'stroke-dasharray': '3 7', style: 'opacity:0' }, svg);
+const tienda = tarjeta(svg, 'local', 130, 'Panadería', 40);
+tienda.rot.setAttribute('style', 'font-size:21px;letter-spacing:3px');
+const cli = figura(svg, 74, 'Cliente');
+const lejos = txt('Otra ciudad · otro país', { class: 'mono', x: 830, y: 1300, 'text-anchor': 'middle', style: 'opacity:0;font-size:22px;letter-spacing:4px' }, svg);
+let CX = 0, CY = 0;
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  barrio.style.opacity = (0.75 * aparece(t, T0, 0.5)).toFixed(3);
+  pon(tienda.g, S[0], S[1], lerp(0.85, 1, sale((t - W.pana + 0.6) / 0.4)), aparece(t, W.pana - 0.6));
+  // el cliente: aparece con «su pan», camina hasta la panadería, vuelve a su casa dentro del radio
+  const casa = [470, 1530];
+  let x = 640, y = 1530;
+  const ida = suave((t - W.camina) / 1.0), vuelta = suave((t - W.compra - 0.2) / 0.8);
+  x = lerp(lerp(x, S[0] + 120, ida), casa[0], vuelta); y = lerp(lerp(y, S[1] - 70, ida), casa[1], vuelta);
+  // se muda: sale del radio hacia la derecha
+  const sal = suave((t - W.muda) / 1.6);
+  x = lerp(x, 880, sal); y = lerp(y, 1480, sal);
+  const ido = cl((t - W.fue) / 0.5);
+  pon(cli.g, x, y, 1, aparece(t, W.pan) * lerp(1, 0.35, ido));
+  cli.f.setAttribute('fill', mezcla(TIT, TENUE, ido));
+  const r = R * sale((t - (W.camina - 0.3)) / 1.0);
+  circ.setAttribute('r', r.toFixed(1)); circ.style.opacity = r > 2 ? 1 : 0;
+  const lleg = aparece(t, W.llega, 0.4);
+  circ.setAttribute('stroke', mezcla(TIT, '#FFFFFF', lleg));
+  rotCuadras.style.opacity = (aparece(t, W.camina + 0.2) * (1 - lleg)).toFixed(3);
+  rotHasta.style.opacity = lleg.toFixed(3);
+  // el hilo entre la panadería y el cliente: nace con la compra, se estira al mudarse y se corta
+  hilo.setAttribute('x2', x.toFixed(1)); hilo.setAttribute('y2', (y - 10).toFixed(1));
+  hilo.style.opacity = (aparece(t, W.compra, 0.3) * (1 - cl((t - W.fue) / 0.35))).toFixed(3);
+  lejos.style.opacity = aparece(t, W.pais - 0.9, 0.4).toFixed(3);
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [1.0, 2.8, 4.9, 5.8, 7.6, 11.0, 12.4, 13.6];
+pintar(0);
+</script></body></html>

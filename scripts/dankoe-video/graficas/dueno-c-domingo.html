@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «El dueño de negocio» · «…por lo menos descansaba los domingos y festivos. Ahora no.» La semana:
+// de empleado, el domingo libre (se enciende); «ahora no»: el domingo se tacha y la semana entera es trabajo.
+const W = { ini: 33.55, menos: 33.78, dom: 34.60, ahora: 35.64, fin: 36.5 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const c1 = txt('Cuando era empleado', { class: 'mono', x: 540, y: 1300, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+const c2 = txt('Ahora', { class: 'mono', x: 540, y: 1300, 'text-anchor': 'middle', style: 'opacity:0;fill:#FFFFFF' }, svg);
+const CY = 1450;
+const D = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((s, k) => ({ ...ficha(svg, s, 108, 108, 'fila', 42), x: 150 + k * 130, k }));
+const dom = D[6];
+const tacha = el('line', { x1: -40, y1: 40, x2: 40, y2: -40, stroke: '#FFFFFF', 'stroke-width': 4, 'stroke-linecap': 'round' }, dom.g);
+const rDesc = txt('Descanso', { class: 'mono', x: dom.x, y: CY + 100, 'text-anchor': 'middle', style: 'opacity:0;font-size:20px;letter-spacing:3px;fill:#FFFFFF' }, svg);
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  relevo(c1, c2, t, W.ahora - 0.1);
+  c1.style.opacity = (aparece(t, T0 + 0.05, 0.25) * (1 - aparece(t, W.ahora - 0.1, 0.3))).toFixed(3);
+  const no = aparece(t, W.ahora, 0.3);
+  D.forEach(d => {
+    const v = aparece(t, T0 + 0.05 + d.k * 0.06, 0.25);
+    pon(d.g, d.x, CY + lerp(16, 0, sale(v)), 1, v);
+    const libre = d.k === 6 ? aparece(t, W.dom - 0.1, 0.3) * (1 - no) : 0;
+    d.card.setAttribute('stroke', libre > 0.02 ? `rgba(255,255,255,${(0.1 + 0.7 * libre).toFixed(2)})` : (no > 0.5 && d.k < 6 ? 'rgba(148,163,184,0.45)' : 'rgba(255,255,255,0.1)'));
+    d.t.style.fill = d.k === 6 ? mezcla('#94A3B8', '#FFFFFF', libre) : mezcla('#94A3B8', '#E5E5E5', no);
+  });
+  rDesc.style.opacity = (aparece(t, W.dom, 0.3) * (1 - no)).toFixed(3);
+  const lt = aparece(t, W.ahora + 0.05, 0.25);
+  tacha.setAttribute('stroke-dasharray', '114'); tacha.setAttribute('stroke-dashoffset', (114 * (1 - lt)).toFixed(1));
+  tacha.style.opacity = lt > 0 ? 1 : 0;
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.4, 1.3, 1.8, 2.3, 2.8];
+pintar(0);
+</script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «El dueño de negocio» · «Pero usted se siente como un pato en el agua: por encima se ve tranquilo,
+// y por debajo patalea para mantenerse a flote.» Un pato de trazo sobre la línea del agua: arriba,
+// quieto; abajo, las patas no paran.
+const W = { ini: 8.6, pato: 8.80, encima: 10.10, debajo: 11.50, patalea: 12.04, fin: 15.8 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const AGUA = 1452;
+el('rect', { x: 0, y: AGUA, width: 1080, height: 230, fill: 'rgba(148,163,184,0.05)' }, svg);
+const linea = el('path', { fill: 'none', stroke: TIT, 'stroke-width': 2.5 }, svg);
+const pato = el('g', { fill: '#15171C', stroke: '#E5E5E5', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+el('path', { d: 'M-95 -6 Q-110 -40 -80 -34 Q-40 -46 20 -40 Q70 -36 78 -4 Q70 28 0 30 Q-80 30 -95 -6z' }, pato);
+el('path', { d: 'M-30 -26 Q0 -6 40 -24', fill: 'none' }, pato);
+el('circle', { cx: 62, cy: -72, r: 28 }, pato);
+el('path', { d: 'M86 -76 L118 -68 L86 -60z', fill: ORO, stroke: 'none' }, pato);
+el('circle', { cx: 70, cy: -78, r: 3.5, fill: '#E5E5E5', stroke: 'none' }, pato);
+const patas = [0, 1].map(() => el('path', { fill: 'none', stroke: TIT, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg));
+const burbujas = Array.from({ length: 10 }, () => el('circle', { r: 4, fill: 'none', stroke: TENUE, 'stroke-width': 2 }, svg));
+const rArriba = txt('Por encima · tranquilo', { class: 'mono', x: 540, y: 1272, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+const rAbajo = txt('Por debajo · patalea', { class: 'mono', x: 540, y: 1662, 'text-anchor': 'middle', style: 'opacity:0;fill:#FFFFFF' }, svg);
+const PX = 540, PY = AGUA - 18;
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  let d = `M80 ${AGUA}`;
+  for (let x = 80; x <= 1000; x += 20) d += ` L${x} ${(AGUA + 2.5 * Math.sin(x / 60 + t * 1.2)).toFixed(1)}`;
+  linea.setAttribute('d', d);
+  const vp = aparece(t, W.pato - 0.2, 0.4);
+  pon(pato, PX, PY + 1.5 * Math.sin(t * 1.4), 1, vp);
+  // las patas: quietas hasta «patalea», después no paran
+  const fuerza = aparece(t, W.patalea - 0.4, 0.5);
+  patas.forEach((p, k) => {
+    const f = Math.sin(t * 17 + k * Math.PI) * fuerza, x0 = PX - 22 + k * 38, y0 = PY + 28;
+    const x1 = x0 + 40 * f, y1 = y0 + 70 - 8 * Math.abs(f);
+    p.setAttribute('d', `M${x0} ${y0} L${x1.toFixed(1)} ${y1.toFixed(1)} l${(-18 + 30 * f).toFixed(1)} 10 l26 -4`);
+    p.style.opacity = vp;
+  });
+  burbujas.forEach((b, k) => {
+    const ph = ((t * 0.9 + k * 0.137) % 1), x = PX - 60 + (k * 37) % 130 + 10 * Math.sin(t * 3 + k);
+    b.setAttribute('cx', x.toFixed(1)); b.setAttribute('cy', (PY + 130 - 90 * ph).toFixed(1));
+    b.setAttribute('r', (2.5 + 3 * ph).toFixed(1)); b.style.opacity = (fuerza * 0.8 * (1 - ph)).toFixed(3);
+  });
+  rArriba.style.opacity = aparece(t, W.encima - 0.1).toFixed(3);
+  rAbajo.style.opacity = aparece(t, W.debajo - 0.1).toFixed(3);
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.5, 1.7, 3.1, 3.8, 4.6, 6.4];
+pintar(0);
+</script></body></html>

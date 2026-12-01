@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «El dueño de negocio» · «Usted delega lo pesado: un fabricante con más de treinta años pone la
+// fábrica, la nómina y la logística, y despacha a la casa del cliente.» Tres tarjetas que entran con
+// su palabra; con «despacha», una caja viaja hasta la casa del cliente.
+const W = { ini: 39.1, delega: 39.56, fabricante: 41.02, fab: 42.88, nom: 43.86, log: 44.40, despacha: 45.40, fin: 46.8 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const c1 = txt('Usted delega lo pesado', { class: 'mono', x: 540, y: 1272, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+const c2 = txt('Un fabricante · más de 30 años', { class: 'mono', x: 540, y: 1272, 'text-anchor': 'middle', style: 'opacity:0;fill:#FFFFFF' }, svg);
+const CY = 1415, TAM = 160;
+const T = [
+  { ic: 'fabrica', r: 'Fábrica', x: 270, t: W.fab },
+  { ic: 'nomina', r: 'Nómina', x: 540, t: W.nom },
+  { ic: 'camion', r: 'Logística', x: 810, t: W.log },
+].map(p => { const o = tarjeta(svg, p.ic, TAM, p.r, 46); o.rot.setAttribute('style', 'font-size:21px;letter-spacing:3px'); return { ...p, ...o }; });
+const RY = 1625;
+const ruta = el('line', { x1: 200, y1: RY, x2: 820, y2: RY, stroke: TENUE, 'stroke-width': 2, 'stroke-dasharray': '4 8', style: 'opacity:0' }, svg);
+const caja = el('use', { href: '#i-caja', x: -28, y: -28, width: 56, height: 56, fill: 'none', stroke: '#E5E5E5', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, el('g', {}, svg));
+const cajaG = caja.parentNode;
+const casa = el('g', {}, svg);
+el('use', { href: '#i-casa', x: -36, y: -36, width: 72, height: 72, fill: 'none', stroke: TIT, 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, casa);
+const rCasa = txt('Casa del cliente', { class: 'mono', 'text-anchor': 'middle', y: 62, style: 'font-size:19px;letter-spacing:3px' }, casa);
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  c1.style.opacity = (aparece(t, W.delega - 0.2) * (1 - aparece(t, W.fabricante - 0.1, 0.3))).toFixed(3);
+  c2.style.opacity = aparece(t, W.fabricante + 0.05, 0.3).toFixed(3);
+  T.forEach(p => {
+    const v = aparece(t, p.t - 0.1, 0.3);
+    pon(p.g, p.x, CY + lerp(24, 0, sale(v)), 1, v);
+    const u = (t - p.t) / 0.7, luz = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0;
+    p.card.setAttribute('stroke', luz > 0.02 ? `rgba(148,163,184,${(0.25 + 0.6 * luz).toFixed(2)})` : 'rgba(255,255,255,0.1)');
+  });
+  const vr = aparece(t, W.despacha - 0.3, 0.3);
+  ruta.style.opacity = vr.toFixed(3);
+  pon(casa, 890, RY - 10, 1, vr);
+  const viaje = suave((t - W.despacha) / 0.95);
+  pon(cajaG, lerp(200, 820, viaje), RY - 30 - 14 * Math.sin(Math.PI * viaje), 1, vr * (1 - cl((t - W.despacha - 0.95) / 0.2)));
+  casa.querySelector('use').setAttribute('stroke', viaje >= 1 ? '#FFFFFF' : TIT);
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.8, 2.3, 3.9, 4.9, 5.5, 6.6, 7.4];
+pintar(0);
+</script></body></html>

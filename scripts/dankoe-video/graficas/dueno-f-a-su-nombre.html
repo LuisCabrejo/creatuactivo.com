@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «El dueño de negocio» · «Sus clientes quedan a su nombre, y cada vez que vuelven a comprar, a usted
+// le queda un porcentaje.» Tres clientes con «a su nombre»; con «vuelven a comprar», el ciclo gira
+// sobre cada uno; con «porcentaje», de cada uno baja un % en oro hasta usted.
+const W = { ini: 50.15, clientes: 50.30, nombre: 51.20, vuelven: 52.80, usted: 54.40, porc: 55.0, fin: 55.8 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const CY = 1360;
+const C = [300, 540, 780].map((x, k) => {
+  const f = figura(svg, 70, null);
+  const ciclo = el('use', { href: '#i-cambio', x: -24, y: -24, width: 48, height: 48, fill: 'none', stroke: TIT, 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, el('g', {}, svg));
+  const pc = el('g', {}, svg);
+  el('circle', { r: 24, fill: '#15171C', stroke: 'rgba(197,160,89,0.6)', 'stroke-width': 2 }, pc);
+  txt('%', { class: 'fila', 'text-anchor': 'middle', y: 10, style: `font-size:28px;fill:${ORO}` }, pc);
+  return { x, k, ...f, ciclo: ciclo.parentNode, pc };
+});
+const llave = el('path', { d: `M250 ${CY + 62} L250 ${CY + 74} L830 ${CY + 74} L830 ${CY + 62}`, fill: 'none', stroke: 'rgba(197,160,89,0.55)', 'stroke-width': 2, style: 'opacity:0' }, svg);
+const tag = txt('A su nombre', { class: 'mono', x: 540, y: CY + 112, 'text-anchor': 'middle', style: `opacity:0;font-size:22px;letter-spacing:4px;fill:${ORO}` }, svg);
+const UY = 1610;
+const ust = figura(svg, 62, 'Usted', '#FFFFFF');
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  const vt = aparece(t, W.nombre - 0.15, 0.3);
+  llave.style.opacity = vt.toFixed(3); tag.style.opacity = vt.toFixed(3);
+  C.forEach(c => {
+    const v = aparece(t, W.clientes + c.k * 0.15, 0.3);
+    pon(c.g, c.x, CY + lerp(18, 0, sale(v)), 1, v);
+    const vc = aparece(t, W.vuelven - 0.2 + c.k * 0.12, 0.3);
+    c.ciclo.setAttribute('transform', `translate(${c.x + 58} ${CY - 40}) rotate(${(-200 * Math.max(0, t - W.vuelven)).toFixed(1)})`);
+    c.ciclo.style.opacity = (vc * (1 - aparece(t, W.usted, 0.3))).toFixed(3);
+    const u = suave((t - W.usted - 0.1 - c.k * 0.12) / 0.7);
+    pon(c.pc, lerp(c.x, 540, u), lerp(CY + 30, UY - 20, u), 1, (t > W.usted + c.k * 0.12 ? 1 : 0) * (1 - cl((t - W.usted - 0.8 - c.k * 0.12) / 0.2)));
+  });
+  pon(ust.g, 540, UY, 1, aparece(t, W.usted - 0.3, 0.3));
+  ust.f.setAttribute('filter', t > W.porc ? 'url(#brillo)' : '');
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.4, 1.4, 2.9, 3.6, 4.5, 5.0, 5.5];
+pintar(0);
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script><script src="dia86-mapa-datos.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «Las que siguen» · «La solución es un solo fabricante que despache en su ciudad y en dieciséis países
+// de América: Gano Excel.» El mapa del día 86 (Natural Earth 110m): primero una ciudad, después los
+// países donde opera Gano Excel. El mapa solo tiene 12 de los 16 (Puerto Rico, República Dominicana,
+// El Salvador y Panamá son muy chicos para la malla); el rótulo dice los 16.
+const W = { ini: 29.5, fabricante: 31.08, ciudad: 32.72, paises: 34.08, gano: 35.22, fin: 36.4 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const capa = el('g', {}, svg);
+const pts = MAPA.map(([x, y, iso]) => ({ x, y, iso, c: el('circle', { cx: x, cy: y, r: 3.3, fill: TENUE }, capa) }));
+const OPERA = ['CAN', 'USA', 'MEX', 'GTM', 'HND', 'CRI', 'COL', 'ECU', 'PER', 'BOL', 'CHL', 'BRA'];
+const col = pts.filter(q => q.iso === 'COL'), cx = col.reduce((a, q) => a + q.x, 0) / col.length, cy = col.reduce((a, q) => a + q.y, 0) / col.length;
+const ciudad = col.reduce((m, q) => Math.hypot(q.x - cx, q.y - cy) < Math.hypot(m.x - cx, m.y - cy) ? q : m, col[0]);
+pts.forEach(q => q.d = Math.hypot(q.x - ciudad.x, q.y - ciudad.y));
+const DMAX = Math.max(...pts.filter(q => OPERA.includes(q.iso)).map(q => q.d));
+const pulso = el('circle', { cx: ciudad.x, cy: ciudad.y, r: 8, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2, style: 'opacity:0' }, svg);
+const fab = tarjeta(svg, 'fabrica', 150, null);
+const r1 = txt('Un solo fabricante', { class: 'mono', x: 760, y: 1560, 'text-anchor': 'middle', style: 'opacity:0;font-size:22px;letter-spacing:4px' }, svg);
+const gano = txt('Gano Excel', { class: 'fila', x: 760, y: 1568, 'text-anchor': 'middle', style: 'opacity:0;font-size:44px' }, svg);
+const r2 = txt('Su ciudad', { class: 'mono', x: 760, y: 1640, 'text-anchor': 'middle', style: 'opacity:0;font-size:22px;letter-spacing:4px' }, svg);
+const r3 = txt('16 países de América', { class: 'mono', x: 760, y: 1640, 'text-anchor': 'middle', style: 'opacity:0;font-size:22px;letter-spacing:4px;fill:#FFFFFF' }, svg);
+const BLANCO = '#E5E5E5';
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  capa.style.opacity = aparece(t, T0, 0.4).toFixed(3);
+  const ondaP = (t - W.paises + 0.1) / 0.9;
+  pts.forEach(q => {
+    let u = 0;
+    if (q === ciudad) u = aparece(t, W.ciudad, 0.3);
+    if (OPERA.includes(q.iso)) u = Math.max(u, sale(ondaP - (q.d / DMAX) * 0.8));
+    q.c.setAttribute('fill', mezcla(TENUE, BLANCO, u)); q.c.setAttribute('r', (3.3 + 0.6 * u).toFixed(2));
+  });
+  const p = ((t - W.ciudad) / 1.1) % 1;
+  pulso.setAttribute('r', (6 + 22 * Math.max(0, p)).toFixed(1));
+  pulso.style.opacity = t > W.ciudad && t < W.paises + 0.3 ? (0.8 * (1 - p)).toFixed(3) : 0;
+  const a = aparece(t, W.fabricante - 0.2);
+  pon(fab.g, 760, 1390 + lerp(20, 0, sale(a)), 1, a);
+  relevo(r1, gano, t, W.gano - 0.1);
+  r1.style.opacity = (a * (1 - aparece(t, W.gano - 0.1, 0.3))).toFixed(3);
+  relevo(r2, r3, t, W.paises - 0.1);
+  r2.style.opacity = (aparece(t, W.ciudad - 0.1) * (1 - aparece(t, W.paises - 0.1, 0.3))).toFixed(3);
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [1.0, 2.0, 3.5, 4.8, 5.3, 6.4];
+pintar(0);
+</script></body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «Las que siguen» · «Por eso el objetivo no es la primera venta. Son las que siguen.» La primera
+// compra en titanio; con «las que siguen», las compras siguientes llegan en oro (lo que se repite).
+const W = { ini: 25.3, objetivo: 25.9, primera: 26.56, siguen: 27.56, fin: 29.4 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const cab = txt('El objetivo', { class: 'mono', x: 540, y: 1300, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+const CY = 1460;
+const uno = ficha(svg, '1.ª', 150, 150, 'fila', 50);
+const rUno = txt('Primera venta', { class: 'mono', x: 190, y: CY + 125, 'text-anchor': 'middle', style: 'opacity:0;font-size:20px;letter-spacing:3px' }, svg);
+const flecha = el('path', { d: `M300 ${CY} L360 ${CY} M348 ${CY - 10} L360 ${CY} L348 ${CY + 10}`, stroke: TIT, 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round', style: 'opacity:0' }, svg);
+const SIG = ['2.ª', '3.ª', '4.ª', '5.ª'].map((s, k) => ({ ...ficha(svg, s, 120, 120, 'fila', 40), x: 450 + k * 150, k }));
+SIG.forEach(o => { o.t.style.fill = ORO; o.card.setAttribute('stroke', 'rgba(197,160,89,0.45)'); });
+const rSig = txt('Las que siguen', { class: 'mono', x: 675, y: CY + 125, 'text-anchor': 'middle', style: `opacity:0;font-size:20px;letter-spacing:3px;fill:${ORO}` }, svg);
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  cab.style.opacity = aparece(t, W.objetivo - 0.3).toFixed(3);
+  const a1 = aparece(t, W.primera - 0.15), apaga = aparece(t, W.siguen, 0.5);
+  pon(uno.g, 190, CY + lerp(20, 0, sale(a1)), 1, a1 * lerp(1, 0.55, apaga));
+  rUno.style.opacity = (a1 * lerp(1, 0.55, apaga)).toFixed(3);
+  flecha.style.opacity = aparece(t, W.siguen - 0.2, 0.3).toFixed(3);
+  SIG.forEach(o => {
+    const u = aparece(t, W.siguen + o.k * 0.22, 0.3);
+    pon(o.g, o.x, CY + lerp(20, 0, sale(u)), lerp(0.85, 1, sale(u)), u);
+    o.card.setAttribute('filter', u > 0.9 && o.k === 3 ? 'url(#brillo)' : '');
+  });
+  rSig.style.opacity = aparece(t, W.siguen + 0.6).toFixed(3);
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.8, 1.5, 2.4, 2.9, 3.6];
+pintar(0);
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «El dueño de negocio» · «Proveedores, nómina, impuestos, garantías, y si usted se aleja un poco, el
+// negocio empieza a tambalear.» Una tarjeta por carga, cada una con su palabra; con «tambalear» las
+// cuatro se mecen, cada una a su ritmo.
+const W = { ini: 16.0, prov: 16.30, nom: 17.24, imp: 17.90, gar: 18.84, aleja: 20.36, tamb: 21.98, fin: 23.45 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const c1 = txt('Lo que nadie ve', { class: 'mono', x: 540, y: 1282, 'text-anchor': 'middle', style: 'opacity:0' }, svg);
+const c2 = txt('Si usted se aleja…', { class: 'mono', x: 540, y: 1282, 'text-anchor': 'middle', style: 'opacity:0;fill:#FFFFFF' }, svg);
+const CY = 1450, TAM = 190;
+const T = [
+  { ic: 'caja', r: 'Proveedores', x: 180, t: W.prov },
+  { ic: 'nomina', r: 'Nómina', x: 420, t: W.nom },
+  { ic: 'recibo', r: 'Impuestos', x: 660, t: W.imp },
+  { ic: 'escudo', r: 'Garantías', x: 900, t: W.gar },
+].map((p, k) => {
+  const o = tarjeta(svg, p.ic, TAM, p.r, 52);
+  o.rot.setAttribute('style', 'font-size:21px;letter-spacing:3px');
+  return { ...p, ...o, k };
+});
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  c1.style.opacity = (aparece(t, T0 + 0.1) * (1 - aparece(t, W.aleja - 0.1, 0.3))).toFixed(3);
+  c2.style.opacity = aparece(t, W.aleja + 0.05, 0.3).toFixed(3);
+  const m = aparece(t, W.tamb - 0.2, 0.6);
+  T.forEach(p => {
+    const v = aparece(t, p.t - 0.1, 0.3);
+    const ang = m * 7 * Math.sin(t * (6.5 + p.k * 1.3) + p.k * 1.7);
+    const dy = lerp(26, 0, sale((t - p.t + 0.1) / 0.3)) + m * 6 * Math.sin(t * (5 + p.k) + p.k);
+    p.g.setAttribute('transform', `translate(${p.x} ${(CY + dy).toFixed(1)}) rotate(${ang.toFixed(2)} 0 ${TAM / 2})`);
+    p.g.style.opacity = v.toFixed(3);
+    const u = (t - p.t) / 0.7, luz = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0;
+    p.card.setAttribute('stroke', luz > 0.02 ? `rgba(148,163,184,${(0.25 + 0.6 * luz).toFixed(2)})` : 'rgba(255,255,255,0.1)');
+  });
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.6, 1.5, 2.2, 3.1, 4.6, 6.3, 6.9];
+pintar(0);
+</script></body></html>

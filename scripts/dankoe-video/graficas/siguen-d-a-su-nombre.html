@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="comun.js"></script><script src="dia86-comun.js"></script><script src="reels-luis-comun.js"></script></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// «Las que siguen» · «Así, el cliente queda a su nombre, y viva donde viva, a usted le queda un
+// porcentaje por la primera compra, y por las que siguen.» Usted y su cliente unidos por un hilo que
+// no se corta aunque el cliente se mueva (lo contrario de la panadería); por el hilo viaja el porcentaje
+// de cada compra: el primero en titanio, los que siguen en oro.
+const W = { ini: 36.5, cliente: 38.0, nombre: 38.52, viva: 39.64, porc: 41.28, primera: 42.14, siguen: 43.32, fin: 44.35 };
+const T0 = W.ini, FIN = W.fin;
+const svg = $('s'); montarR(svg);
+const U = [230, 1440];
+const hilo = el('line', { x1: U[0], y1: U[1], x2: U[0], y2: U[1], stroke: TIT, 'stroke-width': 2, 'stroke-dasharray': '3 7', style: 'opacity:0' }, svg);
+const ust = figura(svg, 90, 'Usted', '#FFFFFF');
+const cli = figura(svg, 74, 'Cliente');
+const tag = txt('A su nombre', { class: 'mono', 'text-anchor': 'middle', style: `opacity:0;font-size:21px;letter-spacing:3px;fill:${ORO}` }, svg);
+const lugar = [txt('Otra ciudad', { class: 'mono', 'text-anchor': 'middle', style: 'opacity:0;font-size:20px;letter-spacing:3px' }, svg),
+               txt('Otro país', { class: 'mono', 'text-anchor': 'middle', style: 'opacity:0;font-size:20px;letter-spacing:3px' }, svg)];
+// los porcentajes que viajan del cliente a usted
+const P = Array.from({ length: 4 }, (_, k) => {
+  const g = el('g', {}, svg);
+  el('circle', { r: 26, fill: '#15171C', stroke: k ? 'rgba(197,160,89,0.6)' : 'rgba(148,163,184,0.5)', 'stroke-width': 2 }, g);
+  txt('%', { class: 'fila', 'text-anchor': 'middle', y: 11, style: `font-size:30px;fill:${k ? ORO : TIT}` }, g);
+  return { g, t: k ? W.siguen + (k - 1) * 0.45 : W.primera - 0.2 };
+});
+function pintar(tl) {
+  const t = T0 + tl;
+  fundido(t, T0, FIN);
+  pon(ust.g, U[0], U[1], 1, aparece(t, T0 + 0.1));
+  // el cliente: a la derecha; con «viva donde viva» se mueve a otra ciudad y a otro país
+  const m1 = suave((t - W.viva) / 0.6), m2 = suave((t - W.viva - 0.55) / 0.6);
+  const cx = lerp(lerp(780, 900, m1), 700, m2), cy = lerp(lerp(1440, 1320, m1), 1560, m2);
+  pon(cli.g, cx, cy, 1, aparece(t, W.cliente - 0.4));
+  tag.setAttribute('x', cx); tag.setAttribute('y', cy - 62);
+  tag.style.opacity = aparece(t, W.nombre - 0.1).toFixed(3);
+  lugar[0].setAttribute('x', 900); lugar[0].setAttribute('y', 1250);
+  lugar[1].setAttribute('x', 700); lugar[1].setAttribute('y', 1680);
+  lugar[0].style.opacity = (aparece(t, W.viva + 0.2, 0.25) * (1 - aparece(t, W.viva + 0.8, 0.25))).toFixed(3);
+  lugar[1].style.opacity = (aparece(t, W.viva + 0.8, 0.25) * (1 - aparece(t, W.porc, 0.3))).toFixed(3);
+  hilo.setAttribute('x2', cx.toFixed(1)); hilo.setAttribute('y2', cy.toFixed(1));
+  hilo.style.opacity = aparece(t, W.cliente).toFixed(3);
+  P.forEach(p => {
+    const u = suave((t - p.t) / 0.8);
+    pon(p.g, lerp(cx + 50, U[0] + 70, u), lerp(cy - 55, U[1] - 40, u), 1, (t > p.t ? 1 : 0) * (1 - cl((t - p.t - 0.8) / 0.25)));
+  });
+  ust.f.setAttribute('filter', t > W.siguen + 0.6 ? 'url(#brillo)' : '');
+}
+window.pintar = pintar; window.DUR = FIN - T0;
+window.CLAVES = [0.6, 2.2, 3.4, 4.0, 5.2, 6.0, 7.3];
+pintar(0);
+</script></body></html>

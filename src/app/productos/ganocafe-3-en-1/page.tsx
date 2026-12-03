@@ -25,6 +25,9 @@ import { PAGINAS_PRODUCTO, urlPaginaProducto } from '../paginas-producto'
 const ID = 'ganocafe-3-en-1'
 
 // La página se sirve hecha y se rehace cada hora (el socio que atiende puede cambiar de foto o de slug).
+// `force-static` hace falta: tienePagoGano (socio-ref.ts) consulta con cache 'no-store', y sin esto
+// Next armaba la página en cada visita (así salió el 3 dic). La consulta sigue fresca en cada rehechura.
+export const dynamic = 'force-static'
 export const revalidate = 3600
 
 async function quienAtiende() {

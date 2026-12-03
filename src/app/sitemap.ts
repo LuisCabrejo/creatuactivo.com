@@ -96,6 +96,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.85,
     },
+    // Las páginas de producto para buscadores (3 dic 2026, productos/paginas-producto.ts)
+    {
+      url: `${baseUrl}/productos/ganocafe-3-en-1`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
     // ========================================
     // PAQUETES (Conversión)
     // ========================================

@@ -23,6 +23,7 @@ import CatalogoTienda from '../../page'
 import { CATALOGOS, type PaisCatalogo } from '../../catalogo'
 import { tarjetaProducto } from '../../og'
 import { resolver, aSocio, paisDeLaVisita } from '../../socio'
+import { urlPaginaProducto } from '../../paginas-producto'
 
 export const dynamic = 'force-dynamic'
 
@@ -76,8 +77,10 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
   return {
     title: titulo,
     description: descripcion,
-    // Como el catálogo de cada socio: la versión oficial es /productos.
-    alternates: { canonical: 'https://creatuactivo.com/productos' },
+    // Como el catálogo de cada socio: la versión oficial es /productos, salvo que el
+    // producto tenga página propia (3 dic 2026, paginas-producto.ts): entonces es esa,
+    // y lo que comparten los socios también le suma en Google.
+    alternates: { canonical: (pais === 'CO' && urlPaginaProducto(id)) || 'https://creatuactivo.com/productos' },
     openGraph: {
       title: p.name, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'US' ? 'es_US' : 'es_CO', type: 'website',
       // Cada producto con su tarjeta, también los de Estados Unidos (27 nov 2026).

@@ -11,6 +11,8 @@
 import type { Metadata } from 'next'
 import { productData, LINEAS, PREGUNTAS, imagenVitrina } from './catalogo-datos'
 import { TARJETA_CATALOGO } from './og'
+import { urlPaginaProducto, POLITICA_DEVOLUCION } from './paginas-producto'
+import SoloEnCatalogo from './SoloEnCatalogo'
 
 // URL base del sitio - AJUSTA ESTO A TU DOMINIO REAL
 const siteUrl = 'https://creatuactivo.com'
@@ -87,21 +89,25 @@ export default function ProductosLayout({
     // Sin las promociones de Gano: son temporales y no van en los datos para buscadores.
     itemListElement: LINEAS.flatMap((l) => l.ids).filter((id) => !productData[id].promocion).map((id, i) => {
       const p = productData[id]
+      // El producto con página propia (paginas-producto.ts) apunta a ella.
+      const propia = urlPaginaProducto(id)
       return {
         '@type': 'ListItem',
         position: i + 1,
         item: {
           '@type': 'Product',
+          ...(propia ? { url: propia } : {}),
           name: p.name,
           description: p.shortDescription,
           image: `${siteUrl}${imagenVitrina(id)}`,
           brand: { '@type': 'Brand', name: 'Gano Excel' },
           offers: {
             '@type': 'Offer',
-            url: `${siteUrl}/productos`,
+            url: propia ?? `${siteUrl}/productos`,
             priceCurrency: 'COP',
             price: String(p.price),
             availability: 'https://schema.org/InStock',
+            hasMerchantReturnPolicy: POLITICA_DEVOLUCION,
           },
         },
       }
@@ -120,8 +126,10 @@ export default function ProductosLayout({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listaSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <SoloEnCatalogo>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listaSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      </SoloEnCatalogo>
       {children}
     </>
   )

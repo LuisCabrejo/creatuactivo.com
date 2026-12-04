@@ -34,7 +34,7 @@ Lista completa, con sus advertencias → [COMANDOS.md](docs/claude/COMANDOS.md).
 
 | Tarea | Comando | Lo que hay que saber |
 |---|---|---|
-| Desarrollo | `npm run dev` · `npm run build` · `npm run lint` | El build **ignora los errores de TypeScript** (`ignoreBuildErrors`): compila aunque algo esté roto |
+| Desarrollo | `npm run dev` · `npm run build` · `npm run lint` | **Node 24.x** (`engines`, `.nvmrc`, el mismo que el Dashboard; 3 dic 2026). El build **ignora los errores de TypeScript** (`ignoreBuildErrors`): compila aunque algo esté roto |
 | SQL contra Supabase | `node scripts/sql.mjs -e "select …"` | Ejecuta lo que se le pase, incluido `DROP` |
 | Leer el prompt desplegado | `node scripts/leer-system-prompt.mjs` | Local ≠ base |
 | Desplegar el prompt de Queswa (web, WhatsApp y Dashboard) | `node scripts/actualizar-system-prompt-queswa.mjs` · `--dry` · `--solo web\|whatsapp\|dashboard` · `--ver <canal>` | `--dry` imprime el tamaño por canal (techo 20.000). ⚠️ **Importar el script lo EJECUTA**: para medir un borrador, copie `renderizarCanal` a otro script. El Dashboard se verifica con la RPC `get_tenant_system_prompt('dashboard')`, no con el ✅ |

@@ -8,6 +8,10 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.102 — `FREQ_16`: el cierre dice qué parte del mercado ya es suya (4 dic 2026)
+
+El Director, al leer la respuesta a «eso ya está muy quemado»: *«a cuántos alcanza usted a atender»* no se entendía; la idea es qué porcentaje de ese mercado tiene usted hoy, y ni él la había captado. Ahora: *«La pregunta no es si el mercado se satura; es cuántas de las personas que usted conoce le compran hoy a usted.»* El resto del cuerpo se conserva (prefirió la versión vigente a una reescritura que entraba por la propiedad del cliente). Índice sin cambio.
+
 ### v6.101 — cinco índices medidos, sin cambio de copy (4 dic 2026)
 
 El Director aprobó en el chat («apruebo») las propuestas que salieron de los pendientes de la auditoría del 3 dic. Ningún cuerpo cambia: cambia cuándo se encuentra cada fragmento. Todo se midió en laboratorio contra el corpus real del tenant `whatsapp` con paráfrasis nuevas (nunca el disparador literal) y con consultas de guardia que deben seguir cayendo en su fragmento.

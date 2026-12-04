@@ -72,7 +72,7 @@ Una línea por regla; el porqué y el caso → [REGLAS_CRITICAS.md](docs/claude/
 - ❌ **Ningún texto de flujo ni respuesta verbatim en el system prompt**: lo que debe salir exacto va en los micro-prompts de `route.ts`, en [respuestas-maestras.ts](src/lib/respuestas-maestras.ts) o en un fragmento con candado.
 - ⛔ **Si el nodo es determinístico, lo emite el backend**, sin modelo. **El modelo no escribe una cifra que el backend conoce**: el fragmento pone el argumento y el pin la cifra.
 - ⛔ **Una pregunta de precio no recibe cifras de comisión** (`preguntaSoloPorPrecio`). Dos excepciones del Director que no se «corrigen»: `textoBonoPaquetes` (2.355) y `textoCubrirCompra` (2.50).
-- ⛔ **Una puerta no depende de que el enrutamiento acierte**: `PUERTAS_INICIAL` corre sobre cualquier arsenal y el mensaje crudo; el CQR no reescribe lo que ya matchea ni lo que nombra un producto; una negación pelada no busca nada.
+- ⛔ **Una puerta no depende de que el enrutamiento acierte**: `PUERTAS_INICIAL` corre sobre cualquier arsenal y el mensaje crudo; el CQR no reescribe lo que ya matchea ni lo que nombra un producto; una negación pelada no busca nada, ni un acuse sin pregunta del bot pendiente (`acuse_sin_busqueda`).
 - ❌ **No diagnostique como copy lo que es enrutamiento**: primero `metadata.documents_used` o `search_method` en `nexus_conversations`, después el texto. `voyage_caido` significa que Voyage no respondió: sin fragmentos a propósito, nunca al azar.
 - ❌ **Ningún regex de cara a la persona exige ortografía perfecta**: `(?![a-záéíóúñ])` en vez de `\b` tras una tilde, y toda puerta nueva entra a `prueba-typos.mts`.
 - ⛔ **No despliegue copy nuevo del canal sin correr las tres baterías** (salud, negocio y clasificador).

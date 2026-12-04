@@ -57,6 +57,20 @@ const RE_HOGAR = (() => {
   return new RegExp(m[1], m[2]);
 })();
 
+// Las puertas de DUDAS_01 y WHY_05 también viven inline en route.ts (4 dic 2026):
+// se leen del fuente, como RE_HOGAR.
+const RUTA_SRC = readFileSync('src/app/api/nexus/route.ts', 'utf8');
+const RE_DUDAS = (() => {
+  const m = RUTA_SRC.match(/porque: 'manifiesta dudas sin tema',[\s\S]*?\n\s*cuando: \/((?:[^/\\\n]|\\.)+)\/([gimsuy]*),/);
+  if (!m) throw new Error('No se encontró la puerta de DUDAS_01 en route.ts');
+  return new RegExp(m[1], m[2]);
+})();
+const RE_POR_QUE = (() => {
+  const m = RUTA_SRC.match(/const RE_PREGUNTA_POR_QUE = \/((?:[^/\\\n]|\\.)+)\/([gimsuy]*);/);
+  if (!m) throw new Error('No se encontró RE_PREGUNTA_POR_QUE en route.ts');
+  return new RegExp(m[1], m[2]);
+})();
+
 const DETALLE = process.argv.includes('--detalle');
 
 /** `tope` = deformaciones que hoy rompen el detector. Se BAJA al arreglarlo. */
@@ -134,6 +148,11 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
   { nombre: 'clasificador · ama de casa', fn: (t) => RE_HOGAR.test(t), frase: 'soy ama de casa', llaves: ['casa', 'ama'], tope: 0,
     nota: 'PERFIL_03 (28 sep 2026): sin patrón, el CQR la mandaba a WHY_01' },
   { nombre: 'clasificador · gerente del hogar', fn: (t) => RE_HOGAR.test(t), frase: 'soy gerente del hogar', llaves: ['hogar', 'gerente'], tope: 0 },
+  { nombre: 'puerta DUDAS_01 · no me termina de convencer', fn: (t) => RE_DUDAS.test(t), frase: 'no me termina de convencer', llaves: ['termina', 'convencer'], tope: 8,
+    nota: '4 dic 2026: sin puerta, la duda sin tema cae en OBJ_01 o TECNOLOGIA_01 con cualquier índice' },
+  { nombre: 'puerta DUDAS_01 · me da desconfianza', fn: (t) => RE_DUDAS.test(t), frase: 'me da desconfianza', llaves: ['desconfianza'], tope: 4 },
+  { nombre: 'puerta WHY_05 · qué saco yo', fn: (t) => RE_POR_QUE.test(t), frase: 'qué saco yo con esto', llaves: ['saco'], tope: 3,
+    nota: '4 dic 2026: el vector pone a WHY_05 tercero o peor en la familia «qué gano yo»' },
   { nombre: 'objeción de presupuesto', fn: (t) => RE_OBJECION_PRESUPUESTO.test(t), frase: 'eso afecta mi presupuesto', llaves: ['presupuesto', 'afecta'], tope: 0,
     nota: 'la objeción baja el candado a material (Yesid, 29 sep 2026); si no dispara, se dicta «Claro que sí… ¿Le ayudo a abrir su código?»' },
   { nombre: 'detectarIntencionCompra · montar', fn: detectarIntencionCompra, frase: 'quiero montar un pedido', llaves: ['montar', 'pedido'], tope: 8,

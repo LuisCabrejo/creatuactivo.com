@@ -2593,7 +2593,7 @@ function clasificarDocumentoHibrido(userMessage: string): string | null {
   //
   // Cada puerta se abrió con una prueba que falló, y la nota dice cuál:
   // La pregunta de validación en frío: «¿por qué debería hacer esto?».
-const RE_PREGUNTA_POR_QUE = /por\s*qu[eé]\s+(uno\s+)?(deber[ií]a|debo|habr[ií]a\s+de|tendr[ií]a\s+que|har[ií]a|me\s+meter[ií]a|entrar[ií]a|hacer\s+esto|desarrollar\s+este)|qu[eé]\s+gano\s+yo|para\s+qu[eé]\s+me\s+sirve|por\s*qu[eé]\s+(esto|este\s+negocio)\b|qu[eé]\s+me\s+aporta/i;
+const RE_PREGUNTA_POR_QUE = /por\s*qu[eé]\s+(uno\s+)?(deber[ií]a|debo|habr[ií]a\s+de|tendr[ií]a\s+que|har[ií]a|me\s+meter[ií]a|entrar[ií]a|hacer\s+esto|desarrollar\s+este)|qu[eé]\s+(gano|saco)\s+yo|en\s+qu[eé]\s+me\s+beneficia|qu[eé]\s+me\s+(aporta|deja)|por\s*qu[eé]\s+me\s+convendr[ií]a|para\s+qu[eé]\s+me\s+sirve|por\s*qu[eé]\s+(esto|este\s+negocio)\b/i;
 
 const PUERTAS_INICIAL: { fragmento: string; titulo: string; cuando: Pick<RegExp, 'test'>; porque: string; dictar?: boolean }[] = [
     {
@@ -2816,7 +2816,11 @@ const PUERTAS_INICIAL: { fragmento: string; titulo: string; cuando: Pick<RegExp,
       fragmento: 'arsenal_inicial_DUDAS_01',
       titulo: 'Tengo dudas — DUDAS_01',
       porque: 'manifiesta dudas sin tema',
-      cuando: /^(?![\s\S]*(sobre|acerca de|en cuanto a|respecto a|con el|con la|del|de la|de los)\b)[\s\S]*(tengo\s+(muchas\s+|mis\s+|varias\s+|algunas\s+)?dudas|no\s+estoy\s+segur|no\s+me\s+convence|tengo\s+(mis\s+)?reservas|no\s+s[eé]\s+si\s+(esto|es)\s+(sea|es|para)|me\s+genera\s+(dudas|desconfianza)|tengo\s+desconfianza)/i,
+      // 4 dic 2026: se suman las formas que la gente usa y el vector no atrapa
+      // («no me termina de convencer», «no estoy convencido», «me da desconfianza»,
+      // «no me da confianza», «no me cuadra», «estoy indeciso»): medidas contra el
+      // corpus, sin puerta caían en OBJ_01 y TECNOLOGIA_01 con cualquier índice.
+      cuando: /^(?![\s\S]*(sobre|acerca de|en cuanto a|respecto a|con el|con la|del|de la|de los)\b)[\s\S]*(tengo\s+(muchas\s+|mis\s+|varias\s+|algunas\s+)?dudas|no\s+estoy\s+segur|no\s+me\s+convence|tengo\s+(mis\s+)?reservas|no\s+s[eé]\s+si\s+(esto|es)\s+(sea|es|para)|me\s+genera\s+(dudas|desconfianza)|tengo\s+desconfianza|no\s+me\s+(termina|acaba)\s+de\s+convencer|no\s+estoy\s+convencid|me\s+da\s+desconfianza|no\s+me\s+da\s+confianza|no\s+me\s+cuadra|estoy\s+indecis)/i,
     },
     {
       // 23 ago: «me interesa iniciar, ¿puedo pagar en dos partes?» recibía primero
@@ -5826,6 +5830,8 @@ ${summaryParts.join('\n')}
     let _consultaParafraseada = false;
     // El «sí» se ancló a una oferta que el modelo compuso: ni puerta ni candado se dictan.
     let _ofertaCompuesta = false;
+    // El «sí» encontró una pregunta del bot con la que buscar.
+    let _aceptacionAnclada = false;
 
     // ── Aceptación pelada: se busca con la OFERTA, no con el "sí" (14 ago 2026) ──
     // Determinístico y ANTES del CQR: cuando el mensaje es solo una aceptación,
@@ -5854,6 +5860,7 @@ ${summaryParts.join('\n')}
       const _anclaMala = !!_preguntas?.length && !!detectarPreguntaDeDosSalidas(_ultimoBotMsg);
       if (_preguntas && _preguntas.length && !_anclaMala) {
         consultaRecuperacion = _preguntas[_preguntas.length - 1];
+        _aceptacionAnclada = true;
         console.log(`🔁 [Aceptación] Se busca con la oferta del bot: "${consultaRecuperacion.slice(0, 80)}"`);
         // Una oferta que compuso el modelo busca, pero no DICTA (5 nov 2026,
         // evaluación del canal, caso reskine-rutina 0/3). BEB_06 cierra con una
@@ -5909,6 +5916,20 @@ ${summaryParts.join('\n')}
       .test((latestUserMessage || '').trim());
     if (_negacionPelada) console.log('🚫 [Negación pelada] No se busca: un «no» no pide material nuevo');
 
+    // ── Acuse sin oferta pendiente: tampoco se busca NADA (4 dic 2026) ────────
+    // «Ok», «Gracias», «Listo», «Así está bien», o un «Sí» cuando el bot no cerró
+    // con una pregunta: no hay consulta que embeber. En 30 días de tráfico, 47 de
+    // 117 mensajes que fueron a vector eran de este tipo, y el buscador devolvía
+    // lo que se les pareciera —«Ok» traía FREQ_16 (saturación), «Gracias» traía
+    // FREQ_33 (despacho)— con el mismo coseno que una pregunta real (~0,50): un
+    // piso no los separa, la forma sí. El modelo no se contaminaba, pero cada
+    // turno cargaba cinco fragmentos al prompt sin motivo y la auditoría los
+    // contaba como «servidos». Un acuse no pide material: el hilo basta.
+    const _acusePelado = /^(ok(ay|ey)?|vale|listo|perfecto|bueno|dale|(muchas\s+|mil\s+)?gracias|entendido|de acuerdo|as[ií] est[aá] (bien|perfecto)|est[aá] bien|genial|excelente|s[uú]per|👍|🙏|😊)(?![a-záéíóúñ])[,.!…\s👍🙏😊]*$/i
+      .test((latestUserMessage || '').trim());
+    const _acuseSinOferta = !/\?/.test(latestUserMessage || '') && (_acusePelado || (_aceptacionPelada && !_aceptacionAnclada));
+    if (_acuseSinOferta) console.log('🚫 [Acuse] No se busca: acuse o aceptación sin pregunta del bot pendiente');
+
     // Si el mensaje ya matchea un patrón del clasificador, se basta solo — el
     // CQR no tiene nada que reconstruir y sí mucho que dañar: a "hay formación?"
     // (2 palabras, pasaba el gate) Haiku le inyectó el contexto de la radicación
@@ -5942,7 +5963,7 @@ ${summaryParts.join('\n')}
       apertura_rol: '¿Cómo lo haría yo? ¿Qué hago en el día a día?',
     };
     let _anclaPorIntencion = false;
-    if (!_aceptacionPelada && !_negacionPelada && !_yaClasificaPorPatron && !_nombraProducto && canalDictado && !isPreciosQuery && !isSimpleQueryEarly && !isClosingFlowEarly && pageContext !== 'whatsapp_socio') {
+    if (!_aceptacionPelada && !_negacionPelada && !_acuseSinOferta && !_yaClasificaPorPatron && !_nombraProducto && canalDictado && !isPreciosQuery && !isSimpleQueryEarly && !isClosingFlowEarly && pageContext !== 'whatsapp_socio') {
       const intencion = await videoQuePide(latestUserMessage);
       if (intencion) {
         consultaRecuperacion = ANCLA_DE_VIDEO[intencion];
@@ -5950,7 +5971,7 @@ ${summaryParts.join('\n')}
         console.log(`🧭 [Intención] «${latestUserMessage.slice(0, 60)}» es la pregunta de ${intencion} — se busca con «${consultaRecuperacion}», sin CQR`);
       }
     }
-    if (!_anclaPorIntencion && !_aceptacionPelada && !_negacionPelada && !_yaClasificaPorPatron && !_nombraProducto && canalDictado && !isPreciosQuery && !isSimpleQueryEarly && !isClosingFlowEarly) {
+    if (!_anclaPorIntencion && !_aceptacionPelada && !_negacionPelada && !_acuseSinOferta && !_yaClasificaPorPatron && !_nombraProducto && canalDictado && !isPreciosQuery && !isSimpleQueryEarly && !isClosingFlowEarly) {
       const historialPrevio = (Array.isArray(messages) ? messages : [])
         .slice(0, -1)
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -5966,7 +5987,7 @@ ${summaryParts.join('\n')}
       _consultaParafraseada = consultaRecuperacion.trim() !== (latestUserMessage || '').trim();
     }
 
-    if (!isPreciosQuery && !isSimpleQueryEarly && !isClosingFlowEarly && !_negacionPelada) {
+    if (!isPreciosQuery && !isSimpleQueryEarly && !isClosingFlowEarly && !_negacionPelada && !_acuseSinOferta) {
       if (tenantId === 'ecommerce') {
         // ── TENANT ECOMMERCE (ganocafe.online) ──────────────────────────────────
         // Siempre usar arsenal_ganocafe — ignora clasificación de creatuactivo
@@ -6026,7 +6047,7 @@ ${summaryParts.join('\n')}
     const documentsUsed: string[] = [];
     // Sin fuentes porque Voyage no respondió: se registra aparte para que la
     // auditoría lo distinga de una consulta que no alcanzó el umbral (3 dic 2026).
-    let searchMethod = voyageCaidoReciente() ? 'voyage_caido' : 'none';
+    let searchMethod = voyageCaidoReciente() ? 'voyage_caido' : _acuseSinOferta ? 'acuse_sin_busqueda' : 'none';
 
     if (relevantDocuments.length > 0) {
       const doc = relevantDocuments[0];

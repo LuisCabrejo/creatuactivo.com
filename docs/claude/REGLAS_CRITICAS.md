@@ -49,4 +49,6 @@
 - ❌ **NO usar** `clip-path: polygon(...)` biselado en botones — viola la investigación de branding ("estética cyberpunk antitética a la construcción de patrimonio"). Border-radius del sistema es suficiente
 - ⚠️ `queswa.app` es un **repositorio separado** — su código no está en este repo. No buscar `dashboard-ai/route.ts` aquí
 
+`voyage_caido` (3 dic 2026) significa que Voyage no respondió y el turno salió sin fragmentos **a propósito**. Hasta ese día, `vectorSearch()` caía a un «embedding local» —un vector por hash de palabras con umbral 0,05— que devolvía hasta cinco fragmentos al azar como si fueran pertinentes, y la conversación quedaba registrada como `fragment_vector_search`: una caída de Voyage era invisible y se diagnosticaba como copy. El respaldo se retiró; el vigilante (`vigilar-motor.ts`) sondea la clave de Voyage cada 15 minutos, fila `voyage_api` en `alertas_sistema`.
+
 - ❌ **El GEN5 se cuenta en COMPRAS de paquetes, nunca en personas** (Director, nov 2026): un ejemplo con personas tiene silueta de pirámide y la cuenta real de Gano es por compra. **Ningún bono se nombra por su velocidad ni por su duración**: el GEN5 lo mueve la compra de paquetes y el Binario, el consumo recurrente. Lo que se dice de cada uno es qué lo mueve, no cuándo ni cuánto dura.

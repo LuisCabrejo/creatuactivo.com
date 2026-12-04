@@ -45,12 +45,13 @@ Lista completa, con sus advertencias → [COMANDOS.md](docs/claude/COMANDOS.md).
 | Medir la recuperación de un fragmento | `node scripts/medir-recuperacion-voyage.mjs "<consulta>"` | Con paráfrasis coloquiales, nunca con el disparador literal |
 | Auditar frases vetadas | `node scripts/auditar-frases-vetadas.mjs --detalle` | Estado sano: 0 cabeceras |
 | Gasto en Anthropic | `node scripts/consumo-anthropic.mjs [--dias 7]` | Separa personas de pruebas; no ve los scripts que llaman a Anthropic directo |
-| ¿La clave de Anthropic sigue viva? | `npx tsx scripts/probar-vigilante-motor.mts` | `GET /api/nexus` dice «healthy» sin tocar la clave |
+| ¿Las claves de Anthropic y de Voyage siguen vivas? | `npx tsx scripts/probar-vigilante-motor.mts` | `GET /api/nexus` dice «healthy» sin tocar las claves. Sin Voyage, Queswa responde sin arsenal y el turno queda como `search_method = voyage_caido` |
 | Categoría real de las plantillas del WABA | `node scripts/auditar-plantillas-whatsapp.mjs` | Meta recategoriza sin avisar |
 | Tráfico del enlace directo al video (`/{slug}/video`) | `node scripts/medir-enlace-video.mjs [--dias 7]` | Aperturas por socio y por día |
 | Escaneos del hablador de mostrador (`/hablador/{slug}`) | `node scripts/medir-hablador.mjs [--dias 7]` | El QR lleva a `/{slug}/hablador` (Estados Unidos: `-us`; por negocio: `-salon`, `-gimnasio`, `-naturista`, lista `NEGOCIOS` en `pieza.ts`), que cuenta y abre el catálogo. Lo que se comparte es el PDF, `/hablador/{slug}/pdf` → [WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md) |
 | Aperturas del enlace de Queswa, por dispositivo | `node scripts/medir-aperturas-enlace.mjs [--dias 7]` | Vale la primera tabla; sin código en el mensaje, la segunda no ata WhatsApp a un navegador |
 | Desplegar un fragmento del arsenal | `node scripts/desplegar-arsenal.mjs <arsenal>` · `--dry` | La receta entera sin ventana, y deshace si algo falla → [QUESWA.md](docs/claude/QUESWA.md#updating-queswa-knowledge) |
+| ¿Lo desplegado es lo que dice el `.txt`? | `node scripts/verificar-arsenal-supabase.mjs <arsenal>\|--todos` · `--voyage` · `--sellar` | Cuerpo, título y sello del índice por tenant, y los clones contra su origen; `--voyage` re-embebe y compara el vector |
 | Lo que vive solo en el Dashboard | `npx tsx scripts/desplegar-redaccion-socio.mts` · `node scripts/desplegar-arsenal-ciencia-socio.mjs` · `node scripts/desplegar-arsenal-socio.mjs` | El esqueleto de redacción, cada vez que se toque `wa-redaccion-socio.ts` |
 | Prompts de los otros sitios | `node scripts/actualizar-system-prompt-marca-personal-v1.mjs` · `node scripts/actualizar-system-prompt-ganocafe-v1.3.mjs` | ganocafe trae precios en el prompt: sincronizar con `arsenal_ganocafe.txt` |
 | Edge function de la cola | `npx supabase functions deploy nexus-queue-processor` | |
@@ -72,7 +73,7 @@ Una línea por regla; el porqué y el caso → [REGLAS_CRITICAS.md](docs/claude/
 - ⛔ **Si el nodo es determinístico, lo emite el backend**, sin modelo. **El modelo no escribe una cifra que el backend conoce**: el fragmento pone el argumento y el pin la cifra.
 - ⛔ **Una pregunta de precio no recibe cifras de comisión** (`preguntaSoloPorPrecio`). Dos excepciones del Director que no se «corrigen»: `textoBonoPaquetes` (2.355) y `textoCubrirCompra` (2.50).
 - ⛔ **Una puerta no depende de que el enrutamiento acierte**: `PUERTAS_INICIAL` corre sobre cualquier arsenal y el mensaje crudo; el CQR no reescribe lo que ya matchea ni lo que nombra un producto; una negación pelada no busca nada.
-- ❌ **No diagnostique como copy lo que es enrutamiento**: primero `metadata.documents_used` o `search_method` en `nexus_conversations`, después el texto.
+- ❌ **No diagnostique como copy lo que es enrutamiento**: primero `metadata.documents_used` o `search_method` en `nexus_conversations`, después el texto. `voyage_caido` significa que Voyage no respondió: sin fragmentos a propósito, nunca al azar.
 - ❌ **Ningún regex de cara a la persona exige ortografía perfecta**: `(?![a-záéíóúñ])` en vez de `\b` tras una tilde, y toda puerta nueva entra a `prueba-typos.mts`.
 - ⛔ **No despliegue copy nuevo del canal sin correr las tres baterías** (salud, negocio y clasificador).
 - ⚠️ **`getFallbackSystemPrompt()` lleva guardarraíles, nunca doctrina**, y se cachea 5 minutos.

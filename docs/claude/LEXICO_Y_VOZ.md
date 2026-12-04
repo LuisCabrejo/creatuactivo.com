@@ -4,6 +4,8 @@
 
 ## Léxico y voz — lo que se aplica en cada línea de copy
 
+❌ **No se despliega copy sin proponerlo antes en el chat.** El Director decide sobre el texto propuesto en prosa, y solo entonces se tocan archivos, arsenal o prompt: el copy se conversa, no se entrega hecho (orden de decisión del proyecto, 8-9 oct 2026).
+
 > 📖 **Estrategia de contenido, voz de Queswa (3 niveles), mapa completo de migración léxica e historia del fundador → [docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md](../../docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md)**
 > 📖 **Tablas completas de vocabulario aprobado/prohibido (~60 términos con su razón) → [BRANDING.md §7](../../BRANDING.md#7-léxico-queswa--vocabulario-canónico-aprobado--prohibido)**
 

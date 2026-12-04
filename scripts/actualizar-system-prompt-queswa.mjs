@@ -39,7 +39,7 @@ import dotenv from 'dotenv';
 
 dotenv.config({ path: '.env.local' });
 
-const VERSION_LABEL = 'v5.33_ya_decidio';
+const VERSION_LABEL = 'v5.34_entrega_sin_preguntar';
 const ARCHIVO = 'system-prompt-queswa.md';
 
 export const CANALES = {

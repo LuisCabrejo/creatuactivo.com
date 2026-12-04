@@ -1613,9 +1613,12 @@ async function procesarEntrante(body: any): Promise<void> {
       } catch { /* best-effort */ }
     };
     const _textoSinUrls = messageText.replace(/https?:\/\/\S+|\b[a-z0-9.-]+\.(com|app|co|net|org)\/\S*/gi, ' ').trim();
+    // «Trae pregunta» = un signo de interrogación o una palabra interrogativa.
+    // Hasta el 4 dic 2026 también contaban cuatro palabras o más, y «Hola buenas
+    // tardes Queswa» o «Hola, me llamo Patricia Gómez» se iban al motor en frío,
+    // sin la apertura ni los botones (auditoría del 3 dic; Director, 4 dic 2026).
     const _traePregunta = !_soloSaludo && !_vieneDelEnlace
-      && (/\?|(?<![a-záéíóúñ])(c[oó]mo|qu[eé]|cu[aá]l(es)?|cu[aá]nto|d[oó]nde|por qu[eé]|qui[eé]n|deseo|quiero|me interesa|necesito|inform[a-z]*)(?![a-záéíóúñ])/i.test(_textoSinUrls)
-          || _textoSinUrls.split(/\s+/).filter(Boolean).length >= 4);
+      && /\?|(?<![a-záéíóúñ])(c[oó]mo|qu[eé]|cu[aá]l(es)?|cu[aá]nto|d[oó]nde|por qu[eé]|qui[eé]n|deseo|quiero|me interesa|necesito|inform[a-z]*)(?![a-záéíóúñ])/i.test(_textoSinUrls);
 
     if (esPrimerContacto && _traePregunta) {
       console.log(`💬 [WA Webhook] Primer contacto CON pregunta ("${messageText.slice(0, 45)}") — responde el motor, sin apertura`);

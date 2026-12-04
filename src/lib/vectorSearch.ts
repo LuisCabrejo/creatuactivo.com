@@ -4,10 +4,20 @@
  * Usa Voyage AI para generar embeddings de alta calidad.
  * Los embeddings de documentos se almacenan en Supabase (pgvector).
  *
- * Fecha: 25 Nov 2025 (actualizado 2026-03-09)
- * Modelo: voyage-3-lite (512 dimensiones)
+ * Fecha: 25 Nov 2025 (actualizado 2026-12-03)
+ * Modelo: voyage-3-lite (512 dimensiones) — el mismo en scripts/lib/parsear-arsenal.mjs
+ *         y en el repo del Dashboard; los vectores de modelos distintos no se comparan.
+ *         Estado del modelo y plan de migración → docs/handoff/queswa/MIGRACION_VOYAGE.md
  * Columna DB: embedding_512 vector(512) — ver scripts/migration-voyage-vector-512.sql
- * Precisión: 90% con embeddings Voyage AI + pgvector cosine similarity
+ *
+ * ⛔ Sin «embedding local» (3 dic 2026). Hasta hoy, cuando Voyage no respondía,
+ * `vectorSearch()` caía a un vector por hash de palabras con umbral 0,05 y
+ * devolvía hasta cinco fragmentos al azar como si fueran pertinentes; la
+ * conversación quedaba registrada como `fragment_vector_search` y una caída de
+ * Voyage era invisible. Ahora, si Voyage falla, la búsqueda devuelve vacío, el
+ * fallo se marca (`voyageCaidoReciente()`) y el motor lo registra como
+ * `search_method = voyage_caido`. El vigilante (`vigilar-motor.ts`) sondea la
+ * clave cada 15 minutos.
  */
 
 import { normalizarSuave } from '@/lib/texto-normalizar';
@@ -33,9 +43,37 @@ function enrichQuery(query: string): string {
   return query;
 }
 
+// ============================================================================
+// ESTADO DE VOYAGE EN ESTE PROCESO
+//
+// `generateVoyageEmbedding` marca aquí cada fallo y cada acierto. El motor lo
+// consulta al cerrar el turno para registrar `voyage_caido` cuando la
+// conversación salió sin fragmentos por culpa de Voyage y no porque la consulta
+// no alcanzara el umbral. La ventana corta evita que un fallo aislado marque
+// turnos posteriores; durante una caída real cada llamada lo vuelve a marcar.
+// ============================================================================
+const estadoVoyage = { caidoEn: 0, detalle: '' };
+
+export function marcarVoyageCaido(detalle: string): void {
+  estadoVoyage.caidoEn = Date.now();
+  estadoVoyage.detalle = detalle.slice(0, 200);
+}
+
+/** ¿La última llamada a Voyage de este proceso falló hace menos de `ventanaMs`? */
+export function voyageCaidoReciente(ventanaMs = 20_000): boolean {
+  return estadoVoyage.caidoEn > 0 && Date.now() - estadoVoyage.caidoEn < ventanaMs;
+}
+
+export function detalleVoyageCaido(): string {
+  return estadoVoyage.detalle;
+}
+
 /**
  * Genera embedding para una query usando Voyage AI
  * Requiere VOYAGE_API_KEY en variables de entorno
+ *
+ * Lanza si Voyage no responde o rechaza la petición; quien llama decide qué
+ * hacer sin vector (en el motor: seguir sin fragmentos, nunca inventarlos).
  */
 export async function generateVoyageEmbedding(
   text: string,
@@ -45,27 +83,36 @@ export async function generateVoyageEmbedding(
   // Enriquecer queries cortas para mejor contexto semántico
   const enrichedText = inputType === 'query' ? enrichQuery(text) : text;
 
-  const response = await fetch('https://api.voyageai.com/v1/embeddings', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model: 'voyage-3-lite',
-      input: enrichedText.substring(0, 8000),
-      input_type: inputType
-    })
-  });
+  let response: Response;
+  try {
+    response = await fetch('https://api.voyageai.com/v1/embeddings', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'voyage-3-lite',
+        input: enrichedText.substring(0, 8000),
+        input_type: inputType
+      })
+    });
+  } catch (err) {
+    const detalle = `sin respuesta de api.voyageai.com: ${err instanceof Error ? err.message : String(err)}`;
+    marcarVoyageCaido(detalle);
+    throw new Error(`Voyage API ${detalle}`);
+  }
 
   if (!response.ok) {
     const errorText = await response.text();
-    if (response.status === 429) {
-      throw new Error('Voyage API rate limit exceeded. Retry in a few seconds.');
-    }
-    throw new Error(`Voyage API error: ${response.status} - ${errorText.substring(0, 100)}`);
+    const detalle = response.status === 429
+      ? 'Voyage API rate limit exceeded. Retry in a few seconds.'
+      : `Voyage API error: ${response.status} - ${errorText.substring(0, 100)}`;
+    marcarVoyageCaido(detalle);
+    throw new Error(detalle);
   }
 
+  estadoVoyage.caidoEn = 0;
   const data = await response.json();
   return data.data[0].embedding;
 }
@@ -110,21 +157,10 @@ export interface VectorSearchResult {
 // `embedding` de 1536. Toda invocación devolvía
 // "different vector dimensions 1536 and 512".
 //
-// El desajuste NO es de matemática. La columna de 1536 guarda el MISMO vector de
-// 512 rellenado con 1.024 ceros (ver formatForPgvector1536 en
-// scripts/fragmentar-arsenales-voyage.mjs), y el coseno con ceros a ambos lados
-// da idéntico al de 512. Lo que faltaba era rellenar también la consulta — nadie
-// lo hacía, así que el camino estaba muerto desde el primer día.
-//
-// La búsqueda real del motor es EN MEMORIA: `getArsenalFragments()` en
-// api/nexus/route.ts lee `embedding_512` y compara con `searchSimilarDocuments()`
-// de este mismo archivo. Esa funciona y es la única viva.
-//
-// ⚠️ Si algún día se quiere pgvector de verdad (útil solo cuando el corpus no
-// quepa cómodo en memoria), lo correcto es crear una función nueva sobre
-// `embedding_512` — NO revivir esta, que arrastra la columna con relleno.
-// ⚠️ El repositorio del Dashboard tiene una copia idéntica de estas dos
-// funciones, igual de muerta.
+// La búsqueda real del motor hoy es la RPC `match_fragments_512` sobre
+// `embedding_512` (ver searchArsenalFragments en api/nexus/route.ts), con la
+// comparación en memoria de `searchSimilarDocuments()` como respaldo.
+// ⚠️ El repositorio del Dashboard tiene su propia copia de este archivo.
 // ============================================================================
 
 export interface DocumentWithEmbedding {
@@ -191,76 +227,6 @@ export async function vectorSearchVoyage(
   return searchSimilarDocuments(queryEmbedding, documents, threshold, maxResults);
 }
 
-// ============================================================================
-// FALLBACK: Embeddings locales (para cuando no hay API disponible)
-// ============================================================================
-
-function hashString(str: string): number {
-  let hash = 5381;
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) + hash) + str.charCodeAt(i);
-    hash = hash & 0x7FFFFFFF;
-  }
-  return hash;
-}
-
-const DOMAIN_KEYWORDS: Record<string, number[]> = {
-  'mlm': [0, 1, 2],
-  'multinivel': [0, 1, 2],
-  'piramide': [3, 4, 5],
-  'gano': [6, 7, 8],
-  'excel': [6, 7, 8],
-  'cafe': [9, 10, 11],
-  'producto': [12, 13, 14],
-  'paquete': [15, 16, 17],
-  'dinero': [18, 19, 20],
-  'ganar': [18, 19, 20],
-  'tiempo': [21, 22, 23],
-  'sistema': [24, 25, 26],
-  'funciona': [45, 46, 47],
-};
-
-/**
- * Genera embedding local (fallback cuando no hay API)
- * NOTA: Menor precisión que Voyage AI (~50% vs ~100%)
- */
-export function generateLocalEmbedding(text: string): number[] {
-  const cleanText = text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\w\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const words = cleanText.split(' ').filter(w => w.length > 2);
-  const vector = new Array(512).fill(0); // 512 para compatibilidad con Voyage
-
-  words.forEach((word, idx) => {
-    const positionWeight = 1 / (1 + idx * 0.01);
-    const hash = hashString(word);
-    vector[hash % 512] += positionWeight;
-  });
-
-  words.forEach(word => {
-    const indices = DOMAIN_KEYWORDS[word];
-    if (indices) {
-      indices.forEach(idx => {
-        if (idx < 512) vector[idx] += 2.0;
-      });
-    }
-  });
-
-  const magnitude = Math.sqrt(vector.reduce((sum, v) => sum + v * v, 0));
-  if (magnitude > 0) {
-    for (let i = 0; i < vector.length; i++) {
-      vector[i] /= magnitude;
-    }
-  }
-
-  return vector;
-}
-
 export interface VectorSearchOptions {
   threshold?: number;
   maxResults?: number;
@@ -268,12 +234,12 @@ export interface VectorSearchOptions {
 }
 
 /**
- * Búsqueda vectorial con fallback local
- * Usa Voyage AI si está disponible, sino embeddings locales
+ * Búsqueda vectorial con Voyage AI. Sin clave o sin respuesta de Voyage
+ * devuelve vacío: nunca un resultado inventado.
  *
  * @param query - Texto de búsqueda
  * @param documents - Documentos con embeddings
- * @param voyageApiKey - API key (opcional, usa local si no hay)
+ * @param voyageApiKey - API key
  * @param options - threshold (0.3), maxResults (3), debug (false)
  */
 export async function vectorSearch(
@@ -284,33 +250,24 @@ export async function vectorSearch(
 ): Promise<VectorSearchResult[]> {
   const { threshold = 0.3, maxResults = 3, debug = false } = options;
 
+  if (!voyageApiKey) {
+    console.warn('[VectorSearch] Sin VOYAGE_API_KEY: no hay búsqueda vectorial');
+    return [];
+  }
+
   try {
-    if (voyageApiKey) {
-      const results = await vectorSearchVoyage(query, documents, voyageApiKey, threshold, maxResults);
+    const results = await vectorSearchVoyage(query, documents, voyageApiKey, threshold, maxResults);
 
-      if (debug) {
-        console.log(`[VectorSearch] Query: "${query}"`);
-        console.log(`[VectorSearch] Engine: Voyage AI`);
-        console.log(`[VectorSearch] Results: ${results.length}`);
-        results.forEach((r, i) => console.log(`  ${i+1}. ${r.category} (${r.similarity.toFixed(3)})`));
-      }
-
-      return results;
+    if (debug) {
+      console.log(`[VectorSearch] Query: "${query}"`);
+      console.log(`[VectorSearch] Engine: Voyage AI`);
+      console.log(`[VectorSearch] Results: ${results.length}`);
+      results.forEach((r, i) => console.log(`  ${i+1}. ${r.category} (${r.similarity.toFixed(3)})`));
     }
+
+    return results;
   } catch (error) {
-    console.warn('[VectorSearch] Voyage API failed, falling back to local:', error);
+    console.error('🪫 [VectorSearch] Voyage no respondió; se sigue sin resultados vectoriales:', error instanceof Error ? error.message : error);
+    return [];
   }
-
-  // Fallback a embeddings locales
-  const queryEmbedding = generateLocalEmbedding(query);
-  const results = searchSimilarDocuments(queryEmbedding, documents, 0.05, maxResults);
-
-  if (debug) {
-    console.log(`[VectorSearch] Query: "${query}"`);
-    console.log(`[VectorSearch] Engine: Local (fallback)`);
-    console.log(`[VectorSearch] Results: ${results.length}`);
-    results.forEach((r, i) => console.log(`  ${i+1}. ${r.category} (${r.similarity.toFixed(3)})`));
-  }
-
-  return results;
 }

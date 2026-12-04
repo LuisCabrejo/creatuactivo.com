@@ -25,7 +25,7 @@ import { AnthropicStream, StreamingTextResponse } from 'ai';
 import {
   vectorSearch,
   type DocumentWithEmbedding,
-  type VectorSearchResult, generateVoyageEmbedding } from '@/lib/vectorSearch';
+  type VectorSearchResult, generateVoyageEmbedding, searchSimilarDocuments, voyageCaidoReciente } from '@/lib/vectorSearch';
 import { getInitialGreeting, QUESWA_QUICK_REPLIES_EXPANSION } from '@/lib/queswa-greeting';
 import {
   microPromptDudaPropia, microPromptPareja, microPromptMotivo, microPromptEscalera,
@@ -1380,6 +1380,23 @@ async function searchArsenalFragments(
     return [];
   }
 
+  // ── El vector de la consulta se pide UNA vez ─────────────────────────────
+  // Si Voyage no responde (red, 429, clave), aquí termina la búsqueda: se
+  // devuelve vacío y el turno queda registrado como `voyage_caido` (3 dic 2026).
+  // Antes el fallo caía a un «embedding local» por hash de palabras con umbral
+  // 0,05, que entregaba hasta cinco fragmentos al azar como si fueran
+  // pertinentes, registrados como fragment_vector_search: una caída de Voyage
+  // era invisible y Queswa respondía con fuentes falsas. Sin fragmentos, el
+  // pipeline sigue por las puertas y el prompt, igual que cuando una consulta
+  // no alcanza el umbral.
+  let embedding: number[];
+  try {
+    embedding = await generateVoyageEmbedding(userMessage, voyageApiKey, 'query');
+  } catch (err) {
+    console.error('🪫 [Fragments] Voyage no respondió; se sigue sin fragmentos:', err instanceof Error ? err.message : err);
+    return [];
+  }
+
   // ── CAMINO PRINCIPAL: la similitud se calcula en la base ──────────────────
   // Antes se traían TODOS los fragmentos de TODOS los tenants y se comparaba en
   // memoria: 339 fragmentos, 2,83 MB y 1,58 s en cada arranque en frío, de los
@@ -1393,7 +1410,6 @@ async function searchArsenalFragments(
   // camino en memoria de abajo: la recuperación se degrada en latencia, nunca
   // en disponibilidad.
   try {
-    const embedding = await generateVoyageEmbedding(userMessage, voyageApiKey, 'query');
     const { data, error } = await getSupabaseAdmin().rpc('match_fragments_512', {
       query_embedding: embedding,
       filter_tenant_id: tenantId,
@@ -1416,7 +1432,7 @@ async function searchArsenalFragments(
     console.warn('⚠️ [Fragments/RPC] excepción, cayendo a búsqueda en memoria:', err);
   }
 
-  // ── RESPALDO: búsqueda en memoria (el camino histórico) ───────────────────
+  // ── RESPALDO: búsqueda en memoria con el MISMO vector (el camino histórico) ──
   try {
     const allFragments = await getArsenalFragments(tenantId);
 
@@ -1441,11 +1457,7 @@ async function searchArsenalFragments(
     //   2. Embeddings de WHY_01/WHY_02/EAM_01 ahora se generan SIN XML tags (script
     //      actualizar-fragmentos-master), por lo que la similitud verdadera mejoró.
     // Los routing directos (paquetes, suplementos, categorías) bypassean este threshold.
-    const results = await vectorSearch(userMessage, arsenalFragments, voyageApiKey, {
-      threshold: 0.30,
-      maxResults,
-      debug: false
-    });
+    const results = searchSimilarDocuments(embedding, arsenalFragments, 0.30, maxResults);
 
     if (results.length > 0) {
       console.log(`✅ [Fragments] ${results.length} fragmentos relevantes encontrados:`);
@@ -6012,7 +6024,9 @@ ${summaryParts.join('\n')}
     // 🔧 CONSTRUCCIÓN DE CONTEXTO MEJORADA - FIX APLICADO
     let context = '';
     const documentsUsed: string[] = [];
-    let searchMethod = 'none';
+    // Sin fuentes porque Voyage no respondió: se registra aparte para que la
+    // auditoría lo distinga de una consulta que no alcanzó el umbral (3 dic 2026).
+    let searchMethod = voyageCaidoReciente() ? 'voyage_caido' : 'none';
 
     if (relevantDocuments.length > 0) {
       const doc = relevantDocuments[0];

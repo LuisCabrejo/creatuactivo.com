@@ -23,10 +23,10 @@
  * fuente son invisibles y cualquier editor —o un copiar y pegar— se los come sin
  * avisar. El día que pase, el regex deja de quitar tildes y nadie ve por qué.
  *
- * ⛔ Lo que NO vive aquí, a propósito: `generateLocalEmbedding` de
- * `vectorSearch.ts`. Parece lo mismo pero hace otro trabajo —trocear texto para
- * un vector, no cotejar un mensaje contra un patrón—, usa `\w` en vez del
- * alfabeto, y cuelga del camino de embeddings locales que ya está muerto.
+ * ⛔ Lo que NO vive aquí, a propósito: ningún «embedding local». Hubo uno en
+ * `vectorSearch.ts` (`generateLocalEmbedding`, un hash de palabras) y se borró el
+ * 3 dic 2026: cuando Voyage fallaba, servía fragmentos al azar como si fueran
+ * pertinentes. Si Voyage no responde, la búsqueda devuelve vacío.
  */
 
 /** Diacríticos combinantes. Escapado a propósito — ver la cabecera. */

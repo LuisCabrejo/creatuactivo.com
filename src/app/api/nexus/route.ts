@@ -19,7 +19,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { esPeticionLocal } from '@/lib/entorno-local';
 import { PRECIO_ESP_US, MIX_ESP_US, COMPOSICIONES_US, KIT_US, type CodigoEsp } from '@/lib/paquetes-usa';
-import { candadoEstadosUnidos, PIN_KIT_US } from '@/lib/doce-niveles-usa';
+import { PIN_KIT_US } from '@/lib/doce-niveles-usa';
+import { candadoPorPais } from '@/lib/candados-por-pais';
+import { paisDeContactoWA, NOMBRE_PAIS } from '@/lib/paises';
 import Anthropic from '@anthropic-ai/sdk';
 import { AnthropicStream, StreamingTextResponse } from 'ai';
 import {
@@ -4559,19 +4561,12 @@ function getCorsHeaders(origin: string | null): Record<string, string> {
 //                      de PRODUCTO siguen en pesos: no hay lista oficial en dólares.
 // La IP es el DEFAULT, no la verdad: si el usuario indica otro país de
 // registro (caso diáspora), ese manda — Queswa confirma, no asume.
-const PHONE_PREFIX_COUNTRY: Record<string, string> = {
-  '57': 'CO', '52': 'MX', '1': 'US', '34': 'ES', '51': 'PE',
-  '56': 'CL', '54': 'AR', '593': 'EC', '58': 'VE', '507': 'PA',
-  '506': 'CR', '502': 'GT', '503': 'SV', '504': 'HN', '505': 'NI',
-  '591': 'BO', '595': 'PY', '598': 'UY',
-};
-
-const COUNTRY_NAMES: Record<string, string> = {
-  CO: 'Colombia', US: 'Estados Unidos', MX: 'México', ES: 'España',
-  PE: 'Perú', CL: 'Chile', AR: 'Argentina', EC: 'Ecuador', VE: 'Venezuela',
-  PA: 'Panamá', CR: 'Costa Rica', GT: 'Guatemala', SV: 'El Salvador',
-  HN: 'Honduras', NI: 'Nicaragua', BO: 'Bolivia', PY: 'Paraguay', UY: 'Uruguay',
-};
+// El prefijo y el nombre del país salen de src/lib/paises.ts, la misma fuente
+// que usan el webhook y los avisos al socio (4 dic 2026). La tabla propia que
+// había aquí tomaba todo +1 por Estados Unidos —Canadá, Puerto Rico y
+// República Dominicana recibían precios y candados de allá— y no conocía el
+// +55: un brasileño caía al «no sé» y se le cotizaba en pesos.
+const COUNTRY_NAMES: Record<string, string> = NOMBRE_PAIS;
 
 function detectVisitorCountry(req: Request, tenantId: string, fingerprint?: string): string {
   // WhatsApp: prefijo telefónico (más confiable que la IP del webhook)
@@ -4581,14 +4576,8 @@ function detectVisitorCountry(req: Request, tenantId: string, fingerprint?: stri
     // prefijo — y es mejor dato que un teléfono, porque no se hereda de una
     // línea comprada en otro país. Sin esto, a un colombiano se le cotizaba en
     // dólares (21 ago 2026).
-    const bsuid = fingerprint.match(/^wa_([A-Z]{2})\./);
-    if (bsuid) return bsuid[1];
-
-    const phone = fingerprint.replace(/\D/g, '');
-    for (const len of [3, 2, 1]) {
-      const code = PHONE_PREFIX_COUNTRY[phone.slice(0, len)];
-      if (code) return code;
-    }
+    const pais = paisDeContactoWA(fingerprint);
+    if (pais) return pais;
   }
   // Web: header geo de Vercel Edge
   const ipCountry = req.headers.get('x-vercel-ip-country');
@@ -7461,8 +7450,11 @@ ${visitorCountry === 'CO'
       if (canalDictado && !_pinDictaEjemplo && (_esPuertaDictada || _esCandadoSolitario)) {
         // Estados Unidos con su texto (26 nov 2026, src/lib/doce-niveles-usa.ts): los
         // candados de Los 12 Niveles traen el Kit de cuatro cajas y los pesos dentro.
-        const _cuerpoUS = visitorCountry === 'US' ? candadoEstadosUnidos(String(_meta0.fragment_categories?.[0] ?? _doc0.id)) : null;
-        const _cuerpo = _cuerpoUS ?? extraerCandadoDictado(_doc0.content || '', _esPuertaDictada);
+        // Y fuera de Colombia, los candados que traen credenciales de aquí (4 dic
+        // 2026, src/lib/candados-por-pais.ts): FREQ_13 traía la Ley 1700 y las
+        // nueve sedes a quien preguntaba «¿es una pirámide?» desde Texas.
+        const _cuerpoPais = candadoPorPais(String(_meta0.fragment_categories?.[0] ?? _doc0.id), visitorCountry);
+        const _cuerpo = _cuerpoPais ?? extraerCandadoDictado(_doc0.content || '', _esPuertaDictada);
         const _conMarcadores = !!_cuerpo && /\[[A-ZÁÉÍÓÚÑ0-9_ \-]{3,}\]|\{[^}]+\}/.test(_cuerpo);
         // ── Un candado dictado NO se repite dos turnos seguidos ───────────────
         // Oswaldo Romero recibió `FREQ_30` palabra por palabra CUATRO veces

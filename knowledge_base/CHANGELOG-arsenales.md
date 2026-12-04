@@ -8,6 +8,29 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.101 — cinco índices medidos, sin cambio de copy (4 dic 2026)
+
+El Director aprobó en el chat («apruebo») las propuestas que salieron de los pendientes de la auditoría del 3 dic. Ningún cuerpo cambia: cambia cuándo se encuentra cada fragmento. Todo se midió en laboratorio contra el corpus real del tenant `whatsapp` con paráfrasis nuevas (nunca el disparador literal) y con consultas de guardia que deben seguir cayendo en su fragmento.
+
+| Fragmento | Cambio | Propias en puesto 1 | Roba de guardia |
+|---|---|---|---|
+| `FREQ_16` | índice: *El mercado ya está saturado de distribuidores, ya hay demasiada gente vendiendo esto, llegué tarde, ya no queda mercado para mí.* (antes *…ya hay mucha gente en esto, no llegué tarde, queda mercado por atender.*) | 5/6 → 6/6 | 1/7 → 0/7 |
+| `PERFIL_01` | título de siete preguntas a dos: *¿Esto es para alguien como yo? / Yo no sé vender*; índice igual | 4/6 → 6/6 | 1/6 → 1/6 |
+| `FREQ_33` | índice sin las preguntas de inventario (son de `LOCAL_01`): *Mis clientes me compran a mí o a la empresa, y quién les despacha. Quién le cobra al cliente, quién paga el envío, si yo tengo que entregarles el producto o llevarles el pedido.* | 5/6 → 6/6 | 0/6 → 0/6 |
+| `DUDAS_01` | índice en frase: *Tengo muchas dudas con esto. No estoy seguro, no me termina de convencer, no sé si meterme, me genera desconfianza y tengo mis reservas; déjeme pensarlo.* | 1/6 → 3/6 | 0/5 → 0/5 |
+| `EMPRESA_DIGITAL_01` | se quita *«Para quien oyó el término y quiere que se lo aterricen»* | 6/6 → 6/6 | 0/4 → 0/4 |
+
+- `FREQ_16` deja de ser segundo en *«yo tengo que entregarle el café a la gente»* (puesto 2 → 11) y gana *«ya hay demasiados distribuidores»*.
+- `PERFIL_01` gana *«soy muy tímido para esto»* y *«yo no sirvo para vender»*; esta la ganaba `EAM_03` por un pelo (0,564 contra 0,548) y el Director decidió que la responda `PERFIL_01`, porque es la pregunta de autoeficacia. La única guardia que sigue robando, *«y esto cómo es que funciona»*, es un empate de dos índices débiles (0,514 contra 0,505 de `WHY_02`); en producción esa pregunta la dictan los patrones y el webhook.
+- `FREQ_33`: en *«no tengo que guardar producto en la casa»* baja del puesto 4 al 44.
+- `DUDAS_01`: la protección real es la puerta de `PUERTAS_INICIAL`, que desde hoy reconoce también *no me termina de convencer*, *no estoy convencido*, *me da desconfianza*, *no me da confianza*, *no me cuadra* y *estoy indeciso* (medidas: sin puerta caían en `OBJ_01` y `TECNOLOGIA_01` con cualquier índice). La puerta de `WHY_05` suma *qué saco yo*, *en qué me beneficia*, *qué me deja* y *por qué me convendría*. Las tres entran a `prueba-typos.mts` con su tope medido (8, 4 y 3).
+
+**No se tocaron**, con medición: `WHY_01` (la frase «para quien está midiendo si es algo serio» carga señal: sin ella *«esto es serio»* cae del puesto 1 al 43), `WHY_02` (vector débil, 1/6 en todas las variantes, pero 20 de los 24 «cómo funciona» del mes salieron dictados), `WHY_05` (el índice actual gana más que tres alternativas) y los cuatro fragmentos sin pregunta de seguimiento (`SOLICITUD_01`, `LOCAL_01`, `POCA_GENTE_01`, `TECNOLOGIA_01`: textos dictados por puerta, aprobados el 23 nov).
+
+**Hallazgo del tráfico, resuelto en el motor** (sin cambio de copy): el «atractor» `FREQ_16` no existía como pregunta. Sus doce apariciones reales del mes fueron «Ok», «Si por favor», «Gracias», una dirección y mensajes reenviados de otros bots; en 30 días, 47 de los 117 mensajes distintos que fueron a vector eran acuses de ese tipo, con el mismo coseno que una pregunta real (mediana ~0,50: un piso no los separa). Desde hoy un acuse o una aceptación sin pregunta del bot pendiente no busca fragmentos (`search_method = acuse_sin_busqueda`), como ya pasaba con la negación pelada.
+
+Desplegado en los tres tenants sin ventana y verificado contra el `.txt`.
+
 ### v6.100 — `CRED_04`: el índice dice el miedo a perder la plata (3 dic 2026)
 
 Salió de la auditoría del arsenal, de sus encabezados y de la infraestructura hasta Voyage; el Director aprobó las siete propuestas en el chat («avanza con las propuestas»). Solo cambia el `[Índice]`: cuerpo, título y pregunta de seguimiento quedan iguales, así que lo que Queswa dice no cambia; cambia cuándo lo encuentra.

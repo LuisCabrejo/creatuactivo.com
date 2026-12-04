@@ -205,22 +205,41 @@ export function partirParaWhatsApp(texto: string, limite = 600, maxPartes = 3): 
   if (limpio.length <= limite) return [limpio];
 
   const parrafos = limpio.split(/\n{2,}/);
-  const partes: string[] = [];
-  let actual = '';
 
-  for (const p of parrafos) {
-    if (!actual) {
-      actual = p;
-      continue;
+  // Reparte por párrafos sin pasar de `tope` por parte. Con `cap`, la última
+  // absorbe lo que sobre al llegar a `maxPartes`.
+  const repartir = (tope: number, cap: boolean): string[] => {
+    const partes: string[] = [];
+    let actual = '';
+    for (const p of parrafos) {
+      if (!actual) {
+        actual = p;
+        continue;
+      }
+      if (actual.length + p.length + 2 <= tope || (cap && partes.length === maxPartes - 1)) {
+        actual += `\n\n${p}`;
+      } else {
+        partes.push(actual);
+        actual = p;
+      }
     }
-    if (actual.length + p.length + 2 <= limite || partes.length === maxPartes - 1) {
-      actual += `\n\n${p}`;
-    } else {
-      partes.push(actual);
-      actual = p;
+    if (actual) partes.push(actual);
+    return partes;
+  };
+
+  const partes = repartir(limite, true);
+  // Si la última parte quedó con todo el sobrante (600 · 600 · 1.200), se
+  // busca el tope más bajo con el que el texto cabe en `maxPartes` sin que
+  // ninguna absorba: las partes salen parejas (900 · 900 · 600) (3 dic 2026).
+  // Un párrafo solo más largo que el tope sigue saliendo entero.
+  const mayor = (ps: string[]) => Math.max(...ps.map((x) => x.length));
+  if (partes.length === maxPartes && mayor(partes.slice(-1)) > limite) {
+    for (let tope = limite + 50; tope < limpio.length; tope += 50) {
+      const alterno = repartir(tope, false);
+      if (alterno.length > maxPartes) continue;
+      if (mayor(alterno) <= mayor(partes)) return alterno;
+      break;
     }
   }
-  if (actual) partes.push(actual);
-
   return partes;
 }

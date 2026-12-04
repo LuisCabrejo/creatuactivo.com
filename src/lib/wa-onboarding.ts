@@ -959,7 +959,7 @@ export const TEXTO_ACCESO_ENVIADO =
   'Listo. Le acabo de enviar el acceso a queswa.app: le llega en un momento, en este mismo chat.';
 
 export const ACCESO_NO_ENVIADO =
-  'No me dejó enviarle el acceso ahora mismo. Entre por queswa.app con su correo registrado y le llega en un momento.';
+  'No pude enviarle el acceso por aquí. Entre a queswa.app, escriba su correo o su celular y pida el código: le llega al instante.';
 
 /**
  * Manda el acceso al Centro de Mando por el mismo camino que usa el Dashboard

@@ -167,6 +167,7 @@ import {
 import { nombrePais, paisDeContactoWA } from '@/lib/paises';
 import { promocionesVigentesIds } from '@/lib/promociones-gano';
 import { gestoAfirma, preguntaFinalSiNo, ESPERA_GESTO_S, VIGENCIA_PREGUNTA_H } from '@/lib/wa-gestos';
+import { esCodigoDeCuenta, avisarFalloDeCuenta } from '@/lib/wa-alerta-cuenta';
 import { motivoParaCallar, type TurnoReciente } from '@/lib/wa-remitente-automatico';
 import {
   atenderEnlaceCatalogo, RE_ENLACE_CATALOGO_DADO, atenderHiloNiveles, atenderFoto, atenderSocio, atenderPidePieza, atenderPiezaDeProductosSocio, detectarPidePieza, atenderCubrirCompra,
@@ -290,6 +291,9 @@ async function anotarGesto(wamid: string | undefined, gesto: { tipo: string; emo
  * escribió y no se toma aparte. Si no, devuelve esa pregunta cuando es de sí o
  * no y ya existía al llegar el gesto. Ante cualquier duda, null.
  */
+/** Lo que devuelve `gestoResponde` cuando el gesto cae sobre la apertura. */
+const GESTO_A_LA_APERTURA = '__apertura__';
+
 async function gestoResponde(phone: string, wamid: string | undefined): Promise<string | null> {
   const llegada = Date.now();
   await new Promise((r) => setTimeout(r, ESPERA_GESTO_S * 1000));
@@ -314,7 +318,11 @@ async function gestoResponde(phone: string, wamid: string | undefined): Promise<
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ultima = (Array.isArray(fila.messages) ? [...fila.messages] : []).reverse().find((m: any) => m?.role === 'assistant')?.content;
-    return preguntaFinalSiNo(typeof ultima === 'string' ? ultima : null);
+    const texto = typeof ultima === 'string' ? ultima : null;
+    // Un 👍 a la apertura («¿Por dónde prefiere empezar?») no responde sí ni no,
+    // pero tampoco es nada: es «siga», y se toma como el primer botón (3 dic 2026).
+    if (texto && /¿Por dónde prefiere empezar\?\s*$/.test(texto.trim())) return GESTO_A_LA_APERTURA;
+    return preguntaFinalSiNo(texto);
   } catch (err) {
     console.warn('⚠️ [WA Webhook] No se pudo leer a qué responde el gesto:', err);
     return null;
@@ -449,6 +457,11 @@ async function procesarEntrante(body: any): Promise<void> {
             detalle: e?.message ?? null,
           });
         } catch { /* nunca tumbar el webhook por el registro de un fallo */ }
+        // Un fallo de la CUENTA (pago, bloqueo, límite) avisa al equipo por
+        // correo, una vez por código y día (wa-alerta-cuenta.ts, 3 dic 2026).
+        if (esCodigoDeCuenta(e?.code)) {
+          await avisarFalloDeCuenta(getSupabase(), { codigo: e!.code!, titulo: e?.title, detalle: e?.message, destino: st.recipient_id });
+        }
         // #131050: la persona tocó «Detener promociones». Es la pausa de los
         // recordatorios, y el equipo se entera (wa-pausa-mensajes.ts, 30 nov 2026).
         if (e?.code === 131050) {
@@ -738,8 +751,8 @@ async function procesarEntrante(body: any): Promise<void> {
           console.log(`👍 [WA Webhook] ${phoneNumber} envió un gesto (${tipo} ${emoji}) — sin respuesta`);
           return;
         }
-        console.log(`👍 [WA Webhook] ${phoneNumber} respondió con un gesto (${tipo} ${emoji}) a «${pregunta}» — entra como «Sí»`);
-        messageText = 'Sí';
+        messageText = pregunta === GESTO_A_LA_APERTURA ? 'Cómo funciona' : 'Sí';
+        console.log(`👍 [WA Webhook] ${phoneNumber} respondió con un gesto (${tipo} ${emoji}) a «${pregunta}» — entra como «${messageText}»`);
         if (wamid) await marcarLeidoYEscribiendo(wamid);
       }
     }
@@ -3377,8 +3390,13 @@ Si algo le llama la atención mientras mira, me escribe por aquí — o toca el 
     let nexusResponse: Response;
     let queswaReply = '';
     try {
+      // Con tope (3 dic 2026): sin él, un motor colgado dejaba a la persona
+      // viendo «escribiendo…» hasta los 150 s del maxDuration y luego nada,
+      // porque la función moría sin pasar por ningún catch. A los 100 s se
+      // corta y abajo se le dice qué pasó.
       nexusResponse = await fetch(`${baseUrl}/api/nexus`, {
         method: 'POST',
+        signal: AbortSignal.timeout(100_000),
         headers: {
           'Content-Type': 'application/json',
           'x-tenant-id': 'whatsapp',
@@ -3426,6 +3444,12 @@ Si algo le llama la atención mientras mira, me escribe por aquí — o toca el 
           queswaReply += decoder.decode(value, { stream: true });
         }
       }
+    } catch (err) {
+      // Tope o red caída: la persona se entera, en vez de quedarse esperando.
+      const m = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+      console.error(`❌ [WA Webhook] El motor no respondió (${Date.now() - tMotor} ms): ${m}`);
+      await sendWhatsAppMessage(phoneNumber, 'Me tardé más de la cuenta y no alcancé a responderle. ¿Me lo escribe otra vez?');
+      return;
     } finally {
       if (keepalive) clearInterval(keepalive);
     }
@@ -3758,7 +3782,9 @@ Si algo le llama la atención mientras mira, me escribe por aquí — o toca el 
       // Los ejemplos dictados conservan su propio envío (con su pantalla); este
       // solo cubre el caso en que la oferta quedó en texto.
       const _ofreceNumeros = /(le muestro|quiere ver|le enseño)[^?]{0,40}n[uú]meros|c[oó]mo se ve en n[uú]meros|cu[aá]nto se mueve con|quiere ver c[oó]mo se gana/i.test(queswaReply);
-      if (flowSimulador && _ofreceNumeros && !dictoEjemplo && !_esDoceNiveles) {
+      // `!_ofreceKit`: cuando el texto ofrece el Kit y los números a la vez,
+      // salían dos tarjetas del simulador en el mismo turno (3 dic 2026).
+      if (flowSimulador && _ofreceNumeros && !_ofreceKit && !dictoEjemplo && !_esDoceNiveles) {
         const enviado = await sendFlow(
           phoneNumber,
           flowSimulador,

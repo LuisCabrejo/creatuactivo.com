@@ -15,6 +15,7 @@ import { createClient } from '@supabase/supabase-js';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { parseArsenalIntoResponses, textoEmbebido, sha256, MODELO_VOYAGE } from './lib/parsear-arsenal.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -44,7 +45,7 @@ async function generateVoyageEmbedding(text) {
       'Authorization': `Bearer ${voyageApiKey}`
     },
     body: JSON.stringify({
-      model: 'voyage-3-lite',
+      model: MODELO_VOYAGE,
       input: text.substring(0, 8000),
       input_type: 'document'
     })
@@ -67,120 +68,8 @@ function formatForPgvector512(embedding) {
   return '[' + embedding.join(',') + ']';
 }
 
-/**
- * Parsea un arsenal en respuestas individuales
- * Detecta headers ### y extrae ID y contenido
- *
- * Soporta MULTIPLES formatos:
- * - arsenal_compensacion v1: ### **RETO_01: "Pregunta"**
- * - arsenal_compensacion v2: ### COMP_GEN5_01: "Pregunta" (con alphanumeric middle)
- * - arsenal_avanzado v6.0: ### ADV_OBJ_01: "Pregunta"
- * - arsenal_inicial: ### FREQ_01: "Pregunta"
- */
-function parseArsenalIntoResponses(content, arsenalName) {
-  const responses = [];
-
-  // Split por headers - soporta múltiples formatos:
-  // - Con asteriscos: ### **ID:
-  // - Sin asteriscos: ### ID:
-  // - Con prefijo ADV_: ### ADV_OBJ_01: (arsenal_avanzado v6.0)
-  // - Con alphanumeric: ### COMP_GEN5_01: (arsenal_compensacion v2.0)
-  // El sufijo del ID casi siempre es numérico (_01), pero PROD_OVERVIEW no lo es —
-  // sin la alternativa OVERVIEW ese fragmento no se parsea y solo existía porque
-  // alguien lo insertó a mano (se perdió en la purga del 7 ago 2026).
-  // El ID DEBE ir seguido de ':' (25 ago 2026). Sin esa exigencia, la alternativa
-  // `_\d+` casaba primero y `FREQ_04_PUENTE` colapsaba en `FREQ_04`: mismo
-  // fragmentCategory, así que el segundo se saltaba por «ya existe» y la
-  // respuesta de las 12 formas de ganar NUNCA llegó a indexarse. Comprobado
-  // contra los siete arsenales: mismos conteos, cero duplicados, +FREQ_04_PUENTE.
-  const sections = content.split(/(?=###\s+\*{0,2}[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+:)/);
-
-  for (const rawSection of sections) {
-    if (!rawSection.trim() || !rawSection.includes('###')) continue;
-
-    // Opción B (jun 2026): el split parte en "### CODE", así que el CHANGELOG
-    // (y cualquier sección de documentación al pie del arsenal, marcada con "## ")
-    // se pega al ÚLTIMO fragmento. Lo cortamos para que esa metadata de dev
-    // —con términos de léxico viejo en notas de mapeo— no contamine el embedding
-    // ni el contenido servido al modelo. Las respuestas (### CODE) y sus tablas
-    // internas (separadas por ---) quedan intactas.
-    let section = rawSection;
-    const changelogIdx = section.search(/\n##\s+CHANGELOG/i);
-    if (changelogIdx > 0) section = section.slice(0, changelogIdx);
-
-    // Extraer ID del header - soporta múltiples formatos
-    // Formato 1: ### **RETO_01: "Pregunta"** (arsenal_compensacion v1, arsenal_inicial)
-    // Formato 2: ### ADV_OBJ_01: "Pregunta" (arsenal_avanzado v6.0)
-    // Formato 3: ### COMP_GEN5_01: "Pregunta" (arsenal_compensacion v2.0)
-    const headerMatch = section.match(/###\s*\*{0,2}([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+):\*{0,2}\s*"?([^"\n*]+)/);
-    if (!headerMatch) continue;
-
-    const responseId = headerMatch[1].trim();
-    const questionText = headerMatch[2].trim();
-
-    // Limpiar contenido (remover el header para el contenido, pero mantenerlo para contexto)
-    const contentStart = section.indexOf('\n');
-    const responseContent = section.substring(contentStart).trim();
-
-    // Solo incluir si tiene contenido sustancial
-    if (responseContent.length < 50) continue;
-
-    // Encontrar el final de la respuesta (siguiente --- o fin)
-    const endMarker = responseContent.indexOf('\n---');
-    const cleanContent = endMarker > 0
-      ? responseContent.substring(0, endMarker).trim()
-      : responseContent.trim();
-
-    // ── Separación índice / doctrina / cuerpo (25 ago 2026) ──
-    // Tres piezas con tres destinatarios distintos, y por eso tres destinos:
-    //   [Índice]          → SOLO al embedding. Escrito con las palabras que usa la
-    //                       persona, para que la búsqueda lo encuentre.
-    //   [Concepto Nuclear]→ SOLO al .txt. Es doctrina para los agentes que editan
-    //                       este archivo; el modelo no debe leerla nunca. Viajaba
-    //                       dentro del fragmento y era el ~47% del corpus servido:
-    //                       instrucciones que el modelo copiaba (contextual
-    //                       entrainment) y prohibiciones que le dictaban justo lo
-    //                       que negaban. Ver docs/investigaciones/resultados/
-    //                       CABECERAS_RAG_INVESTIGACION_AGO2026.md
-    //   cuerpo            → al contenido servido.
-    const tomarBloque = (texto, etiqueta) => {
-      const ls = texto.split('\n');
-      const dentro = [], fuera = [];
-      let en = false;
-      for (const l of ls) {
-        if (l.startsWith(etiqueta)) { en = true; dentro.push(l); continue; }
-        if (en) {
-          // El bloque cierra con una línea en blanco O con el inicio de otro
-          // marcador **[...]. Sin lo segundo, un [Índice] pegado a un
-          // [Concepto Nuclear] se traga la doctrina y la manda al embedding.
-          if (l.trim() === '' || l.startsWith('**[')) { en = false; }
-          else { dentro.push(l); continue; }
-        }
-        fuera.push(l);
-      }
-      return { dentro: dentro.join('\n').trim(), fuera: fuera.join('\n') };
-    };
-
-    const a = tomarBloque(cleanContent, '**[Índice]:**');
-    const b = tomarBloque(a.fuera, '**[Concepto Nuclear]');
-    const indice = a.dentro.replace(/^\*\*\[Índice\]:\*\*\s*/, '').trim();
-    const cuerpo = b.fuera.replace(/\n{3,}/g, '\n\n').trim();
-
-    // El contenido SERVIDO se reconstruye sin índice ni doctrina.
-    const seccionServida = `### ${responseId}: "${questionText}"\n\n${cuerpo}`;
-
-    responses.push({
-      id: responseId,
-      question: questionText,
-      indice,                      // '' si el fragmento aún no tiene índice escrito
-      content: cuerpo,
-      fullSection: seccionServida,
-      arsenal: arsenalName
-    });
-  }
-
-  return responses;
-}
+// El analizador vive en scripts/lib/parsear-arsenal.mjs (3 dic 2026): es el
+// mismo que usan desplegar-arsenal.mjs y verificar-arsenal-supabase.mjs.
 
 // Mapa arsenal → tenant_id (sincronizado con middleware.ts)
 const ARSENAL_TENANT_MAP = {
@@ -271,9 +160,7 @@ async function processArsenal(arsenalCategory) {
       // (29/40): el texto largo ahoga la señal. Arnés: scripts/experimento-indice-recuperacion.mjs
       // Fallback: sin índice escrito se indexa como antes, para no romper los
       // arsenales que todavía no lo tienen.
-      const textForEmbedding = response.indice
-        ? `${response.question}\n\n${response.indice}`
-        : `${response.question}\n\n${response.content}`;
+      const textForEmbedding = textoEmbebido(response);
       const embedding = await generateVoyageEmbedding(textForEmbedding);
       const embedding512  = formatForPgvector512(embedding);   // columna embedding_512 (route.ts)
 
@@ -298,6 +185,14 @@ async function processArsenal(arsenalCategory) {
             parent_arsenal: arsenalCategory,
             char_count: response.content.length,
             tiene_indice: Boolean(response.indice),
+            // Sello de lo que se embebió (3 dic 2026): el índice no se guarda en
+            // ninguna columna, así que sin esto no hay forma de saber desde la
+            // base si el vector corresponde al [Índice] actual del .txt. Lo
+            // compara verificar-arsenal-supabase.mjs. `embed_model` es el
+            // detector del día que se migre el modelo de Voyage.
+            embed_sha256: sha256(textForEmbedding),
+            embed_model: MODELO_VOYAGE,
+            embed_chars: textForEmbedding.length,
             is_fragment: true,
             // Bandera para que otros consumidores (el Dashboard) encuentren los
             // textos de fondo sin buscar una subcadena dentro del contenido.

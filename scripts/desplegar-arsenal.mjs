@@ -23,6 +23,7 @@
 import { readFileSync } from 'fs';
 import { createClient } from '@supabase/supabase-js';
 import { execSync } from 'child_process';
+import { parseArsenalIntoResponses } from './lib/parsear-arsenal.mjs';
 
 const env = readFileSync('.env.local', 'utf8');
 const g = k => env.match(new RegExp(`${k}=(.+)`))?.[1]?.trim();
@@ -77,11 +78,9 @@ console.log(`\n${'═'.repeat(64)}\n📦 ${arsenal}${dry ? '  (SIMULACRO)' : ''}
 console.log('antes:', await contar());
 
 // ── Cuántas respuestas DEBERÍA haber, según el .txt ──
-const esperadas = (() => {
-  const c = readFileSync(`knowledge_base/${arsenal}.txt`, 'utf8');
-  return c.split(/(?=###\s+\*{0,2}[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+:)/)
-    .filter(s => s.includes('###') && s.slice(s.indexOf('\n')).split('\n---')[0].trim().length >= 50).length;
-})();
+// Con el MISMO analizador del fragmentador: así «esperadas» es exactamente lo
+// que el paso 2 va a crear, bordes incluidos (3 dic 2026).
+const esperadas = parseArsenalIntoResponses(readFileSync(`knowledge_base/${arsenal}.txt`, 'utf8'), arsenal).length;
 console.log(`el .txt trae ${esperadas} respuestas`);
 
 if (dry) { console.log('\n(simulacro: no se toca nada)'); process.exit(0); }
@@ -154,3 +153,4 @@ try {
   process.exit(1);
 }
 console.log(`\n✅ ${arsenal}: ${esperadas} en cada uno de ${tenants.join(', ')}, sin duplicados y sin _old`);
+console.log(`   para comprobarlo contra el .txt: node scripts/verificar-arsenal-supabase.mjs ${arsenal}`);

@@ -8,6 +8,20 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.103 — `FREQ_16`: el cambio va a pasar igual (4 dic 2026)
+
+El Director rechazó los dos cierres anteriores (*«a cuántos alcanza usted a atender»* y *«cuántas de las personas que usted conoce le compran hoy a usted»*): *«no promovemos la venta. Cuando me contaron del proyecto, entendí que el mercado iba a consumir y que yo me estaba quedando por fuera. Ese es el mensaje que tiene que llegar: que igual va a pasar y que va a seguir creciendo»*. Pidió investigar datos; él recordaba que «cada año un 14 % de personas se pasan a café premium».
+
+**El dato, corregido antes de escribirlo:** el 13,8 % existe, pero es crecimiento de **ventas** del segmento premium en Colombia (Nielsen, primer trimestre de 2025 frente al de 2024, citado por Germán Bahamón, gerente de la Federación Nacional de Cafeteros), no personas que se cambian; el segmento ya es el 11,7 % del mercado, y el café en general creció 2,6 % en volumen en ese trimestre. Fuera de Colombia, las proyecciones para el café de especialidad van de 6 % a 11 % anual hasta 2030 (Grand View Research, Mordor Intelligence) y las del café con hongos de 3 % a 12 %, sin separar el ganoderma: demasiado dispersas para escribirlas como hecho. No hay cifra de crecimiento de Gano Excel con fuente; por eso «nosotros seguimos creciendo» no entra.
+
+**Antes:** *La saturación es un problema real cuando se vende algo de moda o de un solo uso. Nosotros estamos en dos industrias que no funcionan así… Todo eso se consume y se vuelve a pedir, así que la necesidad se renueva sola, sin importar la economía ni cuántos distribuidores haya. La pregunta no es si el mercado se satura; es cuántas de las personas que usted conoce le compran hoy a usted.*
+
+**Ahora:** *Distribuidores hay muchos, es cierto. Pero lo que se mueve es el consumo, y ese no se detiene: en Colombia el café premium es el que más crece. Según Nielsen, sus ventas subieron 13,8 % a comienzos de 2025, mientras el café en general creció menos de 3 %. / La gente no está tomando más café: se está pasando a uno mejor. Y a eso se suma la industria del bienestar, donde están las otras líneas de los 22 productos. / Ese cambio va a pasar con usted o sin usted. Lo que se decide no es si el mercado crece, sino si una parte de ese crecimiento queda a su nombre.*
+
+La regla del Concepto Nuclear *«sin cifras de tamaño de mercado»* pasa a *«una sola cifra, con fuente y fecha»*, y la cifra queda marcada para revisión: envejece. Índice y pregunta de seguimiento sin cambio.
+
+Fuentes: [Portafolio](https://www.portafolio.co/tendencias/sociales/transformacion-del-mercado-cafetero-colombiano-impulsa-el-consumo-premium-482452) · [RTVC Noticias](https://www.rtvcnoticias.com/economia/sectores/consumo-de-cafe-en-colombia-impulsa-la-tendencia-del-cafe-premium) · [Agronegocios](https://www.agronegocios.co/agricultura/consumo-interno-de-cafe-4272357) · [Grand View Research](https://www.grandviewresearch.com/press-release/us-specialty-coffee-market-analysis) · [Mordor Intelligence](https://www.mordorintelligence.com/industry-reports/specialty-coffee-market).
+
 ### v6.102 — `FREQ_16`: el cierre dice qué parte del mercado ya es suya (4 dic 2026)
 
 El Director, al leer la respuesta a «eso ya está muy quemado»: *«a cuántos alcanza usted a atender»* no se entendía; la idea es qué porcentaje de ese mercado tiene usted hoy, y ni él la había captado. Ahora: *«La pregunta no es si el mercado se satura; es cuántas de las personas que usted conoce le compran hoy a usted.»* El resto del cuerpo se conserva (prefirió la versión vigente a una reescritura que entraba por la propiedad del cliente). Índice sin cambio.

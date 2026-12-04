@@ -8,6 +8,10 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.104 — `FREQ_16`: sin país y sin cifra (4 dic 2026)
+
+El Director, sobre la v6.103: a quien escribe desde Estados Unidos no le sirve un dato de Colombia; o una cifra por país, o el argumento planteado desde otro ángulo, sin decir país. Se eligió el ángulo: *«…la gente no está tomando más café, se está pasando a uno mejor. Piense en cuántas cafeterías de especialidad hay hoy cerca de usted, y cuántas había hace diez años.»* Sirve en los 16 países, no envejece y la persona saca la conclusión sola. La cifra por país se descartó por ahora: el fragmento no sabe el país (tendría que ponerla el backend, como los precios) y solo hay dato sostenible para dos países — Colombia (Nielsen: premium +13,8 % en ventas, primer trimestre de 2025) y Estados Unidos ([National Coffee Association](https://ncausa.org/Newsroom/Specialty-coffee-consumption-hits-14-year-high): 46 % de adultos tomó café de especialidad el día anterior contra 42 % de tradicional, enero de 2025; 48 % contra 41 % en otoño). Los dos datos quedan en el Concepto Nuclear como respaldo. El resto del cuerpo, el índice y la pregunta de seguimiento no cambian.
+
 ### v6.103 — `FREQ_16`: el cambio va a pasar igual (4 dic 2026)
 
 El Director rechazó los dos cierres anteriores (*«a cuántos alcanza usted a atender»* y *«cuántas de las personas que usted conoce le compran hoy a usted»*): *«no promovemos la venta. Cuando me contaron del proyecto, entendí que el mercado iba a consumir y que yo me estaba quedando por fuera. Ese es el mensaje que tiene que llegar: que igual va a pasar y que va a seguir creciendo»*. Pidió investigar datos; él recordaba que «cada año un 14 % de personas se pasan a café premium».

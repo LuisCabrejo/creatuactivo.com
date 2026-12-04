@@ -11,8 +11,8 @@
  * auditoría de la tarde: `wa_envios_fallidos` los guardó, pero nada avisaba.
  * Mientras la cuenta esté así no sale ninguna plantilla —ni el acceso al
  * Centro de Mando, ni el código, ni el lunes—, así que el aviso tiene que
- * llegar por otro canal: correo (Resend), a los mismos destinos del vigilante
- * del motor.
+ * llegar por otro canal: push al celular del Director (el Dashboard, 4 dic) y
+ * correo (Resend) a los mismos destinos del vigilante del motor.
  *
  * Reglas:
  *   - Solo los códigos de cuenta (abajo). Un #131047 (fuera de ventana) o un
@@ -25,6 +25,7 @@
 
 import { Resend } from 'resend';
 import { DESTINO_ALERTA } from '@/lib/vigilar-motor';
+import { pushAlDashboard, EQUIPO_CONSTRUCTOR_ID } from '@/lib/wa-avisos-contexto';
 
 const FROM_EMAIL = 'Vigilante Queswa <hola@creatuactivo.com>';
 
@@ -87,9 +88,22 @@ export async function avisarFalloDeCuenta(
       .gte('creado_at', inicioDelDiaBogota());
     if ((count ?? 0) > 1) return 'ya_avisado_hoy';
 
+    // Primero el push al celular del Director (4 dic 2026, Director: «lo más
+    // importante, en estos casos, es que ante la primera falla yo sea
+    // notificado»). El correo puede quedarse sin leer horas; el push es el mismo
+    // canal de «X entró al Centro de Mando». No va por WhatsApp: con la cuenta
+    // así, la plantilla tampoco saldría. Cada canal sale aunque el otro falle.
+    const push = await pushAlDashboard(
+      EQUIPO_CONSTRUCTOR_ID(),
+      `⚠️ Meta rechaza los envíos de WhatsApp (#${fallo.codigo})`,
+      `${info.que} Ninguna plantilla sale hasta resolverlo. El detalle está en su correo.`,
+      { tipo: 'system', tag: 'wa-cuenta' },
+    );
+    console.warn(`📲 [WA Alerta] Push #${fallo.codigo}: ${push ? 'enviado' : 'falló'}`);
+
     if (!process.env.RESEND_API_KEY) {
-      console.error(`📵 [WA Alerta] #${fallo.codigo} ${info.que} — sin RESEND_API_KEY, no se pudo avisar`);
-      return 'sin_correo';
+      console.error(`📵 [WA Alerta] #${fallo.codigo} ${info.que} — sin RESEND_API_KEY, no salió el correo`);
+      return push ? 'enviado' : 'sin_correo';
     }
     const hora = new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota', dateStyle: 'medium', timeStyle: 'short' });
     const esc = (s: string) => s.replace(/</g, '&lt;');

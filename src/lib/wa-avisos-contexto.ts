@@ -58,7 +58,7 @@ type Supa = any;
 type Turno = { role: string; content: string };
 
 const DASHBOARD_URL = () => process.env.DASHBOARD_URL || 'https://queswa.app';
-const EQUIPO_CONSTRUCTOR_ID = () => process.env.EQUIPO_CONSTRUCTOR_ID || 'luis-cabrejo-1288';
+export const EQUIPO_CONSTRUCTOR_ID = () => process.env.EQUIPO_CONSTRUCTOR_ID || 'luis-cabrejo-1288';
 const enEnsayo = () => process.env.WA_DRY_RUN === '1';
 
 const HORAS_PARA_REGRESO = 6;
@@ -198,8 +198,13 @@ interface Entrega {
   correo?: { asunto: string } | null;
 }
 
-/** El push del Dashboard. Devuelve si salió; nunca lanza. */
-export async function pushAlDashboard(constructorId: string, titulo: string, cuerpo: string): Promise<boolean> {
+/** El push del Dashboard. Devuelve si salió; nunca lanza. `tipo: 'system'` es
+ *  para lo que no es un prospecto (la alerta de la cuenta de WhatsApp); `tag`
+ *  hace que un aviso nuevo reemplace al anterior en la bandeja. */
+export async function pushAlDashboard(
+  constructorId: string, titulo: string, cuerpo: string,
+  opts: { tipo?: 'new_prospect' | 'system'; tag?: string } = {},
+): Promise<boolean> {
   if (enEnsayo()) {
     console.log(`[WA_DRY_RUN] push → ${constructorId}: «${titulo}» ${cuerpo}`);
     return true;
@@ -212,10 +217,11 @@ export async function pushAlDashboard(constructorId: string, titulo: string, cue
       headers: { 'Content-Type': 'application/json', ...(process.env.WA_BRIDGE_SECRET?.trim() ? { 'x-push-secret': process.env.WA_BRIDGE_SECRET.trim() } : {}) },
       body: JSON.stringify({
         constructorId,
-        type: 'new_prospect',
+        type: opts.tipo ?? 'new_prospect',
         title: titulo,
         body: citar(cuerpo, 220),
         url: `${DASHBOARD_URL()}/centro-de-expansion`,
+        ...(opts.tag && { tag: opts.tag }),
       }),
       signal: AbortSignal.timeout(6000),
     });

@@ -8,6 +8,17 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.111 — Credenciales por país, segundo paso (5 dic 2026)
+
+Aprobado por el Director (*«aplícalo»*; *«los 9, confirma perú y chile y despliega»*). Los cuerpos del `.txt` no cambian: siguen siendo los de Colombia. Lo que cambia es lo que recibe quien está fuera.
+
+- **El modelo ya no lee Colombia fuera de Colombia.** Hasta hoy, cuando un fragmento no se dictaba, el modelo recibía el cuerpo de Colombia aunque escribieran desde Texas o desde Lima. Ahora `fragmentoPorPais` (en `src/lib/candados-por-pais.ts`) cambia el cuerpo y la pregunta de seguimiento de `FREQ_07`, `CRED_04`, `FREQ_33`, `FREQ_39`, `FREQ_05`, `FREQ_40`, `FREQ_36`, `FREQ_13` y `CLIENTE_VIP_01` por su versión del país antes de armar el contexto del motor; el candado dictado (`candadoPorPais`) usa la misma versión. Estados Unidos, con lo verificado en `USA_2026.md`; los demás países, solo lo universal y *«se lo confirma el equipo»*.
+- **`FREQ_39` da la sociedad de cada país.** Estados Unidos: **Gano Excel (U.S.A.) Inc.**, EIN 98-0372011 (Secretario de Estado de California, entidad 2440775, activa; el EIN, en el Form 5500 de abril de 2026). Perú (SUNAT) y Chile (SII), consultados en el registro oficial; Ecuador, Bolivia, Panamá, Guatemala, Costa Rica, Canadá y Brasil, en documentos de la empresa o en la página de oficinas de Gano iTouch Panamá. En casi toda Latinoamérica la sociedad local es **Gano iTouch**, y la línea la presenta como *la compañía que distribuye los productos de Gano Excel*. México, El Salvador, República Dominicana, Honduras y Puerto Rico: *«Los datos de la compañía en su país se los confirma el equipo.»* Ya no se le da a nadie de fuera el NIT de Colombia. Fuentes → `docs/investigaciones/resultados/RAZON_SOCIAL_POR_PAIS_DIC2026.md`.
+- **El envío dictado** (nodo 2.47) a los demás países: *«Si no, Gano Excel se lo despacha a su dirección.»*, sin transportadora. Hasta hoy a México le salía Servientrega.
+- **queswa.app** hace lo mismo en `consultar_arsenal`, con el país de la cuenta del socio (copia en `Dashboard/src/lib/candados-por-pais.ts`).
+- **Prueba:** `npx tsx scripts/prueba-credenciales-por-pais.mts` arma cada fragmento como lo guarda el despliegue y comprueba que Colombia no cambie, que a Estados Unidos y a México no les llegue nada de Colombia, que el guardarraíl de negocio no bloquee ningún texto nuevo, la sociedad de los diez países y el envío por país.
+- **Sin verificar, y por eso sin nombrar:** cómo se traspasa el código fuera de Colombia (`FREQ_05` no nombra la LLC); el registro sanitario de cada país fuera de Colombia y Estados Unidos.
+
 ### v6.110 — `FREQ_21` dice *precio de distribuidor* (5 dic 2026)
 
 Aprobado por el Director: *«que compran al mismo precio mayorista»* → *«que compran al mismo precio de distribuidor»*. Las tres respuestas que se encadenan (`FREQ_21` → `FREQ_22` → `CLIENTE_VIP_01`) nombran el precio igual. Nada más cambia.

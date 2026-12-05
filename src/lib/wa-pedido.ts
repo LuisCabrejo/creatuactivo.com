@@ -489,14 +489,17 @@ export function detectarPreguntaEnvio(texto: string): boolean {
   return RE_PREGUNTA_LLEGADA.test(t) && !RE_LLEGADA_NO_ES_PEDIDO.test(t);
 }
 
-export function respuestaEnvio(socio: SocioPedido | null, hayPedido = true, pais: PaisPedido = 'CO'): string {
+export function respuestaEnvio(socio: SocioPedido | null, hayPedido = true, pais: PaisPedido | 'XX' = 'CO'): string {
   const quien = socio?.nombre || 'el equipo de creatuactivo.com';
   // Copy aprobado por el Director (4 dic 2026): contesta también el costo, que
   // el título de FREQ_36 pregunta, y no abre con «Eso». En Estados Unidos, sin
   // plazo: no está verificado.
+  // Los demás países ('XX', 5 dic 2026): a México le salía Servientrega.
   const despacho = pais === 'US'
     ? 'Si no, Gano Excel lo despacha por FedEx desde California.'
-    : 'Si no, Gano Excel lo despacha por Servientrega, y normalmente llega de un día para otro: entre uno y tres días según la distancia.';
+    : pais === 'XX'
+      ? 'Si no, Gano Excel se lo despacha a su dirección.'
+      : 'Si no, Gano Excel lo despacha por Servientrega, y normalmente llega de un día para otro: entre uno y tres días según la distancia.';
   const cuerpo = `La entrega y su costo los acuerda con ${quien} cuando se comunique con usted. Si están en la misma ciudad, suele resolverse en persona.\n\n${despacho}`;
   // La pregunta de sumar al pedido, solo si HAY pedido (24 sep 2026): el
   // Director preguntó por el envío sin haber pedido nada y le llegó «¿Le sumo

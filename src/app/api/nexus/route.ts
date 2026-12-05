@@ -20,7 +20,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { esPeticionLocal } from '@/lib/entorno-local';
 import { PRECIO_ESP_US, MIX_ESP_US, COMPOSICIONES_US, KIT_US, type CodigoEsp } from '@/lib/paquetes-usa';
 import { PIN_KIT_US } from '@/lib/doce-niveles-usa';
-import { candadoPorPais } from '@/lib/candados-por-pais';
+import { candadoPorPais, fragmentoPorPais } from '@/lib/candados-por-pais';
 import { paisDeContactoWA, NOMBRE_PAIS } from '@/lib/paises';
 import Anthropic from '@anthropic-ai/sdk';
 import { AnthropicStream, StreamingTextResponse } from 'ai';
@@ -6071,11 +6071,15 @@ ${doc.content}
         const docType = doc.category?.replace('arsenal_', '').toUpperCase();
         const respuestas = doc.metadata?.respuestas_totales || 'N/A';
         const metodo = doc.search_method === 'hibrid_classification' ? 'clasificacion_automatica' : 'busqueda_semantica';
+        // Fuera de Colombia, los fragmentos que traen credenciales de aquí llegan con
+        // la versión del país (5 dic 2026, src/lib/candados-por-pais.ts): hasta ese
+        // día el modelo leía el INVIMA, las nueve oficinas y la Ley 1700 aunque
+        // escribieran desde Texas, siempre que el candado no se dictara.
         context += `<metadata>arsenal: ${docType} | fragmentos: ${respuestas} | método: ${metodo}</metadata>
 <document_content>
 ${doc.title}
 
-${doc.content}
+${fragmentoPorPais(doc.content, visitorCountry)}
 </document_content>`;
       }
 

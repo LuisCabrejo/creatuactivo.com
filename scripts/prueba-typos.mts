@@ -39,7 +39,7 @@ import { detectarPideAcceso, detectarDistribuidorQuiereActivarse } from '../src/
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { pideEnlaceCatalogo, pideRedaccion, detectarPideFuncionDashboard, esSoloAgradecimiento } = require('../src/lib/wa-onboarding.ts') as typeof import('../src/lib/wa-onboarding.ts');
-import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarIntencionCompra, detectarPreguntaEnvio } from '../src/lib/wa-pedido.ts';
+import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarIntencionCompra, detectarPreguntaEnvio, detectarSocioPideSede } from '../src/lib/wa-pedido.ts';
 import { RE_ACEPTACION_PELADA, RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
 import { paisDeLaPregunta } from '../src/lib/candados-por-pais.ts';
@@ -130,6 +130,8 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
     nota: 'FREQ_36 (4 dic 2026): se escapaba y caía al modelo con Servientrega aunque escribieran desde Texas' },
   { nombre: 'detectarPreguntaEnvio · mandar', fn: detectarPreguntaEnvio, frase: 'me lo pueden mandar a Cali', llaves: ['mandar', 'pueden'], tope: 2 },
   { nombre: 'detectarPreguntaEnvio · días', fn: detectarPreguntaEnvio, frase: 'en cuántos días me llega', llaves: ['cuántos', 'días', 'llega'], tope: 5 },
+  { nombre: 'detectarSocioPideSede', fn: detectarSocioPideSede, frase: 'dónde queda la oficina de Cali', llaves: ['oficina'], tope: 4,
+    nota: '2.48s (5 dic 2026): las direcciones al socio, solo en queswa.app' },
   { nombre: 'paisDeLaPregunta · Perú', fn: paisDeLaPregunta, frase: 'hay oficina en Perú', llaves: ['Perú'], tope: 2,
     nota: 'FREQ_34 (5 dic 2026): quien pregunta por las oficinas de otro país recibe las de ese país' },
   { nombre: 'paisDeLaPregunta · México', fn: paisDeLaPregunta, frase: 'donde quedan las oficinas de México', llaves: ['México'], tope: 3 },

@@ -48,6 +48,7 @@ import {
   detectarPreguntaCharla, respuestaCharla,
   detectarPreguntaEnvio, respuestaEnvio,
   detectarPreguntaOficina, detectarCiudad, respuestaOficinaProspecto, RE_OFICINA_YA_EXPLICADA, diceDondeVive,
+  detectarSocioPideSede, TEXTO_SEDES_SOCIO,
   detectarIntencionCompra, extraerLineasPedido,
   type SocioPedido,
 } from '@/lib/wa-pedido';
@@ -1317,8 +1318,8 @@ export interface ContextoSocio {
   contacto: string;
   /** Ya hay un pedido cargado en el hilo (solo WhatsApp lo lleva). */
   hayPedido: boolean;
-  /** El país del pedido (27 nov 2026): el del socio que lo atiende. Sin él, Colombia. */
-  pais?: 'CO' | 'US';
+  /** El país (27 nov 2026): el del pedido, o en el motor el de quien escribe; 'XX' = ni Colombia ni Estados Unidos. Sin él, Colombia. */
+  pais?: PaisConductor;
   socioQueEscribe?: boolean;
   /**
    * El turno anterior fue un pedido de datos de la radicación. Lo que la
@@ -1332,10 +1333,17 @@ export interface ContextoSocio {
 
 /**
  * «Quiero hablar con una persona» (2.46) · el envío (2.47) · las sedes (2.48).
- * En el mismo orden del webhook. Un socio que escribe no entra a ninguno.
+ * En el mismo orden del webhook. Un socio que escribe no entra a ninguno, salvo
+ * a las sedes (2.48s), que lo llevan a queswa.app.
  */
 export async function atenderSocio(ctx: ContextoSocio): Promise<RespuestaConductor | null> {
-  if (ctx.socioQueEscribe) return null;
+  // 2.48s — El socio que pregunta por las oficinas: las direcciones viven en
+  // queswa.app (Director, 5 dic 2026), donde le salen las de su país.
+  if (ctx.socioQueEscribe) {
+    return detectarSocioPideSede(ctx.mensaje)
+      ? { nodo: '2.48s sedes al socio (en queswa.app)', texto: TEXTO_SEDES_SOCIO }
+      : null;
+  }
   const { mensaje, historial, socio } = ctx;
   const ultimoBot = [...historial].reverse().find((m) => m.role === 'assistant')?.content ?? '';
 
@@ -1383,7 +1391,7 @@ export async function atenderSocio(ctx: ContextoSocio): Promise<RespuestaConduct
       ?? null;
     return {
       nodo: `2.48 sedes (${ciudad ?? 'sin ciudad'}${insiste ? ', insiste' : ''})`,
-      texto: respuestaOficinaProspecto(socio, ciudad, ctx.hayPedido, insiste, diceDondeVive(mensaje)),
+      texto: respuestaOficinaProspecto(socio, ciudad, ctx.hayPedido, insiste, diceDondeVive(mensaje), ctx.pais ?? 'CO'),
     };
   }
 

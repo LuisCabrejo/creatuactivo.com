@@ -529,6 +529,22 @@ export function detectarCiudad(texto: string): string | null {
   return CIUDADES.find((c) => t.includes(norm(c))) ?? null;
 }
 
+// ─── Las oficinas, para el SOCIO que escribe por WhatsApp ────────────────────
+// Las direcciones viven en queswa.app (Director, 5 dic 2026): allá Queswa le da
+// las de su país, o las del país que pregunte. Por WhatsApp ya no salen —hasta
+// ese día el modo socio recibía FREQ_34—, y la respuesta lo lleva a la app. Más
+// estrecho que `detectarPreguntaOficina`: al socio «¿dónde está mi enlace?» no
+// le pregunta por una sede.
+const RE_SOCIO_PIDE_SEDE = /\bof[iy]?[cs]{1,2}i?n(a|as)\b|\bsedes?\b|punto de venta/i;
+
+export function detectarSocioPideSede(texto: string): boolean {
+  if (/direcci[oó]n de (env[ií]o|entrega)/i.test(texto || '')) return false;
+  return RE_SOCIO_PIDE_SEDE.test(texto || '');
+}
+
+export const TEXTO_SEDES_SOCIO =
+  'Las direcciones de las oficinas se las doy en queswa.app: pregúntemelo allá y le salen las de su país, o las del país que necesite.';
+
 /** El bot ya explicó lo de las sedes en esta conversación. */
 export const RE_OFICINA_YA_EXPLICADA = /llegar con su c[oó]digo de cliente|atienden a quienes llegan con su c[oó]digo|con gusto se la dar[ií]a/i;
 
@@ -543,9 +559,15 @@ export function respuestaOficinaProspecto(
   hayPedido: boolean,
   insiste: boolean,
   viveAlli = false,
+  pais: PaisPedido | 'XX' = 'CO',
 ): string {
   const quien = socio?.nombre || 'el equipo de creatuactivo.com';
   const primerPedido = hayPedido ? 'este primer pedido' : 'su primer pedido';
+  // En Estados Unidos no hay sede abierta al público, solo la corporativa
+  // (Director, 5 dic 2026): ni dirección ni «las sedes atienden», el despacho.
+  if (pais === 'US') {
+    return `En Estados Unidos, Gano Excel despacha los pedidos por FedEx a la casa. Su código lo abre ${quien} con ${primerPedido}, y ahí mismo acuerdan lo que quiere recibir.`;
+  }
   // El código deja de ser un requisito y pasa a ser lo que le da el precio: el
   // mismo dato en pesos de CLIENTE_VIP_01, leído de PRODUCTOS_WA (5 dic 2026).
   // Se prueba con un hecho, nunca con una advertencia sobre ir solo (Director +

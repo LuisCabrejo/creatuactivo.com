@@ -3756,11 +3756,14 @@ async function consultarArsenalHibrido(query: string, userMessage: string, maxRe
         // (Director, 27 ago 2026): las sedes atienden a quien ya tiene código, y
         // al prospecto que llega con una dirección lo atiende y lo afilia
         // cualquiera. Al prospecto se le dan las ciudades (FREQ_13) y la puerta
-        // —su código lo abre el socio—; el directorio solo viaja en MODO SOCIO.
+        // —su código lo abre el socio—; el directorio viajaba solo en MODO SOCIO.
+        // Y desde el 5 dic 2026 tampoco al socio que escribe por WhatsApp (Director):
+        // las direcciones viven solo en queswa.app, donde salen las de su país.
+        // El conductor le dicta TEXTO_SEDES_SOCIO (2.48s), que lo lleva allá.
         const _esSocio = pageContext === 'whatsapp_socio';
-        if (!_esSocio && fragments.some((f) => /_FREQ_34$/.test(f.category))) {
+        if (fragments.some((f) => /_FREQ_34$/.test(f.category))) {
           fragments = fragments.filter((f) => !/_FREQ_34$/.test(f.category));
-          console.log('🏢 [Directorio] FREQ_34 retirado del contexto — solo para socios');
+          console.log('🏢 [Directorio] FREQ_34 retirado del contexto — solo en queswa.app');
         }
         // Y al revés, la entrega del CLIENTE (FREQ_36) no viaja en MODO SOCIO
         // (15 oct 2026): dice que la entrega la coordina «la persona que le
@@ -5524,6 +5527,9 @@ ${summaryParts.join('\n')}
         contacto:        _telefonoFicha.length >= 10 ? _telefonoFicha : `web ${fingerprint || sessionId || ''}`.trim(),
         hayPedido:       false,
         socioQueEscribe: false,
+        // El país de quien escribe (5 dic 2026): el envío (2.47) y las sedes (2.48)
+        // hablaban de Colombia aunque escribieran desde Texas.
+        pais:            paisDeCodigo(visitorCountry),
       });
       if (_nodoSocio) return _entregarDictado(_nodoSocio);
     }

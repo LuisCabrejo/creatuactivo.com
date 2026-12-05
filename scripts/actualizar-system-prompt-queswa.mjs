@@ -39,7 +39,9 @@ import dotenv from 'dotenv';
 
 dotenv.config({ path: '.env.local' });
 
-const VERSION_LABEL = 'v5.34_entrega_sin_preguntar';
+// La versión es la fecha y hora del despliegue (Bogotá): nadie tiene que
+// acordarse de subirla a mano. Qué cambió lo dice el commit del archivo .md.
+const VERSION_LABEL = new Date().toLocaleString('sv-SE', { timeZone: 'America/Bogota' }).slice(0, 16).replace(' ', '_');
 const ARCHIVO = 'system-prompt-queswa.md';
 
 export const CANALES = {

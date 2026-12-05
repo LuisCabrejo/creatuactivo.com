@@ -8,6 +8,10 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.112 — `FREQ_34`: Villavicencio es Av. 40 # 27-37 (5 dic 2026)
+
+Al investigar las oficinas por país, la página de contacto de ganoexcel.com.co daba **Av. 40 # 27-37, Barrio 7 de Agosto** para Villavicencio, y el candado decía *# 20-37*. El Director confirmó la de la página. Corregido en los cuatro lugares que la traían: este fragmento, `OFICINAS_GANO` (`gano-inventario.ts`), las mesas (`mesas.ts`, con su enlace al mapa) y el checkout del Dashboard (`gano-checkout-catalogos.ts`). El Concepto Nuclear anota también que **Neiva no tiene oficina** (Director), aunque la versión móvil del sitio la liste. Las otras ocho coinciden con el sitio.
+
 ### v6.111 — Credenciales por país, segundo paso (5 dic 2026)
 
 Aprobado por el Director (*«aplícalo»*; *«los 9, confirma perú y chile y despliega»*). Los cuerpos del `.txt` no cambian: siguen siendo los de Colombia. Lo que cambia es lo que recibe quien está fuera.

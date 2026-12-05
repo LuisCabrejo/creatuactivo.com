@@ -125,7 +125,7 @@ export const OFICINAS_GANO: OficinaGano[] = [
   { id: 14, nombre: 'Cúcuta',                     direccion: 'Avenida 0 # 13-167',           barrio: 'Caobos' },
   { id: 7,  nombre: 'Medellín',                   direccion: 'Carrera 43F # 17-489',         barrio: 'El Poblado' },
   { id: 16, nombre: 'Pereira',                    direccion: 'Carrera 15 # 10-32, local 2',  barrio: '' },
-  { id: 22, nombre: 'Villavicencio',              direccion: 'Avenida 40 # 20-37',           barrio: '7 de Agosto' },
+  { id: 22, nombre: 'Villavicencio',              direccion: 'Avenida 40 # 27-37',           barrio: '7 de Agosto' },
 ]
 export const oficinaGano = (id?: number | null) => OFICINAS_GANO.find((o) => o.id === id) ?? null
 /** «Carrera 43 # 79-136, barrio Porvenir». */

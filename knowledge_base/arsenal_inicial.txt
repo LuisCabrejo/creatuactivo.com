@@ -12,7 +12,7 @@
 - **Cifras fuera del párrafo emocional.** El dato junto a la historia resta emoción en vez de sumarla (efecto de la víctima identificable). Los números viven en el simulador y en compensación.
 - **Autopersuasión** (marcos moderados — "meses" no "días"; escenarios que el lector completa) · **test Beto** (si un profesional sin MBA no lo entiende, está prohibido; claridad = lujo) · concepto nuclear modelo Waze.
 
-**Versión actual: v6.112** (5 dic 2026) — **`FREQ_34`: Villavicencio es Av. 40 # 27-37** (Director), como lo publica ganoexcel.com.co. **v6.111** (5 dic 2026) — **Credenciales por país, segundo paso** (Director): fuera de Colombia, `FREQ_07`, `CRED_04`, `FREQ_33`, `FREQ_39`, `FREQ_05`, `FREQ_40` y `FREQ_36` llegan al modelo y al dictado con la versión del país (`src/lib/candados-por-pais.ts`), sin INVIMA, oficinas, línea nacional, SAS, Ley 1700 ni Servientrega; `FREQ_39` da la razón social y el número fiscal de la sociedad de cada país donde están verificados. Los cuerpos de este archivo siguen siendo los de Colombia. **v6.110** (5 dic 2026) — **`FREQ_21` dice *precio de distribuidor*** (Director), como `FREQ_22` y `CLIENTE_VIP_01`.
+**Versión actual: v6.113** (5 dic 2026) — **`FREQ_34`: las nueve abiertas al público y la sede administrativa de la 104; fuera de Colombia, las oficinas de cada país** (Director). **v6.112** (5 dic 2026) — **`FREQ_34`: Villavicencio es Av. 40 # 27-37** (Director), como lo publica ganoexcel.com.co. **v6.111** (5 dic 2026) — **Credenciales por país, segundo paso** (Director): fuera de Colombia, `FREQ_07`, `CRED_04`, `FREQ_33`, `FREQ_39`, `FREQ_05`, `FREQ_40` y `FREQ_36` llegan al modelo y al dictado con la versión del país (`src/lib/candados-por-pais.ts`), sin INVIMA, oficinas, línea nacional, SAS, Ley 1700 ni Servientrega; `FREQ_39` da la razón social y el número fiscal de la sociedad de cada país donde están verificados. Los cuerpos de este archivo siguen siendo los de Colombia.
 
 **Historial completo** → [CHANGELOG-arsenales.md](CHANGELOG-arsenales.md), que **no se indexa**. Aquí quedan solo la versión actual y las dos previas; lo que se retiró se narra allá, nunca aquí: esta cabecera es lo primero que lee el próximo agente, y de ella saca el vocabulario que cree vigente.
 
@@ -477,10 +477,10 @@ Lo que sí hay es acompañamiento directo: alguien del equipo se sienta con uste
 
 ### **FREQ_34: "¿Dónde quedan las oficinas de Gano Excel? / ¿Hay oficina en mi ciudad? / ¿Cuál es la dirección de la oficina? / ¿Dónde puedo recoger el producto? / ¿Dónde queda la oficina de Cali? / ¿Tienen oficina en Medellín?"**
 **[Índice]:** Dónde quedan las oficinas de Gano Excel en Colombia, si hay una en mi ciudad, cuál es la dirección exacta, dónde puedo ir a recoger el producto o a comprar en persona.
-**[Concepto Nuclear]:** Directorio. **Existe porque FREQ_13 invita a comprobar** —*«usted puede entrar a cualquiera»*— y hasta el 25 ago 2026 el arsenal solo tenía las ciudades, no las direcciones: la invitación no se podía honrar. Una dirección física es el argumento más fuerte contra el miedo al fraude digital, y solo funciona si es exacta. ⚠️ **Va bajo candado**: una dirección parafraseada es una dirección equivocada, y alguien podría viajar. ⚠️ **Cada línea va separada por línea en blanco** — con salto simple el render de Queswa las colapsa en un párrafo y el directorio se vuelve ilegible. ⚠️ Los teléfonos de Gano viven solo para el socio (`arsenal_socio`, GANO_CONTACTO_01); la prueba de legalidad, **FREQ_13**. Aquí solo van las direcciones. Fuente: Director, 25 ago 2026. ⚠️ **Villavicencio es Av. 40 # 27-37** (Director, 5 dic 2026, como lo publica ganoexcel.com.co/contacto): hasta ese día decía # 20-37, aquí, en `gano-inventario.ts`, en `mesas.ts` y en el checkout del Dashboard. **Neiva no tiene oficina** (Director, 5 dic 2026), aunque la versión móvil de ganoexcel.com.co la liste.
+**[Concepto Nuclear]:** Directorio. **Existe porque FREQ_13 invita a comprobar** —*«usted puede entrar a cualquiera»*— y hasta el 25 ago 2026 el arsenal solo tenía las ciudades, no las direcciones: la invitación no se podía honrar. Una dirección física es el argumento más fuerte contra el miedo al fraude digital, y solo funciona si es exacta. ⚠️ **Va bajo candado**: una dirección parafraseada es una dirección equivocada, y alguien podría viajar. ⚠️ **Cada línea va separada por línea en blanco** — con salto simple el render de Queswa las colapsa en un párrafo y el directorio se vuelve ilegible. ⚠️ Los teléfonos de Gano viven solo para el socio (`arsenal_socio`, GANO_CONTACTO_01); la prueba de legalidad, **FREQ_13**. Aquí solo van las direcciones. Fuente: Director, 25 ago 2026. ⚠️ **Villavicencio es Av. 40 # 27-37** (Director, 5 dic 2026, como lo publica ganoexcel.com.co/contacto): hasta ese día decía # 20-37, aquí, en `gano-inventario.ts`, en `mesas.ts` y en el checkout del Dashboard. **Neiva no tiene oficina** (Director, 5 dic 2026), aunque la versión móvil de ganoexcel.com.co la liste. ⚠️ **Son nueve abiertas al público** (Director, 5 dic 2026); la décima, en la **Calle 104 # 23-41, Usaquén**, es la sede administrativa —la más grande, donde se hacen los eventos—: no es punto de venta ni coworking como las otras, y por eso va aparte, al final, y no entra a la lista de recogida (`OFICINAS_GANO`) ni a la cuenta de `FREQ_13`. ⚠️ **Fuera de Colombia, las oficinas de cada país** (5 dic 2026, `OFICINAS` en `candados-por-pais.ts`, solo las que publica el sitio oficial de cada país); y quien pregunta por las de otro país nombrándolo (*«¿hay oficina en Perú?»*) recibe las de ese país (Director).
 
 <verbatim_lock>
-Son nueve en el país, y estas son las direcciones:
+Son nueve abiertas al público, y estas son las direcciones:
 
 **Bogotá — Cedritos:** Autopista Norte (AK 19) # 134A-06, El Contador
 
@@ -499,6 +499,8 @@ Son nueve en el país, y estas son las direcciones:
 **Cúcuta:** Avenida 0 # 13-167, Caobos
 
 **Villavicencio:** Avenida 40 # 27-37, 7 de Agosto
+
+Y en Bogotá está la sede administrativa: Calle 104 # 23-41, Usaquén.
 </verbatim_lock>
 
 **Pregunta de seguimiento:** ¿Le queda cerca alguna?

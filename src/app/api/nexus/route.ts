@@ -6074,12 +6074,13 @@ ${doc.content}
         // Fuera de Colombia, los fragmentos que traen credenciales de aquí llegan con
         // la versión del país (5 dic 2026, src/lib/candados-por-pais.ts): hasta ese
         // día el modelo leía el INVIMA, las nueve oficinas y la Ley 1700 aunque
-        // escribieran desde Texas, siempre que el candado no se dictara.
+        // escribieran desde Texas, siempre que el candado no se dictara. Las
+        // oficinas (FREQ_34) van por el país que la persona nombre, si nombra uno.
         context += `<metadata>arsenal: ${docType} | fragmentos: ${respuestas} | método: ${metodo}</metadata>
 <document_content>
 ${doc.title}
 
-${fragmentoPorPais(doc.content, visitorCountry)}
+${fragmentoPorPais(doc.content, visitorCountry, latestUserMessage)}
 </document_content>`;
       }
 
@@ -7457,7 +7458,7 @@ ${visitorCountry === 'CO'
         // Y fuera de Colombia, los candados que traen credenciales de aquí (4 dic
         // 2026, src/lib/candados-por-pais.ts): FREQ_13 traía la Ley 1700 y las
         // nueve sedes a quien preguntaba «¿es una pirámide?» desde Texas.
-        const _cuerpoPais = candadoPorPais(String(_meta0.fragment_categories?.[0] ?? _doc0.id), visitorCountry);
+        const _cuerpoPais = candadoPorPais(String(_meta0.fragment_categories?.[0] ?? _doc0.id), visitorCountry, latestUserMessage);
         const _cuerpo = _cuerpoPais ?? extraerCandadoDictado(_doc0.content || '', _esPuertaDictada);
         const _conMarcadores = !!_cuerpo && /\[[A-ZÁÉÍÓÚÑ0-9_ \-]{3,}\]|\{[^}]+\}/.test(_cuerpo);
         // ── Un candado dictado NO se repite dos turnos seguidos ───────────────

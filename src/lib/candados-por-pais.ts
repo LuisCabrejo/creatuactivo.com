@@ -128,6 +128,112 @@ function razonSocial(pais: string): string {
   return `En ${s.pais}, ${quien} está registrada como **${s.nombre}**, con ${s.numero}.`;
 }
 
+const codigoCorto = (id: string) => id.replace(/^arsenal_inicial_/, '');
+
+// Las oficinas de Gano en cada país (5 dic 2026), para FREQ_34. Solo las que
+// publica el sitio oficial de cada país, verificadas ese día; fuentes en
+// docs/investigaciones/resultados/OFICINAS_POR_PAIS_DIC2026.md. Alguien puede viajar
+// con esta dirección: una que no esté verificada no entra. Estados Unidos solo
+// tiene sede corporativa; Canadá (oficina virtual), Puerto Rico (lo atiende
+// Estados Unidos), República Dominicana (sin señal de que funcione) y El Salvador
+// (dos direcciones que no coinciden) van al equipo.
+const OFICINAS: Record<string, { pais: string; sedes: [string, string][] }> = {
+  MX: { pais: 'México', sedes: [
+    ['Ciudad de México', 'Lucerna 26, Col. Juárez, Alcaldía Cuauhtémoc'],
+    ['Colima', 'Santos Degollado 69, Col. Centro'],
+    ['Mérida', 'Calle 20 (Av. Líbano) por Calle 21, Col. México'],
+  ] },
+  PE: { pais: 'Perú', sedes: [
+    ['Lima — Miraflores', 'Av. Angamos Oeste 554'],
+    ['Lima — Los Olivos', 'Av. Santiago Antúnez de Mayolo 1393'],
+    ['Chiclayo', 'Calle Vicente de la Vega 671'],
+    ['Arequipa', 'Av. Lima 100, Edificio Nasya II, Yanahuara'],
+    ['Huancayo (punto de recogida)', 'Jr. Arequipa 744'],
+  ] },
+  EC: { pais: 'Ecuador', sedes: [
+    ['Quito', 'Av. 12 de Octubre N24-100 y Madrid'],
+    ['Guayaquil', 'Av. Jorge Pérez Concha y Av. Las Monjas, Urdesa'],
+    ['Portoviejo', 'Av. América y Ramón Fernández, esquina'],
+    ['Santo Domingo de los Tsáchilas', 'Calle Pallatanga y Av. Quito'],
+    ['El Coca', 'Simón Bolívar 84-03, junto al Banco Pichincha'],
+    ['Ibarra', 'Calixto Miranda y Suárez y José Miguel Leoro'],
+  ] },
+  PA: { pais: 'Panamá', sedes: [
+    ['Ciudad de Panamá', 'Vía España, Plaza Office Park, locales 1 y 2'],
+    ['Santiago de Veraguas', 'Plaza Isabela, local 10'],
+    ['David, Chiriquí', 'Plaza Galería Central, local 36, Calle Central con Avenida 1.ª Oeste'],
+  ] },
+  GT: { pais: 'Guatemala', sedes: [
+    ['Ciudad de Guatemala', '12 Calle 1-25, Zona 10, Edificio Géminis 10, Torre Norte, locales 214 y 214A'],
+    ['Quetzaltenango', 'Plaza Angelina, local 6, Avenida Las Américas 7-28, Zona 9'],
+  ] },
+  BO: { pais: 'Bolivia', sedes: [
+    ['Santa Cruz', 'Av. Cañoto 44, entre Libertad y 21 de Mayo'],
+    ['La Paz', 'Av. 20 de Octubre, Edificio Manantial, oficina 4, entre Rosendo Gutiérrez y Guachalla'],
+  ] },
+  CL: { pais: 'Chile', sedes: [['Santiago — Las Condes', 'Av. Apoquindo 6792, local 1']] },
+  CR: { pais: 'Costa Rica', sedes: [['San José', 'Paseo Colón, Av. 3 con Calle 38, Centro Comercial Los Alcázares, locales 2 y 3']] },
+  HN: { pais: 'Honduras', sedes: [['Tegucigalpa', 'Centro Comercial La Hacienda, local 5']] },
+  BR: { pais: 'Brasil', sedes: [['São Paulo', 'Av. Rebouças 2455, Pinheiros']] },
+};
+
+// Sin sede verificada; el resto de países se nombra «su país». Sin depender de
+// `paises.ts`, que el Dashboard no tiene (este archivo vive copiado allá).
+const SIN_OFICINA_PUBLICADA: Record<string, string> = {
+  CA: 'Canadá', PR: 'Puerto Rico', DO: 'República Dominicana', SV: 'El Salvador',
+};
+
+const CUANTAS = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+
+/** FREQ_34 para un país: sus direcciones; Estados Unidos, la sede corporativa; sin dato, al equipo. */
+function oficinasDe(us: boolean, pais: string): VersionPais {
+  if (us) {
+    return {
+      cuerpo: 'En Estados Unidos, la sede corporativa de Gano Excel está en 980 Corporate Center Drive, Pomona, California. No es un punto de venta: los pedidos llegan por FedEx a la casa.',
+      cierre: '¿Le muestro el catálogo?',
+    };
+  }
+  const o = OFICINAS[pais];
+  if (!o) {
+    const nombre = SOCIEDADES[pais]?.pais ?? SIN_OFICINA_PUBLICADA[pais];
+    return { cuerpo: `La dirección de la oficina en ${nombre ?? 'su país'} se la confirma el equipo.`, cierre: null };
+  }
+  const n = o.sedes.length;
+  const entrada = n === 1 ? `En ${o.pais} hay una, y esta es la dirección:` : `En ${o.pais} son ${CUANTAS[n]}, y estas son las direcciones:`;
+  return {
+    cuerpo: p(entrada, ...o.sedes.map(([ciudad, direccion]) => `**${ciudad}:** ${direccion}`)),
+    cierre: n === 1 ? '¿Le queda cerca?' : '¿Le queda cerca alguna?',
+  };
+}
+
+// Las oficinas se dan según el país de quien escribe, salvo que pregunte por las
+// de otro (Director, 5 dic 2026): «¿hay oficina en Perú?» desde Bogotá recibe las
+// de Perú, y «¿dónde quedan las de Colombia?» desde Texas, las de aquí. Solo para
+// FREQ_34: en los demás, nombrar un país no cambia de quién son los datos.
+const SE_PIDEN_POR_PAIS = new Set(['FREQ_34']);
+const PAIS_EN_PREGUNTA: [RegExp, string][] = [
+  [/colombia/i, 'CO'],
+  // «USA» solo en mayúsculas: en minúsculas es el verbo («¿cómo se usa?»).
+  [/estados\s+unidos/i, 'US'], [/\bEE\.?\s?UU\b|\bUSA\b/, 'US'],
+  [/canad[aá]/i, 'CA'], [/m[eé]xico/i, 'MX'], [/\bper[uú](?![a-záéíóúñ])/i, 'PE'], [/bolivia/i, 'BO'],
+  [/\bchile\b/i, 'CL'], [/brasil|brazil/i, 'BR'], [/ecuador/i, 'EC'], [/panam[aá]/i, 'PA'],
+  [/costa\s+rica/i, 'CR'], [/guatemala/i, 'GT'], [/honduras/i, 'HN'], [/el\s+salvador/i, 'SV'],
+  [/rep[uú]blica\s+dominicana/i, 'DO'], [/puerto\s+rico/i, 'PR'],
+];
+
+/** El país que la persona nombra en su pregunta, si nombra uno solo. */
+export function paisDeLaPregunta(mensaje: string | null | undefined): string | null {
+  if (!mensaje) return null;
+  const nombrados = [...new Set(PAIS_EN_PREGUNTA.filter(([re]) => re.test(mensaje)).map(([, codigo]) => codigo))];
+  return nombrados.length === 1 ? nombrados[0] : null;
+}
+
+/** El país cuyos datos lleva un fragmento: el de quien escribe, o el que nombra si el fragmento se pide por país. */
+function paisDelFragmento(id: string, pais: string | null | undefined, mensaje?: string | null): string {
+  const nombrado = SE_PIDEN_POR_PAIS.has(codigoCorto(id)) ? paisDeLaPregunta(mensaje) : null;
+  return (nombrado ?? pais ?? 'CO').toUpperCase();
+}
+
 /** Cada versión recibe si es Estados Unidos y el código del país (ISO de dos letras). */
 const VERSIONES: Record<string, (us: boolean, pais: string) => VersionPais> = {
   FREQ_07: (us) => us
@@ -171,6 +277,8 @@ const VERSIONES: Record<string, (us: boolean, pais: string) => VersionPais> = {
 
   FREQ_39: (us, pais) => ({ cuerpo: razonSocial(us ? 'US' : pais), cierre: null }),
 
+  FREQ_34: (us, pais) => oficinasDe(us, pais),
+
   FREQ_05: () => ({
     cuerpo: p(
       'Sí. Es un activo a su nombre, y se transfiere como cualquier otro bien que usted deja.',
@@ -210,7 +318,6 @@ const VERSIONES: Record<string, (us: boolean, pais: string) => VersionPais> = {
 /** Los fragmentos de `arsenal_inicial` que cambian por país. */
 export const FRAGMENTOS_POR_PAIS = Object.keys(VERSIONES);
 
-const codigoCorto = (id: string) => id.replace(/^arsenal_inicial_/, '');
 
 /** La versión de un fragmento para el país, o `null` si el de Colombia le sirve. */
 export function versionPorPais(idFragmento: string, pais: string | null | undefined): VersionPais | null {
@@ -224,8 +331,8 @@ export function versionPorPais(idFragmento: string, pais: string | null | undefi
  * El texto exacto de un candado para el país de quien escribe, o `null` si el
  * de Colombia (el del arsenal) le sirve tal cual.
  */
-export function candadoPorPais(idFragmento: string, pais: string | null | undefined): string | null {
-  const codigo = (pais || 'CO').toUpperCase();
+export function candadoPorPais(idFragmento: string, pais: string | null | undefined, mensaje?: string | null): string | null {
+  const codigo = paisDelFragmento(idFragmento, pais, mensaje);
   if (codigo === 'CO') return null;
   if (codigo === 'US') {
     const us = candadoEstadosUnidos(idFragmento);
@@ -242,13 +349,13 @@ export function candadoPorPais(idFragmento: string, pais: string | null | undefi
  * conserva la cabecera, y conserva el candado si lo traía. Hasta ese día el modelo
  * recibía siempre el cuerpo de Colombia cuando el candado no se dictaba.
  */
-export function fragmentoPorPais(contenido: string, pais: string | null | undefined): string {
-  const codigo = (pais || 'CO').toUpperCase();
-  if (codigo === 'CO' || !contenido) return contenido;
+export function fragmentoPorPais(contenido: string, pais: string | null | undefined, mensaje?: string | null): string {
+  if (!contenido) return contenido;
+  if ((pais || 'CO').toUpperCase() === 'CO' && !paisDeLaPregunta(mensaje)) return contenido;
   return contenido.split('\n\n---\n\n').map((trozo) => {
     const cabecera = trozo.match(/^(### \*{0,2}([A-Z][A-Z0-9_]+)[:\s][^\n]*)/);
     if (!cabecera) return trozo;
-    const v = versionPorPais(cabecera[2], codigo);
+    const v = versionPorPais(cabecera[2], paisDelFragmento(cabecera[2], pais, mensaje));
     if (!v) return trozo;
     const cuerpo = /<verbatim_lock>/i.test(trozo) ? `<verbatim_lock>\n${v.cuerpo}\n</verbatim_lock>` : v.cuerpo;
     return [cabecera[1], cuerpo, ...(v.cierre ? [`**Pregunta de seguimiento:** ${v.cierre}`] : [])].join('\n\n');

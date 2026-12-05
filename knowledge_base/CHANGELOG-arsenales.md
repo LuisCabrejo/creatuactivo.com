@@ -8,6 +8,14 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.113 — `FREQ_34`: la sede de la 104 y las oficinas de cada país (5 dic 2026)
+
+Aprobado por el Director (*«si despliega los 2…»*).
+
+- **Colombia.** *«Son nueve en el país»* → *«Son nueve abiertas al público»*, y al final, aparte: *«Y en Bogotá está la sede administrativa: Calle 104 # 23-41, Usaquén.»* Es la sede más grande, administrativa y de eventos, sin punto de venta (Director). No entra a la lista de recogida ni a la cuenta de *nueve sedes abiertas al público* de `FREQ_13` y la web, que siguen siendo ciertas. El Director quitó del borrador *la más grande* y *Ahí se hacen los eventos*.
+- **Fuera de Colombia, las oficinas del país** (`OFICINAS` en `candados-por-pais.ts`), solo las que publica el sitio oficial de cada uno, verificadas ese día: México (3), Perú (5, una de ellas punto de recogida), Ecuador (6), Panamá (3), Guatemala (2), Bolivia (2), Chile, Costa Rica, Honduras y Brasil (1). Estados Unidos: la sede corporativa de Pomona, *«No es un punto de venta: los pedidos llegan por FedEx a la casa.»* Canadá (oficina virtual), Puerto Rico, República Dominicana y El Salvador (direcciones en conflicto): *«La dirección de la oficina en {país} se la confirma el equipo.»* Fuentes → `docs/investigaciones/resultados/OFICINAS_POR_PAIS_DIC2026.md`.
+- **Quien nombra otro país recibe las de ese país** (Director: *«salvo la novedad de que alguien solicite la dirección de la oficina de otro país»*). `paisDeLaPregunta` lee el país que nombra el mensaje —uno solo; con dos, el de quien escribe—, y solo para `FREQ_34`: *«¿es legal en Perú?»* desde Colombia sigue recibiendo Colombia. *USA* cuenta solo en mayúsculas (en minúsculas es el verbo). El motor le pasa el mensaje a `fragmentoPorPais` y a `candadoPorPais`; queswa.app, la pregunta de `consultar_arsenal`. Entra a `prueba-typos.mts` (Perú, línea base 2; México, 3) y a `prueba-credenciales-por-pais.mts`.
+
 ### v6.112 — `FREQ_34`: Villavicencio es Av. 40 # 27-37 (5 dic 2026)
 
 Al investigar las oficinas por país, la página de contacto de ganoexcel.com.co daba **Av. 40 # 27-37, Barrio 7 de Agosto** para Villavicencio, y el candado decía *# 20-37*. El Director confirmó la de la página. Corregido en los cuatro lugares que la traían: este fragmento, `OFICINAS_GANO` (`gano-inventario.ts`), las mesas (`mesas.ts`, con su enlace al mapa) y el checkout del Dashboard (`gano-checkout-catalogos.ts`). El Concepto Nuclear anota también que **Neiva no tiene oficina** (Director), aunque la versión móvil del sitio la liste. Las otras ocho coinciden con el sitio.

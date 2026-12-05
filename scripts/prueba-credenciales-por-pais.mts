@@ -82,6 +82,33 @@ for (const pais of ['MX', 'SV', 'DO', 'HN', 'PR', 'VE']) {
 }
 if (!fallas) console.log('  ✅ Diez países con su sociedad; México, El Salvador, Rep. Dominicana, Honduras y Puerto Rico, al equipo');
 
+console.log('\nLas oficinas (FREQ_34): las del país, o las del país que nombre');
+const OF = 'arsenal_inicial_FREQ_34';
+const ofi = (pais: string, msj: string | null = null) => candadoPorPais(OF, pais, msj) ?? '(Colombia)';
+const casos: [string, string | null, RegExp][] = [
+  ['PE', '¿dónde quedan las oficinas?', /^En Perú son cinco[\s\S]*Angamos Oeste 554[\s\S]*Huancayo \(punto de recogida\)/],
+  ['MX', null, /^En México son tres[\s\S]*Lucerna 26/],
+  ['EC', null, /^En Ecuador son seis/],
+  ['CL', null, /^En Chile hay una[\s\S]*Apoquindo 6792[\s\S]*¿Le queda cerca\?$/],
+  ['US', '¿dónde quedan las oficinas?', /sede corporativa[\s\S]*Pomona[\s\S]*No es un punto de venta/],
+  ['CA', null, /^La dirección de la oficina en Canadá se la confirma el equipo\.$/],
+  ['DO', null, /en República Dominicana se la confirma el equipo/],
+  ['XX', null, /en su país se la confirma el equipo/],
+  ['CO', '¿hay oficina en Perú?', /^En Perú son cinco/],
+  ['CO', 'tienen oficinas en peru', /^En Perú son cinco/],
+  ['US', '¿dónde quedan las oficinas en Colombia?', /^\(Colombia\)$/],
+  ['PE', '¿hay oficina en El Salvador?', /en El Salvador se la confirma el equipo/],
+  ['PE', 'mi mamá usa el café, ¿dónde quedan?', /^En Perú son cinco/],
+  ['PE', '¿hay oficinas en México o en Perú?', /^En Perú son cinco/],
+];
+for (const [pais, msj, re] of casos) if (!re.test(ofi(pais, msj))) falla(`${pais} · «${msj}»: ${ofi(pais, msj).slice(0, 90)}`);
+// Nombrar un país solo cambia las oficinas: «¿es legal en Perú?» desde Colombia sigue con Colombia.
+if (candadoPorPais('arsenal_inicial_FREQ_13', 'CO', '¿es legal en Perú?') !== null) falla('FREQ_13 cambió por un país nombrado');
+const conOf = `${comoSeGuarda('FREQ_13')}\n\n---\n\n${comoSeGuarda('FREQ_34')}`;
+const leidoPe = fragmentoPorPais(conOf, 'CO', '¿y en Perú dónde quedan?');
+if (!leidoPe.startsWith(comoSeGuarda('FREQ_13')) || !/En Perú son cinco/.test(leidoPe) || /Cedritos/.test(leidoPe)) falla('el modelo no lee las oficinas de Perú desde Colombia');
+if (!fallas) console.log('  ✅ Cada país con las suyas; quien nombra otro país, las de ese país; Colombia igual');
+
 console.log('\nEl envío dictado');
 if (!respuestaEnvio(null, false, 'CO').includes('Servientrega')) falla('Colombia perdió Servientrega');
 if (!respuestaEnvio(null, false, 'US').includes('FedEx')) falla('Estados Unidos perdió FedEx');

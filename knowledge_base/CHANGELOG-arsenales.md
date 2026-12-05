@@ -8,6 +8,16 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.109 — `FREQ_08`, la formación, con el alivio que le faltaba (4 dic 2026)
+
+Aprobado por el Director tras ver el candado servido. Índice y título intactos.
+
+- *«Totalmente. El objetivo es que usted pueda hablar con cualquier persona sin quedarse sin respuestas.»* → *«Hay formación desde el primer día, y su objetivo es uno: que usted hable con cualquier persona con seguridad.»* *Totalmente* no respondía a *¿cómo aprendo?* ni a *¿qué pasa si no sé hacer esto?*, y la doble negación nombraba el miedo.
+- *la sección Maestría* → *el Centro de Maestría*, como aparece en queswa.app.
+- Nuevo: *«Y no tiene que saberlo todo para empezar: a quienes reciben su enlace los atiendo yo, y a usted le respondo a toda hora, sea una duda de producto o el mensaje que va a enviar.»* El Concepto Nuclear pedía las dos cosas —Queswa atiende a los prospectos y la formación es del socio— y el cuerpo solo decía la segunda. Reemplaza *«Yo estoy a toda hora para el resto — dudas técnicas, usos de producto…»*.
+
+Efecto en la envoltura: el candado ya no abre con una entrada propia (`nucleoTraeSuEntrada`), así que puede llevar una apertura que comente lo que la persona dijo.
+
 ### v6.108 — `FREQ_36`, el envío: el mismo texto en el arsenal y en el dictado (4 dic 2026)
 
 Aprobado por el Director tras ver los dos textos. El prospecto casi nunca recibía el del arsenal: en la web y en WhatsApp el conductor dicta el envío (nodo 2.47, `respuestaEnvio`), con el nombre del socio y según el país. Lo que se encontró:

@@ -41,6 +41,7 @@
 | Actualizar y republicar el Flow del simulador | `node scripts/actualizar-flow-simulador.mjs` (valida los 20 caracteres de NavigationList y republica) |
 | Batería de regresión del clasificador | `node scripts/benchmark-clasificador.mjs --tenant whatsapp` (48/48 al 20 ago; exit 1 si falla) |
 | Prueba de 40 preguntas (negocio) | `node scripts/prueba-40-preguntas.mjs [--detalle]` (39/40 al 20 ago) |
+| ¿Los precios escritos a mano siguen iguales al código? | `npx tsx scripts/prueba-precios-escritos.mts` (sin red, sin modelo). Coteja el Ganocafé de `CLIENTE_VIP_01`, compensación, catálogo de productos, ganocafe.online y las pistas del motor contra `wa-productos.ts` y `catalogo-datos.ts`. ⚠️ **Al cambiar un precio, córrala**: lo que sale en rojo es la lista de lo que falta (5 dic 2026) |
 | Prueba de productos — los 22, 7 ángulos | `node scripts/prueba-productos.mjs [--detalle]` (47/47 al 20 ago) |
 | Prueba conversacional (una persona, 26-28 turnos) | `node scripts/prueba-conversacion.mjs --guion 1\|2` |
 | Auditar el tráfico REAL del canal (personas, no arneses) | `node scripts/auditar-conversaciones.mjs --dias 10` — vuelca hilos y preguntas a `docs/respaldos/auditoria-<fecha>/`; un «sí» de la persona con `fragment_vector_search` es un nodo que no disparó. Dinámica → [AUDITORIA_TRAFICO_ORGANICO_SEP2026.md](../../docs/handoff/queswa/AUDITORIA_TRAFICO_ORGANICO_SEP2026.md) |

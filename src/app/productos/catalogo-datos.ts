@@ -624,7 +624,10 @@ export const PREGUNTAS: { p: string; r: string }[] = [
   },
   {
     p: '¿Cuánto cuesta el Gano Café en Colombia?',
-    r: 'El Ganocafé 3 en 1 (caja de 20 sobres) y el Ganocafé Clásico (caja de 30 sobres) cuestan $110.900 cada uno. Todos los precios de este catálogo están en pesos colombianos.',
+    // El precio sale de la ficha (5 dic 2026): escrito a mano, se quedaba atrás.
+    r: productData['ganocafe-3-en-1'].price === productData['ganocafe-clasico'].price
+      ? `El Ganocafé 3 en 1 (caja de 20 sobres) y el Ganocafé Clásico (caja de 30 sobres) cuestan ${pesos(productData['ganocafe-3-en-1'].price)} cada uno. Todos los precios de este catálogo están en pesos colombianos.`
+      : `El Ganocafé 3 en 1 (caja de 20 sobres) cuesta ${pesos(productData['ganocafe-3-en-1'].price)} y el Ganocafé Clásico (caja de 30 sobres), ${pesos(productData['ganocafe-clasico'].price)}. Todos los precios de este catálogo están en pesos colombianos.`,
   },
   {
     p: '¿Cómo se prepara el Gano Café 3 en 1?',

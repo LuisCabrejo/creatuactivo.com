@@ -22,8 +22,10 @@
  * con el vocabulario que el guardarraíl de salud ya vigila. La foto identifica;
  * el texto explica. No se mezclan.
  *
- * Fuente de los datos: `src/app/productos/catalogo-productos.tsx`
- * (precio, registro INVIMA e imagen). Si allá cambia un precio, cambia aquí.
+ * Fuente de los datos: `src/app/productos/catalogo-datos.ts` (precio, registro
+ * INVIMA e imagen). Si allá cambia un precio, cambia aquí, y los precios que el
+ * arsenal escribe a mano también: `npx tsx scripts/prueba-precios-escritos.mts`
+ * dice cuáles quedaron atrás.
  */
 
 import { normalizarDuro } from '@/lib/texto-normalizar';
@@ -33,6 +35,12 @@ export interface ProductoWA {
   slug: string
   nombre: string
   precioCOP: number
+  /**
+   * El precio al público, solo donde un texto lo usa para mostrar el ahorro del
+   * código (5 dic 2026): `CLIENTE_VIP_01`, la llave de la sede en `wa-pedido.ts` y
+   * los precios de ganocafe.online. Verificado el 10 sep 2026.
+   */
+  precioPublicoCOP?: number
   /** Vacío cuando el producto es unitario (un jabón, la máquina). */
   presentacion: string
   /** Registro sanitario INVIMA confirmado en datos.gov.co (25 sep 2026). Vacío = no se cita. */
@@ -55,6 +63,7 @@ export const PRODUCTOS_WA: ProductoWA[] = [
     slug: 'ganocafe-3-en-1',
     nombre: 'Ganocafé 3 en 1',
     precioCOP: 110900,
+    precioPublicoCOP: 147900,
     presentacion: 'caja de 20 sobres',
     invima: 'RSA-0011698-2021',
     imagen: '/productos/bebidas/ganocafe-3-en-1-gano-excel-min.png',
@@ -66,6 +75,7 @@ export const PRODUCTOS_WA: ProductoWA[] = [
     slug: 'ganocafe-clasico',
     nombre: 'Ganocafé Clásico',
     precioCOP: 110900,
+    precioPublicoCOP: 147900,
     presentacion: 'caja de 30 sobres',
     invima: '',
     imagen: '/productos/bebidas/gano-cafe-clasico-gano-excel-min.png',

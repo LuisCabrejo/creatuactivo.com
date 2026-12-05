@@ -319,8 +319,16 @@ export function esGanocafeSinVariante(texto: string): boolean {
 
 export const RE_PREGUNTO_CUAL_GANOCAFE = /cu[aá]l prefiere\?$/i;
 
+/** Los dos Ganocafés, para los textos que citan su precio sin escribirlo a mano (5 dic 2026). */
+const GANOCAFE_3_EN_1 = PRODUCTOS_WA.find((p) => p.slug === 'ganocafe-3-en-1')!;
+const GANOCAFE_CLASICO = PRODUCTOS_WA.find((p) => p.slug === 'ganocafe-clasico')!;
+const pesosCOP = (n: number) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
 export function preguntarCualGanocafe(): string {
-  return 'Con gusto le cargo su Ganocafé. Tenemos dos: el *3 en 1*, que ya trae crema y azúcar, y el *Clásico*, que es café negro con Ganoderma. Los dos a $110.900 la caja. ¿Cuál prefiere?';
+  const precios = GANOCAFE_3_EN_1.precioCOP === GANOCAFE_CLASICO.precioCOP
+    ? `Los dos a ${pesosCOP(GANOCAFE_3_EN_1.precioCOP)} la caja.`
+    : `El 3 en 1 a ${pesosCOP(GANOCAFE_3_EN_1.precioCOP)} y el Clásico a ${pesosCOP(GANOCAFE_CLASICO.precioCOP)} la caja.`;
+  return `Con gusto le cargo su Ganocafé. Tenemos dos: el *3 en 1*, que ya trae crema y azúcar, y el *Clásico*, que es café negro con Ganoderma. ${precios} ¿Cuál prefiere?`;
 }
 
 /** La respuesta a «¿cuál prefiere?»: 3 en 1 o Clásico, con tolerancia al tipeo. */
@@ -536,10 +544,12 @@ export function respuestaOficinaProspecto(
   const quien = socio?.nombre || 'el equipo de creatuactivo.com';
   const primerPedido = hayPedido ? 'este primer pedido' : 'su primer pedido';
   // El código deja de ser un requisito y pasa a ser lo que le da el precio: el
-  // dato en pesos sale de CLIENTE_VIP_01 ($147.900 público · $110.900 con
-  // código). Se prueba con un hecho, nunca con una advertencia sobre ir solo
-  // (Director + Gemini, 29 ago 2026).
-  const llave = `Para comprar allá hace falta una sola cosa: llegar con su código de cliente. Es lo que le da el precio de distribuidor: el Ganocafé 3 en 1 vale $147.900 al público y $110.900 con código, unos $37.000 menos por caja.`;
+  // mismo dato en pesos de CLIENTE_VIP_01, leído de PRODUCTOS_WA (5 dic 2026).
+  // Se prueba con un hecho, nunca con una advertencia sobre ir solo (Director +
+  // Gemini, 29 ago 2026).
+  const publico = GANOCAFE_3_EN_1.precioPublicoCOP ?? 0;
+  const conCodigo = GANOCAFE_3_EN_1.precioCOP;
+  const llave = `Para comprar allá hace falta una sola cosa: llegar con su código de cliente. Es lo que le da el precio de distribuidor: el Ganocafé 3 en 1 vale ${pesosCOP(publico)} al público y ${pesosCOP(conCodigo)} con código, unos ${pesosCOP(publico - conCodigo)} menos por caja.`;
   const puerta = `Su código lo abre ${quien} con ${primerPedido}, y ahí mismo le indica la dirección exacta y acuerdan si lo recoge allá o se lo envían.`;
   // A quien ya tiene pedido no se le ofrece abrir otro.
   const cierre = hayPedido ? '' : `\n\n${OFERTA_PEDIDO_SEDE}`;

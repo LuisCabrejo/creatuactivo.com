@@ -8,6 +8,10 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.110 — `FREQ_21` dice *precio de distribuidor* (5 dic 2026)
+
+Aprobado por el Director: *«que compran al mismo precio mayorista»* → *«que compran al mismo precio de distribuidor»*. Las tres respuestas que se encadenan (`FREQ_21` → `FREQ_22` → `CLIENTE_VIP_01`) nombran el precio igual. Nada más cambia.
+
 ### v6.109 — `FREQ_08`, la formación, con el alivio que le faltaba (4 dic 2026)
 
 Aprobado por el Director tras ver el candado servido. Índice y título intactos.

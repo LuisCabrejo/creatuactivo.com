@@ -8,6 +8,17 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.107 — `FREQ_22` con las mismas palabras que sus vecinos (4 dic 2026)
+
+Aprobado por el Director tras ver el cuerpo servido. Solo cambia el cuerpo (índice y título intactos, así que la búsqueda no se mueve):
+
+- *«al mismo precio mayorista que un distribuidor»* → *«al mismo precio que un distribuidor»*: `CLIENTE_VIP_01` y el disparador dicen *precio de distribuidor*, y dos palabras para el mismo precio en turnos seguidos confunden.
+- *«sin asumir ninguna responsabilidad comercial»* → *«sin compromiso de distribuidor»*. La propuesta era *«sin ningún compromiso de vender»*; el Director la cambió porque da a entender que el distribuidor vende, y quitó el *ningún*.
+- *«el cliente se enfoca en su bienestar y nada más»* → *«el cliente compra porque le gusta el producto»*, la forma de `FREQ_21`, que no lo define por lo que le falta.
+- *«Para el sistema, el consumo… cuenta exactamente igual»* → *«En su sistema, el consumo de los dos cuenta igual»*, y la entrada tiene sujeto: *el cliente suele ser la puerta de entrada más natural… con los meses se vuelven distribuidores*.
+
+Fuera de alcance: `FREQ_21` sigue diciendo *precio mayorista*; quedó propuesto alinearlo y el Director no lo ha decidido.
+
 ### v6.106 — `CLIENTE_VIP_01` por país, y la cuarta forma de empezar en Estados Unidos (4 dic 2026)
 
 Aprobado por el Director tras ver el cuerpo servido y auditar los documentos de Estados Unidos.

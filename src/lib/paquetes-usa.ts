@@ -12,9 +12,9 @@
  * Los demás países fuera de Colombia siguen con la cifra en dólares de Colombia:
  * no hay lista oficial de cada uno.
  *
- * ⚠️ El Kit de Inicio NO existe en Estados Unidos (USA_2026.md §1.3). La cuarta
- * forma de empezar de allá es la Personalización Propia (Director, 30 nov 2026):
- * ver `KIT_US`, al final.
+ * ⚠️ El Kit de Inicio NO existe con ese nombre en Estados Unidos (USA_2026.md §1.3).
+ * La cuarta forma de empezar de allá es el Smart Start Pack, con la compra mínima
+ * de 50 PV (Director, 4 dic 2026): ver `KIT_US`, al final.
  */
 
 export type CodigoEsp = 'ESP-1' | 'ESP-2' | 'ESP-3';
@@ -109,24 +109,23 @@ export const COMPOSICIONES_US: Record<CodigoEsp, string> = {
 };
 
 /**
- * La cuarta forma de empezar en Estados Unidos (Director, 30 nov 2026). Allá no
- * existe el Kit de Inicio de cuatro cajas; su lugar lo ocupa la «Personalización
- * Propia» del formulario de inscripción de Gano: el kit de afiliado de $25, sin
- * producto, más las cajas que la persona elige a precio de mayorista. Con las 6
- * cajas de Ganocafé 3 en 1 de la estrategia de los 12 Niveles ($25 cada una,
- * 17 PV), son $175 USD y 102 PV. Como el Kit de Colombia, abre el código con la
- * Regalía de Equipo al 10 %, sin el Bono GEN5, y se cotiza sin porcentaje.
- * Verificado en la oficina virtual el 30 nov 2026 (USA_2026.md §1.3).
+ * La cuarta forma de empezar en Estados Unidos (Director, 4 dic 2026). Es la misma
+ * de Colombia: las cuatro formas son la compra mínima de 50 PV, el ESP-1, el ESP-2 y
+ * el ESP-3. Allá no se llama Kit de Inicio: es el Smart Start Pack del formulario de
+ * inscripción de Gano, con el nombre oficial, y se plantea con el mínimo de 50 PV en
+ * los productos que la persona elige. Nunca se describe en cajas. Como el Kit de
+ * Colombia, abre el código con la Regalía de Equipo al 10 %, sin el Bono GEN5, y se
+ * cotiza sin porcentaje. La estrategia de los 12 Niveles y el simulador de allá
+ * suponen otra cosa, 6 cajas por persona: 102 PV, $150 USD (USA_2026.md §1.3).
  */
 export const KIT_US = {
-  nombre: 'Personalización Propia',
-  precio: '$175 USD',
-  cajas: 6,
-  pv: 102,
+  nombre: 'Smart Start Pack',
+  precio: 'mínimo 50 PV',
+  pv: 50,
   /** La línea de datos, en el formato de FREQ_03. */
-  linea: 'El kit de afiliado y 6 cajas de producto que usted elige · su código y su sistema abiertos desde el primer día',
-  /** La inversión mínima, solo si la preguntan (Director, 30 nov 2026). */
-  minimo: 'El kit de afiliado cuesta $25 USD, sin producto, y abre su código; con él compra a precio de mayorista las cajas que quiera.',
+  linea: 'Los productos que usted elige, a precio de distribuidor · su código y su sistema abiertos desde el primer día',
+  /** La inversión mínima, solo si la preguntan: la regla de toda América (Director, 4 dic 2026). */
+  minimo: 'La compra mínima para iniciar es de 50 PV, igual en toda América.',
 } as const;
 
 /**

@@ -87,12 +87,12 @@ export function candadoEstadosUnidos(idFragmento: string): string | null {
 }
 
 /** Lo que Queswa sabe del Kit en Estados Unidos: allá no existe el Kit de Inicio de
- *  cuatro cajas. Su lugar lo ocupa la Personalización Propia, la cuarta forma de
- *  empezar (Director, 30 nov 2026; `KIT_US` en paquetes-usa.ts). Los fragmentos del
+ *  cuatro cajas. Su lugar lo ocupa el Smart Start Pack, con la compra mínima de 50 PV,
+ *  la cuarta forma de empezar (Director, 4 dic 2026; `KIT_US` en paquetes-usa.ts). Los fragmentos del
  *  Kit (INV_00, INV_01, NIVELES_03, NIVELES_06) son de Colombia y los redacta el
  *  modelo: este pin le dice qué cambia. */
 export const PIN_KIT_US = `🎒 LA CUARTA FORMA DE EMPEZAR EN ESTADOS UNIDOS — el material recuperado es de Colombia:
-• En Estados Unidos no hay Kit de Inicio de cuatro cajas. Su lugar lo ocupa la ${KIT_US.nombre}: el kit de afiliado de $25 USD más las cajas de producto que la persona elige, a precio de mayorista. Con ${KIT_US.cajas} cajas, ${KIT_US.precio}.
-• Donde el contexto diga «Kit de Inicio», di «${KIT_US.nombre}»; donde traiga [PRECIO_KIT], pon ${KIT_US.precio}. Lo que el contexto diga del contenido del Kit de Colombia (cuatro cajas, 60 PV, My Gano Plan) no aplica: allá son ${KIT_US.cajas} cajas de producto que la persona elige. Igual que el Kit, abre el código con la Regalía de Equipo al 10%, sin el Bono GEN5.
+• En Estados Unidos no hay Kit de Inicio de cuatro cajas. Su lugar lo ocupa el ${KIT_US.nombre}: una compra de ${KIT_US.precio} en los productos que la persona elige, a precio de distribuidor.
+• Donde el contexto diga «Kit de Inicio», di «${KIT_US.nombre}»; donde traiga [PRECIO_KIT], pon ${KIT_US.precio}. Lo que el contexto diga del contenido del Kit de Colombia (cuatro cajas, 60 PV, My Gano Plan) no aplica: allá son los productos que la persona elige. Igual que el Kit, abre el código con la Regalía de Equipo al 10%, sin el Bono GEN5.
 • Las formas de empezar allá son cuatro: ESP-3 Visionario ${PRECIO_ESP_US['ESP-3']} · ESP-2 Empresarial ${PRECIO_ESP_US['ESP-2']} · ESP-1 Inicial ${PRECIO_ESP_US['ESP-1']} · ${KIT_US.nombre} ${KIT_US.precio}.
 • Solo si preguntan por la inversión mínima: ${KIT_US.minimo}`;

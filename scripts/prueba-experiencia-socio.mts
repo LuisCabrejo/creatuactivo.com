@@ -464,14 +464,14 @@ es(preguntaPorPlataParaEmpezar('Me preguntaron con cuánta plata se arranca, ¿q
 const plataCO = respuestaPlataParaElSocio('CO');
 const plataUS = respuestaPlataParaElSocio('US');
 es(plataCO.includes('$4.500.000 COP') && plataCO.includes('$443.600 COP') && !plataCO.includes('USD')
-   && plataUS.includes('$1,020 USD') && plataUS.includes('$205 USD') && !plataUS.includes('COP'),
+   && plataUS.includes('$1,020 USD') && !plataUS.includes('COP'),
    'las cifras van en la moneda de su país: Colombia en pesos, Estados Unidos en dólares de su lista (26 nov 2026)');
 const plataOtro = respuestaPlataParaElSocio('XX');
-es(!/Kit/.test(plataUS) && plataUS.includes('el paquete de entrada, el ESP-1, vale $205 USD') && !/arrancar desde/.test(plataUS)
+es(!/Kit/.test(plataUS) && plataUS.includes('se puede arrancar con una compra mínima de 50 PV, el Smart Start Pack') && !/\$25(?!,)|\$175|cajas/.test(plataUS)
    && plataUS.includes('las cuatro formas de empezar')
    && plataCO.includes('con el Kit de Inicio') && plataCO.includes('las cuatro formas de empezar')
    && plataOtro.includes('$1,000 USD') && plataOtro.includes('$98 USD con el Kit de Inicio'),
-   'a Estados Unidos no le ofrece el Kit, que allá no existe: el ESP-1 es el paquete de entrada, sin decir que es lo mínimo, y las formas son cuatro con la Personalización Propia (Director, 30 nov 2026)');
+   'a Estados Unidos no le ofrece el Kit, que allá no existe: arranca con el Smart Start Pack y la compra mínima de 50 PV, sin la afiliación (Director, 4 dic 2026)');
 const partesPlata = partesConBorradorAparte(plataCO);
 es(!!partesPlata && partesPlata.length === 2 && partesPlata[1].startsWith('El paquete más completo')
    && partesPlata[1].endsWith('las cuatro formas de empezar?'),
@@ -482,21 +482,23 @@ es([plataCO, plataUS].every((t) => !negocio.detectarPromesaDeIngreso(t) && !nego
    && !negocio.mezclaPrecioYComision(negocio.normalizarNegocio(t))),
    'pasa los guardarraíles de negocio');
 
-// La cuarta forma de empezar en Estados Unidos (Director, 30 nov 2026): la
-// Personalización Propia ocupa allá el lugar del Kit de Inicio.
+// La cuarta forma de empezar en Estados Unidos (Director, 4 dic 2026): el Smart
+// Start Pack, con la compra mínima de 50 PV, ocupa allá el lugar del Kit de Inicio.
+// Los $25 de la afiliación no se suman nunca, ni se describe en cajas.
 {
   const us = require('../src/lib/doce-niveles-usa.ts') as typeof import('../src/lib/doce-niveles-usa.ts');
   const rad = require('../src/lib/wa-radicacion.ts') as typeof import('../src/lib/wa-radicacion.ts');
   const freq03 = us.candadoEstadosUnidos('arsenal_inicial_FREQ_03') ?? '';
-  es(/Son cuatro formas de empezar/.test(freq03) && freq03.includes('**Personalización Propia** · $175 USD')
+  es(/Son cuatro formas de empezar/.test(freq03) && freq03.includes('**Smart Start Pack** · mínimo 50 PV')
      && freq03.includes('$1,020 USD') && freq03.includes('$205 USD') && !/Kit de Inicio|\[PRECIO/.test(freq03),
      'a Estados Unidos, FREQ_03 sale con sus cuatro formas y sin el Kit ni marcadores');
-  es(us.PIN_KIT_US.includes('$175 USD') && us.PIN_KIT_US.includes('las cajas que quiera') && us.PIN_KIT_US.includes('son cuatro'),
-     'el pin del Kit de allá: Personalización Propia a $175 y la inversión mínima completa');
+  es(us.PIN_KIT_US.includes('Smart Start Pack mínimo 50 PV') && us.PIN_KIT_US.includes('La compra mínima para iniciar es de 50 PV') && us.PIN_KIT_US.includes('son cuatro')
+     && ![freq03, us.PIN_KIT_US].some((t) => /\$25 USD|\$175|Personalizaci|afiliado|cajas que (usted|la persona) elige/.test(t)),
+     'el pin del Kit de allá: Smart Start Pack con el mínimo de 50 PV, sin los $25 ni las cajas');
   const paqUS = rad.pedirUnDato('paquete', { enUS: true });
   const paqCO = rad.pedirUnDato('paquete');
-  es(paqUS.includes('Personalización Propia') && !paqUS.includes('Kit de Inicio') && paqCO.includes('Kit de Inicio'),
-     'el cierre le lista a Estados Unidos la Personalización Propia, y a Colombia el Kit');
+  es(paqUS.includes('*Smart Start Pack* — mínimo 50 PV') && !paqUS.includes('Kit de Inicio') && paqCO.includes('Kit de Inicio'),
+     'el cierre le lista a Estados Unidos el Smart Start Pack, y a Colombia el Kit');
   es([freq03, us.PIN_KIT_US].every((t) => !negocio.detectarPromesaDeIngreso(t) && !negocio.detectarModeloInventado(t)),
      'pasa los guardarraíles de negocio');
 }

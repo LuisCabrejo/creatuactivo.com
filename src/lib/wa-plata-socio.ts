@@ -19,20 +19,18 @@
  * de empezar ya. El enlace no va adentro: se ofrece, y sale cuando la persona
  * diga que sí.
  *
- * Estados Unidos (Director, 30 nov 2026): allá no existe el Kit de Inicio
- * (USA_2026.md §1.3). Su lugar lo ocupa la Personalización Propia —el kit de
- * afiliado de $25 más las cajas que la persona elige—, así que las formas de
- * empezar también son cuatro; pero no es un paquete ni tiene precio fijo, y el
- * texto nombra el ESP-1 como el paquete de entrada, sin decir que es lo mínimo.
+ * Estados Unidos (Director, 4 dic 2026): allá no existe el Kit de Inicio
+ * (USA_2026.md §1.3). Su lugar lo ocupa el Smart Start Pack, con la compra mínima
+ * de 50 PV, la misma de toda América; las formas de empezar también son cuatro.
  */
 
 import { precioKit, precioVisionario, type PaisConductor } from './queswa-conductor';
-import { PRECIO_ESP_US } from './paquetes-usa';
+import { KIT_US } from './paquetes-usa';
 
 /** Lo que el socio le responde a quien le pregunta con cuánta plata se arranca. */
 export function respuestaPlataParaElSocio(pais: PaisConductor): string {
   const entrada = pais === 'US'
-    ? `el paquete de entrada, el ESP-1, vale ${PRECIO_ESP_US['ESP-1']}`
+    ? `se puede arrancar con una compra mínima de ${KIT_US.pv} PV, el ${KIT_US.nombre}`
     : `se puede arrancar desde ${precioKit(pais)} con el Kit de Inicio`;
   return [
     'Se lo puede responder así:',

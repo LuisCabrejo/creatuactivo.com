@@ -28,7 +28,7 @@
  * Al editar uno, editar el otro.
  */
 
-import { KIT_US } from './paquetes-usa';
+import { KIT_US, UNIDADES_ESP_US } from './paquetes-usa';
 import { residenciaDeclarada } from './queswa-bitacora';
 import Anthropic from '@anthropic-ai/sdk';
 import { Resend } from 'resend';
@@ -275,7 +275,8 @@ Reglas:
   empresarial" o "el estratégico" es ESP-2, "el visionario" es ESP-3, "el kit" o "el
   kit de inicio" es KIT. Quien acaba de ver la tabla suele nombrarlo por su
   contenido: 7 productos es ESP-1, 18 productos es ESP-2, 35 productos es ESP-3, las
-  4 cajas es KIT. También lo nombran por el precio, si la tabla lo mostró. Si nombró
+  4 cajas es KIT. En Estados Unidos los ESP traen otras cantidades: 9 productos es
+  ESP-1, 19 es ESP-2, 40 es ESP-3, y el Smart Start Pack es KIT. También lo nombran por el precio, si la tabla lo mostró. Si nombró
   un paquete solo para preguntar por él, sin elegirlo, use null.
 - "whatsapp": el número de WhatsApp que la persona dio para que le escriban, solo
   dígitos, con indicativo si lo dio. Un número de 10 dígitos que empieza por 3 es un
@@ -608,12 +609,14 @@ export function pedirUnDato(
           ? '¿Con cuál de las cuatro se va?'
           : 'Última cosa: ¿con cuál de las cuatro formas quiere empezar?',
         '',
-        '• *ESP-3 Visionario* — 35 productos',
-        '• *ESP-2 Empresarial* — 18 productos',
-        '• *ESP-1 Inicial* — 7 productos',
-        // En Estados Unidos no hay Kit: su lugar lo ocupa la Personalización Propia
-        // (Director, 30 nov 2026; KIT_US en paquetes-usa.ts).
-        enUS ? `• *${KIT_US.nombre}* — el kit de afiliado y ${KIT_US.cajas} cajas que usted elige` : '• *Kit de Inicio* — 4 cajas de producto',
+        // Estados Unidos con las cantidades de su lista (4 dic 2026): a un número de
+        // allá le salían las de Colombia, distintas de las de su FREQ_03.
+        `• *ESP-3 Visionario* — ${enUS ? UNIDADES_ESP_US['ESP-3'] : 35} productos`,
+        `• *ESP-2 Empresarial* — ${enUS ? UNIDADES_ESP_US['ESP-2'] : 18} productos`,
+        `• *ESP-1 Inicial* — ${enUS ? UNIDADES_ESP_US['ESP-1'] : 7} productos`,
+        // En Estados Unidos no hay Kit: su lugar lo ocupa el Smart Start Pack, con la
+        // compra mínima de 50 PV (Director, 4 dic 2026; KIT_US en paquetes-usa.ts).
+        enUS ? `• *${KIT_US.nombre}* — ${KIT_US.precio} en los productos que usted elige` : '• *Kit de Inicio* — 4 cajas de producto',
       ].join('\n');
 
     case 'whatsapp':

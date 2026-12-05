@@ -8,6 +8,27 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.106 — `CLIENTE_VIP_01` por país, y la cuarta forma de empezar en Estados Unidos (4 dic 2026)
+
+Aprobado por el Director tras ver el cuerpo servido y auditar los documentos de Estados Unidos.
+
+- **`CLIENTE_VIP_01` le dictaba pesos a todo el mundo.** Es un candado, así que el backend lo emite sin modelo, y a quien escribía desde Texas le llegaba el Ganocafé a $147.900 y $110.900. Ahora `candados-por-pais.ts` dicta dos versiones:
+  - **A Estados Unidos, en dólares:** el 3-in-1 a $33 al por menor y a $25 con código (`catalogo-usa.ts`). El código se abre con el **Smart Start Pack**, con un primer pedido mínimo de 50 PV.
+  - **A los demás países, sin cifras**, porque su precio no está verificado. El precio se lo confirma el equipo.
+- **El título se recortó a dos preguntas:** *«Yo solo quiero el producto, no el negocio / ¿Cuánto me ahorro si me registro?»*. Con las seis preguntas, una paráfrasis coloquial encontraba el fragmento primero 1 de 6 veces; con dos, 4 de 6, sin quitarle consultas a `FREQ_21`, `FREQ_22` ni `OBJ_02`.
+- **«Lo que eso significa en pesos»** pasa a **«En pesos:»**, por la regla de «esto/eso».
+- **La cuarta forma de empezar en Estados Unidos es el Smart Start Pack, con un mínimo de 50 PV**, igual que el Kit de Inicio de Colombia. Las cuatro formas son 50 PV, ESP-1, ESP-2 y ESP-3.
+  - Reemplaza la Personalización Propia del 30 nov, que cotizaba $175 sumando la afiliación de $25.
+  - **En nuestro contexto, los $25 no se cobran nunca.** Son solo para quien empieza sin productos, y esa opción no se ofrece. Lo confirman los textos oficiales del formulario: ni el Smart Start Pack ni el Plus cobran la afiliación.
+  - **La compra mínima para iniciar es de 50 PV en toda América.**
+  - La estrategia de los 12 Niveles y el simulador de Estados Unidos siguen con 6 cajas por persona: 102 PV, $150.
+  - Cambió en el pin, en las formas de empezar, en el cierre de WhatsApp y en la respuesta del socio a «¿con cuánta plata se arranca?», en los dos repositorios. Fuente: `KIT_US` en `paquetes-usa.ts` y USA_2026.md §1.3.
+- **El cierre por WhatsApp le listaba a Estados Unidos los ESP con las cantidades de Colombia** (35, 18 y 7 productos). Ahora lleva las de allá: 40, 19 y 9.
+- **Fuera de alcance, sin cambiar:**
+  - Cuando el candado no se dicta, el modelo recibe el cuerpo de Colombia, igual que con `FREQ_13`.
+  - Los $147.900 también viven en `wa-pedido.ts` y en los archivos de ganocafe.
+  - El FAQ del catálogo de Estados Unidos dice «más de 60 países».
+
 ### v6.105 — Credenciales por país, primer paso: `FREQ_07` y `FREQ_13` (4 dic 2026)
 
 Auditoría del Director antes de abrir países: siete fragmentos sirven credenciales que solo valen en Colombia (`FREQ_07`, `FREQ_13`, `FREQ_40`, `CRED_04`, `FREQ_33`, `FREQ_39`, `FREQ_05`), y dos son candados que el backend dicta sin modelo: a quien preguntaba «¿es una pirámide?» desde Estados Unidos le llegaban la Ley 1700 y las nueve sedes de Colombia.

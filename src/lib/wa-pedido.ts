@@ -457,13 +457,39 @@ export function confirmarPedido(
 export const RE_PREGUNTA_ENVIO =
   /env[ií]o|envian|env[ií]an|domicilio|me lo (mandan|env[ií]an|traen|llevan)|llega a mi|flete|servientrega|cu[aá]nto (vale|cuesta|demora|tarda) (el )?env|c[oó]mo (me )?(llega|lo recibo)|contra ?entrega/i;
 
+/**
+ * Lo que la persona pregunta por la llegada sin nombrar el envío (Director, 4 dic
+ * 2026): «¿cuánto demora en llegar?», «¿me lo pueden mandar a Cali?», «¿llega a
+ * Pasto?», «¿en cuántos días me llega?», «¿cuánto cobran por enviarlo?». Se le
+ * escapaban siete de diez, y caían al modelo con el texto de Colombia: a quien
+ * escribía desde Texas le podía salir Servientrega. «Llega a» + infinitivo
+ * («llega a ganar») no es un lugar.
+ */
+// Se cotejan contra el texto sin tildes y con las letras repetidas colapsadas
+// («lleegar» y «llegar» quedan «legar»): por eso los patrones van con una sola
+// ele. Entre «lo» y el verbo cabe una palabra cualquiera («me lo pueen mandar»).
+const RE_PREGUNTA_LLEGADA =
+  /\b(demor|tard)[a-z]* (en )?leg|\bcuantos? dias\b.{0,25}(lega|demor|tard)|\b(lo|la|los|las) ([a-z]+ )?(mand|envi|despach)(an|a|en|arian|aran|ar)\b|\b(mand|envi|despach)ar(lo|la|los|las|melo|mela|melos)\b|\blega(ria|n)? (hasta|a) (mi |la casa|[a-z]+(?<!ar|er|ir)\b)/;
+
+/** Lo que llega y no es el pedido: el pago, la plata, un enlace o un mensaje. */
+const RE_LLEGADA_NO_ES_PEDIDO =
+  /\bpag[oa]|plata|comision|dinero|ganan|milon|pesos|dolares|whats|coreo|enlace|link|catalogo|video|pdf|mensaje|invita/;
+
 export function detectarPreguntaEnvio(texto: string): boolean {
-  return RE_PREGUNTA_ENVIO.test(texto);
+  if (RE_PREGUNTA_ENVIO.test(texto)) return true;
+  const t = normalizarDuro(texto).replace(/([a-z])\1+/g, '$1');
+  return RE_PREGUNTA_LLEGADA.test(t) && !RE_LLEGADA_NO_ES_PEDIDO.test(t);
 }
 
 export function respuestaEnvio(socio: SocioPedido | null, hayPedido = true, pais: PaisPedido = 'CO'): string {
   const quien = socio?.nombre || 'el equipo de creatuactivo.com';
-  const cuerpo = `Eso lo acuerda directamente con ${quien} cuando se comunique con usted, para que le quede como mejor le convenga: si están en la misma ciudad suele resolverse en persona, y si no, Gano Excel lo despacha ${pais === 'US' ? 'por FedEx desde California' : 'por Servientrega y normalmente llega de un día para otro'}.`;
+  // Copy aprobado por el Director (4 dic 2026): contesta también el costo, que
+  // el título de FREQ_36 pregunta, y no abre con «Eso». En Estados Unidos, sin
+  // plazo: no está verificado.
+  const despacho = pais === 'US'
+    ? 'Si no, Gano Excel lo despacha por FedEx desde California.'
+    : 'Si no, Gano Excel lo despacha por Servientrega, y normalmente llega de un día para otro: entre uno y tres días según la distancia.';
+  const cuerpo = `La entrega y su costo los acuerda con ${quien} cuando se comunique con usted. Si están en la misma ciudad, suele resolverse en persona.\n\n${despacho}`;
   // La pregunta de sumar al pedido, solo si HAY pedido (24 sep 2026): el
   // Director preguntó por el envío sin haber pedido nada y le llegó «¿Le sumo
   // algo más al pedido mientras tanto?».

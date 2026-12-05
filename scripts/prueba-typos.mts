@@ -39,7 +39,7 @@ import { detectarPideAcceso, detectarDistribuidorQuiereActivarse } from '../src/
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { pideEnlaceCatalogo, pideRedaccion, detectarPideFuncionDashboard, esSoloAgradecimiento } = require('../src/lib/wa-onboarding.ts') as typeof import('../src/lib/wa-onboarding.ts');
-import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarIntencionCompra } from '../src/lib/wa-pedido.ts';
+import { esAceptacion, detectarPidePersona, detectarPreguntaCharla, detectarIntencionCompra, detectarPreguntaEnvio } from '../src/lib/wa-pedido.ts';
 import { RE_ACEPTACION_PELADA, RE_VOLICION } from '../src/lib/wa-radicacion.ts';
 import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
 import { rechazaElGen5 } from '../src/lib/rechaza-gen5.ts';
@@ -125,6 +125,10 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
     nota: 'Leandra (20 nov 2026) preguntó así, recibió el slug del socio como «contacto» y al día siguiente compró' },
   { nombre: 'detectarPidePersona · me comunique', fn: detectarPidePersona, frase: 'necesito que me comunique con luis cabrejo', llaves: ['comunique'], tope: 0,
     nota: 'Edwin (16 nov 2026): el modelo escribió «le aviso al equipo» y no salió aviso' },
+  { nombre: 'detectarPreguntaEnvio · demora', fn: detectarPreguntaEnvio, frase: 'cuánto se demora en llegar', llaves: ['demora', 'llegar'], tope: 4,
+    nota: 'FREQ_36 (4 dic 2026): se escapaba y caía al modelo con Servientrega aunque escribieran desde Texas' },
+  { nombre: 'detectarPreguntaEnvio · mandar', fn: detectarPreguntaEnvio, frase: 'me lo pueden mandar a Cali', llaves: ['mandar', 'pueden'], tope: 2 },
+  { nombre: 'detectarPreguntaEnvio · días', fn: detectarPreguntaEnvio, frase: 'en cuántos días me llega', llaves: ['cuántos', 'días', 'llega'], tope: 5 },
   { nombre: 'detectarPreguntaCharla',   fn: detectarPreguntaCharla, frase: 'dónde da esas charlas', llaves: ['charlas', 'dónde'], tope: 0,
     nota: 'las charlas de Luis: dónde viven y aviso al socio (21 sep 2026)' },
   { nombre: 'pregunta · ¿es multinivel?', fn: (t) => RE_PREGUNTA_ES_MULTINIVEL.test(t), frase: 'esto es multinivel o que', llaves: ['multinivel'], tope: 0,

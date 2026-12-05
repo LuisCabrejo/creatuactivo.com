@@ -8,6 +8,16 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.108 — `FREQ_36`, el envío: el mismo texto en el arsenal y en el dictado (4 dic 2026)
+
+Aprobado por el Director tras ver los dos textos. El prospecto casi nunca recibía el del arsenal: en la web y en WhatsApp el conductor dicta el envío (nodo 2.47, `respuestaEnvio`), con el nombre del socio y según el país. Lo que se encontró:
+
+- **El detector reconocía 3 de 10 formas de preguntar.** *¿Cuánto demora en llegar?* —la del propio título—, *¿me lo pueden mandar a Cali?*, *¿llega a Pasto?*, *¿en cuántos días me llega?*, *¿cuánto cobran por enviarlo?* y *¿lo mandan hasta mi casa?* caían al modelo con el cuerpo de Colombia: a quien escribía desde Texas le podía salir Servientrega. Ahora `detectarPreguntaEnvio` reconoce las preguntas por la llegada sin tildes y con letras repetidas, y deja fuera las del pago, la plata, la comisión, un enlace o un mensaje, y el *ya lo envié*. Entra a `prueba-typos.mts` con tres casos (línea base 4, 2 y 5).
+- **Ninguno de los dos textos contestaba *¿cuánto vale el envío?***, también del título. Los dos abren ahora con *«La entrega y su costo los acuerda con…»*.
+- **El dictado abría con «Eso»** y era una frase de 50 palabras. Ahora son dos párrafos; Colombia lleva el plazo de uno a tres días, y Estados Unidos, *«Si no, Gano Excel lo despacha por FedEx desde California.»*, sin plazo, porque no está verificado.
+
+Fuera de alcance: los otros textos de envío del catálogo y de la confirmación del pedido (`page.tsx`, `catalogo-datos.ts`, `confirmarPedido`) no se tocaron.
+
 ### v6.107 — `FREQ_22` con las mismas palabras que sus vecinos (4 dic 2026)
 
 Aprobado por el Director tras ver el cuerpo servido. Solo cambia el cuerpo (índice y título intactos, así que la búsqueda no se mueve):

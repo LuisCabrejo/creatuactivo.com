@@ -24,7 +24,7 @@ const { data } = await s.from('nexus_conversations').select('messages')
   .like('fingerprint_id', 'wa_%').gte('created_at', new Date(Date.now() - dias*864e5).toISOString()).limit(5000);
 
 /** Prefijos de los nodos dictados. Al añadir un nodo nuevo, súmelo aquí. */
-const DICTADO = /Le pongo el ejemplo|Le pongo un ejemplo|Con la tarifa del|Comprendo su objetivo|Comprendo su consulta|Le agradezco la confianza|Le entiendo, y ojalá|quedó cargado su pedido|Hola\. Un gusto saludarle|Aquí lo tiene de nuevo|Atienden a quienes|Con gusto se la daría|Eso lo acuerda|Claro que sí\. Ya le avisé|Con gusto le cargo su Ganocafé|No logré identificar|Permítame precisarlo|Lo que me describe necesita|\[Foto|Portafolio Gano Excel|·\s*INVIMA|Con gusto\. El \*Ganocafé Clásico\* se prepara/;
+const DICTADO = /Le pongo el ejemplo|Le pongo un ejemplo|Con la tarifa del|Comprendo su objetivo|Comprendo su consulta|Le agradezco la confianza|Le entiendo, y ojalá|quedó cargado su pedido|Hola\. Un gusto saludarle|Aquí lo tiene de nuevo|Atienden a quienes|Con gusto se la daría|La entrega y su costo los acuerda|Claro que sí\. Ya le avisé|Con gusto le cargo su Ganocafé|No logré identificar|Permítame precisarlo|Lo que me describe necesita|\[Foto|Portafolio Gano Excel|·\s*INVIMA|Con gusto\. El \*Ganocafé Clásico\* se prepara/;
 
 const textos: string[] = [];
 for (const c of data ?? []) for (const m of (c.messages ?? []) as any[]) {

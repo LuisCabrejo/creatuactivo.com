@@ -48,20 +48,24 @@ export default async function CatalogoDelSocio({
 
 export async function generateMetadata({ params, searchParams }: { params: { ref: string }; searchParams?: Record<string, string | string[] | undefined> }) {
   const r = await resolver(params.ref)
-  const titulo = 'Catálogo Gano Excel 2026: café, bebidas y suplementos con Ganoderma'
-  const esUS = paisDeLaVisita(r, searchParams) === 'US'
+  const pais = paisDeLaVisita(r, searchParams)
+  const esUS = pais === 'US'
+  // Brasil (5 dic 2026), en portugués y sin el Ganoderma: allá la línea es trufada.
+  const titulo = pais === 'BR' ? 'Catálogo Gano Excel 2026: cafés e chocolate trufados' : 'Catálogo Gano Excel 2026: café, bebidas y suplementos con Ganoderma'
   // El país va en la dirección de la tarjeta: Facebook abre el og:url, y sin él un
   // catálogo de Estados Unidos compartido por un socio de Colombia abría el de aquí.
   // La línea (28 nov 2026): el flyer de una línea comparte /productos/{slug}?linea=…;
   // la tarjeta lleva la imagen de esa línea y la url la conserva, para que Facebook
   // también abra el catálogo en ella.
   const idLinea = typeof searchParams?.linea === 'string' ? searchParams.linea : ''
-  const linea = idLinea ? tarjetaLinea(idLinea, esUS ? 'US' : 'CO') : null
+  const linea = idLinea ? tarjetaLinea(idLinea, pais) : null
   const consulta = new URLSearchParams()
-  if (typeof searchParams?.pais === 'string') consulta.set('pais', esUS ? 'us' : 'co')
+  if (typeof searchParams?.pais === 'string') consulta.set('pais', pais.toLowerCase())
   if (linea) consulta.set('linea', idLinea)
   const url = `https://creatuactivo.com/productos/${r?.slug ?? params.ref}${consulta.toString() ? `?${consulta}` : ''}`
-  const descripcion = esUS
+  const descripcion = pais === 'BR'
+    ? `As quatro bebidas trufadas da Gano Excel no Brasil: 3 em 1, Clássico, Latte e Chocolate.${r ? ` Quem atende você: ${aSocio(r).nombre}.` : ''}`
+    : esUS
     ? `Los 17 productos de Gano Excel USA con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido se hace con ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : r
     ? `Los 22 productos de Gano Excel con su precio en pesos. Le atiende ${aSocio(r).nombre}: ${r.pagoGano ? 'paga directo a Gano Excel.' : `el pedido se hace con ${aSocio(r).primerNombre} por WhatsApp.`}`
@@ -75,9 +79,9 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     // La imagen se declara: al definir su propio openGraph, la página deja de heredar
     // la de /productos y la tarjeta salía sin imagen. Es la misma (og.ts).
     openGraph: {
-      title: titulo, description: descripcion, url, siteName: 'CreaTuActivo', locale: esUS ? 'es_US' : 'es_CO', type: 'website',
+      title: titulo, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : esUS ? 'es_US' : 'es_CO', type: 'website',
       // Cada país con su tarjeta (27 nov 2026): la de allá lleva la caja del Gano Café 3-in-1.
-      images: [linea ?? tarjetaCatalogo(esUS ? 'US' : 'CO')],
+      images: [linea ?? tarjetaCatalogo(pais)],
     },
     twitter: { card: 'summary_large_image', title: titulo, description: descripcion },
     // tracking.js lee el dueño de la visita de aquí (ver la cabecera).

@@ -72,8 +72,9 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
   const url = `https://creatuactivo.com/productos/${r?.slug ?? params.ref}/${id}${typeof searchParams?.pais === 'string' ? `?pais=${pais.toLowerCase()}` : ''}`
   const titulo = `${p.name} · Catálogo Gano Excel`
   // Sin precio en la vista previa (Director, 2 nov 2026): el enlace se comparte para que la
-  // persona conozca el producto; el precio lo ve al abrir la ficha.
-  const descripcion = `${p.shortDescription} ${p.presentacion}.${r ? ` Le atiende ${aSocio(r).nombre}.` : ''}`
+  // persona conozca el producto; el precio lo ve al abrir la ficha. Brasil, en portugués.
+  const atiende = r ? (pais === 'BR' ? ` Quem atende você: ${aSocio(r).nombre}.` : ` Le atiende ${aSocio(r).nombre}.`) : ''
+  const descripcion = `${p.shortDescription} ${p.presentacion}.${atiende}`
   return {
     title: titulo,
     description: descripcion,
@@ -82,7 +83,7 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     // y lo que comparten los socios también le suma en Google.
     alternates: { canonical: (pais === 'CO' && urlPaginaProducto(id)) || 'https://creatuactivo.com/productos' },
     openGraph: {
-      title: p.name, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'US' ? 'es_US' : 'es_CO', type: 'website',
+      title: p.name, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'US' ? 'es_US' : 'es_CO', type: 'website',
       // Cada producto con su tarjeta, también los de Estados Unidos (27 nov 2026).
       images: [tarjetaProducto(id, p.name, pais)],
     },

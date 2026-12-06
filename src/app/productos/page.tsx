@@ -41,6 +41,9 @@ import { mensajePedido, type Product, type LineaCarrito } from './catalogo-datos
 // El catálogo de cada país (27 nov 2026): la vitrina es una, el inventario y la moneda cambian.
 import { CATALOGOS, type Catalogo, type PaisCatalogo } from './catalogo'
 import { DESCARGO_FDA } from './catalogo-usa'
+// Brasil (5 dic 2026): la vitrina en portugués y la trufa en lugar del Ganoderma.
+import { HISTORIA_BR } from './catalogo-brasil'
+import { TEXTOS } from './textos-tienda'
 // «Pagar a Gano Excel» (17 oct 2026): la hoja de pago directo y el carrito con cantidades en la URL.
 import PagoGano, { ESTILOS_PAGO } from './PagoGano'
 import { ESTILOS } from './estilos-tienda'
@@ -149,10 +152,12 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
   const cat = CATALOGOS[pais]
   const { productos: productData, lineas: LINEAS, preguntas: PREGUNTAS, precio: pesos, claveCarrito: CLAVE_CARRITO } = cat
   const esUS = pais === 'US'
+  const esBR = pais === 'BR'
+  const T = TEXTOS[cat.idioma]
   const [socio, setSocio] = useState<Socio | null>(socioInicial)
   // «Pagar a Gano Excel» está conectado al back office de Colombia: en Estados Unidos
-  // el pedido se paga con el socio (Director, 27 nov 2026).
-  const pagoGano = Boolean(socio?.pagoGano) && !esUS
+  // el pedido se paga con el socio (Director, 27 nov 2026), y en Brasil también.
+  const pagoGano = Boolean(socio?.pagoGano) && pais === 'CO'
   const [carrito, setCarrito] = useState<Linea[]>(CARRITO_INICIAL)
   const [ficha, setFicha] = useState<string | null>(fichaInicial)
   const [pedidoAbierto, setPedidoAbierto] = useState(false)
@@ -183,6 +188,14 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
     if (pais !== 'US') return
     document.documentElement.dataset.queswaPais = 'US'
     return () => { delete document.documentElement.dataset.queswaPais }
+  }, [pais])
+
+  // La página de Brasil se declara en portugués (traductores y lectores de pantalla).
+  useEffect(() => {
+    if (pais !== 'BR') return
+    const antes = document.documentElement.lang
+    document.documentElement.lang = 'pt-BR'
+    return () => { document.documentElement.lang = antes }
   }, [pais])
 
   // ── El socio. En /productos/{slug} llega resuelto desde el servidor ([ref]/page.tsx);
@@ -353,8 +366,9 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
     const ref = socio?.slug || socio?.constructorId
     // El catálogo de Estados Unidos viaja con su país (27 nov 2026): un socio inscrito en
     // Colombia lo comparte con ?pais=us, y sin él el enlace abriría el de Colombia.
-    const pais = esUS ? '?pais=us' : ''
-    return ref ? `${window.location.origin}/productos/${ref}/${id}${pais}` : `${window.location.origin}/productos?producto=${id}`
+    // Brasil igual (5 dic 2026): solo se abre con ?pais=br.
+    const conPais = pais === 'CO' ? '' : `?pais=${pais.toLowerCase()}`
+    return ref ? `${window.location.origin}/productos/${ref}/${id}${conPais}` : `${window.location.origin}/productos?producto=${id}`
   }
 
   const productoFicha = ficha ? productData[ficha] : null
@@ -368,9 +382,9 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
       {/* ── 1. Quién le atiende ─────────────────────────────────────────── */}
       <header className="tienda-cabecera">
         <div className="tienda-ancho">
-          <p className="tienda-ceja">Catálogo 2026 · Precios en {esUS ? 'dólares' : 'pesos'}</p>
+          <p className="tienda-ceja">{T.ceja(cat.moneda)}</p>
           <h1 className="tienda-titulo">Catálogo Gano Excel</h1>
-          <p className="tienda-bajada">{pagoGano && socio ? 'Café, bebidas, suplementos y cuidado personal. Elija aquí y pague directo a Gano Excel.' : 'Café, bebidas, suplementos y cuidado personal. Elija aquí y termine su pedido por WhatsApp.'}</p>
+          <p className="tienda-bajada">{pagoGano && socio ? 'Café, bebidas, suplementos y cuidado personal. Elija aquí y pague directo a Gano Excel.' : T.bajada}</p>
           <div className="tienda-socio">
             <div className="tienda-socio-foto" aria-hidden="true">
               {socio?.foto
@@ -379,15 +393,15 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
                 : <Store className="h-5 w-5" />}
             </div>
             <div>
-              <p className="tienda-socio-nombre">{socio ? `Le atiende ${socio.nombre}` : 'Le atiende el equipo de CreaTuActivo'}</p>
-              <p className="tienda-socio-rol">Distribuidor independiente · Gano Excel fabrica y despacha</p>
+              <p className="tienda-socio-nombre">{socio ? T.atiende(socio.nombre) : T.atiendeEquipo}</p>
+              <p className="tienda-socio-rol">{T.rol}</p>
             </div>
           </div>
         </div>
       </header>
 
       {/* ── 2. Las líneas, fijas arriba ──────────────────────────────────── */}
-      <nav className="tienda-lineas" aria-label="Líneas del catálogo">
+      <nav className="tienda-lineas" aria-label={T.ariaLineas}>
         <div className="tienda-ancho tienda-lineas-fila">
           {lineas.map((l) => (
             <button
@@ -409,11 +423,11 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
           <section key={l.id} id={`linea-${l.id}`} className="tienda-seccion" aria-labelledby={`titulo-${l.id}`}>
             <div className="tienda-seccion-cabeza">
               <h2 id={`titulo-${l.id}`}>{l.nombre}</h2>
-              <span>{l.id === 'promocion' ? `${l.ids.length} ${l.ids.length === 1 ? 'promoción' : 'promociones'} de Gano Excel` : `${l.ids.length} productos`}</span>
+              <span>{l.id === 'promocion' ? `${l.ids.length} ${l.ids.length === 1 ? 'promoción' : 'promociones'} de Gano Excel` : T.nProductos(l.ids.length)}</span>
             </div>
             <div className="tienda-grilla">
               {l.ids.map((id) => (
-                <Tarjeta key={id} id={id} p={productData[id]} cantidad={cantidadDe(id)} fijar={fijar} abrir={() => setFicha(id)} pagina={!socio && !esUS && PAGINAS_PRODUCTO[id] ? `/productos/${id}` : undefined} />
+                <Tarjeta key={id} id={id} p={productData[id]} cantidad={cantidadDe(id)} fijar={fijar} abrir={() => setFicha(id)} pagina={!socio && pais === 'CO' && PAGINAS_PRODUCTO[id] ? `/productos/${id}` : undefined} />
               ))}
             </div>
           </section>
@@ -422,19 +436,19 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         {/* ── Ayuda para elegir ─────────────────────────────────────────── */}
         <aside className="tienda-ayuda tienda-oscuro">
           <div>
-            <p className="tienda-ayuda-titulo">¿No sabe cuál elegir?</p>
-            <p className="tienda-ayuda-texto">Cuéntele a Queswa qué le gusta tomar —café, té o chocolate— y le ayuda a escoger.</p>
+            <p className="tienda-ayuda-titulo">{T.ayudaTitulo}</p>
+            <p className="tienda-ayuda-texto">{T.ayudaTexto}</p>
           </div>
           <button type="button" className="tienda-boton-oro" onClick={() => window.dispatchEvent(new CustomEvent('open-queswa'))}>
-            <MessageCircle className="h-4 w-4" /> Preguntarle a Queswa
+            <MessageCircle className="h-4 w-4" /> {T.ayudaBoton}
           </button>
         </aside>
 
         {/* ── Cómo sigue su pedido ──────────────────────────────────────── */}
         <section className="tienda-pasos" aria-labelledby="titulo-pasos">
-          <h2 id="titulo-pasos">Cómo funciona su pedido</h2>
+          <h2 id="titulo-pasos">{T.pasosTitulo}</h2>
           <ol>
-            <li><span>1</span><div><strong>Arme su pedido aquí</strong><p>Elija los productos y las cantidades. Todavía no paga nada.</p></div></li>
+            <li><span>1</span><div><strong>{T.paso1[0]}</strong><p>{T.paso1[1]}</p></div></li>
             {pagoGano && socio ? (
               <>
                 <li><span>2</span><div><strong>Pague a Gano Excel</strong><p>Por PSE desde su banco o en efectivo, con envío a su dirección o para recoger en una oficina de Gano Excel.</p></div></li>
@@ -442,28 +456,28 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
               </>
             ) : (
               <>
-                <li><span>2</span><div><strong>Envíelo por WhatsApp</strong><p>Le llega a Queswa con todo listo, y queda a su nombre.</p></div></li>
-                <li><span>3</span><div><strong>{socio ? socio.nombre : 'Su distribuidor'} le escribe</strong><p>Acuerdan el pago y la entrega: en persona si están en la misma ciudad, o se lo despacha Gano Excel{esUS ? ' por FedEx desde California' : ''}.</p></div></li>
+                <li><span>2</span><div><strong>{T.paso2[0]}</strong><p>{T.paso2[1]}</p></div></li>
+                <li><span>3</span><div><strong>{T.paso3(socio ? socio.nombre : T.tuDistribuidor)}</strong><p>{T.paso3Texto(esUS)}</p></div></li>
               </>
             )}
           </ol>
         </section>
 
-        {/* ── El Ganoderma de Gano Excel ────────────────────────────────── */}
+        {/* ── El Ganoderma de Gano Excel (en Brasil, la trufa: allá no se nombra el Ganoderma) ── */}
         <section className="tienda-historia" aria-labelledby="titulo-historia">
-          <h2 id="titulo-historia">Lo que tienen en común</h2>
+          <h2 id="titulo-historia">{T.historiaTitulo}</h2>
           <p>
-            El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido
-            las seis variedades de mayor valor del Reishi y desarrolló un proceso propio para extraerlo. Ese extracto está
-            en toda la línea: las bebidas, los suplementos y el cuidado personal. En el café y las bebidas se disuelve por
-            completo: no queda nada en el fondo de la taza.
+            {esBR ? HISTORIA_BR : 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
+              + 'las seis variedades de mayor valor del Reishi y desarrolló un proceso propio para extraerlo. Ese extracto está '
+              + 'en toda la línea: las bebidas, los suplementos y el cuidado personal. En el café y las bebidas se disuelve por '
+              + 'completo: no queda nada en el fondo de la taza.'}
           </p>
-          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : ''}.</p>
+          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : ''}.</>}</p>
         </section>
 
         {/* ── Preguntas ─────────────────────────────────────────────────── */}
         <section className="tienda-preguntas" aria-labelledby="titulo-preguntas">
-          <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+          <h2 id="titulo-preguntas">{T.preguntasTitulo}</h2>
           {PREGUNTAS.map((q) => (
             <details key={q.p}>
               <summary>{q.p}</summary>
@@ -477,27 +491,28 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
       {/* ── El puente al negocio (8 oct 2026, Director) — en la banda carbón de la marca madre ── */}
       <section className="tienda-puente">
         <div className="tienda-ancho">
-          <p className="tienda-puente-titulo">Estos mismos productos pueden ser su negocio.</p>
-          <p>Usted puede tener su propio sistema de distribución: comparte un enlace, Queswa conversa con quien llega y usted recibe. {esUS ? 'Las formas de empezar' : 'Las cuatro formas de empezar'}, con su precio, se las muestra Queswa.</p>
+          <p className="tienda-puente-titulo">{T.puenteTitulo}</p>
+          <p>{T.puenteTexto(esUS ? 'Las formas de empezar' : 'Las cuatro formas de empezar')}</p>
           <div className="tienda-puente-botones">
             <button type="button" className="tienda-enlace" onClick={() => window.dispatchEvent(new CustomEvent('open-queswa', { detail: { contexto: 'general' } }))}>
-              Pregúntele a Queswa cómo funciona <ChevronRight className="h-4 w-4" />
+              {T.puenteBoton} <ChevronRight className="h-4 w-4" />
             </button>
-            <Link href={esUS ? '/servilleta/estados-unidos' : '/servilleta'} className="tienda-enlace">Ver la presentación <ChevronRight className="h-4 w-4" /></Link>
+            {/* Brasil todavía no tiene presentación en portugués. */}
+            {!esBR && <Link href={esUS ? '/servilleta/estados-unidos' : '/servilleta'} className="tienda-enlace">Ver la presentación <ChevronRight className="h-4 w-4" /></Link>}
           </div>
         </div>
       </section>
 
       {/* ── 3. La barra del pedido ───────────────────────────────────────── */}
       {unidades > 0 && !hayHoja && (
-        <div className="tienda-barra" role="region" aria-label="Su pedido">
+        <div className="tienda-barra" role="region" aria-label={T.ariaPedido}>
           <div className="tienda-ancho tienda-barra-fila">
             <div>
-              <p className="tienda-barra-cuenta">{unidades} {unidades === 1 ? 'producto' : 'productos'}</p>
+              <p className="tienda-barra-cuenta">{T.unidades(unidades)}</p>
               <p className="tienda-barra-total">{pesos(total)}</p>
             </div>
             <button type="button" className="tienda-boton" onClick={() => setPedidoAbierto(true)}>
-              <ShoppingBag className="h-4 w-4" /> Ver mi pedido
+              <ShoppingBag className="h-4 w-4" /> {T.verPedido}
             </button>
           </div>
         </div>
@@ -526,7 +541,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
       {/* ── 4b. El pedido ────────────────────────────────────────────────── */}
       {pedidoAbierto && (
         <Hoja
-          titulo={pasoPedido === 'gano' && pagoGano ? 'Pagar a Gano Excel' : 'Su pedido'}
+          titulo={pasoPedido === 'gano' && pagoGano ? 'Pagar a Gano Excel' : T.suPedido}
           cerrar={() => { setPedidoAbierto(false); setPasoPedido('lista') }}
         >
           {pasoPedido === 'gano' && pagoGano && socio ? (
@@ -570,11 +585,12 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
 function Tarjeta({ id, p, cantidad, fijar, abrir, pagina }: {
   id: string; p: Product; cantidad: number; fijar: (id: string, n: number) => void; abrir: () => void; pagina?: string
 }) {
-  const { masPedido: MAS_PEDIDO, imagen: imagenVitrina, precio: pesos } = useCatalogo()
+  const { masPedido: MAS_PEDIDO, imagen: imagenVitrina, precio: pesos, idioma } = useCatalogo()
+  const T = TEXTOS[idioma]
   return (
     <article className="tienda-tarjeta">
-      <button type="button" className="tienda-foto" onClick={abrir} aria-label={`Ver ${p.name}`}>
-        {id === MAS_PEDIDO && <span className="tienda-sello">El más pedido</span>}
+      <button type="button" className="tienda-foto" onClick={abrir} aria-label={T.ver(p.name)}>
+        {id === MAS_PEDIDO && <span className="tienda-sello">{T.masPedido}</span>}
         {p.promocion && <span className="tienda-sello">Promoción</span>}
         <Image src={imagenVitrina(id)} alt={p.name} fill sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px" />
       </button>
@@ -593,20 +609,21 @@ function Tarjeta({ id, p, cantidad, fijar, abrir, pagina }: {
 function Cantidad({ id, nombre, cantidad, fijar, grande = false, max }: {
   id: string; nombre: string; cantidad: number; fijar: (id: string, n: number) => void; grande?: boolean; max?: number
 }) {
+  const T = TEXTOS[useCatalogo().idioma]
   if (cantidad === 0) {
     return (
       <button type="button" className={`tienda-boton tienda-agregar${grande ? ' grande' : ''}`} onClick={() => fijar(id, 1)}>
-        <Plus className="h-4 w-4" /> Agregar
+        <Plus className="h-4 w-4" /> {T.agregar}
       </button>
     )
   }
   return (
-    <div className={`tienda-cantidad${grande ? ' grande' : ''}`} role="group" aria-label={`Cantidad de ${nombre}`}>
-      <button type="button" onClick={() => fijar(id, cantidad - 1)} aria-label={cantidad === 1 ? `Quitar ${nombre}` : 'Uno menos'}>
+    <div className={`tienda-cantidad${grande ? ' grande' : ''}`} role="group" aria-label={T.cantidadDe(nombre)}>
+      <button type="button" onClick={() => fijar(id, cantidad - 1)} aria-label={cantidad === 1 ? T.quitar(nombre) : T.unoMenos}>
         {cantidad === 1 ? <X className="h-4 w-4" /> : <Minus className="h-4 w-4" />}
       </button>
       <span aria-live="polite">{cantidad}</span>
-      <button type="button" onClick={() => fijar(id, cantidad + 1)} aria-label="Uno más" disabled={max != null && cantidad >= max}><Plus className="h-4 w-4" /></button>
+      <button type="button" onClick={() => fijar(id, cantidad + 1)} aria-label={T.unoMas} disabled={max != null && cantidad >= max}><Plus className="h-4 w-4" /></button>
     </div>
   )
 }
@@ -614,6 +631,7 @@ function Cantidad({ id, nombre, cantidad, fijar, grande = false, max }: {
 // ─── Hoja (sube desde abajo en el celular; ventana centrada en el computador) ─
 
 function Hoja({ titulo, cerrar, children }: { titulo: string; cerrar: () => void; children: React.ReactNode }) {
+  const T = TEXTOS[useCatalogo().idioma]
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => { if (e.key === 'Escape') cerrar() }
     window.addEventListener('keydown', tecla)
@@ -625,7 +643,7 @@ function Hoja({ titulo, cerrar, children }: { titulo: string; cerrar: () => void
         <div className="tienda-hoja-cabeza">
           <span className="tienda-hoja-asa" aria-hidden="true" />
           <p>{titulo}</p>
-          <button type="button" onClick={cerrar} aria-label="Cerrar"><X className="h-5 w-5" /></button>
+          <button type="button" onClick={cerrar} aria-label={T.cerrar}><X className="h-5 w-5" /></button>
         </div>
         {children}
       </div>
@@ -636,7 +654,9 @@ function Hoja({ titulo, cerrar, children }: { titulo: string; cerrar: () => void
 // ─── Ficha del producto ──────────────────────────────────────────────────────
 
 /** Los títulos de la ficha según lo que es el producto: un champú no «se prepara». */
-function titulosFicha(id: string, p: Product): { uso: string; ritual: string } {
+function titulosFicha(id: string, p: Product, idioma: 'es' | 'pt' = 'es'): { uso: string; ritual: string } {
+  // Brasil solo tiene bebidas (5 dic 2026).
+  if (idioma === 'pt') return { uso: 'Como preparar', ritual: 'Para aproveitar melhor' }
   if (p.categoria === 'Cosmético') return { uso: 'Cómo se usa', ritual: 'En la rutina' }
   if (/cápsulas$/.test(p.presentacion)) return { uso: 'Cómo se toma', ritual: 'En el día' }
   if (id === 'bebida-colageno-reskine' || id === 'reskine') return { uso: 'Cómo se toma', ritual: 'Para sacarle el gusto' }
@@ -657,7 +677,8 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
   abrirOtro: (id: string) => void; cantidadDe: (id: string) => number; enlace: () => string | null
   unidades: number; pagoGano: boolean; pagarAhora: () => void; seguirComprando: () => void
 }) {
-  const { productos: productData, imagen: imagenVitrina, precio: pesos, pais } = useCatalogo()
+  const { productos: productData, imagen: imagenVitrina, precio: pesos, pais, idioma } = useCatalogo()
+  const T = TEXTOS[idioma]
   const cuerpo = useRef<HTMLDivElement>(null)
   const [copiado, setCopiado] = useState(false)
   useEffect(() => { cuerpo.current?.scrollTo({ top: 0 }); setCopiado(false) }, [id])
@@ -677,10 +698,10 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
                 const url = enlace()
                 if (url && await compartirEnlace(url, p.name)) { setCopiado(true); setTimeout(() => setCopiado(false), 2500) }
               }}>
-                {copiado ? <><Check className="h-4 w-4" /> Enlace copiado</> : <><Share2 className="h-4 w-4" /> Compartir</>}
+                {copiado ? <><Check className="h-4 w-4" /> {T.enlaceCopiado}</> : <><Share2 className="h-4 w-4" /> {T.compartir}</>}
               </button>
             )}
-            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} El envío lo acuerda con {atiende ?? 'su distribuidor'}.</>}</p>
+            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'BR' ? '' : `${pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} `}{T.entregaAcuerda(atiende ?? T.suDistribuidorMin)}</>}</p>
             <p className="tienda-ficha-desc">{p.shortDescription}</p>
             {p.benefits.length > 0 && (
               <ul className="tienda-ficha-beneficios">
@@ -710,21 +731,21 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
 
             {p.usage && (
               <>
-                <h3>{titulosFicha(id, p).uso}</h3>
+                <h3>{titulosFicha(id, p, idioma).uso}</h3>
                 <p>{p.usage}</p>
               </>
             )}
 
             {p.ritual?.length > 0 && (
               <>
-                <h3>{titulosFicha(id, p).ritual}</h3>
+                <h3>{titulosFicha(id, p, idioma).ritual}</h3>
                 <ul>{p.ritual.map((r) => <li key={r}>{r}</li>)}</ul>
               </>
             )}
 
             {p.ingredients.length > 0 && (
               <>
-                <h3>Qué lleva</h3>
+                <h3>{T.queLleva}</h3>
                 <p>{p.ingredients.join(' · ')}</p>
               </>
             )}
@@ -763,7 +784,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
 
             {p.combinacionSugerida && p.combinacionSugerida.length > 0 && (
               <>
-                <h3>Combina bien con</h3>
+                <h3>{T.combina}</h3>
                 <div className="tienda-combina">
                   {p.combinacionSugerida.filter((c) => productData[c]).map((c) => (
                     <div key={c} className="tienda-combina-item">
@@ -775,7 +796,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
                         <p className="tienda-precio-chico">{pesos(productData[c].price)}</p>
                       </div>
                       {cantidadDe(c) === 0
-                        ? <button type="button" className="tienda-mas" onClick={() => fijar(c, 1)} aria-label={`Agregar ${productData[c].name}`}><Plus className="h-4 w-4" /></button>
+                        ? <button type="button" className="tienda-mas" onClick={() => fijar(c, 1)} aria-label={T.agregarA(productData[c].name)}><Plus className="h-4 w-4" /></button>
                         : <span className="tienda-ya">✓ {cantidadDe(c)}</span>}
                     </div>
                   ))}
@@ -787,13 +808,13 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
       </div>
       <div className="tienda-hoja-pie">
         <Cantidad id={id} nombre={p.name} cantidad={cantidad} fijar={fijar} grande max={p.promocion?.limite} />
-        {cantidad > 0 && <p className="tienda-hoja-pie-nota">{cantidad} en su pedido · {pesos(p.price * cantidad)}</p>}
+        {cantidad > 0 && <p className="tienda-hoja-pie-nota">{T.enSuPedido(cantidad, pesos(p.price * cantidad))}</p>}
         {unidades > 0 && (
           <>
             <button type="button" className="tienda-boton tienda-enviar" onClick={pagarAhora}>
-              <ShoppingBag className="h-4 w-4" /> {pagoGano ? 'Pagar ahora' : 'Terminar mi pedido'}
+              <ShoppingBag className="h-4 w-4" /> {pagoGano ? 'Pagar ahora' : T.terminarPedido}
             </button>
-            <button type="button" className="tienda-enlace" onClick={seguirComprando}>Seguir comprando</button>
+            <button type="button" className="tienda-enlace" onClick={seguirComprando}>{T.seguirComprando}</button>
           </>
         )}
       </div>
@@ -808,14 +829,15 @@ function Pedido({ carrito, total, socio, fijar, enviado, enviar, seguirComprando
   enviado: boolean; enviar: () => void; seguirComprando: () => void
   pagoGano: boolean; pagarGano: () => void
 }) {
-  const { productos: productData, imagen: imagenVitrina, precio: pesos } = useCatalogo()
-  const quien = socio?.nombre ?? 'Su distribuidor'
+  const { productos: productData, imagen: imagenVitrina, precio: pesos, idioma, pedidoPorWhatsApp } = useCatalogo()
+  const T = TEXTOS[idioma]
+  const quien = socio?.nombre ?? T.tuDistribuidor
   if (carrito.length === 0) {
     return (
       <div className="tienda-hoja-cuerpo tienda-vacio">
         <ShoppingBag className="h-10 w-10" />
-        <p>Su pedido está vacío.</p>
-        <button type="button" className="tienda-boton" onClick={seguirComprando}>Ver los productos</button>
+        <p>{T.vacio}</p>
+        <button type="button" className="tienda-boton" onClick={seguirComprando}>{T.verProductos}</button>
       </div>
     )
   }
@@ -840,8 +862,8 @@ function Pedido({ carrito, total, socio, fijar, enviado, enviar, seguirComprando
         </ul>
 
         <div className="tienda-pedido-suma">
-          <div><span>Envío</span><span>{pagoGano ? 'Según su ciudad, o sin costo en oficina' : `Lo acuerda con ${socio?.primerNombre ?? 'su distribuidor'}`}</span></div>
-          <div className="total"><span>Total de productos</span><span>{pesos(total)}</span></div>
+          <div><span>{T.envio}</span><span>{pagoGano ? 'Según su ciudad, o sin costo en oficina' : T.loAcuerda(socio?.primerNombre ?? T.suDistribuidorMin)}</span></div>
+          <div className="total"><span>{T.totalProductos}</span><span>{pesos(total)}</span></div>
         </div>
 
         {pagoGano ? (
@@ -855,6 +877,12 @@ function Pedido({ carrito, total, socio, fijar, enviado, enviar, seguirComprando
               <ChevronRight className="h-5 w-5 tienda-opcion-flecha" />
             </button>
           </div>
+        ) : !pedidoPorWhatsApp ? (
+          // Brasil (5 dic 2026): el canal todavía no conoce sus productos (catalogo.ts).
+          <div className="tienda-pedido-sigue">
+            <Truck className="h-5 w-5" />
+            <p>{T.sinWhatsApp(socio?.primerNombre ?? T.suDistribuidorMin)}</p>
+          </div>
         ) : (
           <div className="tienda-pedido-sigue">
             <Truck className="h-5 w-5" />
@@ -867,14 +895,14 @@ function Pedido({ carrito, total, socio, fijar, enviado, enviar, seguirComprando
         {enviado ? (
           <div className="tienda-enviado">
             <p><strong>Falta un paso:</strong> en WhatsApp, toque <strong>Enviar</strong> para que le llegue el pedido.</p>
-            <button type="button" className="tienda-boton-sec" onClick={enviar}>Abrir WhatsApp de nuevo</button>
+            <button type="button" className="tienda-boton-sec" onClick={enviar}>{T.abrirDeNuevo}</button>
           </div>
-        ) : !pagoGano ? (
+        ) : !pagoGano && pedidoPorWhatsApp ? (
           <button type="button" className="tienda-boton tienda-enviar" onClick={enviar}>
-            <IconoWhatsApp /> Enviar pedido por WhatsApp
+            <IconoWhatsApp /> {T.enviarWhatsApp}
           </button>
         ) : null}
-        <button type="button" className="tienda-enlace" onClick={seguirComprando}>Seguir comprando</button>
+        <button type="button" className="tienda-enlace" onClick={seguirComprando}>{T.seguirComprando}</button>
       </div>
     </>
   )

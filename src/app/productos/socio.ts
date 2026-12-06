@@ -84,10 +84,11 @@ export function aSocio(r: Resuelto): Socio {
 /**
  * El país del catálogo en esta visita: el de la cuenta del socio. `?pais=us` o
  * `?pais=co` lo fuerzan, para revisar un catálogo antes de que exista un socio de
- * ese país (como en la Presentación). Sin socio, Colombia.
+ * ese país (como en la Presentación). `?pais=br` (5 dic 2026) abre el de Brasil, que
+ * todavía no le toca a ningún socio por su inscripción (catalogo.ts). Sin socio, Colombia.
  */
 export function paisDeLaVisita(r: Resuelto | null, busqueda?: Record<string, string | string[] | undefined>): PaisCatalogo {
   const forzado = typeof busqueda?.pais === 'string' ? busqueda.pais.toUpperCase() : ''
-  if (forzado === 'US' || forzado === 'CO') return forzado
+  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR') return forzado
   return r?.pais ?? 'CO'
 }

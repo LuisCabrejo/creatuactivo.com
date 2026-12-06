@@ -17,7 +17,8 @@
  * Las promociones de Gano no llevan tarjeta: son temporales y no tienen enlace directo.
  * La versión del nombre sale de src/app/productos/og.ts.
  *
- * node scripts/componer-tarjetas-producto.mjs
+ * node scripts/componer-tarjetas-producto.mjs           (todas)
+ * node scripts/componer-tarjetas-producto.mjs brasil    (solo las de una carpeta: usa, brasil)
  */
 import sharp from 'sharp';
 import { readFileSync, readdirSync, mkdirSync, statSync, existsSync } from 'fs';
@@ -44,10 +45,16 @@ fuentes.push(['maquina-luvoco', join(RAIZ, 'public/productos/luvoco/luvoco55-1-1
 // Estados Unidos (27 nov 2026): las fotos de ganoexcel.us del catálogo de allá, en tarjetas/usa/.
 const USA = join(RAIZ, 'public/productos/usa');
 for (const f of readdirSync(USA).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(USA, f), join(DESTINO, 'usa')]);
+// Brasil (5 dic 2026): las fotos de ganoexcel.com.br, en tarjetas/brasil/.
+const BRASIL = join(RAIZ, 'public/productos/brasil');
+for (const f of readdirSync(BRASIL).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(BRASIL, f), join(DESTINO, 'brasil')]);
 
 const v = version();
+const solo = process.argv[2];
 
-for (const [id, archivo, destino] of fuentes) {
+const elegidas = fuentes.filter(([, , d]) => !solo || d === join(DESTINO, solo));
+
+for (const [id, archivo, destino] of elegidas) {
   mkdirSync(destino, { recursive: true });
   if (!existsSync(archivo)) throw new Error(`Falta la foto de ${id}: ${archivo}`);
   const producto = await sharp(archivo).trim().resize({ width: ANCHO, height: ALTO, fit: 'inside' }).png().toBuffer();
@@ -71,4 +78,4 @@ for (const [id, archivo, destino] of fuentes) {
     .toFile(salida);
   console.log(`✅ ${salida.replace(RAIZ + '/', '')}  ${(statSync(salida).size / 1024).toFixed(0)} KB`);
 }
-console.log(`\n${fuentes.length} tarjetas en public/productos/tarjetas/ (las de Estados Unidos, en tarjetas/usa/)`);
+console.log(`\n${elegidas.length} tarjetas en public/productos/tarjetas/ (las de Estados Unidos y Brasil, en tarjetas/usa/ y tarjetas/brasil/)`);

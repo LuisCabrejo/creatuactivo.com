@@ -19,6 +19,8 @@
  * ⚠️ UNA IMAGEN QUE CAMBIA LLEVA NOMBRE NUEVO (-v2, -v3…): el CDN guarda los
  * archivos de public/ un día y Facebook guarda la tarjeta por su URL.
  */
+import type { PaisCatalogo } from './catalogo'
+
 export const TARJETA_CATALOGO = {
   url: 'https://creatuactivo.com/productos/tarjeta-catalogo-v2.jpg',
   width: 1200,
@@ -38,9 +40,20 @@ export const TARJETA_CATALOGO_US = {
   alt: 'Una taza de café con leche junto a la caja de Gano Café 3-in-1, en una mesa con luz de mañana',
 } as const
 
+/**
+ * La del catálogo de Brasil (5 dic 2026): las cuatro cajas de la línea trufada sobre
+ * el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-brasil.mjs.
+ */
+export const TARJETA_CATALOGO_BR = {
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-br-v1.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'As caixas do GanoCafé 3 em 1, Clássico, Latte e Chocolate Trufado',
+} as const
+
 /** La tarjeta del catálogo de ese país. */
-export function tarjetaCatalogo(pais: 'CO' | 'US') {
-  return pais === 'US' ? TARJETA_CATALOGO_US : TARJETA_CATALOGO
+export function tarjetaCatalogo(pais: PaisCatalogo) {
+  return pais === 'US' ? TARJETA_CATALOGO_US : pais === 'BR' ? TARJETA_CATALOGO_BR : TARJETA_CATALOGO
 }
 
 /**
@@ -51,7 +64,7 @@ export function tarjetaCatalogo(pais: 'CO' | 'US') {
  * LINEAS_US. Una línea que no está aquí deja la tarjeta del catálogo.
  * ⚠️ Si una imagen cambia, lleva nombre nuevo (-v2…) aquí y en queswa.app.
  */
-const TARJETAS_LINEA: Record<'CO' | 'US', Record<string, { archivo: string; alt: string }>> = {
+const TARJETAS_LINEA: Record<PaisCatalogo, Record<string, { archivo: string; alt: string }>> = {
   CO: {
     cafe: { archivo: 'categoria-bebidas.jpg', alt: 'Las cajas de los cafés y bebidas de Gano Excel' },
     luvoco: { archivo: 'categoria-luvoco.jpg', alt: 'Las cápsulas Luvoco Suave, Medio y Fuerte junto a su máquina' },
@@ -63,9 +76,11 @@ const TARJETAS_LINEA: Record<'CO' | 'US', Record<string, { archivo: string; alt:
     capsulas: { archivo: 'usa/categoria-suplementos-v1.jpg', alt: 'Los frascos de cápsulas de Gano Excel USA' },
     cuidado: { archivo: 'usa/categoria-cuidado-personal-v1.jpg', alt: 'Los productos de cuidado personal de Gano Excel USA' },
   },
+  // Brasil tiene una sola línea: deja la tarjeta del catálogo.
+  BR: {},
 }
 
-export function tarjetaLinea(linea: string, pais: 'CO' | 'US') {
+export function tarjetaLinea(linea: string, pais: PaisCatalogo) {
   const t = Object.prototype.hasOwnProperty.call(TARJETAS_LINEA[pais], linea) ? TARJETAS_LINEA[pais][linea] : null
   return t ? { url: `https://creatuactivo.com/productos/compuestas/${t.archivo}`, width: 1080, height: 1080, alt: t.alt } : null
 }
@@ -82,10 +97,10 @@ export function tarjetaLinea(linea: string, pais: 'CO' | 'US') {
  */
 export const VERSION_TARJETAS_PRODUCTO = 'v1'
 
-export function tarjetaProducto(id: string, nombre: string, pais: 'CO' | 'US' = 'CO') {
+export function tarjetaProducto(id: string, nombre: string, pais: PaisCatalogo = 'CO') {
   return {
-    // Las de Estados Unidos (27 nov 2026), con la foto de allá, en tarjetas/usa/.
-    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
+    // Las de Estados Unidos (27 nov 2026) y Brasil (5 dic 2026), con la foto de allá, en su carpeta.
+    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : pais === 'BR' ? 'brasil/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
     width: 1200,
     height: 630,
     alt: `${nombre}, la foto del producto`,

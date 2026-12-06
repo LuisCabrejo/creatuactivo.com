@@ -14,12 +14,17 @@
  *
  * Solo Colombia y Estados Unidos tienen catálogo; los demás países ven el de
  * Colombia hasta que exista su lista de precios.
+ *
+ * Brasil (5 dic 2026) está construido, en portugués, pero solo se abre con
+ * `?pais=br` (socio.ts): `paisCatalogo` no lo mapea hasta que haya precios en reais
+ * y el canal de WhatsApp sepa tomar su pedido (`pedidoPorWhatsApp`).
  */
 
 import { productData, LINEAS, PREGUNTAS, MAS_PEDIDO, imagenVitrina, pesos, type Product } from './catalogo-datos'
 import { productDataUS, LINEAS_US, PREGUNTAS_US, MAS_PEDIDO_US } from './catalogo-usa'
+import { productDataBR, LINEAS_BR, PREGUNTAS_BR, MAS_PEDIDO_BR, reais } from './catalogo-brasil'
 
-export type PaisCatalogo = 'CO' | 'US'
+export type PaisCatalogo = 'CO' | 'US' | 'BR'
 
 export interface Catalogo {
   pais: PaisCatalogo
@@ -31,6 +36,16 @@ export interface Catalogo {
   precio: (n: number) => string
   /** Cada país guarda su carrito aparte: los productos no se llaman igual. */
   claveCarrito: string
+  /** El idioma de la vitrina (textos-tienda.ts): Brasil en portugués. */
+  idioma: 'es' | 'pt'
+  /** La moneda, en palabras, para la ceja: «Precios en pesos». */
+  moneda: string
+  /**
+   * Si el pedido sale por WhatsApp a Queswa. El canal (src/lib/wa-pedido.ts) solo
+   * conoce los productos de Colombia y Estados Unidos: un «3 em 1» de Brasil lo
+   * leería como el 3 en 1 de aquí, con su precio en pesos.
+   */
+  pedidoPorWhatsApp: boolean
 }
 
 /** Dólares con coma de miles y la moneda escrita: «$1,020 USD», «$47.50 USD». */
@@ -43,14 +58,24 @@ export const CATALOGOS: Record<PaisCatalogo, Catalogo> = {
   CO: {
     pais: 'CO', productos: productData, lineas: LINEAS, preguntas: PREGUNTAS, masPedido: MAS_PEDIDO,
     imagen: imagenVitrina, precio: pesos, claveCarrito: 'carrito_catalogo',
+    idioma: 'es', moneda: 'pesos', pedidoPorWhatsApp: true,
   },
   US: {
     pais: 'US', productos: productDataUS, lineas: LINEAS_US, preguntas: PREGUNTAS_US, masPedido: MAS_PEDIDO_US,
     imagen: (id) => productDataUS[id]?.image ?? '', precio: dolares, claveCarrito: 'carrito_catalogo_us',
+    idioma: 'es', moneda: 'dólares', pedidoPorWhatsApp: true,
+  },
+  BR: {
+    pais: 'BR', productos: productDataBR, lineas: LINEAS_BR, preguntas: PREGUNTAS_BR, masPedido: MAS_PEDIDO_BR,
+    imagen: (id) => productDataBR[id]?.image ?? '', precio: reais, claveCarrito: 'carrito_catalogo_br',
+    idioma: 'pt', moneda: 'reais', pedidoPorWhatsApp: false,
   },
 }
 
-/** El país del catálogo a partir del de la cuenta del socio («US», «CO», null…). */
+/**
+ * El país del catálogo a partir del de la cuenta del socio («US», «CO», null…).
+ * «BR» todavía cae en Colombia: Brasil se abre solo con ?pais=br (ver arriba).
+ */
 export function paisCatalogo(pais: string | null | undefined): PaisCatalogo {
   return (pais || '').toUpperCase() === 'US' ? 'US' : 'CO'
 }

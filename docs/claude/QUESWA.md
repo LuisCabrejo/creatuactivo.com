@@ -685,3 +685,35 @@ Inventario centralizado de código y rutas legacy. Cada ítem mantiene su nota d
 | `/api/test-resend`, `/api/test-reto-email` | Dev only | No para producción |
 | `scripts/actualizar-system-prompt-whatsapp-v1.mjs` | Legacy — **borrable** | Quedó huérfano con el prompt único (4 sep 2026): hoy los dos canales se despliegan con `actualizar-system-prompt-queswa.mjs`. ⚠️ Esta fila decía que el vigente era `...-whatsapp-v4.mjs`, **que no existe** — auditado 6 sep 2026 |
 | `*.tsx.bak` | Respaldos inactivos | Nunca editar |
+
+## Texto del `CLAUDE.md` raíz al 6 dic 2026
+
+> Movido tal cual desde el `CLAUDE.md` raíz el 6 dic 2026 (recorte del raíz; allá queda la versión corta).
+
+### Arquitectura en una página
+
+Detalle → [QUESWA.md](docs/claude/QUESWA.md).
+
+| Sitio | Tenant | Prompt | Nota |
+|---|---|---|---|
+| creatuactivo.com | `creatuactivo_marketing` | `nexus_main` | La web; respaldo del canal |
+| WhatsApp (WABA) | `whatsapp` | `queswa_whatsapp` | Webhook `/api/whatsapp/webhook` → motor |
+| queswa.app (otro repo) | `dashboard` | `queswa_dashboard` | El Dashboard del socio; suma sus bloques en `buildSystemBlocks()` |
+| luiscabrejo.com (otro repo) | `marca_personal` | `marca_personal_v1.0` | Su propio `/api/nexus` |
+| ganocafe.online | `ecommerce` | `ganocafe_main` | Widget que llama a este `/api/nexus` con `x-tenant-id: ecommerce` |
+
+Todos comparten el mismo Supabase; los tres primeros prompts salen del mismo archivo.
+
+**El motor**: [src/app/api/nexus/route.ts](src/app/api/nexus/route.ts) (Edge, `maxDuration = 60`, streaming). El chat web ([useNEXUSChat.ts](src/components/nexus/useNEXUSChat.ts)) y el webhook lo llaman directo; `/api/nexus/producer` y la cola existen sin que nadie los alimente. En cada turno: (1) **Camino A**: botones y algunas preguntas libres salen verbatim de [respuestas-maestras.ts](src/lib/respuestas-maestras.ts) o como video ([queswa-videos-web.ts](src/lib/queswa-videos-web.ts)), sin modelo · (2) **Conductor** ([queswa-conductor.ts](src/lib/queswa-conductor.ts)): los nodos dictados iguales en los dos canales · (3) **CQR** ([query-rewrite.ts](src/lib/query-rewrite.ts), bajo `canalDictado`) · (4) **Clasificación**: patrones (`clasificarDocumentoHibrido()`; el orden de los arrays importa), luego Voyage sobre fragmentos (0.40 para el arsenal, 0.30 para traer fragmentos), luego el override crítico; un candado que encabeza la recuperación se entrega solo · (5) **Pines**, **bitácora** y **envoltura**; Sonnet con prompt caching en tres bloques · (6) **Guardarraíles de salida** y captura de datos (`captureProspectData()` → RPC `update_prospect_data`).
+
+**El canal**: el [webhook](src/app/api/whatsapp/webhook/route.ts) (Node, 150 s) entrega botones, el Flow del simulador, fotos, la radicación y los avisos al socio. Su lógica vive en `src/lib/wa-*.ts`.
+
+**Arsenales** (`knowledge_base/`, fragmentados con Voyage): `arsenal_inicial` · `arsenal_avanzado` · `arsenal_compensacion` (cifras intocables) · `arsenal_12_niveles` · `catalogo_productos` (22 productos) · `arsenal_marca_personal` · `arsenal_ganocafe`; solo en `dashboard`, `arsenal_ciencia_socio` y `arsenal_socio`. Doble fuente con [respuestas-maestras.ts](src/lib/respuestas-maestras.ts): WHY_02 · WHY_04 · EAM_01 · EMPRESA_DIGITAL_01 · INVERSION_MARKETING_01.
+
+**Seguimiento**: [public/tracking.js](public/tracking.js) calcula la huella y deja la cookie de un año `nexus_prospect_id`, que es la llave → RPC `identify_prospect`. Las aperturas de enlaces quedan en `page_visits`. Service worker: [public/sw.js](public/sw.js).
+
+**Tablas clave**: `prospects` · `prospect_data` · `nexus_documents` · `nexus_conversations` · `system_prompts` · `constructor_slugs` · `private_users` (el WhatsApp del socio) · `pending_activations` · `page_visits` · `wa_mensajes_procesados` · `wa_envios_fallidos`. Todas con RLS.
+
+**Crons** (`vercel.json`, exigen `CRON_SECRET`; hora de Bogotá): correos 9:00 · acuerdos cada hora · mensaje de los lunes al socio (modo Waze) lunes 8:00 · vigilante del motor cada 15 min · turnos 8:00 · pendientes del socio jueves 9:00 · recordatorio de convocatoria de `/vip` cada 15 min.
+
+**Alias**: `@/` → `src/`.

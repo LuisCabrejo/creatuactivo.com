@@ -199,3 +199,37 @@ node scripts/gsc-inspeccionar.mjs https://luiscabrejo.com/historia https://luisc
 **Registro del 7 oct 2026 — entidad del fundador unificada.** El nodo `Person` de `layout.tsx` y de `/tecnologia` usa ahora `@id: https://luiscabrejo.com/#luis-cabrejo` (el mismo de luiscabrejo.com, su sitio) con `jobTitle: Fundador y CEO de CreaTuActivo` y `sameAs` solo de perfiles de la persona (LinkedIn, Instagram, Facebook `luis.cabrejo`, confirmado por el Director). La `Organization` (`#organization`) dejó de declarar `luiscabrejo.com` como `sameAs` —le decía a Google que la empresa y el sitio personal son la misma entidad— y lo nombra como `founder`. `/tecnologia` dejó de declarar `sameAs` hacia sí misma y hacia queswa.app. Línea base antes del rastreo: `/` y `/tecnologia` indexadas, último rastreo 6 oct y 21 sep, ningún resultado enriquecido. Pendiente del Director en el panel: *Solicitar indexación* de `https://creatuactivo.com/` y `https://creatuactivo.com/tecnologia`.
 
 **Google Account**: luiscabrejo7@gmail.com (owner of GSC for creatuactivo.com)
+
+## Texto del `CLAUDE.md` raíz al 6 dic 2026
+
+> Movido tal cual desde el `CLAUDE.md` raíz el 6 dic 2026 (recorte del raíz; allá queda la versión corta).
+
+### Comandos de cada día
+
+Lista completa, con sus advertencias → [COMANDOS.md](docs/claude/COMANDOS.md). No hay framework de pruebas: son scripts, y casi todos terminan en exit 1 si fallan.
+
+| Tarea | Comando | Lo que hay que saber |
+|---|---|---|
+| Desarrollo | `npm run dev` · `npm run build` · `npm run lint` | **Node 24.x** (`engines`, `.nvmrc`, el mismo que el Dashboard). El build **ignora los errores de TypeScript** (`ignoreBuildErrors`) |
+| SQL contra Supabase | `node scripts/sql.mjs -e "select …"` | Ejecuta lo que se le pase, incluido `DROP` |
+| Leer el prompt desplegado | `node scripts/leer-system-prompt.mjs` | Local ≠ base |
+| Desplegar el prompt de Queswa (web, WhatsApp y Dashboard) | `node scripts/actualizar-system-prompt-queswa.mjs` · `--dry` · `--solo web\|whatsapp\|dashboard` · `--ver <canal>` | `--dry` imprime el tamaño por canal (techo 20.000). ⚠️ **Importar el script lo EJECUTA.** El Dashboard se verifica con la RPC `get_tenant_system_prompt('dashboard')` |
+| Las tres baterías del canal (antes de desplegar copy) | `node scripts/test-guardarrail-salud.mjs` · `node scripts/test-guardarrail-negocio.mjs` · `node scripts/benchmark-clasificador.mjs --tenant whatsapp` | Verifican que bloqueen lo grave y que no toquen el copy aprobado |
+| ¿Las puertas aguantan un dedo torpe? | `npx tsx scripts/prueba-typos.mts` | Línea base: falla solo si empeora; el `tope` se baja, nunca se sube |
+| Ensayar una conversación por el webhook sin enviar nada | `NEXT_PUBLIC_SITE_URL=http://localhost:3055 WA_DRY_RUN=1 npx next dev -p 3055` y luego `npx tsx scripts/repetir-por-webhook.mts --log <log>` | La única prueba que ve webhook, conductor y motor juntos; en una **copia** si ya hay un `next dev` aquí |
+| Auditar el tráfico real | `node scripts/auditar-conversaciones.mjs --dias 10` | Un «sí» con `fragment_vector_search` es un nodo que no disparó |
+| Medir la recuperación de un fragmento | `node scripts/medir-recuperacion-voyage.mjs "<consulta>"` | Con paráfrasis coloquiales, nunca con el disparador literal |
+| Auditar frases vetadas | `node scripts/auditar-frases-vetadas.mjs --detalle` | Estado sano: 0 cabeceras |
+| Gasto en Anthropic | `node scripts/consumo-anthropic.mjs [--dias 7]` | Separa personas de pruebas; no ve los scripts que llaman a Anthropic directo |
+| ¿Las claves de Anthropic y de Voyage siguen vivas? | `npx tsx scripts/probar-vigilante-motor.mts` | `GET /api/nexus` dice «healthy» sin tocar las claves. Sin Voyage, Queswa responde sin arsenal y el turno queda como `search_method = voyage_caido` |
+| Categoría real de las plantillas del WABA | `node scripts/auditar-plantillas-whatsapp.mjs` | Meta recategoriza sin avisar |
+| Tráfico del enlace directo al video (`/{slug}/video`) | `node scripts/medir-enlace-video.mjs [--dias 7]` | Aperturas por socio y por día |
+| Escaneos del hablador de mostrador (`/hablador/{slug}`) | `node scripts/medir-hablador.mjs [--dias 7]` | El QR lleva a `/{slug}/hablador` (Estados Unidos: `-us`; por negocio: `-salon`, `-gimnasio`, `-naturista`, lista `NEGOCIOS` en `pieza.ts`), que cuenta y abre el catálogo. Lo que se comparte es el PDF, `/hablador/{slug}/pdf` → [WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md) |
+| Aperturas del enlace de Queswa, por dispositivo | `node scripts/medir-aperturas-enlace.mjs [--dias 7]` | Vale la primera tabla; sin código en el mensaje, la segunda no ata WhatsApp a un navegador |
+| Desplegar un fragmento del arsenal | `node scripts/desplegar-arsenal.mjs <arsenal>` · `--dry` | La receta entera sin ventana, y deshace si algo falla → [QUESWA.md](docs/claude/QUESWA.md#updating-queswa-knowledge) |
+| ¿Lo desplegado es lo que dice el `.txt`? | `node scripts/verificar-arsenal-supabase.mjs <arsenal>\|--todos` · `--voyage` · `--sellar` | Cuerpo, título y sello del índice por tenant, y los clones contra su origen; `--voyage` re-embebe y compara el vector |
+| Lo que vive solo en el Dashboard | `npx tsx scripts/desplegar-redaccion-socio.mts` · `node scripts/desplegar-arsenal-ciencia-socio.mjs` · `node scripts/desplegar-arsenal-socio.mjs` | El esqueleto de redacción, cada vez que se toque `wa-redaccion-socio.ts` |
+| Prompts de los otros sitios | `node scripts/actualizar-system-prompt-marca-personal-v1.mjs` · `node scripts/actualizar-system-prompt-ganocafe-v1.3.mjs` | ganocafe trae precios en el prompt: sincronizar con `arsenal_ganocafe.txt` |
+| Edge function de la cola | `npx supabase functions deploy nexus-queue-processor` | |
+
+Arneses por tema (catálogo, pago, avisos al socio, gestos, radicación, videos, salud, 40 preguntas, productos, conversación larga) → [COMANDOS.md](docs/claude/COMANDOS.md). ⚠️ **Las pruebas que llaman al motor no ven el webhook** (salud de entrada, botones, Flow).

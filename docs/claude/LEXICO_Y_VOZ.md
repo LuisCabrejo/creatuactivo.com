@@ -140,3 +140,8 @@
 **Cierre v5.2 (May 2026) — frase canónica única**: cuando el prospecto pregunta cómo se inicia, Queswa entrega FREQ_03 en `<verbatim_lock>` con **las cuatro formas de empezar** (Director, 6 oct 2026): ESP-3 Visionario primero, como anclaje, y el *Kit de Inicio* al final y **sin porcentaje** —mostrar la diferencia de ganancia hace aplazar; la tarifa se mejora después—, + pregunta de selección. Reemplaza la decisión del 3 sep de nombrar el Kit solo en el hilo de 12 Niveles. La toma de datos acepta `KIT` (plan_type `kit` en el Dashboard). Sin entrevista BANT, sin "equipo de Dirección Estratégica", sin "Asignación de Capital". El FSM avanza a Estado 3 (nombre) → Estado 4 (warm handoff automático).
 
 **Historia del fundador**: [EPIPHANY_BRIDGE_OFICIAL.md](../../EPIPHANY_BRIDGE_OFICIAL.md) es el documento maestro para todo storytelling (versiones de 60s / 3min / 7min). Frase clave: *"La soberanía financiera no se trata de lujos. Se trata de poder cumplir tu palabra."*
+
+## Entrada de «Léxico y voz» (texto del `CLAUDE.md` raíz al 6 dic 2026)
+
+El texto completo → [LEXICO_Y_VOZ.md](docs/claude/LEXICO_Y_VOZ.md); las tablas, en [BRANDING.md §7](BRANDING.md). **La fuente viva del copy es `knowledge_base/arsenal_inicial.txt`**: léala antes de escribir. ⏳ **Las prohibiciones caducan**: antes de invocar una, verifique que siga teniendo sentido.
+**Regla de oro**: el test de la abuela de 75 años. Audiencia panamericana, y siempre **usted**. Única excepción (Director, 16 nov 2026): en el Dashboard, al socio que le habla de tú se le responde de tú; lo decide el código de ese repo (`tratoDelSocio`).

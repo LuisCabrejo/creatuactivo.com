@@ -52,3 +52,114 @@
 `voyage_caido` (3 dic 2026) significa que Voyage no respondió y el turno salió sin fragmentos **a propósito**. Hasta ese día, `vectorSearch()` caía a un «embedding local» —un vector por hash de palabras con umbral 0,05— que devolvía hasta cinco fragmentos al azar como si fueran pertinentes, y la conversación quedaba registrada como `fragment_vector_search`: una caída de Voyage era invisible y se diagnosticaba como copy. El respaldo se retiró; el vigilante (`vigilar-motor.ts`) sondea la clave de Voyage cada 15 minutos, fila `voyage_api` en `alertas_sistema`.
 
 - ❌ **El GEN5 se cuenta en COMPRAS de paquetes, nunca en personas** (Director, nov 2026): un ejemplo con personas tiene silueta de pirámide y la cuenta real de Gano es por compra. **Ningún bono se nombra por su velocidad ni por su duración**: el GEN5 lo mueve la compra de paquetes y el Binario, el consumo recurrente. Lo que se dice de cada uno es qué lo mueve, no cuándo ni cuánto dura.
+
+## Texto del `CLAUDE.md` raíz al 6 dic 2026
+
+> Movido tal cual desde el `CLAUDE.md` raíz el 6 dic 2026 (recorte del raíz; allá queda la versión corta).
+
+### CLAUDE.md
+
+Guía para Claude Code en este repositorio: **creatuactivo.com** y el motor de **Queswa**, el agente que atiende a los prospectos en la web y en WhatsApp (en la interfaz es Queswa; el código conserva el prefijo `NEXUS`, sin refactor previsto). Next.js 14 (App Router) · TypeScript · Tailwind · Supabase · Anthropic · Voyage · Resend. Diseño «Quiet Luxury» bimetálico v3.0.
+
+> ⚖️ **ORDEN DE DECISIÓN DEL PROYECTO (Director, 8-9 oct 2026), para TODO trabajo:** (1) lo que conduzca al **éxito del proyecto** → (2) los **resultados de las investigaciones** → (3) el **análisis del agente** → (4) las **sugerencias de Luis Cabrejo**. Su sugerencia va de última a propósito: se evalúa contra las tres anteriores y se le responde con disensión razonada cuando hay base documentada — no se ejecuta tal cual. Él tiene la última palabra, y cuando su contexto de campo es el que decide (12 años de conversaciones reales), su criterio gana.
+
+> 🧭 **SI ES NUEVO, LEA PRIMERO (en este orden):** (1) [Reglas críticas](#reglas-críticas) · (2) [Léxico y voz](#léxico-y-voz) (⚠️ **la migración a léxico accesible ya está en código; nunca «corrija» copy accesible hacia el término viejo**) · (3) [HANDOFF_CONTEXTO_COMPLETO.md](HANDOFF_CONTEXTO_COMPLETO.md), el contexto de negocio.
+
+> 📚 **Este archivo es un ÍNDICE de reglas, no la referencia.** Se carga en cada sesión y cada línea le compite atención a las demás, como en el prompt de Queswa. El texto completo —el porqué, las fechas y los casos— vive en [docs/claude/](docs/claude/). **Para agregar aquí: una o dos líneas y el puntero al documento largo**; la historia va al documento largo, al CHANGELOG o al handoff. **Presupuesto: 60 KB** (`wc -c CLAUDE.md`); el óptimo, cerca de 30. Si una regla cambia, se corrige aquí y en su documento largo.
+
+### Dónde vive cada cosa
+
+| Busca | Está en |
+|---|---|
+| Comandos y scripts, con sus advertencias completas | [docs/claude/COMANDOS.md](docs/claude/COMANDOS.md) |
+| Cada regla crítica con su porqué y su caso | [docs/claude/REGLAS_CRITICAS.md](docs/claude/REGLAS_CRITICAS.md) |
+| Queswa por dentro: motor, clasificación, Camino A, FSM, WABA, fotos, librerías, tablas, arsenales y su despliegue | [docs/claude/QUESWA.md](docs/claude/QUESWA.md) |
+| Páginas y funnel, `/servilleta`, reels, performance, git, despliegue, diseño, índice de documentos | [docs/claude/WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md) |
+| Léxico y voz completo: cada regla y cada prohibición con su razón | [docs/claude/LEXICO_Y_VOZ.md](docs/claude/LEXICO_Y_VOZ.md) · tablas en [BRANDING.md §7](BRANDING.md) |
+| Design system completo | [BRANDING.md](BRANDING.md) |
+| La presentación | [docs/SERVILLETA.md](docs/SERVILLETA.md) |
+| Post-producción de reels (leer **antes** de ensamblar) | [scripts/dankoe-video/PIPELINE.md](scripts/dankoe-video/PIPELINE.md) |
+| Estado de la cuenta de Meta y del WABA | [docs/handoff/queswa/WABA_REFERENCIA.md](docs/handoff/queswa/WABA_REFERENCIA.md) |
+| Estrategia de contenido, voz e historia del fundador | [ESTRATEGIA_CONTENIDO_Y_VOZ.md](docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md) · [EPIPHANY_BRIDGE_OFICIAL.md](EPIPHANY_BRIDGE_OFICIAL.md) |
+| Cómo se construye una frase que fluye | [NARRATIVA_Y_FLUIDEZ.md](docs/handoff/negocio/NARRATIVA_Y_FLUIDEZ.md) |
+| Historial | [CHANGELOG-arsenales.md](knowledge_base/CHANGELOG-arsenales.md) · [CHANGELOG-system-prompts.md](knowledge_base/CHANGELOG-system-prompts.md) |
+| Índice general de documentos | [docs/README.md](docs/README.md) |
+
+⚠️ **Lo desplegado se consulta, no se recuerda.** Aquí no van versiones ni conteos, porque envejecen en días: el prompt vivo, con `node scripts/leer-system-prompt.mjs`; los fragmentos, con `node scripts/sql.mjs -e "select tenant_id, count(*) from nexus_documents where (metadata->>'is_fragment')::boolean is true group by 1"`; la versión de cada arsenal, en la cabecera de su `.txt`. Si el impulso de cambiar algo viene de un ejemplo escrito aquí o en un handoff, verifique la decisión en el código.
+
+### Reglas críticas
+
+Una línea por regla; el porqué y el caso → [REGLAS_CRITICAS.md](docs/claude/REGLAS_CRITICAS.md), y las del canal y el arsenal también en [QUESWA.md](docs/claude/QUESWA.md).
+
+#### El prompt y el motor
+
+- ⛔ **Un solo prompt para la web, WhatsApp y el Dashboard**: `knowledge_base/system-prompt-queswa.md`, con lo propio de cada canal entre `<!-- canal:… -->`. Nunca edite una fila de `system_prompts` a mano ni cree un prompt por canal: la web es el respaldo del canal.
+- ⛔ **Presupuesto: menos de 20.000 caracteres por canal desplegado**, medido con `--dry`. Una regla nueva se paga quitando otra; lo que no cabe va por una de cuatro puertas: el porqué al CHANGELOG, un hecho al arsenal o a un pin, la doctrina de un hilo a una instrucción de sesión, un texto exacto al backend.
+- ⛔ **Un nodo nuevo que aplique a los dos canales se escribe en el conductor** ([queswa-conductor.ts](src/lib/queswa-conductor.ts)), no en el webhook. En `route.ts` las puertas leen `canalDictado` (`whatsapp` + `creatuactivo_marketing`), no el tenant.
+- ⛔ **La conversación la decide el modelo; los datos, el código.** Bitácora, envoltura y el supervisor antes de enviar (**APAGADO**) no se desmontan sin leer su cabecera.
+- ⛔ **`nexus_conversations` y el arsenal se leen con la llave de SERVIDOR** (`getSupabaseAdmin`): con la anon, la seguridad de filas devuelve cero filas **sin error**. Los respaldos que traían el documento padre no se reviven.
+- ❌ **Ningún texto de flujo ni respuesta verbatim en el system prompt**: lo que debe salir exacto va en los micro-prompts de `route.ts`, en [respuestas-maestras.ts](src/lib/respuestas-maestras.ts) o en un fragmento con candado.
+- ⛔ **Si el nodo es determinístico, lo emite el backend**, sin modelo. **El modelo no escribe una cifra que el backend conoce**: el fragmento pone el argumento y el pin la cifra.
+- ⛔ **Una pregunta de precio no recibe cifras de comisión** (`preguntaSoloPorPrecio`). Dos excepciones del Director que no se «corrigen»: `textoBonoPaquetes` (2.355) y `textoCubrirCompra` (2.50).
+- ⛔ **Una puerta no depende de que el enrutamiento acierte**: `PUERTAS_INICIAL` corre sobre cualquier arsenal y el mensaje crudo; el CQR no reescribe lo que ya matchea ni lo que nombra un producto; una negación pelada no busca nada, ni un acuse sin pregunta del bot pendiente (`acuse_sin_busqueda`).
+- ❌ **No diagnostique como copy lo que es enrutamiento**: primero `metadata.documents_used` o `search_method` en `nexus_conversations`, después el texto. `voyage_caido` significa que Voyage no respondió: sin fragmentos a propósito, nunca al azar.
+- ❌ **Ningún regex de cara a la persona exige ortografía perfecta**: `(?![a-záéíóúñ])` en vez de `\b` tras una tilde, y toda puerta nueva entra a `prueba-typos.mts`.
+- ⛔ **No despliegue copy nuevo del canal sin correr las tres baterías** (salud, negocio y clasificador).
+- ⚠️ **`getFallbackSystemPrompt()` lleva guardarraíles, nunca doctrina**, y se cachea 5 minutos.
+- ⚠️ **Los guardarraíles de salud y negocio corren en el webhook y, para la web, en el motor** (`canalDictado`). El widget de ganocafe.online (`ecommerce`) sigue sin filtro.
+- ⚠️ **La FSM de cierre (estados 2/3/4 y el correo de handoff) solo corre fuera de `canalDictado`**: la web y WhatsApp cierran por [wa-radicacion.ts](src/lib/wa-radicacion.ts). Donde sigue viva: validar el nombre antes del Estado 4, sincronizar los regex con `getCierreEstado4()`, no extraer `package` del modelo.
+- ❌ **No se re-implementa el prompt caching** (`grep -n cache_control`); el hit rate lo mide `consumo-anthropic.mjs`.
+- ⛔ **Toda prueba gasta de la clave de pruebas y lleva presupuesto**: todo script que llame al motor manda `x-queswa-origen: prueba`; el que llame a Anthropic directo usa `ANTHROPIC_API_KEY_PRUEBAS || ANTHROPIC_API_KEY`; antes de correr dice cuánto costará, empieza con 3 muestras por variante, y lo que no espera respuesta va por la Batch API.
+- ⚠️ **No cite números de línea de `route.ts`** (más de 8.000 líneas): `grep -n` sobre el identificador.
+
+#### El arsenal
+
+- ⚠️ **Un fragmento tiene tres piezas**: el `[Índice]` es lo único que se vectoriza, el cuerpo lo único que se sirve, y el `[Concepto Nuclear]` se queda en el `.txt`. La doctrina nunca va en el índice.
+- ❌ **No nombre la frase que quiere evitar**, ni en el índice ni en el cuerpo: escribirla la dicta. En el `[Concepto Nuclear]` sí puede ir en negativo.
+- ⚠️ **Índice y título se miden antes de darlos por buenos**, con paráfrasis coloquiales y contra los fragmentos que podrían perder. La palanca es la especificidad; para abrir una puerta nueva sirve un fragmento **corto**.
+- ⚠️ **Si un fragmento es el destino de una oferta escrita, esa oferta va literal y aparte en su índice**: una aceptación pelada busca con la última pregunta del bot.
+- ❌ **No cierre con una pregunta que el arsenal no pueda atender**, y **una sola pregunta, una sola salida** (nunca «¿A o B?»), que proponga un paso.
+- ⛔ **Los arsenales viven en TRES tenants** (`creatuactivo_marketing`, `whatsapp`, `dashboard`) con los mismos fragmentos, salvo `arsenal_ciencia_socio` y `arsenal_socio`, solo en `dashboard`. Receta: padre → `_old` → fragmentar → clonar → contar **por categoría**. `clonar-arsenal-whatsapp.mjs` no actualiza lo que ya existe.
+- ❌ **[respuestas-maestras.ts](src/lib/respuestas-maestras.ts) y los `<verbatim_lock>` se sincronizan con contrato de PREFIJO.** Los candados van en XML, nunca en corchetes, y no se quitan de PROD_OVERVIEW, BEB_01, LUV_01, SUP_01 ni PERS_01.
+- ⚠️ **En el canal, un candado lo emite el backend sin modelo** (`candado_dictado`): uno con copy viejo ya no lo «arregla» el modelo.
+- ❌ **No narre en la cabecera del arsenal lo que se retiró**: el historial va al CHANGELOG.
+- ⛔ **Al prospecto no se le sirve una tabla escrita para el socio** (`COMP_PV_06`): su lista de precios son las cuatro tablas del catálogo.
+
+#### El canal de WhatsApp
+
+- ⛔ **[wa-channel.ts](src/lib/wa-channel.ts) es lo único que habla con graph.facebook.com** y conoce `WHATSAPP_SYSTEM_TOKEN`. El Dashboard opera el canal por el puente `/api/wa/*`, que **deniega** si falta `WA_BRIDGE_SECRET`.
+- ⛔ **Quien escribe con nombre de usuario va en `recipient`, nunca en `to`**: un BSUID en `to` responde 200 y Meta lo descarta después (#131026). Se diagnostica en `wa_envios_fallidos`.
+- ⚠️ **El webhook responde a Meta antes de trabajar** (`waitUntil`, `maxDuration = 150`); `wa_mensajes_procesados` guarda contra reenvíos y falla hacia procesar.
+- ⚠️ **Un fallo de la CUENTA avisa al instante por push al celular del Director y por correo** (3-4 dic 2026, [wa-alerta-cuenta.ts](src/lib/wa-alerta-cuenta.ts)): #131042 (pago), #131031/#368 (bloqueo), #130429/#131048/#131056 (límites), #133010 (número sin registrar); una vez por código y día, nunca por WhatsApp (la plantilla tampoco saldría). Meta acepta con 200 y tumba después, y `health_status` no ve el pago: la verdad está en `wa_envios_fallidos`, que el Dashboard también lee para mandar el código de acceso al correo.
+- ⚠️ **Ventana de 24 h**: fuera de ella, solo plantilla aprobada, y se decide ANTES de enviar ([wa-ventana.ts](src/lib/wa-ventana.ts)): la API acepta con 200 y tumba después (131047).
+- ⚠️ **El motor no sabe lo que manda el webhook**: la foto la envía el webhook, y si el borrador niega poder enviar imágenes, el webhook lo descarta.
+- ⚠️ **Al socio se le atiende solo como socio**, reconocido por su teléfono normalizado o su ficha, antes que al primer contacto y antes del guardarraíl de salud. Lo que es del Centro de Mando se le invita a hacerlo en queswa.app.
+- ⛔ **Meta clasifica una plantilla por lo que ENTREGA**: no someta otra variante del enlace de canal. Una plantilla que cambia lleva nombre nuevo, y a números +1 Meta no entrega MARKETING.
+- ⛔ **No toque el nombre visible ni corra `request_code`/`verify_code`** sobre el número que funciona: `name_status: NON_EXISTS` no es un rechazo.
+- ⚠️ **Flows**: descripciones de `NavigationList` de máximo 20 caracteres, sin condiciones sobre dos campos, máximo 10 ramas, ids sin dígitos; actualizar lo devuelve a DRAFT. **Contenido nuevo es id nuevo**: el formulario abierto queda guardado en el teléfono.
+- ⚠️ **Números**: se publica solo el de Queswa (`+57 321 519 3909`). El del equipo es el personal de Luis (`+57 320 341 5438`); los avisos le llegan a él y a su esposa (`+57 310 206 6593`). Viven en [telefonos-equipo.ts](src/lib/telefonos-equipo.ts).
+- ⚠️ **El cierre no cobra peaje**: los datos de la radicación nunca condicionan una respuesta.
+- ⚠️ **Fotos de producto**: la real, nunca generada; 1080×1080; sin precio ni declaración de salud. Quien dice «catálogo» recibe el enlace con el ref del socio.
+- ⛔ **Quien pide no recibir mensajes, no los recibe** (nodo 1.3857, [wa-pausa-mensajes.ts](src/lib/wa-pausa-mensajes.ts)): `private_users.mensajes_pausados` es `recordatorios` o `todos`, y todo envío proactivo al socio la lee con `detiene()`.
+- ⚠️ **Antes de bloquear un número**, compruebe que no sea socio ni prospecto real.
+
+#### Cumplimiento
+
+Meta sanciona estas cosas en el canal, y en Colombia el Estatuto del Consumidor las vuelve exigibles.
+
+- ❌ **Nada de promesa de ingreso**: ni pago fechado, ni garantía, ni sustitución del salario, ni duración (*de por vida*, *vitalicia*). La recompensa se nombra por su **repetición**; la durabilidad solo vive en `FREQ_05`.
+- ⚠️ **La aspiración comparativa está ratificada** (*«con el potencial de igualar o superar sus ingresos actuales»*): no se «corrige».
+- ❌ **Salud**: nada de enfermedad, adelgazamiento, ciencia citada, mecanismo ni declaraciones de órgano fuera de las aprobadas; nada de arrugas, firmeza, cabello ni uñas. Lo aprobado no se «corrige»: energía, vitalidad, antioxidante y «apoya el funcionamiento normal de las defensas»; las dos del colágeno; «favorece el descanso» en el Rooibos; las etiquetas de las cápsulas y el relato de `CIENCIA_03`. El Cordygold no lleva Ganoderma; la composición se verifica en ganoexcel.com.co. El INVIMA se cita solo confirmado en datos abiertos, y al prospecto no se le nombran *profesionales de la salud* ni *eventos en vivo*. Cada declaración con sus condiciones → [REGLAS_CRITICAS.md](docs/claude/REGLAS_CRITICAS.md).
+- ❌ **El GEN5 se cuenta en COMPRAS de paquetes, nunca en personas**, y ningún bono se nombra por su velocidad o su duración.
+
+#### Código, git y web
+
+- ⛔ **No comitee un archivo que depende de otro modificado que no es suyo**: van juntos o ninguno. Si arma un blob sobre HEAD, re-verifique HEAD antes del `update-index` y el `--stat` antes de comitear.
+- ⛔ **Nunca corra el CLI de Vercel en esta carpeta**: crea un proyecto `marketing` duplicado. El hook `.claude/hooks/bloquear-vercel.sh` lo impide; el que sirve el sitio es `creatuactivo-com`, por GitHub.
+- ❌ **Ni `.env.local` ni secretos en git; nada de PII en localStorage**, y nada de capturas con datos de personas o tokens en `public/`.
+- ❌ **Un solo `<h1>` por página, vía [IndustrialHeader](src/components/IndustrialHeader.tsx)**; los títulos visuales adicionales van en `<h2>`.
+- ❌ **Solo las fuentes cargadas** (Playfair Display, Inter, Roboto Mono). Nada de `clip-path` biselado, de `backdropFilter: blur()` en las cards de la Home ni de `priority` en imágenes decorativas del hero.
+- ❌ **El consentimiento vive solo en [CookieBanner.tsx](src/components/CookieBanner.tsx)**, y los `*.tsx.bak` no se editan.
+- ⚠️ **`queswa.app` es otro repositorio** (`/Users/luiscabrejo/Cta/Dashboard`), igual que luiscabrejo.com.
+- ⚠️ **En localhost no se crean fichas ni avisos, a propósito**: el sitio local usa la base de producción. Para probar el seguimiento: `PERMITIR_TRACKING_LOCAL=1` y `localStorage.setItem('tracking_local','1')`.
+- ⚠️ **El middleware que cuenta es `src/middleware.ts`**; el de la raíz nunca corrió y no se mueve.

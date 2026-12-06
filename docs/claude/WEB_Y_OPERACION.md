@@ -299,3 +299,30 @@ Posicionamiento, doctrina de venta, diáspora latina, eventos corporativos Gano 
 **Security**:
 - [scripts/diagnostico-seguridad-supabase.sql](../../scripts/diagnostico-seguridad-supabase.sql) - RLS diagnostic
 - [scripts/fix-rls-seguridad-supabase.sql](../../scripts/fix-rls-seguridad-supabase.sql) - RLS fix script
+
+## Texto del `CLAUDE.md` raíz al 6 dic 2026
+
+> Movido tal cual desde el `CLAUDE.md` raíz el 6 dic 2026 (recorte del raíz; allá queda la versión corta).
+
+### La web y el funnel
+
+Detalle → [WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md).
+
+- **Funnel vigente**: un reel o el enlace del socio (`/{slug}/{destino}`) → Queswa conversa y madura la decisión → 1-a-1 con el socio → `/paquetes`. El funnel de reto, mapa y diagnóstico se eliminó; sus URLs redirigen a la Home.
+- **Menú**: Presentación (`/servilleta`) · Productos · Tecnología · Nosotros, más «Suscríbete». Los rótulos nombran lo que el visitante encuentra, no la ruta.
+- ⚠️ **Un destino corto que no esté en `DESTINO_MAP`** ([src/app/[slug]/[destino]/page.tsx](src/app/[slug]/[destino]/page.tsx)) cae a la Home sin 404. Un enlace nuevo en el Dashboard se agrega aquí.
+- ⚠️ **Cada página destino declara su propio `openGraph.url`**.
+- ⭐ **Computador → chat web; celular y tableta → WhatsApp, sin código en el mensaje** (Director, 23 oct 2026); en el catálogo, chat web en todos. En el celular el enlace sirve un puente con un solo botón ([AbrirQueswaEnWhatsApp.tsx](src/components/AbrirQueswaEnWhatsApp.tsx)). El wa.me directo del Dashboard saluda «Hola, Queswa.», y ese saludo lo separa en la medición: no se cambia. La regla vive en [src/lib/dispositivo.ts](src/lib/dispositivo.ts).
+- ⭐ **`/servilleta` es la presentación única**, y todo apunta ahí, incluido el simulador (`?pantalla=8`). Debajo va la guía SEO con el único `<h1>`. ⛔ **Un asset que cambia lleva nombre nuevo** (service worker cache-first). **Estados Unidos**: `/servilleta/estados-unidos`, el mismo deck con los datos de allá; el país lo decide la dirección, nunca la IP ([src/lib/servilleta-pais.ts](src/lib/servilleta-pais.ts)). Fuente → [docs/SERVILLETA.md](docs/SERVILLETA.md).
+- **El catálogo** (`/productos/{slug}`) es una tienda para el cliente del socio: el pedido sale por WhatsApp o se paga a Gano Excel → [COMANDOS.md](docs/claude/COMANDOS.md#quick-reference). Cada producto tiene su enlace directo, `/productos/{slug}/{producto}`, con su tarjeta (`scripts/componer-tarjetas-producto.mjs`) y «Compartir»; las promociones de Gano no, porque caducan. ⭐ **Las páginas de producto para buscadores** (`/productos/{producto}`; la primera, `ganocafe-3-en-1`) son una sola página por producto, para tráfico orgánico, sin slug de socio; quien llega desde Google queda en la tienda del socio que la atiende (`PAGINAS_PRODUCTO` en [paginas-producto.ts](src/app/productos/paginas-producto.ts)). ⛔ Su id queda reservado como slug de socio. ⭐ **Estados Unidos tiene su catálogo**: el país lo da la inscripción en Gano del socio (`private_users.pais`), salvo el `?pais=us|co` del enlace; 17 productos en dólares, pago solo con el socio, descargo de la FDA, sin declaraciones de salud. El pedido por WhatsApp se lee con la tabla del país ([catalogo.ts](src/app/productos/catalogo.ts) · `wa-productos-usa.ts`).
+- ⭐ **Las promociones de Gano** viven en [src/lib/promociones-gano.ts](src/lib/promociones-gano.ts), espejo del registro del Dashboard: una promoción nueva se registra en los dos repos. ⛔ **Una por pedido**, y ⛔ **sus PV los fija Gano**, nunca la suma de lo que trae → [WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md#las-promociones-de-gano).
+- ⭐ **El service worker va a la red primero para las páginas** (v1.5.0); cache-first solo para los estáticos con hash → [QUESWA.md](docs/claude/QUESWA.md#21-pwa--service-worker). En el catálogo, el socio se resuelve una vez por petición (`cache()`).
+- **Performance que no se revierte**: Home `force-static`; el LCP es el H1 de texto; turbina `lazy`; `DeferredOrb` difiere Framer Motion; `hormigon-tile.webp`; Cache-Control `s-maxage=86400`.
+- **Reels por nicho** ([src/lib/reels.ts](src/lib/reels.ts)): los campos de engagement son un contrato cerrado con el Dashboard; máximo ~6 escrituras por sesión (cada una es un push al socio).
+- **Reels del reto de los 90 días** → [WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md#video-y-reels). Tres tipos de guion que no se mezclan (documentación, nicho y sitio, este en voz neutra). ⛔ Lo que el Director marca como contexto nunca entra al guion, y un guion emitido no se edita: se sucede.
+
+### Diseño (texto del `CLAUDE.md` raíz al 6 dic 2026)
+
+- Los iconos arrancan en titanio y pasan a oro en hover; solo CTAs, cifras y logros nacen dorados (`ICON_COLORS` en [src/lib/branding.ts](src/lib/branding.ts)). Borde de card: glass neutro `rgba(255,255,255,0.1)`; el dorado, solo en hover.
+- Nunca un hex escrito a mano: tokens. CTAs con `.cta-primary` / `.cta-secondary` / `.cta-ghost`; nunca fondo sólido con texto invertido en un primario.
+- H1/H2: Inter en mayúsculas para lo institucional, Playfair para lo editorial; los eyebrows van en `<p>`. Referencia: [src/app/page.tsx](src/app/page.tsx).

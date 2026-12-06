@@ -39,11 +39,11 @@ import { Plus, Minus, X, ShoppingBag, MessageCircle, ChevronRight, Truck, Store,
 import StrategicNavigation from '@/components/StrategicNavigation'
 import { mensajePedido, type Product, type LineaCarrito } from './catalogo-datos'
 // El catálogo de cada país (27 nov 2026): la vitrina es una, el inventario y la moneda cambian.
-import { CATALOGOS, type Catalogo, type PaisCatalogo } from './catalogo'
+import { CATALOGOS, textosDe, type Catalogo, type PaisCatalogo } from './catalogo'
 import { DESCARGO_FDA } from './catalogo-usa'
 // Brasil (5 dic 2026): la vitrina en portugués y la trufa en lugar del Ganoderma.
 import { HISTORIA_BR } from './catalogo-brasil'
-import { TEXTOS } from './textos-tienda'
+import { HISTORIA_BO, mensajePedidoAlSocio } from './catalogo-bolivia'
 // «Pagar a Gano Excel» (17 oct 2026): la hoja de pago directo y el carrito con cantidades en la URL.
 import PagoGano, { ESTILOS_PAGO } from './PagoGano'
 import { ESTILOS } from './estilos-tienda'
@@ -62,6 +62,8 @@ export interface Socio {
   constructorId?: string | null
   /** Sus clientes pueden pagar directo a Gano Excel (tiene su contraseña de Gano guardada en queswa.app). */
   pagoGano?: boolean
+  /** Solo en un catálogo con `pedidoAlSocio` (Bolivia): el número al que sale el pedido, sin «+». */
+  whatsapp?: string | null
 }
 
 const WHATSAPP_QUESWA = '573215193909'
@@ -153,7 +155,8 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
   const { productos: productData, lineas: LINEAS, preguntas: PREGUNTAS, precio: pesos, claveCarrito: CLAVE_CARRITO } = cat
   const esUS = pais === 'US'
   const esBR = pais === 'BR'
-  const T = TEXTOS[cat.idioma]
+  const esBO = pais === 'BO'
+  const T = textosDe(cat)
   const [socio, setSocio] = useState<Socio | null>(socioInicial)
   // «Pagar a Gano Excel» está conectado al back office de Colombia: en Estados Unidos
   // el pedido se paga con el socio (Director, 27 nov 2026), y en Brasil también.
@@ -309,11 +312,18 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
     const raiz = document.documentElement
     raiz.style.setProperty('--alto-barra-tienda', unidades > 0 && !hayHoja ? '72px' : '0px')
     // La bandera es para el orbe que todavía no se montó (ver UnifiedQueswaOrb.tsx).
-    ;(window as unknown as { __queswaOrbOculto?: boolean }).__queswaOrbOculto = hayHoja
-    window.dispatchEvent(new CustomEvent(hayHoja ? 'hide-queswa-orb' : 'show-queswa-orb'))
+    // En Bolivia (6 dic 2026) el orbe no sale nunca: Queswa conoce el catálogo de
+    // Colombia y respondería precios en pesos. Ahí el pedido y las dudas van al
+    // distribuidor por WhatsApp.
+    const sinOrbe = hayHoja || esBO
+    ;(window as unknown as { __queswaOrbOculto?: boolean }).__queswaOrbOculto = sinOrbe
+    window.dispatchEvent(new CustomEvent(sinOrbe ? 'hide-queswa-orb' : 'show-queswa-orb'))
     document.body.style.overflow = hayHoja ? 'hidden' : ''
-    return () => { raiz.style.setProperty('--alto-barra-tienda', '0px'); document.body.style.overflow = '' }
-  }, [unidades, hayHoja])
+    return () => {
+      raiz.style.setProperty('--alto-barra-tienda', '0px'); document.body.style.overflow = ''
+      if (esBO) { (window as unknown as { __queswaOrbOculto?: boolean }).__queswaOrbOculto = false; window.dispatchEvent(new CustomEvent('show-queswa-orb')) }
+    }
+  }, [unidades, hayHoja, esBO])
 
   // ── La línea que se está viendo se marca arriba
   useEffect(() => {
@@ -347,7 +357,14 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
   const enviarPedido = () => {
     registrarApertura('pedido', 'whatsapp', socio?.constructorId, detallePedido())
     setEnviado(true)
-    window.open(`https://wa.me/${WHATSAPP_QUESWA}?text=${encodeURIComponent(mensajePedido(carrito, socio, cookieVisitante(), productData))}`, '_blank', 'noopener')
+    // Bolivia (6 dic 2026): directo al socio, con el total en bolivianos; el canal de
+    // Queswa todavía no conoce esos productos (catalogo-bolivia.ts).
+    const texto = cat.pedidoAlSocio
+      ? mensajePedidoAlSocio(carrito, productData)
+      : mensajePedido(carrito, socio, cookieVisitante(), productData)
+    const numero = cat.pedidoAlSocio ? socio?.whatsapp : WHATSAPP_QUESWA
+    if (!numero) return
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener')
   }
 
   // ── La dirección sigue a la ficha (29 oct 2026): con la ficha abierta dice
@@ -434,7 +451,8 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         ))}
 
         {/* ── Ayuda para elegir ─────────────────────────────────────────── */}
-        <aside className="tienda-ayuda tienda-oscuro">
+        {/* En Bolivia no (6 dic 2026): el Queswa de la web todavía no conoce la línea PIOIR. */}
+        {!esBO && <aside className="tienda-ayuda tienda-oscuro">
           <div>
             <p className="tienda-ayuda-titulo">{T.ayudaTitulo}</p>
             <p className="tienda-ayuda-texto">{T.ayudaTexto}</p>
@@ -442,7 +460,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
           <button type="button" className="tienda-boton-oro" onClick={() => window.dispatchEvent(new CustomEvent('open-queswa'))}>
             <MessageCircle className="h-4 w-4" /> {T.ayudaBoton}
           </button>
-        </aside>
+        </aside>}
 
         {/* ── Cómo sigue su pedido ──────────────────────────────────────── */}
         <section className="tienda-pasos" aria-labelledby="titulo-pasos">
@@ -467,12 +485,12 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         <section className="tienda-historia" aria-labelledby="titulo-historia">
           <h2 id="titulo-historia">{T.historiaTitulo}</h2>
           <p>
-            {esBR ? HISTORIA_BR : 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
+            {esBR ? HISTORIA_BR : esBO ? HISTORIA_BO : 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
               + 'las seis variedades de mayor valor del Reishi y desarrolló un proceso propio para extraerlo. Ese extracto está '
               + 'en toda la línea: las bebidas, los suplementos y el cuidado personal. En el café y las bebidas se disuelve por '
               + 'completo: no queda nada en el fondo de la taza.'}
           </p>
-          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : ''}.</>}</p>
+          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : esBO ? '; en Bolivia, con oficinas en Santa Cruz y La Paz' : ''}.</>}</p>
         </section>
 
         {/* ── Preguntas ─────────────────────────────────────────────────── */}
@@ -489,7 +507,9 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
       </main>
 
       {/* ── El puente al negocio (8 oct 2026, Director) — en la banda carbón de la marca madre ── */}
-      <section className="tienda-puente">
+      {/* En Bolivia no (6 dic 2026): ni Queswa ni la presentación conocen todavía el país, y
+          allá la invitación al negocio no se abre desde el catálogo (mercados.md, fase 2). */}
+      {!esBO && <section className="tienda-puente">
         <div className="tienda-ancho">
           <p className="tienda-puente-titulo">{T.puenteTitulo}</p>
           <p>{T.puenteTexto(esUS ? 'Las formas de empezar' : 'Las cuatro formas de empezar')}</p>
@@ -501,7 +521,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
             {!esBR && <Link href={esUS ? '/servilleta/estados-unidos' : '/servilleta'} className="tienda-enlace">Ver la presentación <ChevronRight className="h-4 w-4" /></Link>}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── 3. La barra del pedido ───────────────────────────────────────── */}
       {unidades > 0 && !hayHoja && (
@@ -585,8 +605,9 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
 function Tarjeta({ id, p, cantidad, fijar, abrir, pagina }: {
   id: string; p: Product; cantidad: number; fijar: (id: string, n: number) => void; abrir: () => void; pagina?: string
 }) {
-  const { masPedido: MAS_PEDIDO, imagen: imagenVitrina, precio: pesos, idioma } = useCatalogo()
-  const T = TEXTOS[idioma]
+  const catalogo = useCatalogo()
+  const { masPedido: MAS_PEDIDO, imagen: imagenVitrina, precio: pesos } = catalogo
+  const T = textosDe(catalogo)
   return (
     <article className="tienda-tarjeta">
       <button type="button" className="tienda-foto" onClick={abrir} aria-label={T.ver(p.name)}>
@@ -609,7 +630,7 @@ function Tarjeta({ id, p, cantidad, fijar, abrir, pagina }: {
 function Cantidad({ id, nombre, cantidad, fijar, grande = false, max }: {
   id: string; nombre: string; cantidad: number; fijar: (id: string, n: number) => void; grande?: boolean; max?: number
 }) {
-  const T = TEXTOS[useCatalogo().idioma]
+  const T = textosDe(useCatalogo())
   if (cantidad === 0) {
     return (
       <button type="button" className={`tienda-boton tienda-agregar${grande ? ' grande' : ''}`} onClick={() => fijar(id, 1)}>
@@ -631,7 +652,7 @@ function Cantidad({ id, nombre, cantidad, fijar, grande = false, max }: {
 // ─── Hoja (sube desde abajo en el celular; ventana centrada en el computador) ─
 
 function Hoja({ titulo, cerrar, children }: { titulo: string; cerrar: () => void; children: React.ReactNode }) {
-  const T = TEXTOS[useCatalogo().idioma]
+  const T = textosDe(useCatalogo())
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => { if (e.key === 'Escape') cerrar() }
     window.addEventListener('keydown', tecla)
@@ -677,8 +698,9 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
   abrirOtro: (id: string) => void; cantidadDe: (id: string) => number; enlace: () => string | null
   unidades: number; pagoGano: boolean; pagarAhora: () => void; seguirComprando: () => void
 }) {
-  const { productos: productData, imagen: imagenVitrina, precio: pesos, pais, idioma } = useCatalogo()
-  const T = TEXTOS[idioma]
+  const catalogo = useCatalogo()
+  const { productos: productData, imagen: imagenVitrina, precio: pesos, pais, idioma } = catalogo
+  const T = textosDe(catalogo)
   const cuerpo = useRef<HTMLDivElement>(null)
   const [copiado, setCopiado] = useState(false)
   useEffect(() => { cuerpo.current?.scrollTo({ top: 0 }); setCopiado(false) }, [id])
@@ -701,7 +723,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
                 {copiado ? <><Check className="h-4 w-4" /> {T.enlaceCopiado}</> : <><Share2 className="h-4 w-4" /> {T.compartir}</>}
               </button>
             )}
-            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'BR' ? '' : `${pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} `}{T.entregaAcuerda(atiende ?? T.suDistribuidorMin)}</>}</p>
+            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'BR' || pais === 'BO' ? '' : `${pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} `}{T.entregaAcuerda(atiende ?? T.suDistribuidorMin)}</>}</p>
             <p className="tienda-ficha-desc">{p.shortDescription}</p>
             {p.benefits.length > 0 && (
               <ul className="tienda-ficha-beneficios">
@@ -762,7 +784,8 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
                   polisacáridos, entre ellos los betaglucanos, y los triterpenos, con más de doscientas variantes
                   identificadas. Es el hongo más estudiado, con tradición milenaria en Asia
                   {/* En Estados Unidos sin la declaración de las defensas: allá la juzga la FDA, no el INVIMA. */}
-                  {p.categoria === 'Cosmético' || pais === 'US' ? '.' : ', y como parte de la rutina apoya el funcionamiento normal de las defensas.'}
+                  {/* Fuera de Colombia sin la declaración de las defensas: la aprobó el INVIMA, no la FDA ni AGEMED. */}
+                  {p.categoria === 'Cosmético' || pais !== 'CO' ? '.' : ', y como parte de la rutina apoya el funcionamiento normal de las defensas.'}
                 </p>
               </details>
             )}
@@ -829,9 +852,13 @@ function Pedido({ carrito, total, socio, fijar, enviado, enviar, seguirComprando
   enviado: boolean; enviar: () => void; seguirComprando: () => void
   pagoGano: boolean; pagarGano: () => void
 }) {
-  const { productos: productData, imagen: imagenVitrina, precio: pesos, idioma, pedidoPorWhatsApp } = useCatalogo()
-  const T = TEXTOS[idioma]
+  const catalogo = useCatalogo()
+  const { productos: productData, imagen: imagenVitrina, precio: pesos } = catalogo
+  const T = textosDe(catalogo)
   const quien = socio?.nombre ?? T.tuDistribuidor
+  // Con `pedidoAlSocio` (Bolivia) el pedido sale solo si se conoce el WhatsApp del socio;
+  // sin él, la hoja muestra la lista para enseñársela.
+  const pedidoPorWhatsApp = catalogo.pedidoPorWhatsApp && (!catalogo.pedidoAlSocio || !!socio?.whatsapp)
   if (carrito.length === 0) {
     return (
       <div className="tienda-hoja-cuerpo tienda-vacio">
@@ -886,7 +913,9 @@ function Pedido({ carrito, total, socio, fijar, enviado, enviar, seguirComprando
         ) : (
           <div className="tienda-pedido-sigue">
             <Truck className="h-5 w-5" />
-            <p>Se abre WhatsApp con su pedido escrito; al enviarlo le llega a Queswa, el asistente de {socio ? socio.primerNombre : 'su distribuidor'}. <strong>{quien} le escribe</strong> para acordar el pago y la entrega. Todavía no paga nada.</p>
+            <p>{catalogo.pedidoAlSocio
+              ? <>Se abre WhatsApp con su pedido y el total escritos; al enviarlo le llega a {socio ? socio.primerNombre : 'su distribuidor'}. <strong>Con {quien}</strong> acuerda el pago y la entrega. Todavía no paga nada.</>
+              : <>Se abre WhatsApp con su pedido escrito; al enviarlo le llega a Queswa, el asistente de {socio ? socio.primerNombre : 'su distribuidor'}. <strong>{quien} le escribe</strong> para acordar el pago y la entrega. Todavía no paga nada.</>}</p>
           </div>
         )}
       </div>

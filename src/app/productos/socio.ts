@@ -23,7 +23,15 @@ const RE_REF = /^[a-z0-9-]{2,80}$/
  * socia inscrita en Colombia que comparte para Estados Unidos no puede despachar
  * desde allá.
  */
-export interface Resuelto { slug: string | null; constructorId: string; nombre: string; foto: string | null; pagoGano: boolean; pais: PaisCatalogo }
+export interface Resuelto {
+  slug: string | null; constructorId: string; nombre: string; foto: string | null; pagoGano: boolean; pais: PaisCatalogo
+  /**
+   * Solo para un socio de Bolivia (6 dic 2026), en dígitos: allá el pedido le llega
+   * directo a él por WhatsApp (catalogo.ts, `pedidoAlSocio`). En Colombia el pedido
+   * va a Queswa y el número del socio no sale en la página.
+   */
+  whatsapp: string | null
+}
 
 /**
  * Resuelve el ref de la URL al socio, UNA vez por petición y en dos idas a la base.
@@ -62,7 +70,7 @@ export const resolver = cache(async (refCrudo: string): Promise<Resuelto | null>
   }
 
   const [usuario, pagoGano] = await Promise.all([
-    supabase.from('private_users').select('name, pais, gano_excel_id').eq('constructor_id', fila.constructor_id).maybeSingle(),
+    supabase.from('private_users').select('name, pais, gano_excel_id, whatsapp').eq('constructor_id', fila.constructor_id).maybeSingle(),
     // «Pagar a Gano Excel» (17 oct 2026): solo si el socio tiene su contraseña de Gano guardada.
     tienePagoGano(fila.constructor_id),
   ])
@@ -77,22 +85,26 @@ export const resolver = cache(async (refCrudo: string): Promise<Resuelto | null>
   // office con Cargar Compras (queswa.app src/lib/backoffice-gano.ts). Un socio de
   // Bolivia con contraseña guardada no muestra el botón; su cliente le paga a él.
   const pagoEnSuPais = pagoGano && (pais ?? 'CO') === 'CO'
-  return { slug: fila.slug, constructorId: fila.constructor_id, nombre: usuario.data.name, foto: fila.foto_url, pagoGano: pagoEnSuPais, pais: paisCatalogo(pais) }
+  const paisDelCatalogo = paisCatalogo(pais)
+  const digitos = (usuario.data.whatsapp ?? '').replace(/\D/g, '')
+  const whatsapp = paisDelCatalogo === 'BO' && digitos.length >= 8 ? digitos : null
+  return { slug: fila.slug, constructorId: fila.constructor_id, nombre: usuario.data.name, foto: fila.foto_url, pagoGano: pagoEnSuPais, pais: paisDelCatalogo, whatsapp }
 })
 
 export function aSocio(r: Resuelto): Socio {
   const partes = r.nombre.trim().split(/\s+/)
-  return { nombre: partes.slice(0, 2).join(' '), primerNombre: partes[0], foto: r.foto, slug: r.slug, constructorId: r.constructorId, pagoGano: r.pagoGano }
+  return { nombre: partes.slice(0, 2).join(' '), primerNombre: partes[0], foto: r.foto, slug: r.slug, constructorId: r.constructorId, pagoGano: r.pagoGano, whatsapp: r.whatsapp }
 }
 
 /**
  * El país del catálogo en esta visita: el de la cuenta del socio. `?pais=us` o
  * `?pais=co` lo fuerzan, para revisar un catálogo antes de que exista un socio de
  * ese país (como en la Presentación). `?pais=br` (5 dic 2026) abre el de Brasil, que
- * todavía no le toca a ningún socio por su inscripción (catalogo.ts). Sin socio, Colombia.
+ * todavía no le toca a ningún socio por su inscripción (catalogo.ts), y `?pais=bo`
+ * (6 dic 2026) el de Bolivia. Sin socio, Colombia.
  */
 export function paisDeLaVisita(r: Resuelto | null, busqueda?: Record<string, string | string[] | undefined>): PaisCatalogo {
   const forzado = typeof busqueda?.pais === 'string' ? busqueda.pais.toUpperCase() : ''
-  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR') return forzado
+  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR' || forzado === 'BO') return forzado
   return r?.pais ?? 'CO'
 }

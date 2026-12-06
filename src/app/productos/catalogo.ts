@@ -18,13 +18,18 @@
  * Brasil (5 dic 2026) está construido, en portugués, pero solo se abre con
  * `?pais=br` (socio.ts): `paisCatalogo` no lo mapea hasta que haya precios en reais
  * y el canal de WhatsApp sepa tomar su pedido (`pedidoPorWhatsApp`).
+ *
+ * Bolivia (6 dic 2026, catalogo-bolivia.ts) sí lo ve el socio inscrito allá: cinco
+ * productos en bolivianos, y el pedido sale directo a su WhatsApp (`pedidoAlSocio`).
  */
 
 import { productData, LINEAS, PREGUNTAS, MAS_PEDIDO, imagenVitrina, pesos, type Product } from './catalogo-datos'
 import { productDataUS, LINEAS_US, PREGUNTAS_US, MAS_PEDIDO_US } from './catalogo-usa'
 import { productDataBR, LINEAS_BR, PREGUNTAS_BR, MAS_PEDIDO_BR, reais } from './catalogo-brasil'
+import { productDataBO, LINEAS_BO, PREGUNTAS_BO, MAS_PEDIDO_BO, bolivianos } from './catalogo-bolivia'
+import { TEXTOS, type TextosTienda } from './textos-tienda'
 
-export type PaisCatalogo = 'CO' | 'US' | 'BR'
+export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO'
 
 export interface Catalogo {
   pais: PaisCatalogo
@@ -46,6 +51,13 @@ export interface Catalogo {
    * leería como el 3 en 1 de aquí, con su precio en pesos.
    */
   pedidoPorWhatsApp: boolean
+  /**
+   * Bolivia (6 dic 2026): el pedido va al WhatsApp del socio, no al de Queswa, con
+   * el total en su moneda. Sin el número del socio, la hoja muestra la lista.
+   */
+  pedidoAlSocio?: boolean
+  /** Los textos de la vitrina que cambian en ese país (sobre los de su idioma). */
+  textos?: Partial<TextosTienda>
 }
 
 /** Dólares con coma de miles y la moneda escrita: «$1,020 USD», «$47.50 USD». */
@@ -70,12 +82,29 @@ export const CATALOGOS: Record<PaisCatalogo, Catalogo> = {
     imagen: (id) => productDataBR[id]?.image ?? '', precio: reais, claveCarrito: 'carrito_catalogo_br',
     idioma: 'pt', moneda: 'reais', pedidoPorWhatsApp: false,
   },
+  BO: {
+    pais: 'BO', productos: productDataBO, lineas: LINEAS_BO, preguntas: PREGUNTAS_BO, masPedido: MAS_PEDIDO_BO,
+    imagen: (id) => productDataBO[id]?.image ?? '', precio: bolivianos, claveCarrito: 'carrito_catalogo_bo',
+    idioma: 'es', moneda: 'bolivianos', pedidoPorWhatsApp: true, pedidoAlSocio: true,
+    textos: {
+      bajada: 'Café, chocolate y cápsulas de Ganoderma. Elija aquí y envíe su pedido por WhatsApp.',
+      rol: 'Distribuidor independiente · Fabrica Gano Excel',
+      paso2: ['Envíelo por WhatsApp', 'Le llega directo a su distribuidor, con los productos y el total en bolivianos.'],
+      paso3Texto: () => 'Acuerdan el pago, por QR, transferencia o en efectivo, y la entrega.',
+    },
+  },
+}
+
+/** Los textos de la vitrina de un catálogo: los de su idioma, con los propios del país encima. */
+export function textosDe(cat: Catalogo): TextosTienda {
+  return { ...TEXTOS[cat.idioma], ...cat.textos }
 }
 
 /**
- * El país del catálogo a partir del de la cuenta del socio («US», «CO», null…).
+ * El país del catálogo a partir del de la cuenta del socio («US», «BO», «CO», null…).
  * «BR» todavía cae en Colombia: Brasil se abre solo con ?pais=br (ver arriba).
  */
 export function paisCatalogo(pais: string | null | undefined): PaisCatalogo {
-  return (pais || '').toUpperCase() === 'US' ? 'US' : 'CO'
+  const p = (pais || '').toUpperCase()
+  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : 'CO'
 }

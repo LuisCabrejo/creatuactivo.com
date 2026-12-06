@@ -44,6 +44,13 @@ export const TARJETA_CATALOGO_US = {
  * La del catálogo de Brasil (5 dic 2026): las cuatro cajas de la línea trufada sobre
  * el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-brasil.mjs.
  */
+export const TARJETA_CATALOGO_BO = {
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-bo-v1.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Las cajas del PIOIR Café 3 en 1, Café Negro y Chocolate, y los frascos de cápsulas Ganoderma y Excellium',
+} as const
+
 export const TARJETA_CATALOGO_BR = {
   url: 'https://creatuactivo.com/productos/tarjeta-catalogo-br-v1.jpg',
   width: 1200,
@@ -53,7 +60,7 @@ export const TARJETA_CATALOGO_BR = {
 
 /** La tarjeta del catálogo de ese país. */
 export function tarjetaCatalogo(pais: PaisCatalogo) {
-  return pais === 'US' ? TARJETA_CATALOGO_US : pais === 'BR' ? TARJETA_CATALOGO_BR : TARJETA_CATALOGO
+  return pais === 'US' ? TARJETA_CATALOGO_US : pais === 'BR' ? TARJETA_CATALOGO_BR : pais === 'BO' ? TARJETA_CATALOGO_BO : TARJETA_CATALOGO
 }
 
 /**
@@ -78,6 +85,8 @@ const TARJETAS_LINEA: Record<PaisCatalogo, Record<string, { archivo: string; alt
   },
   // Brasil tiene una sola línea: deja la tarjeta del catálogo.
   BR: {},
+  // Bolivia (6 dic 2026): cinco productos; las dos líneas dejan la tarjeta del catálogo.
+  BO: {},
 }
 
 export function tarjetaLinea(linea: string, pais: PaisCatalogo) {
@@ -99,8 +108,8 @@ export const VERSION_TARJETAS_PRODUCTO = 'v1'
 
 export function tarjetaProducto(id: string, nombre: string, pais: PaisCatalogo = 'CO') {
   return {
-    // Las de Estados Unidos (27 nov 2026) y Brasil (5 dic 2026), con la foto de allá, en su carpeta.
-    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : pais === 'BR' ? 'brasil/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
+    // Las de Estados Unidos (27 nov 2026), Brasil (5 dic 2026) y Bolivia (6 dic 2026), con la foto de allá, en su carpeta.
+    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : pais === 'BR' ? 'brasil/' : pais === 'BO' ? 'bolivia/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
     width: 1200,
     height: 630,
     alt: `${nombre}, la foto del producto`,

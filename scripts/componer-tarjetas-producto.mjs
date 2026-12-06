@@ -48,6 +48,9 @@ for (const f of readdirSync(USA).filter((f) => f.endsWith('.png'))) fuentes.push
 // Brasil (5 dic 2026): las fotos de ganoexcel.com.br, en tarjetas/brasil/.
 const BRASIL = join(RAIZ, 'public/productos/brasil');
 for (const f of readdirSync(BRASIL).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(BRASIL, f), join(DESTINO, 'brasil')]);
+// Bolivia (6 dic 2026): las fotos del back office de Gano iTouch Bolivia, en tarjetas/bolivia/.
+const BOLIVIA = join(RAIZ, 'public/productos/bolivia');
+for (const f of readdirSync(BOLIVIA).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(BOLIVIA, f), join(DESTINO, 'bolivia')]);
 
 const v = version();
 const solo = process.argv[2];

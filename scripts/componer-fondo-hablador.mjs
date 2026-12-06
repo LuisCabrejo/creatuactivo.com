@@ -213,8 +213,85 @@ async function escenaGanocafe({ ancho = ESCENA_ANCHO, arriba = ESCENA_ARRIBA, iz
   };
 }
 
+// ── Bolivia (6 dic 2026): PIOIR Café 3 en 1 junto a la taza ───────────────────
+// Sin escena de IA: dos fotos reales. La taza humeante de la Presentación (la misma
+// del fondo-cafe-v1) a la derecha, y delante de la pared, a la izquierda, la foto
+// oficial de la caja de Bolivia (public/productos/bolivia/cafe-3-en-1.png, con fondo
+// transparente). Las dos están tomadas a la altura de la mesa: por eso sí casan, a
+// diferencia del montaje de Colombia que se descartó el 21 nov (la caja escaneada de
+// frente contra la taza vista desde arriba). La caja se apaga hacia la izquierda y
+// abajo, con la luz de la taza, y lleva su sombra de contacto y un reflejo débil en
+// la mesa negra, como la taza.
+// Medidas en la pieza recortada: la caja va de 8 a 51 mm en x, con la base a 121,5;
+// la taza, con su asa, de 55,5 a 92,5 mm, con la base a 126. El QR va a la derecha
+// de la caja y encima de la taza, de 60 a 85 mm, como en el de Estados Unidos.
+// ⚠️ La foto de la caja mide 412 px de ancho: a 43 mm queda a unos 245 ppp. Si llega
+// una foto más grande, se reemplaza aquí.
+const BOLIVIA = {
+  caja: join(RAIZ, 'public/productos/bolivia/cafe-3-en-1.png'),
+  recorte: { left: 183, top: 80, width: 413, height: 659 },  // el contorno de la caja en la foto
+  cajaAncho: 43, cajaIzq: 8, cajaBase: 121.5, luz: 0.74,
+  taza: { x0: 357, x1: 830, base: 1569 },                     // la taza con su asa, en producto-cafe.webp
+  tazaAncho: 37, tazaIzq: 55.5, tazaBase: 126,
+};
+
+async function montajeBolivia({ caja, recorte, cajaAncho, cajaIzq, cajaBase, luz, taza, tazaAncho, tazaIzq, tazaBase } = BOLIVIA) {
+  // La taza: la foto entera a la escala de la taza, apagada en una elipse alrededor
+  // de la taza y el vapor.
+  const esc = mm(tazaAncho) / (taza.x1 - taza.x0);
+  const meta = await sharp(FOTO).metadata();
+  const { data: f, info: fi } = await sharp(FOTO).resize(Math.round(meta.width * esc), Math.round(meta.height * esc))
+    .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const cx = (taza.x0 + taza.x1) / 2 / meta.width, cy = 1250 / meta.height;
+  for (let y = 0; y < fi.height; y++) {
+    for (let x = 0; x < fi.width; x++) {
+      const d = Math.hypot((x / fi.width - cx) / 0.42, (y / fi.height - cy) / 0.24);
+      f[(y * fi.width + x) * 4 + 3] = Math.round(255 * (1 - suave(0.7, 1.05, d)));
+    }
+  }
+  const fl = mm(tazaIzq + 3) - Math.round(taza.x0 * esc), ft = mm(tazaBase + 3) - Math.round(taza.base * esc);
+  const cl = Math.max(0, -fl), ct = Math.max(0, -ft);
+  const tazaCapa = await sharp(f, { raw: { width: fi.width, height: fi.height, channels: 4 } })
+    .extract({ left: cl, top: ct, width: Math.min(fi.width - cl, W - Math.max(0, fl)), height: Math.min(fi.height - ct, H - Math.max(0, ft)) })
+    .png().toBuffer();
+
+  // La caja, con la luz de la taza: más oscura a la izquierda y abajo.
+  const bw = mm(cajaAncho), bh = Math.round(bw * recorte.height / recorte.width);
+  const { data: c, info: ci } = await sharp(caja).extract(recorte).resize(bw, bh).ensureAlpha().raw()
+    .toBuffer({ resolveWithObject: true });
+  for (let y = 0; y < ci.height; y++) {
+    for (let x = 0; x < ci.width; x++) {
+      const i = (y * ci.width + x) * 4;
+      const k = luz * (0.78 + 0.22 * (x / ci.width)) * (1 - 0.18 * suave(0.6, 1, y / ci.height));
+      c[i] = Math.round(c[i] * k); c[i + 1] = Math.round(c[i + 1] * k * 0.97); c[i + 2] = Math.round(c[i + 2] * k * 0.92);
+    }
+  }
+  const crudo = { raw: { width: ci.width, height: ci.height, channels: 4 } };
+  // El reflejo: la caja volteada, al 14 % y apagándose en el 18 % de su alto.
+  const rf = await sharp(c, crudo).flip().raw().toBuffer();
+  const rh = Math.round(bh * 0.18);
+  const rb = Buffer.alloc(ci.width * rh * 4);
+  for (let y = 0; y < rh; y++) {
+    for (let x = 0; x < ci.width; x++) {
+      const i = (y * ci.width + x) * 4;
+      rb[i] = rf[i]; rb[i + 1] = rf[i + 1]; rb[i + 2] = rf[i + 2];
+      rb[i + 3] = Math.round(rf[i + 3] * 0.14 * (1 - y / rh));
+    }
+  }
+  const sw = bw + mm(6), sh = mm(5);
+  const sombra = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${sw}" height="${sh}"><ellipse cx="${sw / 2}" cy="${sh / 2}" rx="${sw / 2 - 4}" ry="${sh / 2 - 4}" fill="black" fill-opacity="0.9"/></svg>`))
+    .blur(mm(1)).png().toBuffer();
+  const izq = mm(cajaIzq + 3), base = mm(cajaBase + 3);
+  return [
+    { input: tazaCapa, left: Math.max(0, fl), top: Math.max(0, ft) },
+    { input: sombra, left: izq - mm(3), top: base - Math.round(sh / 2) },
+    { input: await sharp(rb, { raw: { width: ci.width, height: rh, channels: 4 } }).blur(2).png().toBuffer(), left: izq, top: base },
+    { input: await sharp(c, crudo).png().toBuffer(), left: izq, top: base - bh },
+  ];
+}
+
 // `node scripts/componer-fondo-hablador.mjs usa` compone solo los fondos cuyo nombre
-// contiene «usa» (o «salon», «gimnasio», «naturista»): así un fondo nuevo no reescribe los que ya
+// contiene «usa» (o «bolivia», «salon», «gimnasio», «naturista»): así un fondo nuevo no reescribe los que ya
 // están publicados.
 const SOLO = process.argv[2];
 const toca = (archivo) => !SOLO || archivo.includes(SOLO);
@@ -225,6 +302,7 @@ for (const [archivo, fondo, capas] of [
   ['fondo-cafe-ganocafe-v3.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe()]],
   ['fondo-cafe-ganocafe-grande-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(GRANDE)]],
   ['fondo-cafe-ganocafe-usa-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(USA)]],
+  ['fondo-cafe-pioir-bolivia-v1.jpg', { r: 0, g: 0, b: 0 }, () => montajeBolivia()],
   ['fondo-salon-v3.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(SALON)]],
   ['fondo-gimnasio-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(GIMNASIO)]],
   ['fondo-naturista-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(NATURISTA)]],
@@ -250,6 +328,7 @@ if (existsSync(ICC)) {
   for (const [rgb, cmyk] of [
     ['fondo-cafe-ganocafe-grande-v1.jpg', 'fondo-ganocafe-grande-cmyk-v1.jpg'],
     ['fondo-cafe-ganocafe-usa-v1.jpg', 'fondo-ganocafe-usa-cmyk-v1.jpg'],
+    ['fondo-cafe-pioir-bolivia-v1.jpg', 'fondo-pioir-bolivia-cmyk-v1.jpg'],
     ['fondo-salon-v3.jpg', 'fondo-salon-cmyk-v3.jpg'],
     ['fondo-gimnasio-v1.jpg', 'fondo-gimnasio-cmyk-v1.jpg'],
     ['fondo-naturista-v1.jpg', 'fondo-naturista-cmyk-v1.jpg'],

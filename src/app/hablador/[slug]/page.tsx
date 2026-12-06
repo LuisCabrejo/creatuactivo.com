@@ -21,6 +21,9 @@
  *     con Queswa en el catálogo. Una sola acción: escanear.
  *   · SIN PRECIO: un precio impreso caduca y no se puede retirar del mostrador.
  *   · SIN DECLARACIÓN DE SALUD: el café se vende por lo sensorial y el ritual.
+ *   · CON LA LÍNEA LEGAL DE SU PAÍS al pie (6 dic 2026), la misma de los flyers de
+ *     bienestar: INVIMA en Colombia, distribuidor + FDA en Estados Unidos, distribuidor
+ *     + SENASAG en Bolivia. El del salón no la lleva (cosméticos). Texto en pieza.ts.
  *   · LA ETIQUETA ES LA REAL (public/productos/_set/limpios), nunca la que dibuja una
  *     IA. La escena de `?variante=ganocafe` se generó con Nano Banana y lleva encima
  *     la etiqueta real (scripts/hablador-reetiquetar-caja.py); el QR, nunca con IA.
@@ -40,7 +43,7 @@ import QRCode from 'qrcode'
 import { resolver } from '@/app/productos/socio'
 import SinOrbe from '@/components/SinOrbe'
 import BotonImprimir from './BotonImprimir'
-import { CEJA, BAJADA, PASOS, NEGOCIOS, negocioDe } from './pieza'
+import { CEJA, BAJADA, BAJADA_BO, PASOS, NEGOCIOS, negocioDe, leyendaDe } from './pieza'
 
 export const dynamic = 'force-dynamic'
 
@@ -70,6 +73,12 @@ const VARIANTES: Record<string, { fondo: string; color: string; clase: string; b
   'ganocafe-usa': {
     fondo: '/images/hablador/fondo-cafe-ganocafe-usa-v1.jpg', color: '#000000', clase: 'hab-pieza--escena hab-pieza--qr-lateral hab-pieza--qr-usa',
     bajada: BAJADA,
+  },
+  // Bolivia (6 dic 2026): la caja de PIOIR Café 3 en 1 junto a la taza, dos fotos reales
+  // (sin escena de IA). Misma maqueta que la de Estados Unidos: el QR de 60 a 85 mm.
+  'ganocafe-bo': {
+    fondo: '/images/hablador/fondo-cafe-pioir-bolivia-v1.jpg', color: '#000000', clase: 'hab-pieza--escena hab-pieza--qr-lateral hab-pieza--qr-usa',
+    bajada: BAJADA_BO,
   },
   // Por negocio (27 nov 2026): el texto sale de NEGOCIOS (pieza.ts). En el gimnasio los
   // productos van bajos y a lo ancho: el QR va en el eje, encima de la mancuerna.
@@ -108,27 +117,31 @@ export default async function Hablador({
   // ?pais=us: el hablador de Estados Unidos (27 nov 2026), con la caja del Gano Café
   // 3-in-1 de allá, y su QR abre /{slug}/hablador-us, que cuenta el escaneo y lleva al
   // catálogo de allá.
-  const esUS = searchParams?.pais === 'us'
+  // ?pais=bo: el de Bolivia (6 dic 2026), igual, con la caja de PIOIR Café 3 en 1 y el
+  // QR a /{slug}/hablador-bo.
+  const pais = searchParams?.pais === 'us' ? 'us' : searchParams?.pais === 'bo' ? 'bo' : null
   // ?negocio=salon|gimnasio|naturista (27 nov 2026): el hablador de cada tipo de negocio. Por
-  // ahora solo en Colombia; en Estados Unidos sale el de cafetería.
-  const negocio = esUS ? 'cafeteria' : negocioDe(searchParams?.negocio)
+  // ahora solo en Colombia; en Estados Unidos y Bolivia sale el de cafetería.
+  const negocio = pais ? 'cafeteria' : negocioDe(searchParams?.negocio)
   const n = NEGOCIOS[negocio]
-  const variante = esUS ? 'ganocafe-usa' : negocio !== 'cafeteria' ? negocio
+  const variante = pais === 'us' ? 'ganocafe-usa' : pais === 'bo' ? 'ganocafe-bo' : negocio !== 'cafeteria' ? negocio
     : VARIANTES[String(searchParams?.variante)] ? String(searchParams?.variante) : POR_DEFECTO
   const v = VARIANTES[variante]
-  const conPdf = variante === POR_DEFECTO || variante === 'ganocafe-usa' || negocio !== 'cafeteria'
-  const consultaPdf = esUS ? '&pais=us' : negocio !== 'cafeteria' ? `&negocio=${negocio}` : ''
+  const conPdf = variante === POR_DEFECTO || pais !== null || negocio !== 'cafeteria'
+  const consultaPdf = pais ? `&pais=${pais}` : negocio !== 'cafeteria' ? `&negocio=${negocio}` : ''
   if (r.slug !== params.slug) {
     const consulta = new URLSearchParams()
     if (sangrado) consulta.set('sangrado', '1')
-    if (esUS) consulta.set('pais', 'us')
+    if (pais) consulta.set('pais', pais)
     else if (negocio !== 'cafeteria') consulta.set('negocio', negocio)
     else if (variante !== POR_DEFECTO) consulta.set('variante', variante)
     const resto = consulta.toString()
     permanentRedirect(`/hablador/${r.slug}${resto ? `?${resto}` : ''}`)
   }
 
-  const enlace = `creatuactivo.com/${r.slug}/${esUS ? 'hablador-us' : n.destino}`
+  const enlace = `creatuactivo.com/${r.slug}/${pais ? `hablador-${pais}` : n.destino}`
+  // La línea legal de su país al pie (6 dic 2026; el texto y el porqué, en pieza.ts).
+  const leyenda = leyendaDe(pais === 'us' ? 'US' : pais === 'bo' ? 'BO' : 'CO', negocio)
   // El margen blanco del QR lo pone su recuadro (2,6 mm, más de 3 módulos), no la librería.
   const qr = await QRCode.toString(`https://${enlace}`, {
     type: 'svg',
@@ -168,7 +181,7 @@ export default async function Hablador({
         )}
       </div>}
 
-      <section className={`hab-pieza ${v.clase}`} aria-label="Hablador">
+      <section className={`hab-pieza ${v.clase}${leyenda ? ' hab-pieza--leyenda' : ''}`} aria-label="Hablador">
         <div className="hab-contenido">
           <div className="hab-arriba">
             <p className="hab-ceja">{CEJA}</p>
@@ -180,6 +193,8 @@ export default async function Hablador({
             <div className="hab-qr" dangerouslySetInnerHTML={{ __html: qr }} />
             <p className="hab-pasos">{PASOS}</p>
             <p className="hab-enlace">{enlace}</p>
+            {/* El número de registro, entero: el navegador lo partía en un guion («08-»). */}
+            {leyenda && <p className="hab-leyenda">{leyenda.split(/(N\.º\u00a0[\d-]+)/).map((t, i) => (i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{t}</span> : t))}</p>}
           </div>
         </div>
       </section>
@@ -240,6 +255,10 @@ body:has(.hab-escritorio--vista) .hab-pieza, body:has(.hab-escritorio--vista) .h
 .hab-qr svg { width: 100%; height: 100%; display: block; }
 .hab-pasos { margin: 3.4mm 0 0; font-size: 7.6pt; font-weight: 500; color: var(--h-titulo); letter-spacing: .005em; }
 .hab-enlace { margin: 1.2mm 0 0; font-size: 6pt; color: var(--h-texto-3); }
+/* La línea legal (pieza.ts): 5 pt en los 82 mm del enlace, con el último renglón a
+   3,6 mm del corte, como en el PDF; los pasos y el enlace suben lo que ella ocupa. */
+.hab-pieza--leyenda .hab-contenido { padding-bottom: 3mm; }
+.hab-leyenda { margin: 1.2mm 0 0; max-width: 82mm; font-size: 5pt; line-height: 1.35; color: var(--h-texto-2); }
 
 @page { size: ${ancho}mm ${alto}mm; margin: 0; }
 @media print {

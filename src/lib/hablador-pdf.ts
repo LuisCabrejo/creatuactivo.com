@@ -28,7 +28,7 @@
 import { PDFDocument, cmyk, pushGraphicsState, popGraphicsState, setCharacterSpacing, type PDFFont, type PDFPage, type Color } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import QRCode from 'qrcode'
-import { CEJA, PASOS, NEGOCIOS, type Negocio } from '@/app/hablador/[slug]/pieza'
+import { CEJA, BAJADA_BO, PASOS, NEGOCIOS, leyendaDe, type Negocio } from '@/app/hablador/[slug]/pieza'
 
 const PT = 72 / 25.4                  // puntos por mm
 const SANGRE = 3
@@ -47,6 +47,8 @@ export interface InsumosHablador {
   fondoCmyk: ArrayBuffer | Uint8Array   // fondo-ganocafe-grande-cmyk-v1.jpg
   /** La escena con la caja de Estados Unidos (27 nov 2026): fondo-ganocafe-usa-cmyk-v1.jpg. */
   fondoUsaCmyk: ArrayBuffer | Uint8Array
+  /** Bolivia (6 dic 2026), la caja de PIOIR Café 3 en 1 junto a la taza: fondo-pioir-bolivia-cmyk-v1.jpg. */
+  fondoBoCmyk: ArrayBuffer | Uint8Array
   /** Por negocio (27 nov 2026): fondo-salon-cmyk-v3.jpg y fondo-gimnasio-cmyk-v1.jpg. */
   fondoSalonCmyk: ArrayBuffer | Uint8Array
   fondoGimnasioCmyk: ArrayBuffer | Uint8Array
@@ -69,6 +71,8 @@ const TEXTO_PIEZA = { ceja: 13.31, titulo: [24.20, 33.00], bajada: 39.89, pasos:
 const PIEZAS = {
   CO: { ...TEXTO_PIEZA, qr: { x: 54.5, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
   US: { ...TEXTO_PIEZA, qr: { x: 60, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
+  // Bolivia (6 dic 2026): la caja a la izquierda, como la de Estados Unidos; el QR, donde el de allá.
+  BO: { ...TEXTO_PIEZA, qr: { x: 60, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
   salon: { ...TEXTO_PIEZA, qr: { x: 54.5, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
   gimnasio: { ...TEXTO_PIEZA, qr: { x: 37.5, y: 53, lado: 25, margen: 2.5, radio: 2.6 } },
   // Farmacia y tienda naturista: arriba a la izquierda, sobre el hongo (`.hab-pieza--qr-naturista`).
@@ -77,15 +81,16 @@ const PIEZAS = {
 
 /**
  * El PDF del hablador del socio, con el QR a `https://creatuactivo.com/{slug}/hablador`,
- * o a `/{slug}/hablador-us` el de Estados Unidos, que abre el catálogo de allá.
+ * o a `/{slug}/hablador-us` el de Estados Unidos y `/{slug}/hablador-bo` el de Bolivia,
+ * que abren el catálogo de su país.
  */
-export async function crearPdfHablador(slug: string, insumos: InsumosHablador, pais: 'CO' | 'US' = 'CO', negocio: Negocio = 'cafeteria'): Promise<Uint8Array> {
-  // Estados Unidos, por ahora, solo con el de cafetería.
-  if (pais === 'US') negocio = 'cafeteria'
-  const pieza = pais === 'US' ? 'US' : negocio === 'cafeteria' ? 'CO' : negocio
+export async function crearPdfHablador(slug: string, insumos: InsumosHablador, pais: 'CO' | 'US' | 'BO' = 'CO', negocio: Negocio = 'cafeteria'): Promise<Uint8Array> {
+  // Estados Unidos y Bolivia, por ahora, solo con el de cafetería.
+  if (pais !== 'CO') negocio = 'cafeteria'
+  const pieza = pais !== 'CO' ? pais : negocio === 'cafeteria' ? 'CO' : negocio
   const L = PIEZAS[pieza]
   const N = NEGOCIOS[negocio]
-  const fondos = { CO: insumos.fondoCmyk, US: insumos.fondoUsaCmyk, salon: insumos.fondoSalonCmyk, gimnasio: insumos.fondoGimnasioCmyk, naturista: insumos.fondoNaturistaCmyk }
+  const fondos = { CO: insumos.fondoCmyk, US: insumos.fondoUsaCmyk, BO: insumos.fondoBoCmyk, salon: insumos.fondoSalonCmyk, gimnasio: insumos.fondoGimnasioCmyk, naturista: insumos.fondoNaturistaCmyk }
   const doc = await PDFDocument.create()
   doc.registerFontkit(fontkit)
   const [regular, medium, semibold, fondo] = await Promise.all([
@@ -95,7 +100,7 @@ export async function crearPdfHablador(slug: string, insumos: InsumosHablador, p
     doc.embedJpg(fondos[pieza]),
   ])
 
-  const enlace = `creatuactivo.com/${slug}/${pais === 'US' ? 'hablador-us' : N.destino}`
+  const enlace = `creatuactivo.com/${slug}/${pais !== 'CO' ? `hablador-${pais.toLowerCase()}` : N.destino}`
   doc.setTitle(`Hablador de mostrador · ${slug}`)
   doc.setSubject('10 × 15 cm con 3 mm de sangrado · CMYK (ISO Coated v2 300 %, FOGRA39)')
   doc.setAuthor('CreaTuActivo.com')
@@ -111,15 +116,38 @@ export async function crearPdfHablador(slug: string, insumos: InsumosHablador, p
   texto(page, CEJA, { font: semibold, size: 8, base: L.ceja, color: ORO, tracking: 0.01 })
   texto(page, N.titulo[0], { font: semibold, size: 24, base: L.titulo[0], color: TITULO, tracking: -0.03 })
   texto(page, N.titulo[1], { font: semibold, size: 24, base: L.titulo[1], color: TITULO, tracking: -0.03 })
-  texto(page, N.bajada, { font: regular, size: 8.6, base: L.bajada, color: TEXTO_2 })
-  texto(page, PASOS, { font: medium, size: 7.6, base: L.pasos, color: TITULO, tracking: 0.005 })
+  texto(page, pais === 'BO' ? BAJADA_BO : N.bajada, { font: regular, size: 8.6, base: L.bajada, color: TEXTO_2 })
+  // La línea legal (6 dic 2026, pieza.ts): al pie, a 5 pt en los 82 mm del enlace, con
+  // el último renglón a 3,6 mm del corte. Los pasos y el enlace suben lo que ella ocupa
+  // (2 renglones en Colombia, 3 en Estados Unidos y Bolivia); sin ella, quedan donde estaban.
+  const leyenda = renglones(regular, leyendaDe(pais, negocio), LEYENDA.size, 82)
+  const primera = LEYENDA.ultima - (leyenda.length - 1) * LEYENDA.interlinea
+  const enlaceBase = leyenda.length ? primera - LEYENDA.aire : L.enlace
+  const pasosBase = leyenda.length ? enlaceBase - (L.enlace - L.pasos) : L.pasos
+  texto(page, PASOS, { font: medium, size: 7.6, base: pasosBase, color: TITULO, tracking: 0.005 })
   // El enlace cambia con el slug: si uno largo no cabe en los 82 mm, se achica.
   const tamEnlace = Math.min(6, (82 * PT) / regular.widthOfTextAtSize(enlace, 1))
-  texto(page, enlace, { font: regular, size: tamEnlace, base: L.enlace, color: TEXTO_3 })
+  texto(page, enlace, { font: regular, size: tamEnlace, base: enlaceBase, color: TEXTO_3 })
+  leyenda.forEach((r, i) => texto(page, r, { font: regular, size: LEYENDA.size, base: primera + i * LEYENDA.interlinea, color: TEXTO_2 }))
 
   qr(page, `https://${enlace}`, L.qr)
 
   return doc.save()
+}
+
+/** La línea legal: 5 pt con interlínea de 1,35 (2,38 mm), y 3,4 mm de aire bajo el enlace. */
+const LEYENDA = { size: 5, interlinea: 5 * 1.35 / PT, ultima: 146.4, aire: 3.4 } as const
+
+/** Parte un texto en renglones que caben en `ancho` mm. */
+function renglones(font: PDFFont, s: string, size: number, ancho: number): string[] {
+  const out: string[] = []
+  let r = ''
+  for (const w of s.split(' ').filter(Boolean)) {
+    const t = r ? `${r} ${w}` : w
+    if (r && font.widthOfTextAtSize(t, size) > ancho * PT) { out.push(r); r = w } else r = t
+  }
+  if (r) out.push(r)
+  return out
 }
 
 /** Una línea centrada en el eje de la pieza (50 mm), con el tracking de la página en em. */

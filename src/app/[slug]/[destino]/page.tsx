@@ -367,11 +367,13 @@ export default async function DestinoRoute({
   // enlace al catálogo. Si el registro falla, se redirige igual.
   // `hablador-us` (27 nov 2026): el QR del hablador de Estados Unidos. Cuenta igual y
   // abre el catálogo de allá, aunque el socio esté inscrito en Colombia.
+  // `hablador-bo` (6 dic 2026): el del hablador de Bolivia, igual, con el catálogo de allá.
   // `hablador-salon`, `hablador-gimnasio` y `hablador-naturista` (27 nov 2026): el QR del hablador de cada tipo
   // de negocio (NEGOCIOS en src/app/hablador/[slug]/pieza.ts). Cuenta aparte y abre el
   // catálogo en la línea del negocio (el del salón, en Cuidado personal).
   const negocioQr = negocioDelDestino(destino)
-  if (destino === 'hablador-us' || negocioQr) {
+  const paisQr = destino === 'hablador-us' ? 'us' : destino === 'hablador-bo' ? 'bo' : null
+  if (paisQr || negocioQr) {
     const cabeceras = headers()
     const agente = cabeceras.get('user-agent')
     const local = esHostLocal((cabeceras.get('host') || '').split(':')[0]) && process.env.PERMITIR_TRACKING_LOCAL !== '1'
@@ -394,7 +396,7 @@ export default async function DestinoRoute({
       }
     }
     const linea = negocioQr ? NEGOCIOS[negocioQr].linea : undefined
-    redirect(`/productos/${slug}${destino === 'hablador-us' ? '?pais=us' : linea ? `?linea=${linea}` : ''}`)
+    redirect(`/productos/${slug}${paisQr ? `?pais=${paisQr}` : linea ? `?linea=${linea}` : ''}`)
   }
 
   if (destino === 'productos') {

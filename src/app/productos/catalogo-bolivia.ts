@@ -37,7 +37,7 @@
 import type { Product } from './catalogo-datos'
 
 /** El registro que Gano Itouch Bolivia publica en la ficha de los cinco. */
-const REGISTRO_SENASAG = 'SENASAG N.º 08-05-03-19-0202'
+export const REGISTRO_SENASAG = 'SENASAG N.º 08-05-03-19-0202'
 
 /** Lo que comparten todos: el registro de Gano en Bolivia y, sin metas de salud, la misma línea. */
 const base = { invima: REGISTRO_SENASAG, goals: [] as string[], llevaGanoderma: true }

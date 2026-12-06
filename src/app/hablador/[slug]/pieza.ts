@@ -8,12 +8,45 @@
  * proponerlo antes en el chat.
  */
 
+import { DESCARGO_FDA } from '@/app/productos/catalogo-usa'
+import { REGISTRO_SENASAG } from '@/app/productos/catalogo-bolivia'
+
 export const CEJA = 'Catálogo Gano Excel'
 // En dos líneas, como las corta la página a 24 pt: el PDF no reparte el texto solo.
 export const TITULO_LINEAS = ['Un café para', 'tomarse con calma.'] as const
 export const TITULO = TITULO_LINEAS.join(' ')
 export const BAJADA = 'Bebidas enriquecidas, suplementos y cuidado personal.'
+// Bolivia (6 dic 2026): allá Gano vende el café, el chocolate y las dos cápsulas, sin
+// cuidado personal (src/app/productos/catalogo-bolivia.ts). La propuso Claude y subió con el hablador
+// por orden del Director; si él la cambia, se cambia aquí.
+export const BAJADA_BO = 'Café, chocolate y cápsulas con extracto de Ganoderma.'
 export const PASOS = 'Escanee · Pregunte · Pida por WhatsApp'
+
+/**
+ * La línea legal al pie (6 dic 2026, Director, tras auditar los habladores con los
+ * criterios de las piezas de bienestar): la misma de los flyers de cada país, con el
+ * texto literal (no se parafrasea, no se abrevia). La obligación es del producto que
+ * se anuncia, no de lo que diga el copy: por eso va aunque el hablador no hable de salud.
+ *   · Colombia: la leyenda del art. 21.2.a de la Res. 3096/2007 (INVIMA).
+ *   · Estados Unidos: la relación comercial de quien lo pone (FTC) y el descargo de la
+ *     FDA, el mismo del catálogo de allá. Sin el aviso, la ceja «Catálogo Gano Excel»
+ *     se leía como material oficial de Gano Excel.
+ *   · Bolivia: el aviso de distribuidor, el registro SENASAG y la frase de que no
+ *     diagnostica ni trata, como sus flyers (la publicidad allá la vigila AGEMED).
+ * ⛔ El del salón no la lleva (Director, 6 dic 2026): champú y acondicionador son
+ * cosméticos.
+ */
+const NO_DIAGNOSTICA = 'Este producto no sirve para el diagnóstico, tratamiento, cura o prevención de alguna enfermedad y no suple una alimentación equilibrada.'
+const AVISO_DISTRIBUIDOR = 'Compartido por un distribuidor independiente de Gano Excel.'
+export const LEYENDAS = {
+  CO: NO_DIAGNOSTICA,
+  US: `${AVISO_DISTRIBUIDOR} ${DESCARGO_FDA}`,
+  // El número va pegado a «N.º» (espacio que no se parte): si no, el renglón los separaba.
+  BO: `${AVISO_DISTRIBUIDOR} Registro sanitario ${REGISTRO_SENASAG.replace(/ (?=\d)/g, '\u00a0')}. ${NO_DIAGNOSTICA}`,
+} as const
+export function leyendaDe(pais: keyof typeof LEYENDAS, negocio: Negocio): string {
+  return negocio === 'salon' ? '' : LEYENDAS[pais]
+}
 
 /**
  * El hablador por tipo de negocio (27 nov 2026, Director: «requerimos poder generar

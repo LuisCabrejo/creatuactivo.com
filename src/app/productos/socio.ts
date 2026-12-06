@@ -73,7 +73,11 @@ export const resolver = cache(async (refCrudo: string): Promise<Resuelto | null>
     const { data } = await supabase.rpc('pais_gano_de_codigo', { p_codigo: String(usuario.data.gano_excel_id) })
     pais = typeof data === 'string' ? data : null
   }
-  return { slug: fila.slug, constructorId: fila.constructor_id, nombre: usuario.data.name, foto: fila.foto_url, pagoGano, pais: paisCatalogo(pais) }
+  // El pago directo a Gano existe solo en Colombia (6 dic 2026): es el único back
+  // office con Cargar Compras (queswa.app src/lib/backoffice-gano.ts). Un socio de
+  // Bolivia con contraseña guardada no muestra el botón; su cliente le paga a él.
+  const pagoEnSuPais = pagoGano && (pais ?? 'CO') === 'CO'
+  return { slug: fila.slug, constructorId: fila.constructor_id, nombre: usuario.data.name, foto: fila.foto_url, pagoGano: pagoEnSuPais, pais: paisCatalogo(pais) }
 })
 
 export function aSocio(r: Resuelto): Socio {

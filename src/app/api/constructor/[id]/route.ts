@@ -40,7 +40,7 @@ export async function GET(
     let slugFila = (await leer(`constructor_slugs?slug=eq.${encodeURIComponent(ref)}&select=slug,constructor_id,display_name,foto_url`))?.[0]
     const constructorId: string = slugFila?.constructor_id ?? ref
 
-    const usuario = (await leer(`private_users?constructor_id=eq.${encodeURIComponent(constructorId)}&select=name,whatsapp`))?.[0]
+    const usuario = (await leer(`private_users?constructor_id=eq.${encodeURIComponent(constructorId)}&select=name,whatsapp,pais`))?.[0]
     if (!usuario) {
       return NextResponse.json({ error: 'Constructor not found' }, { status: 404 })
     }
@@ -50,7 +50,10 @@ export async function GET(
 
     // Desde el 17 oct 2026 el catálogo ofrece «Pagar a Gano Excel» solo si el socio
     // tiene su contraseña de Gano guardada en queswa.app (ver src/lib/socio-ref.ts).
-    const pagoGano = ((await leer(`gano_credentials?constructor_id=eq.${encodeURIComponent(constructorId)}&select=constructor_id`)) ?? []).length > 0
+    // Y solo en Colombia (6 dic 2026): es el único back office con Cargar Compras
+    // (queswa.app src/lib/backoffice-gano.ts); un socio de Bolivia no lo ofrece.
+    const enColombia = (usuario.pais ?? 'CO') === 'CO'
+    const pagoGano = enColombia && ((await leer(`gano_credentials?constructor_id=eq.${encodeURIComponent(constructorId)}&select=constructor_id`)) ?? []).length > 0
 
     return NextResponse.json({
       nombre: usuario.name,

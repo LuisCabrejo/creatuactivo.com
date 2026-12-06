@@ -52,6 +52,8 @@ import type { PaisServilleta } from '@/lib/servilleta-pais';
 const ACTUALIZADA = { iso: '2026-11-27', texto: 'noviembre de 2026' };
 /** La versión de Estados Unidos (/servilleta/estados-unidos) se publicó el 26 nov 2026. */
 const ACTUALIZADA_US = { iso: '2026-11-27', texto: 'noviembre de 2026' };
+/** La versión de Bolivia (/servilleta/bolivia) se publicó el 6 dic 2026. */
+const ACTUALIZADA_BO = { iso: '2026-12-06', texto: 'diciembre de 2026' };
 
 const FORMAS_DE_EMPEZAR = [
   { nombre: 'ESP-3 Visionario', detalle: '35 productos · Binario 17 % por 6 meses · Bono GEN5 activo' },
@@ -66,6 +68,16 @@ const FORMAS_DE_EMPEZAR_US = [
   { nombre: 'ESP-3 Visionario', detalle: '40 productos · Binario 17 % por 6 meses · Bono GEN5 activo' },
   { nombre: 'ESP-2 Empresarial', detalle: '19 productos · Binario 16 % por 4 meses · Bono GEN5 activo' },
   { nombre: 'ESP-1 Inicial', detalle: '9 productos · Binario 15 % por 2 meses · Bono GEN5 activo' },
+];
+
+/** En Bolivia también son tres, sin Kit de Inicio. El precio en bolivianos es el del
+ *  back office de Gano Itouch Bolivia (31 oct 2026); las unidades de cada paquete de
+ *  allá no están documentadas, por eso no se dicen. La Ley 453 pide el precio total
+ *  en moneda nacional. */
+const FORMAS_DE_EMPEZAR_BO = [
+  { nombre: 'ESP-3 Visionario', detalle: 'Bs 10.000 en producto · Binario 17 % por 6 meses · Bono GEN5 activo' },
+  { nombre: 'ESP-2 Empresarial', detalle: 'Bs 5.000 en producto · Binario 16 % por 4 meses · Bono GEN5 activo' },
+  { nombre: 'ESP-1 Inicial', detalle: 'Bs 2.000 en producto · Binario 15 % por 2 meses · Bono GEN5 activo' },
 ];
 
 const CSS = `
@@ -119,9 +131,12 @@ const CSS = `
 export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServilleta }) {
   // ESTADOS UNIDOS (26 nov 2026): la misma guía con lo que cambia allá: las cifras
   // del dolor del latino, el catálogo, las formas de empezar y el día de pago.
+  // BOLIVIA (6 dic 2026): sus cifras, sus dos líneas, sus paquetes en bolivianos.
   const enUS = pais === 'US';
-  const actualizada = enUS ? ACTUALIZADA_US : ACTUALIZADA;
-  const formas = enUS ? FORMAS_DE_EMPEZAR_US : FORMAS_DE_EMPEZAR;
+  const enBO = pais === 'BO';
+  const actualizada = enUS ? ACTUALIZADA_US : enBO ? ACTUALIZADA_BO : ACTUALIZADA;
+  const formas = enUS ? FORMAS_DE_EMPEZAR_US : enBO ? FORMAS_DE_EMPEZAR_BO : FORMAS_DE_EMPEZAR;
+  const sinKit = enUS || enBO;
   return (
     <section id="guia-plan-servilleta" className="guia-servilleta" aria-labelledby="guia-servilleta-titulo">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -129,7 +144,9 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
         <h1 id="guia-servilleta-titulo">
           {enUS
             ? 'Plan servilleta de Gano Excel en Estados Unidos: la presentación del negocio, paso a paso'
-            : 'Plan servilleta de Gano Excel: la presentación del negocio, paso a paso'}
+            : enBO
+              ? 'Plan servilleta de Gano Excel en Bolivia: la presentación del negocio, paso a paso'
+              : 'Plan servilleta de Gano Excel: la presentación del negocio, paso a paso'}
         </h1>
         <p className="guia-firma">
           Preparada por CreaTuActivo, un equipo de distribuidores independientes de Gano Excel. La
@@ -143,7 +160,7 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
           en pocos minutos, sobre lo que haya a mano (muchas veces una servilleta), se dibuja quién
           fabrica, cómo llega el producto al cliente y cómo se gana. El formato lo popularizó Don
           Failla con sus presentaciones en servilleta
-          {enUS ? '.' : ', y en Colombia Gano Excel usa ese mismo nombre para su presentación de negocio.'}
+          {pais !== 'CO' ? '.' : ', y en Colombia Gano Excel usa ese mismo nombre para su presentación de negocio.'}
         </p>
         <p>
           Esta versión lo cuenta en las nueve pantallas de arriba, de la idea que la mueve a los
@@ -156,7 +173,23 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
         {/* ⚠️ La versión de Estados Unidos va sin «al que gana dos millones y al que gana
             más de veinte» (STORY_03 🔒, en pesos): su versión en dólares la decide el
             Director. Las cifras de allá: DOLOR_LATINO_USA_NOV2026.md. */}
-        {enUS ? (
+        {/* Bolivia: las cifras y sus fuentes, en CIFRAS_PROBLEMA_BO del deck. «Sin
+            pensión» no va: la Renta Dignidad es universal. */}
+        {enBO ? (
+          <>
+            <p>
+              Usted trabaja el mes entero, pero al día siguiente de que le llega el pago, ese dinero
+              ya tiene dueño: el alquiler, las cuotas, las cuentas. Es un ciclo de trabajar, pagar
+              cuentas y repetir.
+            </p>
+            <p>
+              La presentación lo pone en cifras: 8 de cada 10 hogares bolivianos dicen que su ingreso
+              no les deja ahorrar (Latinobarómetro 2024), y 8 de cada 10 personas que trabajan lo
+              hacen sin aportar para su jubilación (OIT, con la Encuesta Continua de Empleo del INE,
+              2025).
+            </p>
+          </>
+        ) : enUS ? (
           <>
             <p>
               Usted trabaja el mes entero, pero al día siguiente de que le llega el pago, ese dinero
@@ -241,7 +274,9 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
         <p>
           {enUS
             ? 'Café, bebidas y suplementos con Ganoderma, y productos de cuidado personal: en Estados Unidos, 17 productos premium de bienestar en tres líneas.'
-            : 'Café, bebidas y suplementos con Ganoderma, y una línea de cuidado personal: 22 productos premium de bienestar en cuatro líneas.'}{' '}
+            : enBO
+              ? 'Café, chocolate y cápsulas con Ganoderma: en Bolivia, 5 productos premium en dos líneas, bebidas y cápsulas.'
+              : 'Café, bebidas y suplementos con Ganoderma, y una línea de cuidado personal: 22 productos premium de bienestar en cuatro líneas.'}{' '}
           El cliente los incorpora a su rutina, nota la
           diferencia y vuelve a pedir, y esa recompra es la que mueve el negocio.
         </p>
@@ -282,11 +317,12 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
           lo fija el menor entre el tope de su propio paquete y lo que genera el paquete que se
           compró.
         </p>
-        <p>{enUS ? 'Gano Excel liquida por ciclos semanales.' : 'Gano Excel liquida cada viernes, por ciclos semanales.'}</p>
+        {/* Los viernes en todos los países (Director, 6 dic 2026). */}
+        <p>Gano Excel liquida cada viernes, por ciclos semanales.</p>
 
         <h2>Las formas de empezar</h2>
         <p>
-          {enUS
+          {sinKit
             ? 'Son tres, y en las tres lo que se paga se convierte en producto:'
             : 'Son cuatro, y en las cuatro lo que se paga se convierte en producto:'}
         </p>
@@ -297,7 +333,9 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
             </li>
           ))}
         </ul>
-        {enUS ? (
+        {enBO ? (
+          <p>El precio de cada producto, en bolivianos, se lo da el distribuidor que le compartió esta presentación.</p>
+        ) : enUS ? (
           <p>Los precios en dólares se los da Queswa, a cualquier hora.</p>
         ) : (
           <p>
@@ -311,7 +349,7 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
           Los dos simuladores de la pantalla de los números aplican las tablas del plan. El primero
           proyecta el Bono Binario nivel por nivel, en la estrategia de los 12 niveles, con el
           porcentaje de la forma de empezar que usted elija. El segundo calcula el Bono GEN5 por los
-          paquetes empresariales que se compran en su sistema.{enUS ? ' En Estados Unidos, el primero supone 6 cajas de producto al mes por distribuidor (102 PV).' : ''} Las cifras son un ejemplo del cálculo
+          paquetes empresariales que se compran en su sistema.{enUS ? ' En Estados Unidos, el primero supone 6 cajas de producto al mes por distribuidor (102 PV).' : ''}{enBO ? ' En Bolivia, los montos se muestran en bolivianos.' : ''} Las cifras son un ejemplo del cálculo
           del plan, no un ingreso esperado ni garantizado: lo que cada quien gana depende de las
           compras que de verdad ocurren en su sistema de distribución.
         </p>
@@ -341,6 +379,15 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
 
           <h3>¿En qué países está Gano Excel?</h3>
           <p>En más de 60. El catálogo y los precios cambian de un país a otro.</p>
+          {enBO && (
+            <>
+              <h3>¿Gano Excel está en Bolivia?</h3>
+              <p>
+                Sí, como Gano Itouch Bolivia, con oficinas en Santa Cruz y La Paz. El catálogo de
+                allá tiene 5 productos, con su registro sanitario de SENASAG.
+              </p>
+            </>
+          )}
           {enUS && (
             <>
               <h3>¿Gano Excel está en Estados Unidos?</h3>

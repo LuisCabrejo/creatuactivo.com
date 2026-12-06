@@ -50,12 +50,12 @@ export const productDataBO: Record<string, Product> = {
     image: '/productos/bolivia/cafe-3-en-1.png',
     presentacion: 'Caja de 20 sobres de 21 g',
     categoria: 'Alimento',
-    shortDescription: 'El café de todas las mañanas, listo en un sobre: café, crema y azúcar, con el extracto de Ganoderma de Gano Excel. Se sirve el agua caliente y ya está.',
+    shortDescription: 'El café de todas las mañanas, listo en un sobre: café instantáneo, crema no láctea (libre de lactosa) y endulzante, con el extracto de Ganoderma de Gano Excel. Se sirve el agua caliente y ya está.',
     taglineEstrategico: 'El café de la mañana, listo en un sobre',
     usage: 'Vacíe un sobre en una taza, agregue agua caliente y mezcle.',
     ingredients: ['Azúcar', 'Crema no láctea', 'Café instantáneo', 'Extracto de Ganoderma', 'Contiene caseinato de sodio, derivado de la leche'],
-    benefits: ['Café, crema y azúcar en un solo sobre', 'Sabor suave y cremoso', 'Veinte sobres por caja'],
-    perfilIdeal: 'Quien toma café con crema y azúcar todas las mañanas',
+    benefits: ['Café, crema no láctea y endulzante en un solo sobre', 'Sabor suave y cremoso', 'Veinte sobres por caja'],
+    perfilIdeal: 'Quien toma su café con crema y dulce todas las mañanas',
     momentoConsumo: 'A primera hora, como su café de siempre',
     ritual: ['Prepárelo como el café de siempre: un sobre, agua caliente, y a la mesa', 'Si lo prefiere más suave, use un poco más de agua', 'Guárdelo en un lugar fresco y seco'],
     combinacionSugerida: ['cafe-negro', 'chocolate'],
@@ -171,7 +171,7 @@ const precio3en1 = productDataBO['cafe-3-en-1'].price
 export const PREGUNTAS_BO: { p: string; r: string }[] = [
   {
     p: '¿Qué es la línea PIOIR?',
-    r: 'Es la línea de Gano Excel en Bolivia: el Café 3 en 1, que ya trae crema y azúcar; el Café Negro; el Chocolate, que no lleva café; y dos cápsulas, Ganoderma y Excellium. Los cinco llevan el extracto de Ganoderma de Gano Excel.',
+    r: 'Es la línea de Gano Excel en Bolivia: el Café 3 en 1, que ya trae crema no láctea y endulzante; el Café Negro; el Chocolate, que no lleva café; y dos cápsulas, Ganoderma y Excellium. Los cinco llevan el extracto de Ganoderma de Gano Excel.',
   },
   {
     p: '¿Cuánto cuesta?',

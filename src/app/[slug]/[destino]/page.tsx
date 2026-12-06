@@ -16,7 +16,7 @@ import { OG_PRESENTACION } from '@/app/servilleta/og'
 import { conversaPorWhatsApp, dispositivoDe, esRobot, sistemaDe } from '@/lib/dispositivo'
 import { esHostLocal } from '@/lib/entorno-local'
 import { paisDeContactoWA } from '@/lib/paises'
-import { RUTA_SERVILLETA, paisServilletaDeSocio, type PaisServilleta } from '@/lib/servilleta-pais'
+import { RUTA_SERVILLETA, paisServilleta, paisServilletaDeSocio, type PaisServilleta } from '@/lib/servilleta-pais'
 import AbrirQueswaEnWhatsApp from '@/components/AbrirQueswaEnWhatsApp'
 import VideoComoFuncionaPage from '@/components/VideoComoFuncionaPage'
 import { NEGOCIOS, negocioDelDestino } from '@/app/hablador/[slug]/pieza'
@@ -452,7 +452,7 @@ export default async function DestinoRoute({
   // CADA PAÍS ABRE SU VERSIÓN (26-27 nov 2026): la Presentación tiene una dirección
   // por país (src/lib/servilleta-pais.ts). «video» también: cada país rueda su video.
   // Decide, en este orden (Director, 27 nov 2026):
-  //   1. `?pais=us|co` del enlace: el país para el que el socio compartió ESE
+  //   1. `?pais=us|co|bo` del enlace: el país para el que el socio compartió ESE
   //      enlace (lo pone el Dashboard), así un enlace ya enviado no cambia después.
   //   2. `private_users.mercado`: el país para el que comparte hoy («Comparto
   //      para», en Centro de Expansión).
@@ -462,9 +462,10 @@ export default async function DestinoRoute({
   // en Colombia. Si la consulta falla, va la de Colombia: el botón del país sigue
   // a un toque. El `pais` del enlace no viaja al destino.
   if (esPresentacion(destino) && base.startsWith(`${RUTA_SERVILLETA.CO}?`)) {
+    // Bolivia tiene la suya desde el 6 dic 2026 (/servilleta/bolivia, en bolivianos).
     const pedido = typeof searchParams?.pais === 'string' ? searchParams.pais.trim().toUpperCase() : ''
     let paisDeck: PaisServilleta
-    if (pedido === 'US' || pedido === 'CO') {
+    if (pedido === 'US' || pedido === 'CO' || pedido === 'BO') {
       paisDeck = pedido
     } else {
       const { data: pu } = await supabase
@@ -473,10 +474,10 @@ export default async function DestinoRoute({
         .eq('constructor_id', record.constructor_id)
         .maybeSingle()
       const elegido = (pu?.mercado || pu?.pais || '').toUpperCase()
-      paisDeck = elegido ? (elegido === 'US' ? 'US' : 'CO') : paisServilletaDeSocio(paisDeContactoWA(pu?.whatsapp))
+      paisDeck = elegido ? paisServilleta(elegido) : paisServilletaDeSocio(paisDeContactoWA(pu?.whatsapp))
     }
-    if (paisDeck === 'US') {
-      base = RUTA_SERVILLETA.US + base.slice(RUTA_SERVILLETA.CO.length)
+    if (paisDeck !== 'CO') {
+      base = RUTA_SERVILLETA[paisDeck] + base.slice(RUTA_SERVILLETA.CO.length)
     }
   }
   // Si el destino ya fija una pantalla (12-niveles → 9), la del enlace no se suma.

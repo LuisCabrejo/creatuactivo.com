@@ -173,7 +173,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import GuiaPlanServilleta from './GuiaPlanServilleta';
 import { WHATSAPP_QUESWA } from '@/lib/telefonos-equipo';
-import { paisDeRuta, RUTA_SERVILLETA } from '@/lib/servilleta-pais';
+import { paisDeRuta, RUTA_SERVILLETA, type PaisServilleta } from '@/lib/servilleta-pais';
 import CicloPropiedad from './CicloPropiedad';
 import ImagenAmpliable from './ImagenAmpliable';
 import { VIDEO_PLAN_SERVILLETA, VIDEO_PLAN_SERVILLETA_US } from '@/lib/reels';
@@ -389,6 +389,35 @@ const CATEGORIAS_US: typeof CATEGORIAS = [
   },
 ];
 
+/** LAS DOS LÍNEAS DE BOLIVIA (6 dic 2026): los cinco productos que Gano Itouch
+ *  Bolivia ofrecía ese día, los mismos del catálogo (LINEAS_BO en
+ *  src/app/productos/catalogo-bolivia.ts). Las imágenes se componen con
+ *  `scripts/componer-imagenes-categoria-bolivia.mjs` sobre las fotos del back office.
+ *  ⛔ SIN DECLARACIONES DE SALUD: en Bolivia AGEMED y SENASAG no las permiten en la
+ *  publicidad, y la Ley 453 hace responsable al distribuidor de lo que dice. Se
+ *  cuenta el sabor, la presentación y el momento; las cápsulas, lo que traen. */
+const CATEGORIAS_BO: typeof CATEGORIAS = [
+  {
+    label: 'BEBIDAS', img: '/productos/compuestas/bolivia/categoria-bebidas-v1.jpg', n: 3,
+    titulo: 'La taza de cada momento',
+    texto: 'Café de cuerpo, aroma y el amargo justo de una buena cafetería, con el extracto de Ganoderma de Gano Excel.',
+    rasgos: [
+      ['Café 3 en 1', 'Café, crema no láctea y endulzante en un sobre'],
+      ['Café Negro', 'Café y Ganoderma'],
+      ['Chocolate', 'Sin café: lo toma toda la familia'],
+    ],
+  },
+  {
+    label: 'CÁPSULAS', img: '/productos/compuestas/bolivia/categoria-capsulas-v1.jpg', n: 2,
+    titulo: 'El hongo solo, en cápsula',
+    texto: 'Sin café de por medio. Para quien quiere el Ganoderma solo, o sumarlo al café de la mañana.',
+    rasgos: [
+      ['Ganoderma', 'El cuerpo del hongo, 275 mg por cápsula'],
+      ['Excellium', 'El micelio, el Ganoderma joven, 425 mg por cápsula'],
+    ],
+  },
+];
+
 /** Proyección 2×2 sobre 12 niveles — misma tabla que NIVELES_02 del arsenal
  *  (v6.8: 10% del CV emparejado, cada distribuidor consumiendo 56 CV al mes).
  *  `people` = distribuidores NUEVOS en ese nivel. Copiada de /12-niveles: si allá
@@ -400,7 +429,10 @@ const CATEGORIAS_US: typeof CATEGORIAS = [
  *  pantalla: con 6 cajas la cifra es el doble de la de la compra mínima (50 PV), y
  *  en Estados Unidos una proyección con un supuesto que no se dice es lo que mira la
  *  FTC. Comprobado con su cifra: 10 y 10 al 17 % = $195.84. */
-const CV_POR_DISTRIBUIDOR = { CO: 56, US: 115.2 } as const;
+/*  BOLIVIA (6 dic 2026): la misma tabla de Colombia. Allá la caja de café 3 en 1 vale
+ *  15 PV, igual que aquí, y los paquetes 100, 250 y 500 PV (back office de Bolivia,
+ *  31 oct 2026), así que el supuesto de 56 CV al mes por distribuidor se sostiene. */
+const CV_POR_DISTRIBUIDOR: Record<PaisServilleta, number> = { CO: 56, US: 115.2, BO: 56 };
 
 const PROYECCION_12: { level: number; people: number; income: number }[] = [
   { level: 1, people: 2, income: 25200 },
@@ -529,18 +561,62 @@ const CIFRAS_PROBLEMA_US: typeof CIFRAS_PROBLEMA = [
   },
 ];
 
+/** Las cifras del dolor en BOLIVIA (Director, 6 dic 2026: «deja 8 de cada 10»). La
+ *  misma historia que Colombia y Estados Unidos: hoy no alcanza → así termina. Las dos
+ *  dan «8 de cada 10», y el Director las dejó así: la coincidencia no estorba.
+ *  · Latinobarómetro 2024, Bolivia: solo el 17,4 % dice que su salario y el ingreso
+ *    total de su familia «les alcanza bien, pueden ahorrar»; el 79,7 % del total
+ *    (82,1 % de los que respondieron) dice que alcanza justo o que no alcanza.
+ *    https://www.latinobarometro.org
+ *  · OIT (ILOSTAT), con la Encuesta Continua de Empleo del INE: la informalidad del
+ *    empleo fue del 85,6 % en 2025 (83,9 % en 2024). Trabajo informal = sin aporte a
+ *    la seguridad social de largo plazo. «8 de cada 10» es la versión CONSERVADORA.
+ *    https://rplumber.ilo.org
+ *  ⛔ «Sin pensión» NO va: la Renta Dignidad es universal (Bs 350 al mes a quien no
+ *  tiene jubilación, Bs 300 a quien sí), y la tarjeta diría algo falso. Que con la
+ *  Renta Dignidad no se vive queda para la voz del socio en la mesa. */
+const CIFRAS_PROBLEMA_BO: typeof CIFRAS_PROBLEMA = [
+  {
+    n: '8 de cada 10',
+    texto: 'Hogares a los que el ingreso no les deja ahorrar',
+    fuente: 'Latinobarómetro 2024',
+    icono: { tipo: 'casa', de: 10, en: 8 },
+  },
+  {
+    n: '8 de cada 10',
+    texto: 'Trabajan sin aportar para su jubilación',
+    fuente: 'OIT · Encuesta Continua de Empleo 2025 (INE)',
+    icono: { tipo: 'persona', de: 10, en: 8 },
+  },
+];
+
+/** Las cifras del dolor de cada país. */
+const CIFRAS_POR_PAIS: Record<PaisServilleta, typeof CIFRAS_PROBLEMA> = {
+  CO: CIFRAS_PROBLEMA,
+  US: CIFRAS_PROBLEMA_US,
+  BO: CIFRAS_PROBLEMA_BO,
+};
+
 /** Las credenciales de Gano Excel al pie de los números, por país. Las de Estados
  *  Unidos salen de la presentación del liderazgo de EE. UU. (mar 2026, con las
  *  mismas cifras que la de Gano Excel USA): en el país desde 2003, sede corporativa
  *  en el sur de California (Pomona). «Más de 60 países» se queda igual en los dos:
  *  ese material dice «más de 70», y la cifra se cambia en todas partes o en ninguna. */
-const CREDENCIALES: Record<'CO' | 'US', string> = {
+/*  En Bolivia, sin el dato local: el año de llegada de Gano a Bolivia no está
+ *  documentado, y las oficinas (Santa Cruz y La Paz) son de recogida. */
+const CREDENCIALES: Record<PaisServilleta, string> = {
   CO: '30 años · Más de 60 países · Nueve sedes en Colombia',
   US: '30 años · Más de 60 países · En Estados Unidos desde 2003',
+  BO: '30 años · Más de 60 países',
 };
 
 /** Tasa fija del fabricante para más de 60 países. No es la TRM del mercado. */
 const TRM = 4500;
+/** BOLIVIANOS POR DÓLAR en los precios de Gano Bolivia (6 dic 2026): el ESP1 vale
+ *  Bs 2.000 y USD 200 en el resto del plan, el ESP3 Bs 10.000 y USD 1.000. No es el
+ *  tipo de cambio del mercado (unos Bs 11,7). ⚠️ Sin verificar que los bonos se
+ *  liquiden a esa misma tasa: falta ver una liquidación de un socio de Bolivia. */
+const BS_POR_USD = 10;
 /** Bono GEN5 por paquete, generación por generación (USD) — COMP_GEN5_04 del arsenal
  *  de compensación. Cada paquete que se compra deja bono en su generación y en las
  *  cuatro de arriba, y el paquete propio es el techo: el ejemplo supone el mismo
@@ -563,6 +639,13 @@ const PAQUETES_GEN5: { k: 'ESP1' | 'ESP2' | 'ESP3'; nombre: string }[] = [
 
 const enUSD = (n: number) => n.toLocaleString('en-US');
 const enCOP = (n: number) => n.toLocaleString('es-CO');
+/** Bolivia escribe los miles con punto, como Colombia: «Bs 2.000». */
+const enBOB = enCOP;
+/** Lo que cada país ve en el botón de moneda: Colombia pesos o dólares, Estados
+ *  Unidos solo dólares, Bolivia bolivianos o dólares. */
+type Moneda = 'COP' | 'USD' | 'BOB';
+const MONEDAS: Record<PaisServilleta, readonly Moneda[]> = { CO: ['COP', 'USD'], US: ['USD'], BO: ['BOB', 'USD'] };
+const ROTULO_MONEDA: Record<Moneda, string> = { COP: 'COP', USD: 'USD', BOB: 'Bs' };
 
 export default function PitchDeckPage() {
   const [slide, setSlide] = useState(1);
@@ -598,21 +681,31 @@ export default function PitchDeckPage() {
   // El botón sigue a un toque, y lo que la persona elija no se lo pisa nadie.
   // ESTADOS UNIDOS (26 nov 2026): su versión vive en /servilleta/estados-unidos
   // (src/lib/servilleta-pais.ts). Allá todo va en dólares y sin el botón de moneda.
+  // BOLIVIA (6 dic 2026): /servilleta/bolivia, en bolivianos de entrada, con el botón
+  // para verlo en dólares. Allá no hay Kit de Inicio: se inicia con producto o con un
+  // paquete, y el 10 % es la base, como en Estados Unidos.
   const pais = paisDeRuta(usePathname());
   const enUS = pais === 'US';
-  // Las líneas del producto: tres en Estados Unidos, cuatro en Colombia.
-  const lineas = enUS ? CATEGORIAS_US : CATEGORIAS;
-  const [moneda, setMonedaEstado] = useState<'COP' | 'USD'>(enUS ? 'USD' : 'COP');
+  const enBO = pais === 'BO';
+  const sinKit = enUS || enBO;
+  // Bolivia todavía no tiene video (6 dic 2026): el de Colombia dice las cifras del DANE
+  // y los montos en pesos. Sin video, no va el botón ni se abre con `?video=1`.
+  const hayVideo = !enBO;
+  // Las líneas del producto: cuatro en Colombia, tres en Estados Unidos, dos en Bolivia.
+  const lineas = enUS ? CATEGORIAS_US : enBO ? CATEGORIAS_BO : CATEGORIAS;
+  const [moneda, setMonedaEstado] = useState<Moneda>(MONEDAS[pais][0]);
   const monedaElegida = useRef(false);
-  const setMoneda = (m: 'COP' | 'USD') => { monedaElegida.current = true; setMonedaEstado(m); };
+  const setMoneda = (m: Moneda) => { monedaElegida.current = true; setMonedaEstado(m); };
   useEffect(() => {
+    // Solo la de Colombia mira la conexión: Estados Unidos y Bolivia ya son su moneda.
+    if (pais !== 'CO') return;
     fetch('/api/pais')
       .then((r) => r.json())
-      .then(({ pais }: { pais: string | null }) => {
-        if (pais && pais !== 'CO' && !monedaElegida.current) setMonedaEstado('USD');
+      .then(({ pais: paisConexion }: { pais: string | null }) => {
+        if (paisConexion && paisConexion !== 'CO' && !monedaElegida.current) setMonedaEstado('USD');
       })
       .catch(() => {});
-  }, []);
+  }, [pais]);
   // PARA EXPLICAR EN VIVO (Director, 2 nov 2026): tocar una generación la enciende
   // (y apaga las otras); tocar el total enciende la suma de arriba abajo; las
   // teclas 1 a 5 encienden la generación y la 0 la suma. Las flechas ya cambian
@@ -755,11 +848,17 @@ export default function PitchDeckPage() {
   }, [slide, reportarAvance]);
 
   const tarifa = TARIFAS_12[tarifa12];
+  // Los montos viven en pesos (las tablas del plan de Colombia) y se convierten a la
+  // tasa fija de Gano: pesos → dólares (TRM) → bolivianos (BS_POR_USD).
   const monto = (cop: number) => moneda === 'COP'
     ? <>${enCOP(cop)}<span className="u"> COP</span></>
-    : <>${enUSD(Math.round(cop / TRM))}<span className="u"> USD</span></>;
+    : moneda === 'BOB'
+      ? <><span className="u">Bs </span>{enBOB(Math.round(cop / TRM * BS_POR_USD))}</>
+      : <>${enUSD(Math.round(cop / TRM))}<span className="u"> USD</span></>;
   const montoCorto = (cop: number) =>
-    moneda === 'COP' ? `$${enCOP(cop)}` : `$${enUSD(Math.round(cop / TRM))}`;
+    moneda === 'COP' ? `$${enCOP(cop)}`
+      : moneda === 'BOB' ? `Bs ${enBOB(Math.round(cop / TRM * BS_POR_USD))}`
+        : `$${enUSD(Math.round(cop / TRM))}`;
 
   // Bola de nieve: el thumb crece con el nivel (la metáfora, literal).
 
@@ -944,11 +1043,11 @@ export default function PitchDeckPage() {
   const videoPresentacionRef = useRef<HTMLVideoElement | null>(null);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    if (q.get('video') !== '1' || q.get('kiosk') === '1') return;
+    if (!hayVideo || q.get('video') !== '1' || q.get('kiosk') === '1') return;
     videoPorEnlace.current = true;
     setVideoEsperaToque(true);
     setVideoPresentacion(true);
-  }, []);
+  }, [hayVideo]);
   useEffect(() => {
     if (videoPresentacion && videoEsperaToque) {
       videoPresentacionRef.current?.play().catch(() => { /* espera el toque */ });
@@ -2369,13 +2468,13 @@ export default function PitchDeckPage() {
                 manda la página de afuera. */}
             {!isKiosk && (
               <div className="pd-pais" role="group" aria-label="País de la presentación">
-                {(['CO', 'US'] as const).map((p) => (
+                {(['CO', 'US', 'BO'] as const).map((p) => (
                   <button
                     key={p}
                     type="button"
                     className={pais === p ? 'active' : ''}
                     aria-pressed={pais === p}
-                    aria-label={p === 'CO' ? 'Colombia' : 'Estados Unidos'}
+                    aria-label={p === 'CO' ? 'Colombia' : p === 'US' ? 'Estados Unidos' : 'Bolivia'}
                     onClick={(e) => {
                       e.stopPropagation();
                       if (p === pais) return;
@@ -2386,7 +2485,7 @@ export default function PitchDeckPage() {
                       window.location.href = `${RUTA_SERVILLETA[p]}${qs ? `?${qs}` : ''}`;
                     }}
                   >
-                    {p === 'CO' ? 'CO' : 'EE. UU.'}
+                    {p === 'CO' ? 'CO' : p === 'US' ? 'EE. UU.' : 'BO'}
                   </button>
                 ))}
               </div>
@@ -2465,13 +2564,15 @@ export default function PitchDeckPage() {
             {/* La presentación entera en video (Director, 30 oct 2026): el socio
                 elige si la rueda o si la presenta él (ver videoPresentacion). */}
             {/* Estados Unidos rueda su propio video desde el 26 nov 2026 (videoPlan). */}
-            <button
-              type="button"
-              className={`pd-demo pd-ver-video ${videoPrincipal ? 'pd-ver-video--principal' : ''}`}
-              onClick={(e) => { e.stopPropagation(); setVideoPresentacion(true); }}
-            >
-              VER LA PRESENTACIÓN EN VIDEO →
-            </button>
+            {hayVideo && (
+              <button
+                type="button"
+                className={`pd-demo pd-ver-video ${videoPrincipal ? 'pd-ver-video--principal' : ''}`}
+                onClick={(e) => { e.stopPropagation(); setVideoPresentacion(true); }}
+              >
+                VER LA PRESENTACIÓN EN VIDEO →
+              </button>
+            )}
           </div>
         </section>
 
@@ -2492,8 +2593,9 @@ export default function PitchDeckPage() {
                 Estados Unidos, desde el 29 nov 2026). */}
             <p className="pd-eyebrow">El dolor, en cifras</p>
             <div className="pd-cifras-lista pd-cifras-lista--tres pd-cifras-lista--dos">
-              {(enUS ? CIFRAS_PROBLEMA_US : CIFRAS_PROBLEMA).map((c, ci) => (
-                <div className="pd-cifra" key={c.n}
+              {/* La llave es el texto: en Bolivia las dos cifras dicen «8 de cada 10». */}
+              {CIFRAS_POR_PAIS[pais].map((c, ci) => (
+                <div className="pd-cifra" key={c.texto}
                   style={{ ['--c' as string]: ci, ['--n' as string]: c.icono.tipo === 'barra' ? 0 : c.icono.en } as React.CSSProperties}>
                   <p className="n">{c.n}</p>
                   {c.icono.tipo === 'barra' ? (
@@ -2806,7 +2908,7 @@ export default function PitchDeckPage() {
                   className="pd-demo"
                   onClick={(e) => { e.stopPropagation(); setLinea(0); }}
                 >
-                  {enUS ? 'VER LAS TRES LÍNEAS →' : 'VER LAS CUATRO LÍNEAS →'}
+                  {enUS ? 'VER LAS TRES LÍNEAS →' : enBO ? 'VER LAS DOS LÍNEAS →' : 'VER LAS CUATRO LÍNEAS →'}
                 </button>
               </div>
             </div>
@@ -2865,14 +2967,14 @@ export default function PitchDeckPage() {
                 <p className="pd-eyebrow">Cómo se gana</p>
                 <div className="pd-moneda" role="group" aria-label="Moneda">
                   {/* En Estados Unidos queda solo el rótulo USD: allá no hay pesos. */}
-                  {(enUS ? (['USD'] as const) : (['COP', 'USD'] as const)).map((m) => (
+                  {MONEDAS[pais].map((m) => (
                     <button
                       key={m}
                       type="button"
                       className={moneda === m ? 'active' : ''}
                       onClick={() => setMoneda(m)}
                     >
-                      {m}
+                      {ROTULO_MONEDA[m]}
                     </button>
                   ))}
                 </div>
@@ -2940,9 +3042,10 @@ export default function PitchDeckPage() {
                         className={`pd-pkg ${tarifa12 === i ? 'active' : ''}`}
                         onClick={() => setTarifa12(i)}
                       >
-                        {/* En Estados Unidos no hay Kit de Inicio (USA_2026.md): el 10 %
-                            es la base, la que queda cuando vence el de cada paquete. */}
-                        {enUS && t.meses === 0 ? 'Base' : t.nombre}<b>{t.pct}%</b>
+                        {/* En Estados Unidos (USA_2026.md) y en Bolivia no hay Kit de
+                            Inicio: el 10 % es la base, la que queda cuando vence el de
+                            cada paquete. */}
+                        {sinKit && t.meses === 0 ? 'Base' : t.nombre}<b>{t.pct}%</b>
                       </button>
                     ))}
                   </div>
@@ -3007,14 +3110,14 @@ export default function PitchDeckPage() {
                 <p className="pd-eyebrow">Cómo se gana</p>
                 <div className="pd-moneda" role="group" aria-label="Moneda">
                   {/* En Estados Unidos queda solo el rótulo USD: allá no hay pesos. */}
-                  {(enUS ? (['USD'] as const) : (['COP', 'USD'] as const)).map((m) => (
+                  {MONEDAS[pais].map((m) => (
                     <button
                       key={m}
                       type="button"
                       className={moneda === m ? 'active' : ''}
                       onClick={() => setMoneda(m)}
                     >
-                      {m}
+                      {ROTULO_MONEDA[m]}
                     </button>
                   ))}
                 </div>
@@ -3095,10 +3198,9 @@ export default function PitchDeckPage() {
               </div>
               {/* Gano al final, como quien paga (WHY_02), con sus credenciales como
                   estatus y no como alegato. */}
-              {/* En Estados Unidos, sin «los viernes»: el día de pago de allá no está
-                  documentado (USA_2026.md); que es semanal, sí. */}
+              {/* Los viernes en todos los países (Director, 6 dic 2026). */}
               <p className="pd-nota">
-                Las comisiones las paga el fabricante, Gano Excel, cada semana{enUS ? '' : ', los viernes'}.
+                Las comisiones las paga el fabricante, Gano Excel, cada semana, los viernes.
               </p>
               <p className="pd-credenciales">{CREDENCIALES[pais]}</p>
             </div>

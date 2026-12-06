@@ -5,7 +5,7 @@
  * ¿En qué paso de la presentación se va la gente? (6 nov 2026)
  *
  * Los hitos de /servilleta (pantallas 4, 6 y 9) no ven dentro de la pantalla 5, que
- * tenía diez beats (cuatro desde el 7 nov 2026), ni de la 8, que tiene tres, y entre los hitos 4 y 6 era donde se
+ * tenía diez beats (cuatro desde el 7 nov 2026), ni de la 8, que tiene cuatro (tres hasta el 6 dic 2026), y entre los hitos 4 y 6 era donde se
  * iba la gente (5 de 22 en los 60 días anteriores). Desde el 6 nov 2026 la página
  * guarda el paso más lejano, beat incluido (`device_info.presentacion_paso`, por
  * /api/track/presentacion). Este script cuenta en qué paso se quedó cada persona.
@@ -31,7 +31,8 @@ const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABA
 // pantalla 5 tiene 4 beats y no 10 (un 5.4 a 5.9 es del 6 nov y sale «fuera del mapa»), y
 // las pantallas 2 a 4 van en otro orden: el dolor, la oportunidad, los dos sectores. Desde el
 // 9 nov 2026 la 4 (dos sectores) sale del recorrido sin renumerar: un 4.0 es anterior y sale
-// «fuera del mapa».
+// «fuera del mapa». Desde el 6 dic 2026 la 8 tiene cuatro beats: entra «los mismos tres
+// elementos» como 8.1, así que antes de ese día un 8.1 era los 12 niveles y un 8.2 el bono.
 const PASOS = [
   [1, 0, '1 · en qué creemos'],
   [2, 0, '2 · el dolor, en cifras'],
@@ -43,8 +44,9 @@ const PASOS = [
   [6, 0, '6 · el producto'],
   [7, 0, '7 · la pregunta'],
   [8, 0, '8.0 · cómo se gana'],
-  [8, 1, '8.1 · los 12 niveles'],
-  [8, 2, '8.2 · el bono GEN5'],
+  [8, 1, '8.1 · los mismos tres elementos'],
+  [8, 2, '8.2 · los 12 niveles'],
+  [8, 3, '8.3 · el bono GEN5'],
   [9, 0, '9 · el siguiente paso'],
 ];
 const nombre = (p) => PASOS.find(([s, b]) => s === p.pantalla && b === p.beat)?.[2] ?? `${p.pantalla}.${p.beat} · (fuera del mapa)`;

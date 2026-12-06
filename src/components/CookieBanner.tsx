@@ -2,10 +2,14 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function CookieBanner() {
   const [showBanner, setShowBanner] = useState(false);
   const bannerRef = useRef<HTMLDivElement>(null);
+  // En la Presentación (/servilleta y sus países), una sola franja baja (Director, 6 dic
+  // 2026): en el teléfono el aviso de dos pisos tapaba el pie de todas las pantallas.
+  const compacto = usePathname()?.startsWith('/servilleta') ?? false;
 
   useEffect(() => {
     // Verificar si el usuario ya dio consentimiento
@@ -67,10 +71,18 @@ export default function CookieBanner() {
         borderTop: '1px solid rgba(229, 194, 121, 0.15)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
+      <div className={`max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 ${compacto ? 'py-1.5 sm:py-2' : 'py-2 sm:py-3'}`}>
+        <div className={`flex ${compacto ? 'flex-row items-center' : 'flex-col sm:flex-row items-start sm:items-center'} justify-between gap-2 sm:gap-4`}>
           {/* Texto */}
-          <div className="flex-1 text-xs sm:text-sm" style={{ color: '#A3A3A3' }}>
+          <div className={`flex-1 ${compacto ? 'text-[11px] sm:text-xs' : 'text-xs sm:text-sm'}`} style={{ color: '#A3A3A3' }}>
+            {compacto ? (
+              <p className="leading-tight">
+                Usamos cookies.{' '}
+                <Link href="/privacidad" className="underline" style={{ color: '#E5C279' }} target="_blank">
+                  Privacidad
+                </Link>
+              </p>
+            ) : (
             <p className="leading-tight">
               <Link
                 href="/privacidad"
@@ -82,13 +94,14 @@ export default function CookieBanner() {
               </Link>
               {' — '}Usamos cookies para mejorar su experiencia.
             </p>
+            )}
           </div>
 
           {/* Botones */}
-          <div className="flex gap-2 shrink-0 w-full sm:w-auto">
+          <div className={`flex gap-2 shrink-0 ${compacto ? '' : 'w-full sm:w-auto'}`}>
             <button
               onClick={handleReject}
-              className="flex-1 sm:flex-none px-4 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-colors"
+              className={`${compacto ? 'px-3 py-1 text-[11px] sm:text-xs' : 'flex-1 sm:flex-none px-4 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm'} font-medium transition-colors`}
               style={{
                 color: 'var(--color-titanium)',
                 background: 'transparent',
@@ -100,7 +113,7 @@ export default function CookieBanner() {
             </button>
             <button
               onClick={handleAccept}
-              className="flex-1 sm:flex-none px-5 sm:px-7 py-1.5 sm:py-2 text-xs sm:text-sm font-bold transition-all"
+              className={`${compacto ? 'px-3.5 py-1 text-[11px] sm:text-xs' : 'flex-1 sm:flex-none px-5 sm:px-7 py-1.5 sm:py-2 text-xs sm:text-sm'} font-bold transition-all`}
               style={{
                 background: 'var(--color-bg-elevated)',
                 color: 'var(--color-brand)',

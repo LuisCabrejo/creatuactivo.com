@@ -60,11 +60,13 @@
  *                      no alcanza · la pensión que no llega; la informalidad salió el 29 nov 2026) y,
  *                      debajo, la frase en la que la gente asiente: «Hoy, la
  *                      mayoría de las personas siente que tiene que hacer algo»
- *                      (Director, 18 oct 2026). El beat de «dos caminos» se
+ *                      (Director, 18 oct 2026), sin mayúscula sostenida desde el
+ *                      6 dic 2026 (`pd-bisagra--suave`). El beat de «dos caminos» se
  *                      eliminó el 9 oct 2026: ese contexto lo da el socio en vivo.
- *  3 LA OPORTUNIDAD  · modernizar industrias frente a nuestros ojos: cinco pares
- *                      universales desde el 7 nov 2026 (taxis → Uber … ir a la
- *                      tienda → Amazon).
+ *  3 LA OPORTUNIDAD  · «Muchas industrias se modernizaron frente a nuestros ojos.»
+ *                      Desde el 6 dic 2026, solo los tres pares que dice la voz
+ *                      del video (taxis → Uber, hoteles → Airbnb y, por país,
+ *                      llamar al exterior → WhatsApp o Blockbuster → Netflix).
  *  4 DOS SECTORES    · la industria del network marketing y el sector laboral.
  *                      ⚠️ SOLO el nombre del sector, sin describir cómo se hace
  *                      hoy: el contexto lo da el socio en vivo, y una pieza no
@@ -86,9 +88,9 @@
  *                      con la unión en el titular (antes: cada pieza a solas, las
  *                      tres quietas y la unión con el clip del celular, cinco
  *                      beats) · beat 2, «Lo suyo son dos pasos» (hasta el 29 nov 2026,
- *                      «Experiencia sin fricción en dos pasos»), tres
- *                      tarjetas Compartir · Queswa · Recibir con una luz que
- *                      recorre el flujo (antes: la escena de los dos teléfonos,
+ *                      «Experiencia sin fricción en dos pasos»): Compartir y
+ *                      Recibir como títulos, y Queswa angosto en medio como el
+ *                      conector (6 dic 2026), con una luz que recorre el flujo (antes: la escena de los dos teléfonos,
  *                      tres toques) · beat 3, la propiedad con su porcentaje: la
  *                      cadena del modelo completa, como WHY_02. Ver ELEMENTOS y
  *                      ACCIONES.
@@ -97,20 +99,27 @@
  *                      por primera vez, como quien lo fabrica.
  *  7 LA PREGUNTA     · «¿Y usted, qué plan tiene para que trabajar, pagar cuentas y
  *                      repetir no sea su vida entera?» sola (caso Marlon; 29 nov 2026).
+ *                      Desde el 6 dic 2026, como en el video: Playfair en blanco,
+ *                      escrita a máquina y el ciclo en oro (PREGUNTA_PALABRAS).
  *  8 CÓMO SE GANA    · beat 0 (1 nov 2026), la respuesta corta del Director: «Se
  *                      gana por las compras que hacen sus clientes y
  *                      distribuidores: de producto y de paquetes
- *                      empresariales.» (7 nov 2026) Beat 1, lo principal: «Así se ve
+ *                      empresariales.» (7 nov 2026) Beat 1 (6 dic 2026): «Los
+ *                      mismos tres elementos», Usted y dos «Quien inicia» con los
+ *                      tres íconos de la 5.1. Beat 2, lo principal: «Así se ve
  *                      su activo si crece de a dos.», los 12 niveles desde el Kit
  *                      y la línea del ejemplo. `?pantalla=8` abre aquí, en el
- *                      simulador (BEAT_DEL_ENLACE). Beat 2: el bono por paquetes
+ *                      simulador (BEAT_DEL_ENLACE). Beat 3: el bono por paquetes
  *                      empresariales (Director, 30 sep 2026: quien inicia muchas
  *                      veces necesita ganar pronto, y la industria lo tiene; no
  *                      puede parecer olvidado). Se nombra por lo que lo mueve —la
  *                      compra de un paquete—, nunca por su velocidad ni por una
  *                      etapa: se paga igual al que inicia y al que lleva décadas
- *                      (Director, 2 nov 2026). Gano paga, al final.
- *  9 EL SIGUIENTE    · la segunda mitad del credo, el acompañamiento «desde el
+ *                      (Director, 2 nov 2026). Gano paga, al final. Desde el 6 dic
+ *                      2026 abre con la escena (paquete → su sistema → bono →
+ *                      usted) y la tabla GEN5 va detrás de «Ver la tabla».
+ *  9 EL SIGUIENTE    · la segunda mitad del credo (escrita a máquina, «activo.» en
+ *                      oro, 6 dic 2026), el acompañamiento «desde el
  *    PASO              día en que empieza a construir su activo» y la
  *                      conversación con el socio del ?ref (nombre y WhatsApp).
  *                      En el 1-a-1, el socio toca el nombre y escribe el de la
@@ -197,11 +206,14 @@ const HITOS_PRESENTACION = [4, 6, TOTAL_SLIDES];
 const WHATSAPP_SIN_SOCIO = WHATSAPP_QUESWA;
 
 /** Beats internos por pantalla. */
-const BEATS: Record<number, number> = { 5: 4, 8: 3 };
+/** La 8 tiene cuatro desde el 6 dic 2026: 0 la respuesta corta, 1 los mismos tres
+ *  elementos, 2 el simulador, 3 el bono. ⚠️ Si cambian, se actualiza PASOS en
+ *  scripts/medir-avance-presentacion.mjs (un 8.2 de antes de ese día era el bono). */
+const BEATS: Record<number, number> = { 5: 4, 8: 4 };
 const beatsOf = (slide: number) => BEATS[slide] ?? 1;
-/** El beat donde abre `?pantalla=N`: la 8 abre en el simulador (beat 1), no en la
+/** El beat donde abre `?pantalla=N`: la 8 abre en el simulador (beat 2), no en la
  *  respuesta corta, porque ese enlace es «Abrir el simulador» (Queswa y el webhook). */
-const BEAT_DEL_ENLACE: Record<number, number> = { 8: 1 };
+const BEAT_DEL_ENLACE: Record<number, number> = { 8: 2 };
 
 /** Los tres elementos, en UNA diapositiva con su unión (Director, 7 nov 2026: «una idea
  *  en una sola imagen es mucho más sencillo y potente»). Hasta ese día eran cinco beats
@@ -218,7 +230,9 @@ const BEAT_DEL_ENLACE: Record<number, number> = { 8: 1 };
  *  compra». El mecanismo lo dice la diapositiva siguiente (usted envía, Queswa conversa,
  *  usted recibe). */
 const ELEMENTOS: { label: string; sub: string; icono: 'fabrica' | 'conversa' | 'celular'; boton?: 'queswa' | 'app' }[] = [
-  { label: 'Un fabricante', sub: 'Respaldo operativo directo al cliente y al distribuidor.', icono: 'fabrica' },
+  // 6 dic 2026 (Director): lo que hace el fabricante, dicho en concreto y con su nombre (el deck
+  // nombra a Gano Excel en los tres países). Decía «Respaldo operativo directo al cliente y al distribuidor.».
+  { label: 'Un fabricante', sub: 'Gano Excel produce y despacha cada pedido hasta la casa del cliente.', icono: 'fabrica' },
   // El asistente: lo que ve quien usted envía (el chat se abre en la misma
   // página, así que en Meet sí se ve).
   { label: 'Un asistente en línea', sub: 'Atiende y orienta a cada interesado a toda hora.', icono: 'conversa', boton: 'queswa' },
@@ -233,12 +247,16 @@ const ELEMENTOS: { label: string; sub: string; icono: 'fabrica' | 'conversa' | '
  *  de los dos teléfonos (3-6 nov 2026, tres toques): quien entiende que son dos pasos
  *  siente que puede, y le da curiosidad de verlo en la app. La del centro es el trabajo
  *  que no hace usted, en el cian de «Queswa en línea»; una luz recorre el flujo. */
+// 6 dic 2026 (Director, auditoría contra el video v34): los dos pasos son los títulos,
+// Compartir y Recibir, como en el video («PASO 1 · COMPARTIR»), y Queswa queda como el
+// conector entre los dos, no como un tercer paso del mismo peso. Hasta ese día los
+// títulos eran «Invitación natural» y «Notificación en su celular», y Queswa una
+// tarjeta más.
 const ACCIONES: { rotulo: string; titulo: string; sub: string; queswa?: boolean; campana?: boolean }[] = [
-  // Textos cortos (9 nov 2026, Director, del ejercicio de Gemini).
-  { rotulo: '01 · Compartir', titulo: 'Invitación natural', sub: 'Envía un enlace personal.' },
-  { rotulo: 'Queswa', titulo: 'Queswa conversa', sub: 'Resuelve dudas sin presión.', queswa: true },
+  { rotulo: 'Paso 1', titulo: 'Compartir', sub: 'Su enlace, a quien usted quiera.' },
+  { rotulo: 'Queswa', titulo: 'Queswa', sub: 'Queswa conversa y resuelve dudas, sin presión.', queswa: true },
   // La campana con su «1» (Director, 9 nov 2026): la notificación se ve, no se lee.
-  { rotulo: '02 · Recibir', titulo: 'Notificación en su celular', sub: 'La recibe informada y con interés.', campana: true },   // «recibe», no «saluda» (28 nov 2026)
+  { rotulo: 'Paso 2', titulo: 'Recibir', sub: 'La recibe informada y con interés.', campana: true },   // «recibe», no «saluda» (28 nov 2026)
 ];
 
 /** «La diferencia» en tres puntos (9 nov 2026, Director). El 02 va en oro: es el dinero. */
@@ -272,12 +290,12 @@ function IconoElemento({ cual }: { cual: 'fabrica' | 'conversa' | 'celular' }) {
 // 28 nov 2026 (Director): Hoteles → Airbnb pasa al segundo lugar, porque la voz dice «Uber no compró
 // los carros, ni Airbnb construyó los hoteles: se apoyaron en lo que ya existía» (el eco de «se apoya
 // en tres que ya existen» en la 5.0). Netflix sigue en pantalla.
+// 6 dic 2026 (Director, auditoría contra el video v34): solo los tres que dice la voz; Netflix y
+// Amazon salieron (el ojo leía cinco mientras el oído oía tres).
 const PARES_MODERNIZACION: [string, string][] = [
   ['Taxis', 'Uber'],
   ['Hoteles', 'Airbnb'],
   ['Llamar al exterior', 'WhatsApp'],
-  ['Alquilar películas', 'Netflix'],
-  ['Ir a la tienda', 'Amazon'],
 ];
 
 /** En ESTADOS UNIDOS (Director, 26 nov 2026): Blockbuster es el nombre que allá todos
@@ -285,12 +303,11 @@ const PARES_MODERNIZACION: [string, string][] = [
  *  tres primeros son los que dice la voz del video de allá. */
 // 28 nov 2026 (Director): Hoteles → Airbnb segundo, como en Colombia: la voz dice «Uber no compró los carros, ni
 // Airbnb construyó los hoteles». Los tres primeros siguen siendo los que dice la voz (taxis, hoteles, Blockbuster).
+// 6 dic 2026: solo los tres de la voz, como en Colombia.
 const PARES_MODERNIZACION_US: [string, string][] = [
   ['Taxis', 'Uber'],
   ['Hoteles', 'Airbnb'],
   ['Blockbuster', 'Netflix'],
-  ['Centro comercial', 'Amazon'],
-  ['Llamar al exterior', 'WhatsApp'],
 ];
 
 /** LAS CUATRO LÍNEAS, CADA UNA CON SU FICHA (Director, 9 nov 2026: «quitémosle
@@ -463,6 +480,33 @@ const TARIFAS_12 = [
 
 /** El titular del credo, en palabras para escribirlo a máquina (pantalla 1). */
 const CREDO_PALABRAS = 'Creemos que nadie debería entregar su vida entera al ciclo de trabajar, pagar cuentas y repetir.'.split(' ');
+
+/** Una frase en palabras para escribirla a máquina; lo del medio va en oro. */
+const palabrasConOro = (antes: string, oro: string, despues = '') => [
+  ...antes.split(' ').filter(Boolean).map((w) => ({ w, oro: false })),
+  ...oro.split(' ').filter(Boolean).map((w) => ({ w, oro: true })),
+  ...despues.split(' ').filter(Boolean).map((w) => ({ w, oro: false })),
+];
+/** La pregunta de la 7 y el credo de la 9 (Director, 6 dic 2026, auditoría contra el video
+ *  v34): como en el video, Playfair en blanco escrita palabra por palabra, y en oro solo lo
+ *  que el ojo tiene que llevarse —el ciclo en la pregunta, «activo.» en el cierre—. Hasta ese
+ *  día la pregunta iba en Inter negrita, mayúscula sostenida y toda en oro (`pd-bisagra`). */
+const PREGUNTA_PALABRAS = palabrasConOro('¿Y usted, qué plan tiene para que', 'trabajar, pagar cuentas y repetir', 'no sea su vida entera?');
+const CIERRE_PALABRAS = palabrasConOro('Creemos que el trabajo de cada persona debería convertirse en un', 'activo.');
+
+/** Escrita a máquina: cada palabra a su turno, el cursor cian en la que se escribe (`.pd-tw`). */
+function Escrita({ palabras }: { palabras: { w: string; oro: boolean }[] }) {
+  return (
+    <>
+      {palabras.map(({ w, oro }, i) => (
+        <span key={i}>
+          <span className={`pd-tw ${oro ? 'pd-gold' : ''} ${i === palabras.length - 1 ? 'fin' : ''}`}
+            style={{ ['--i' as string]: i } as React.CSSProperties}>{w}</span>{i < palabras.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
+  );
+}
 
 /** Las cifras del dolor en Colombia: DOS desde el 29 nov 2026 (Director, auditoría de la
  *  Presentación con las investigaciones). Cuentan una sola historia: el ingreso de hoy no
@@ -650,10 +694,18 @@ const ROTULO_MONEDA: Record<Moneda, string> = { COP: 'COP', USD: 'USD', BOB: 'Bs
 export default function PitchDeckPage() {
   const [slide, setSlide] = useState(1);
   const [beat, setBeat] = useState(0);
-  // El credo se escribe a máquina solo la primera vez que se ve la pantalla 1 (26 nov 2026):
-  // al volver, el socio ya lo leyó y no tiene que esperarlo.
-  const [credoEscrito, setCredoEscrito] = useState(false);
-  useEffect(() => { if (slide !== 1) setCredoEscrito(true); }, [slide]);
+  // Lo que se escribe a máquina (el credo de la 1, la pregunta de la 7, el credo de la 9)
+  // se escribe solo la primera vez que se ve la pantalla (26 nov 2026): al volver, el
+  // socio ya lo leyó y no tiene que esperarlo. Una pantalla queda «escrita» al dejarla.
+  const [escritas, setEscritas] = useState<number[]>([]);
+  const slidePrevio = useRef(slide);
+  useEffect(() => {
+    const previa = slidePrevio.current;
+    if (previa === slide) return;
+    slidePrevio.current = slide;
+    setEscritas((e) => (e.includes(previa) ? e : [...e, previa]));
+  }, [slide]);
+  const yaEscrita = (n: number) => (escritas.includes(n) ? 'pd-escrito' : '');
   const [isFullscreen, setIsFullscreen] = useState(false);
   // MODO VERTICAL PARA MEET (Director, 10 oct 2026 — portado de la servilleta
   // vieja). Un monitor horizontal no puede ir a pantalla completa en vertical,
@@ -711,6 +763,8 @@ export default function PitchDeckPage() {
   // teclas 1 a 5 encienden la generación y la 0 la suma. Las flechas ya cambian
   // de pantalla, por eso los números.
   const [gen5Activa, setGen5Activa] = useState<number | null>(null);
+  // La tabla del Bono GEN5 va detrás de un botón (6 dic 2026): primero la escena simple.
+  const [verTablaGen5, setVerTablaGen5] = useState(false);
   // En el teléfono la tabla muestra un paquete a la vez, el Visionario de entrada.
   const [gen5Paq, setGen5Paq] = useState<'ESP1' | 'ESP2' | 'ESP3'>('ESP3');
   const [gen5Sumando, setGen5Sumando] = useState(false);
@@ -1197,9 +1251,17 @@ export default function PitchDeckPage() {
       // cierra y la barra espaciadora queda para el reproductor.
       if (videoPresentacion) { if (e.key === 'Escape') setVideoPresentacion(false); return; }
       if (leyendoGuia || verticalMode) return;
-      // En la tabla del Bono GEN5, los números encienden una generación (1-5) o la suma (0).
-      if (slide === 8 && beat === 2 && /^[0-5]$/.test(e.key)) {
+      // En el bono, los números encienden una generación (1-5) o la suma (0); si la tabla
+      // está cerrada, la abren.
+      // Esc la cierra y vuelve a la escena (Director, 6 dic 2026).
+      if (slide === 8 && beat === 3 && verTablaGen5 && e.key === 'Escape') {
         e.preventDefault();
+        setVerTablaGen5(false);
+        return;
+      }
+      if (slide === 8 && beat === 3 && /^[0-5]$/.test(e.key)) {
+        e.preventDefault();
+        setVerTablaGen5(true);
         if (e.key === '0') encenderSumaGen5();
         else setGen5Activa((g) => (g === Number(e.key) - 1 ? null : Number(e.key) - 1));
         return;
@@ -1211,7 +1273,10 @@ export default function PitchDeckPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [avanzar, retroceder, toggleFullscreen, irA, linea, leyendoGuia, verticalMode, videoPresentacion, slide, beat, encenderSumaGen5]);
+  }, [avanzar, retroceder, toggleFullscreen, irA, linea, leyendoGuia, verticalMode, videoPresentacion, slide, beat, encenderSumaGen5, verTablaGen5]);
+
+  // La tabla del bono se cierra al salir de su beat: al volver se ve la escena.
+  useEffect(() => { if (!(slide === 8 && beat === 3)) setVerTablaGen5(false); }, [slide, beat]);
 
   // El clic avanza, salvo sobre controles. La lista es amplia a propósito: un
   // clic dentro del simulador que cambiara de pantalla sería un caos en vivo.
@@ -1423,6 +1488,8 @@ export default function PitchDeckPage() {
           font-size: clamp(1.5rem, 3.8vw, 2.5rem); line-height: 1.1; letter-spacing: 0.01em;
           color: var(--pd-gold); margin: 2rem 0 1.2rem;
         }
+        /* La de la pantalla 2 (6 dic 2026): en minúsculas y con menos peso, como quien lo dice. */
+        .pd-bisagra.pd-bisagra--suave { text-transform: none; font-weight: 500; letter-spacing: 0; line-height: 1.2; }
         .pd-kicker {
           font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em;
           color: var(--pd-muted); text-transform: uppercase; margin-top: 2rem;
@@ -1450,7 +1517,7 @@ export default function PitchDeckPage() {
         .pd-slide.on .pd-tw.fin::after { animation: pdTwParpadeo 0.5s step-end 4; animation-delay: calc(0.15s + var(--i) * 0.11s); }
         @keyframes pdTwCursor { from, to { opacity: 1; } }
         @keyframes pdTwParpadeo { 0% { opacity: 1; } 50% { opacity: 0; } }
-        .pd-credo--escrito .pd-tw, .pd-credo--escrito .pd-tw::after { animation: none !important; }
+        .pd-escrito .pd-tw, .pd-escrito .pd-tw::after { animation: none !important; }
         @media (prefers-reduced-motion: reduce) { .pd-slide.on .pd-tw, .pd-slide.on .pd-tw::after { animation: none; } }
         .pd-credo-rule {
           width: 56px; height: 1px; background: var(--pd-gold); margin: 2.4rem 0 1.2rem;
@@ -1527,6 +1594,18 @@ export default function PitchDeckPage() {
           box-shadow: 0 0 34px rgba(34,211,238,0.08);
         }
         .pd-tarjeta--queswa .pd-tarjeta-rotulo { color: var(--pd-data); }
+        /* Los dos pasos (6 dic 2026): Compartir y Recibir grandes, Queswa angosto en medio. */
+        .pd-flujo--pasos { grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr) minmax(0, 1fr); align-items: center; }
+        .pd-flujo--pasos .pd-flujo-paso { align-self: stretch; align-items: center; }
+        .pd-flujo--pasos .pd-tarjeta:not(.pd-conector) { align-self: stretch; }
+        .pd-flujo--pasos .pd-tarjeta-titulo {
+          font-size: clamp(1.7rem, 3.4vw, 2.7rem); text-transform: uppercase;
+          letter-spacing: 0.01em; line-height: 1.05; margin-bottom: 0.7rem;
+        }
+        .pd-conector { align-items: center; text-align: center; padding: clamp(14px, 1.8vw, 22px) clamp(12px, 1.4vw, 18px); }
+        .pd-conector-icono { color: var(--pd-data); line-height: 0; margin-bottom: 0.6rem; }
+        .pd-conector-texto { margin: 0; font-size: clamp(0.88rem, 1.3vw, 1rem); line-height: 1.45;
+          color: var(--color-text-body, #C8C7C2); text-wrap: balance; }
         .pd-luz {
           position: absolute; top: 50%; left: calc(-1 * var(--hueco)); width: var(--hueco);
           height: 1px; background: rgba(197,160,89,0.35);
@@ -1607,6 +1686,12 @@ export default function PitchDeckPage() {
           .pd-luz::after { left: -3px; top: 0; }
           .pd-beat.on .pd-luz--1::after { animation-name: pdLuzV1; }
           .pd-beat.on .pd-luz--2::after { animation-name: pdLuzV2; }
+          .pd-flujo--pasos { grid-template-columns: 1fr; }
+          .pd-flujo--pasos .pd-tarjeta-titulo { font-size: clamp(1.5rem, 7vw, 2rem); margin-bottom: 0.35rem; }
+          .pd-flujo--pasos .pd-flujo-paso:nth-child(2) { justify-content: center; }
+          .pd-conector { flex: 0 1 auto; width: min(100%, 300px); flex-direction: row; gap: 12px;
+            text-align: left; padding: 10px 14px; }
+          .pd-conector-icono { margin: 0; }
         }
         @keyframes pdLuzV1 {
           0% { top: 0; opacity: 0; } 3% { opacity: 1; }
@@ -2256,6 +2341,103 @@ export default function PitchDeckPage() {
           font-weight: 700;
         }
         .pd-flecha::before { content: '→'; }
+        /* ── 8.1 · Los mismos tres elementos (6 dic 2026) ─────────────────────
+           Usted con los tres íconos de la 5.1 y, debajo, dos «Quien inicia» que reciben
+           los mismos tres. El árbol se dibuja con bordes: las columnas son iguales y sin
+           hueco, así que los centros caen en el 25 % y el 75 %. */
+        .pd-mismos-wrap { max-width: 880px; text-align: center; }
+        .pd-mismos-wrap .pd-eyebrow { text-align: center; }
+        .pd-numeros .pd-mismos-titulo { font-size: clamp(1.45rem, 3.8vw, 2.7rem); margin: 0 auto 0.8rem; text-wrap: balance; }
+        .pd-numeros .pd-mismos-lead { margin: 0 auto clamp(1.4rem, 4.5vh, 2.6rem); max-width: 40ch; text-wrap: balance; }
+        .pd-mismos { display: flex; flex-direction: column; align-items: center; }
+        .pd-mismos-nodo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+          padding: 14px clamp(14px, 2vw, 22px) 16px; border: 1px solid rgba(255,255,255,0.12);
+          border-radius: 14px; background: rgba(255,255,255,0.03); }
+        .pd-mismos-nodo--usted { border-color: rgba(197,160,89,0.6); background: rgba(197,160,89,0.05); }
+        .pd-mismos-quien { margin: 0; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.22em;
+          text-transform: uppercase; color: var(--color-titanium, #94A3B8); }
+        .pd-mismos-nodo--usted .pd-mismos-quien { color: var(--pd-gold); }
+        .pd-mismos-iconos { display: flex; gap: clamp(10px, 1.6vw, 16px); }
+        .pd-mismos-ico { color: var(--color-titanium, #94A3B8); line-height: 0; }
+        .pd-mismos-ico--conversa { color: var(--pd-data); }
+        .pd-mismos-ico svg { width: clamp(24px, 3vw, 30px); height: auto; }
+        .pd-mismos-hijos { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+          width: min(100%, 560px); padding-top: 52px; }
+        .pd-mismos-hijos > * { justify-self: center; }
+        .pd-mismos-hijos::before, .pd-mismos-hijos::after, .pd-mismos-nodo--hijo::before {
+          content: ''; position: absolute; background: rgba(197,160,89,0.55); }
+        .pd-mismos-hijos::before { top: 0; left: 50%; width: 1px; height: 26px; }
+        .pd-mismos-hijos::after { top: 26px; left: 25%; right: 25%; height: 1px; }
+        .pd-mismos-nodo--hijo::before { top: -27px; left: 50%; width: 1px; height: 26px; }
+        .pd-mismos-leyenda { margin: clamp(1.2rem, 4vh, 2.2rem) 0 0; font-family: var(--font-mono); font-size: 0.6rem;
+          letter-spacing: 0.18em; text-transform: uppercase; color: var(--pd-muted); }
+        @keyframes pdMismosLinea { from { opacity: 0; } to { opacity: 1; } }
+        .pd-beat.on .pd-mismos-nodo--usted { animation: pdEntra 0.6s ease-out 0.15s both; }
+        .pd-beat.on .pd-mismos-hijos::before, .pd-beat.on .pd-mismos-hijos::after { animation: pdMismosLinea 0.4s ease 0.8s both; }
+        .pd-beat.on .pd-mismos-nodo--hijo { animation: pdEntra 0.6s ease-out calc(1.1s + var(--k, 0) * 0.35s) both; }
+        .pd-beat.on .pd-mismos-leyenda { animation: pdMismosLinea 0.6s ease 2s both; }
+        @media (max-width: 860px) {
+          .pd-numeros .pd-mismos-titulo { font-size: clamp(1.3rem, 6vw, 1.8rem); }
+          .pd-numeros .pd-mismos-lead { font-size: 0.95rem; }
+          .pd-mismos-hijos { padding-top: 44px; }
+          .pd-mismos-hijos::before { height: 22px; }
+          .pd-mismos-hijos::after { top: 22px; }
+          .pd-mismos-nodo--hijo::before { top: -23px; height: 22px; }
+          .pd-mismos-leyenda { font-size: 0.54rem; letter-spacing: 0.1em; }
+        }
+
+        /* ── 8.3 · El bono, en escena (6 dic 2026) ──────────────────────────
+           Paquete empresarial → su sistema → bono → usted; la flecha va a la altura del
+           centro de los círculos. La tabla, detrás de «Ver la tabla». */
+        .pd-bono { --ico: clamp(58px, 7vw, 78px); display: flex; align-items: flex-start; justify-content: center;
+          margin: clamp(0.6rem, 3vh, 2rem) auto 0; max-width: 900px; }
+        .pd-bono-nodo { display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+          flex: 0 1 150px; min-width: 0; text-align: center; }
+        .pd-bono-ico { display: grid; place-items: center; width: var(--ico); aspect-ratio: 1; border-radius: 50%;
+          border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03);
+          color: var(--color-titanium, #94A3B8); }
+        .pd-bono-nodo--oro .pd-bono-ico { border-color: var(--pd-gold); color: var(--pd-gold);
+          box-shadow: 0 0 34px rgba(197,160,89,0.2); }
+        .pd-bono-nodo--usted .pd-bono-ico { color: #FFFFFF; border-color: rgba(255,255,255,0.35); }
+        .pd-bono-t { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; line-height: 1.4;
+          text-transform: uppercase; color: var(--pd-text); }
+        .pd-bono-nodo--oro .pd-bono-t { color: var(--pd-gold); }
+        .pd-bono-fl { position: relative; flex: 1 1 40px; max-width: 90px; min-width: 14px; height: 1px;
+          margin-top: calc(var(--ico) / 2); background: rgba(197,160,89,0.55); }
+        .pd-bono-fl::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px;
+          border-top: 1px solid var(--pd-gold); border-right: 1px solid var(--pd-gold); transform: rotate(45deg); }
+        .pd-beat.on .pd-bono > * { animation: pdEntra 0.5s ease-out both; }
+        .pd-beat.on .pd-bono > :nth-child(2) { animation-delay: 0.35s; }
+        .pd-beat.on .pd-bono > :nth-child(3) { animation-delay: 0.55s; }
+        .pd-beat.on .pd-bono > :nth-child(4) { animation-delay: 0.9s; }
+        .pd-beat.on .pd-bono > :nth-child(5) { animation-delay: 1.1s; }
+        .pd-beat.on .pd-bono > :nth-child(6) { animation-delay: 1.45s; }
+        .pd-beat.on .pd-bono > :nth-child(7) { animation-delay: 1.65s; }
+        .pd-bono-paga { text-align: center; margin: clamp(1.4rem, 4.5vh, 2.6rem) auto 0;
+          font-family: var(--font-playfair), Georgia, serif; font-size: clamp(1.05rem, 2vw, 1.4rem);
+          line-height: 1.4; color: #FFFFFF; }
+        .pd-demo.pd-bono-ver { display: block; margin: 1.4rem auto 0; }
+        .panel--gen5 { position: relative; }
+        .pd-gen5-cerrar { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px;
+          display: flex; align-items: center; justify-content: center; background: transparent;
+          border: 1px solid rgba(148,163,184,0.35); color: #94A3B8; cursor: pointer;
+          transition: color 0.2s, border-color 0.2s; }
+        .pd-gen5-cerrar:hover, .pd-gen5-cerrar:focus-visible { color: var(--pd-gold); border-color: var(--pd-gold); outline: none; }
+        @media (max-width: 860px) {
+          .pd-gen5-cerrar { top: 5px; right: 5px; width: 30px; height: 30px; }
+          .panel--gen5 h3 { padding: 0 28px; }
+        }
+        .pd-beat--gen5 .pd-credenciales { margin-top: 1.4rem; }
+        @media (max-width: 860px) {
+          .pd-bono { --ico: 50px; }
+          .pd-bono-t { font-size: 0.54rem; letter-spacing: 0.06em; }
+          .pd-bono-fl { flex-basis: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pd-beat.on .pd-mismos-nodo, .pd-beat.on .pd-mismos-hijos::before, .pd-beat.on .pd-mismos-hijos::after,
+          .pd-beat.on .pd-mismos-leyenda, .pd-beat.on .pd-bono > * { animation: none; }
+        }
+
         @keyframes pdEntra {
           from { opacity: 0; transform: translateY(14px); }
           to { opacity: 1; transform: none; }
@@ -2281,7 +2463,10 @@ export default function PitchDeckPage() {
           display: block; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 1rem; }
         .pd-accion--queswa .d { font-size: clamp(0.9rem, 1.5vw, 1rem); color: var(--pd-muted); }
         .pd-pregunta { text-align: center; max-width: 920px; }
-        .pd-pregunta .pd-bisagra { font-size: clamp(1.9rem, 5.2vw, 3.6rem); margin: 0; text-wrap: balance; }
+        .pd-pregunta .pd-pregunta-texto {
+          font-family: var(--font-playfair), Georgia, serif; font-weight: 400;
+          font-size: clamp(1.7rem, 4.6vw, 3.2rem); line-height: 1.3; color: #FFFFFF;
+          margin: 0 auto; max-width: 24ch; text-wrap: balance; }
         .pd-paneles--uno { grid-template-columns: minmax(0, 720px); justify-content: center; }
         /* Sin la barra (7 nov 2026): el panel es más ancho, la cifra más grande y las
            formas de iniciar se separan de la línea de abajo. */
@@ -2354,7 +2539,7 @@ export default function PitchDeckPage() {
         .pd-forma { font-family: var(--font-sans); font-weight: 700; text-transform: uppercase;
           font-size: clamp(1.2rem, 2.9vw, 1.9rem); line-height: 1.15; color: #FFFFFF;
           margin: 1.8rem 0 0; max-width: 720px; text-wrap: balance; }
-        .pd-slide.on .pd-forma { animation: pdNace 1.4s ease calc(0.35s + 5 * 0.5s + 0.5s) both; }
+        .pd-slide.on .pd-forma { animation: pdNace 1.4s ease calc(0.35s + 3 * 0.5s + 0.5s) both; }  /* tras el último de los 3 pares */
         .pd-propuesta { font-family: var(--font-sans); font-weight: 700;
           font-size: clamp(1.35rem, 3.4vw, 2.3rem); line-height: 1.25; color: #FFFFFF;
           margin: 0 auto; max-width: 28ch; text-wrap: balance; }
@@ -2541,7 +2726,7 @@ export default function PitchDeckPage() {
         </div>
 
         {/* ── 1 · EN QUÉ CREEMOS (primera mitad) ─────────────────────── */}
-        <section className={`pd-slide pd-movil-arriba pd-credo pd-credo--solo ${credoEscrito ? 'pd-credo--escrito' : ''} ${slide === 1 ? 'on' : ''}`} onClick={onClickSlide}>
+        <section className={`pd-slide pd-movil-arriba pd-credo pd-credo--solo ${yaEscrita(1)} ${slide === 1 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap">
             <p className="pd-eyebrow">En qué creemos</p>
             {/* h2 y no h1: el único h1 de la página es el de la guía de abajo
@@ -2627,7 +2812,9 @@ export default function PitchDeckPage() {
             {/* La frase del asentimiento (Director, 18 oct 2026): cierra las tres
                 cifras como el ciclo cierra el credo. Visible con las cifras, al
                 tamaño de la pregunta del cierre, no en gris pequeño. */}
-            <p className="pd-bisagra">Hoy, la mayoría de las personas siente que tiene que hacer algo.</p>
+            {/* Sin la mayúscula sostenida (6 dic 2026, Director): en mayúsculas sonaba a grito;
+                se queda el oro y el tamaño. */}
+            <p className="pd-bisagra pd-bisagra--suave">Hoy, la mayoría de las personas siente que tiene que hacer algo.</p>
           </div>
         </section>
 
@@ -2640,7 +2827,8 @@ export default function PitchDeckPage() {
             <h2 className="pd-h2 pd-h2--media">
               {/* Corto (Director, 7 nov 2026): decía «Hay una oportunidad enorme en
                   modernizar industrias…»; «oportunidad» ya la dice el rótulo. */}
-              Modernizar industrias que están frente a nuestros ojos.
+              {/* 6 dic 2026 (Director): una frase completa, en pasado, como en el video. */}
+              Muchas industrias se modernizaron frente a nuestros ojos.
             </h2>
             <ul className="pd-pares">
               {/* El trazo (2 nov 2026, Director: «si»), como en el video v10: al entrar, un
@@ -2776,11 +2964,18 @@ export default function PitchDeckPage() {
           <div className={`pd-beat ${slide === 5 && beat === 2 ? 'on' : ''}`}>
             <div className="pd-tarjetas-wrap">
               <p className="pd-tarjetas-titulo">Lo suyo son dos pasos</p>
-              <div className="pd-flujo">
+              <div className="pd-flujo pd-flujo--pasos">
                 {ACCIONES.map((ac, i) => (
                   <div key={ac.rotulo} className="pd-flujo-paso">
                     {i > 0 && <span className={`pd-luz pd-luz--${i}`} aria-hidden="true" />}
-                    <div className={`pd-tarjeta ${ac.queswa ? 'pd-tarjeta--queswa' : ''}`}>
+                    {ac.queswa ? (
+                      // El conector: lo que pasa entre los dos pasos, sin que usted lo haga.
+                      <div className="pd-tarjeta pd-tarjeta--queswa pd-conector">
+                        <span className="pd-conector-icono"><IconoElemento cual="conversa" /></span>
+                        <p className="pd-conector-texto">{ac.sub}</p>
+                      </div>
+                    ) : (
+                    <div className="pd-tarjeta">
                       {ac.campana && (
                         <span className="pd-campana" aria-label="Una notificación nueva">
                           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -2794,6 +2989,7 @@ export default function PitchDeckPage() {
                       <p className="pd-tarjeta-titulo">{ac.titulo}</p>
                       <p className="pd-tarjeta-sub">{ac.sub}</p>
                     </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -2919,7 +3115,7 @@ export default function PitchDeckPage() {
         {/* Sola, justo antes del dinero (caso Marlon, 26 sep 2026): con los detalles
             el prospecto se oscurece, y lo que lo devuelve es una pregunta que él
             contesta. Las cifras ya se dieron con el problema, en la 2. */}
-        <section className={`pd-slide ${slide === 7 ? 'on' : ''}`} onClick={onClickSlide}>
+        <section className={`pd-slide ${yaEscrita(7)} ${slide === 7 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap pd-pregunta">
             {/* 29 nov 2026 (Director, tras la investigación «Pregunta bisagra y definición
                 del activo»): la pregunta vuelve al villano de la pantalla 1 con las palabras
@@ -2929,7 +3125,9 @@ export default function PitchDeckPage() {
                 construye las piezas» y dejaba «activo» suelto; «para salir del ciclo» (hasta
                 el 1 nov) puede oírse como «dejar el trabajo», una promesa implícita para la
                 FTC. Esta va igual en Colombia y en Estados Unidos. */}
-            <p className="pd-bisagra">¿Y usted, qué plan tiene para que trabajar, pagar cuentas y repetir no sea su vida entera?</p>
+            {/* 6 dic 2026 (Director): con el estilo del video, Playfair en blanco, escrita a
+                máquina, y en oro solo el ciclo (ver PREGUNTA_PALABRAS). */}
+            <p className="pd-pregunta-texto"><Escrita palabras={PREGUNTA_PALABRAS} /></p>
           </div>
         </section>
 
@@ -2959,9 +3157,48 @@ export default function PitchDeckPage() {
             </div>
           </div>
 
-          {/* Beat 1 — LO PRINCIPAL: el ingreso que se repite, con los 12 niveles
-              desde el Kit. */}
+          {/* Beat 1 — LOS MISMOS TRES ELEMENTOS (Director, 6 dic 2026, del video v34: «Y quien
+              quiera distribuir recibe los mismos tres elementos y hace lo mismo que usted»).
+              Va antes del simulador: el «crece de a dos» se entiende cuando ya se vio que
+              cada uno recibe lo mismo. Se habla de quien inicia, nunca de reclutar. */}
           <div className={`pd-beat ${slide === 8 && beat === 1 ? 'on' : ''}`}>
+            <div className="pd-wrap pd-mismos-wrap">
+              <p className="pd-eyebrow">Cómo se gana</p>
+              <h2 className="pd-h2 pd-mismos-titulo">Los mismos tres elementos</h2>
+              <p className="pd-p pd-mismos-lead">
+                Quien quiera distribuir recibe los mismos tres elementos y hace lo mismo que usted.
+              </p>
+              <div className="pd-mismos" aria-hidden="true">
+                <div className="pd-mismos-nodo pd-mismos-nodo--usted">
+                  <p className="pd-mismos-quien">Usted</p>
+                  <div className="pd-mismos-iconos">
+                    {ELEMENTOS.map((el) => (
+                      <span key={el.icono} className={`pd-mismos-ico pd-mismos-ico--${el.icono}`}><IconoElemento cual={el.icono} /></span>
+                    ))}
+                  </div>
+                </div>
+                <div className="pd-mismos-hijos">
+                  {[0, 1].map((k) => (
+                    <div key={k} className="pd-mismos-nodo pd-mismos-nodo--hijo" style={{ '--k': k } as React.CSSProperties}>
+                      <p className="pd-mismos-quien">Quien inicia</p>
+                      <div className="pd-mismos-iconos">
+                        {ELEMENTOS.map((el) => (
+                          <span key={el.icono} className={`pd-mismos-ico pd-mismos-ico--${el.icono}`}><IconoElemento cual={el.icono} /></span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <p className="pd-mismos-leyenda">
+                {ELEMENTOS.map((el) => el.label).join(' · ')}
+              </p>
+            </div>
+          </div>
+
+          {/* Beat 2 — LO PRINCIPAL: el ingreso que se repite, con los 12 niveles
+              desde el Kit. Es donde abre `?pantalla=8` (BEAT_DEL_ENLACE). */}
+          <div className={`pd-beat ${slide === 8 && beat === 2 ? 'on' : ''}`}>
             <div className="pd-wrap" style={{ maxWidth: 1040 }}>
               <div className="pd-numeros-top">
                 <p className="pd-eyebrow">Cómo se gana</p>
@@ -3104,7 +3341,11 @@ export default function PitchDeckPage() {
               que lleva décadas. La velocidad la pone el socio en vivo con su propia
               historia, que tampoco va a la pantalla. Se cuentan PAQUETES COMPRADOS,
               nunca personas. */}
-          <div className={`pd-beat pd-beat--gen5 ${slide === 8 && beat === 2 ? 'on' : ''}`}>
+          {/* 6 dic 2026 (Director, auditoría contra el video v34): primero la escena simple
+              —paquete empresarial → su sistema → bono → usted—, con lo que dice la voz, y la
+              tabla detrás de «Ver la tabla» (se cierra al salir del beat). Hasta ese día la
+              tabla era lo primero que se veía. */}
+          <div className={`pd-beat pd-beat--gen5 ${slide === 8 && beat === 3 ? 'on' : ''}`}>
             <div className="pd-wrap" style={{ maxWidth: 1040 }}>
               <div className="pd-numeros-top">
                 <p className="pd-eyebrow">Cómo se gana</p>
@@ -3128,8 +3369,63 @@ export default function PitchDeckPage() {
               {/* Sin línea de apoyo (Director, 2 nov 2026): «hasta la quinta generación»
                   ya lo muestran las cinco filas, y lo dice quien presenta. El espacio
                   se lo quedan las filas. */}
+              {!verTablaGen5 && (
+                <div className="pd-bono" aria-label="Un paquete empresarial que se compra en su sistema le deja un bono a usted">
+                  <div className="pd-bono-nodo">
+                    <span className="pd-bono-ico" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
+                    </span>
+                    <span className="pd-bono-t">Paquete empresarial</span>
+                  </div>
+                  <span className="pd-bono-fl" aria-hidden="true" />
+                  <div className="pd-bono-nodo">
+                    <span className="pd-bono-ico" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="2.2" /><circle cx="5" cy="18" r="2.2" /><circle cx="19" cy="18" r="2.2" /><path d="M12 7.2v4.3M12 11.5l-5.6 4.8M12 11.5l5.6 4.8" /></svg>
+                    </span>
+                    <span className="pd-bono-t">Su sistema</span>
+                  </div>
+                  <span className="pd-bono-fl" aria-hidden="true" />
+                  <div className="pd-bono-nodo pd-bono-nodo--oro">
+                    <span className="pd-bono-ico" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5" /><path d="M3 12h18M12 8v13" /><path d="M12 8c-1.5-3-5-3.5-5-1.2S10 8 12 8Zm0 0c1.5-3 5-3.5 5-1.2S14 8 12 8Z" /></svg>
+                    </span>
+                    <span className="pd-bono-t">Bono</span>
+                  </div>
+                  <span className="pd-bono-fl" aria-hidden="true" />
+                  <div className="pd-bono-nodo pd-bono-nodo--usted">
+                    <span className="pd-bono-ico" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+                    </span>
+                    <span className="pd-bono-t">Usted</span>
+                  </div>
+                </div>
+              )}
+              {!verTablaGen5 && (
+                <>
+                  <p className="pd-bono-paga">Lo paga Gano Excel, cada semana, los viernes.</p>
+                  <button
+                    type="button"
+                    className="pd-demo pd-bono-ver"
+                    onClick={(e) => { e.stopPropagation(); setVerTablaGen5(true); }}
+                  >
+                    VER LA TABLA →
+                  </button>
+                </>
+              )}
+              {verTablaGen5 && (
               <div className="pd-paneles pd-paneles--gen5">
                 <div className="panel panel--gen5">
+                  {/* Cerrar vuelve a la escena del bono (Director, 6 dic 2026: «es
+                      importante que al abrir la tabla tenga una opción de cerrarla»). */}
+                  <button
+                    type="button"
+                    className="pd-gen5-cerrar"
+                    aria-label="Cerrar la tabla"
+                    title="Cerrar la tabla"
+                    onClick={(e) => { e.stopPropagation(); setVerTablaGen5(false); }}
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                  </button>
                   {/* El bono por su nombre del plan, como la pantalla del Flow. */}
                   <h3>Bono GEN5 · Paquetes comprados</h3>
                   {/* LA TABLA LIMPIA (9 nov 2026, Director: «más comprensible que la que
@@ -3196,12 +3492,16 @@ export default function PitchDeckPage() {
                   </div>
                 </div>
               </div>
+              )}
               {/* Gano al final, como quien paga (WHY_02), con sus credenciales como
                   estatus y no como alegato. */}
-              {/* Los viernes en todos los países (Director, 6 dic 2026). */}
-              <p className="pd-nota">
-                Las comisiones las paga el fabricante, Gano Excel, cada semana, los viernes.
-              </p>
+              {/* Los viernes en todos los países (Director, 6 dic 2026). Con la escena, ya lo
+                  dice su línea de abajo; con la tabla, esta. */}
+              {verTablaGen5 && (
+                <p className="pd-nota">
+                  Las comisiones las paga el fabricante, Gano Excel, cada semana, los viernes.
+                </p>
+              )}
               <p className="pd-credenciales">{CREDENCIALES[pais]}</p>
             </div>
           </div>
@@ -3211,14 +3511,13 @@ export default function PitchDeckPage() {
         {/* La segunda mitad del credo cierra el deck: el cuerpo ya mostró cómo el
             esfuerzo se vuelve capital (el cliente a su nombre que vuelve a pedir).
             La conversación es con el socio del ?ref, para cuando el deck se envía. */}
-        <section className={`pd-slide pd-movil-arriba pd-final ${slide === 9 ? 'on' : ''}`} onClick={onClickSlide}>
+        <section className={`pd-slide pd-movil-arriba pd-final ${yaEscrita(9)} ${slide === 9 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap">
             <p className="pd-eyebrow">En qué creemos</p>
             {/* La frase de identidad vigente (Director, 30 oct 2026, la misma del video
                 de la presentación): «un activo», no «capital real». */}
-            <p className="pd-final-credo">
-              Creemos que el trabajo de cada persona debería convertirse en un activo.
-            </p>
+            {/* Escrito a máquina y con «activo.» en oro, como en el video (6 dic 2026). */}
+            <p className="pd-final-credo"><Escrita palabras={CIERRE_PALABRAS} /></p>
             {/* Menos texto (9 nov 2026, Director: prefirió el cierre de la prueba). Salió
                 «En 16 países de América,» que abría la línea (Director, 6 nov 2026); el
                 hecho sigue en /nosotros y /paquetes. Las credenciales de Gano quedan en la 8. */}

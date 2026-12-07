@@ -28,7 +28,7 @@
 import { PDFDocument, cmyk, pushGraphicsState, popGraphicsState, setCharacterSpacing, type PDFFont, type PDFPage, type Color } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import QRCode from 'qrcode'
-import { CEJA, BAJADA_BO, PASOS, NEGOCIOS, leyendaDe, type Negocio } from '@/app/hablador/[slug]/pieza'
+import { CEJA, BAJADA_BO, BAJADA_CL, PASOS, NEGOCIOS, leyendaDe, type Negocio } from '@/app/hablador/[slug]/pieza'
 
 const PT = 72 / 25.4                  // puntos por mm
 const SANGRE = 3
@@ -49,6 +49,8 @@ export interface InsumosHablador {
   fondoUsaCmyk: ArrayBuffer | Uint8Array
   /** Bolivia (6 dic 2026), la caja de PIOIR Café 3 en 1 junto a la taza: fondo-pioir-bolivia-cmyk-v1.jpg. */
   fondoBoCmyk: ArrayBuffer | Uint8Array
+  /** Chile (7 dic 2026), la caja de Ganocafé LatteRico Truffle junto a la taza: fondo-latterico-chile-cmyk-v1.jpg. */
+  fondoClCmyk: ArrayBuffer | Uint8Array
   /** Por negocio (27 nov 2026): fondo-salon-cmyk-v3.jpg y fondo-gimnasio-cmyk-v1.jpg. */
   fondoSalonCmyk: ArrayBuffer | Uint8Array
   fondoGimnasioCmyk: ArrayBuffer | Uint8Array
@@ -73,6 +75,8 @@ const PIEZAS = {
   US: { ...TEXTO_PIEZA, qr: { x: 60, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
   // Bolivia (6 dic 2026): la caja a la izquierda, como la de Estados Unidos; el QR, donde el de allá.
   BO: { ...TEXTO_PIEZA, qr: { x: 60, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
+  // Chile (7 dic 2026): la caja tendida a la izquierda y la taza bajo el QR, donde el de Bolivia.
+  CL: { ...TEXTO_PIEZA, qr: { x: 60, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
   salon: { ...TEXTO_PIEZA, qr: { x: 54.5, y: 50.4, lado: 25, margen: 2.5, radio: 2.6 } },
   gimnasio: { ...TEXTO_PIEZA, qr: { x: 37.5, y: 53, lado: 25, margen: 2.5, radio: 2.6 } },
   // Farmacia y tienda naturista: arriba a la izquierda, sobre el hongo (`.hab-pieza--qr-naturista`).
@@ -81,16 +85,16 @@ const PIEZAS = {
 
 /**
  * El PDF del hablador del socio, con el QR a `https://creatuactivo.com/{slug}/hablador`,
- * o a `/{slug}/hablador-us` el de Estados Unidos y `/{slug}/hablador-bo` el de Bolivia,
+ * o a `/{slug}/hablador-us` el de Estados Unidos, `/{slug}/hablador-bo` el de Bolivia y `/{slug}/hablador-cl` el de Chile,
  * que abren el catálogo de su país.
  */
-export async function crearPdfHablador(slug: string, insumos: InsumosHablador, pais: 'CO' | 'US' | 'BO' = 'CO', negocio: Negocio = 'cafeteria'): Promise<Uint8Array> {
-  // Estados Unidos y Bolivia, por ahora, solo con el de cafetería.
+export async function crearPdfHablador(slug: string, insumos: InsumosHablador, pais: 'CO' | 'US' | 'BO' | 'CL' = 'CO', negocio: Negocio = 'cafeteria'): Promise<Uint8Array> {
+  // Estados Unidos, Bolivia y Chile, por ahora, solo con el de cafetería.
   if (pais !== 'CO') negocio = 'cafeteria'
   const pieza = pais !== 'CO' ? pais : negocio === 'cafeteria' ? 'CO' : negocio
   const L = PIEZAS[pieza]
   const N = NEGOCIOS[negocio]
-  const fondos = { CO: insumos.fondoCmyk, US: insumos.fondoUsaCmyk, BO: insumos.fondoBoCmyk, salon: insumos.fondoSalonCmyk, gimnasio: insumos.fondoGimnasioCmyk, naturista: insumos.fondoNaturistaCmyk }
+  const fondos = { CO: insumos.fondoCmyk, US: insumos.fondoUsaCmyk, BO: insumos.fondoBoCmyk, CL: insumos.fondoClCmyk, salon: insumos.fondoSalonCmyk, gimnasio: insumos.fondoGimnasioCmyk, naturista: insumos.fondoNaturistaCmyk }
   const doc = await PDFDocument.create()
   doc.registerFontkit(fontkit)
   const [regular, medium, semibold, fondo] = await Promise.all([
@@ -116,10 +120,10 @@ export async function crearPdfHablador(slug: string, insumos: InsumosHablador, p
   texto(page, CEJA, { font: semibold, size: 8, base: L.ceja, color: ORO, tracking: 0.01 })
   texto(page, N.titulo[0], { font: semibold, size: 24, base: L.titulo[0], color: TITULO, tracking: -0.03 })
   texto(page, N.titulo[1], { font: semibold, size: 24, base: L.titulo[1], color: TITULO, tracking: -0.03 })
-  texto(page, pais === 'BO' ? BAJADA_BO : N.bajada, { font: regular, size: 8.6, base: L.bajada, color: TEXTO_2 })
+  texto(page, pais === 'BO' ? BAJADA_BO : pais === 'CL' ? BAJADA_CL : N.bajada, { font: regular, size: 8.6, base: L.bajada, color: TEXTO_2 })
   // La línea legal (6 dic 2026, pieza.ts): al pie, a 5 pt en los 82 mm del enlace, con
   // el último renglón a 3,6 mm del corte. Los pasos y el enlace suben lo que ella ocupa
-  // (2 renglones en Colombia, 3 en Estados Unidos y Bolivia); sin ella, quedan donde estaban.
+  // (2 renglones en Colombia, 3 en Estados Unidos, Bolivia y Chile); sin ella, quedan donde estaban.
   const leyenda = renglones(regular, leyendaDe(pais, negocio), LEYENDA.size, 82)
   const primera = LEYENDA.ultima - (leyenda.length - 1) * LEYENDA.interlinea
   const enlaceBase = leyenda.length ? primera - LEYENDA.aire : L.enlace

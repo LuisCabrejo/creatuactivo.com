@@ -290,8 +290,21 @@ async function montajeBolivia({ caja, recorte, cajaAncho, cajaIzq, cajaBase, luz
   ];
 }
 
+// ── Chile (7 dic 2026): Ganocafé LatteRico Truffle junto a la taza ────────────
+// El mismo montaje de Bolivia con la caja oficial de Gano iTouch Chile
+// (public/productos/chile/latterico.png, 800 px con fondo transparente). La caja de
+// allá es apaisada: va tendida a la izquierda, de 5 a 55 mm, y la taza, un poco más
+// chica, a la derecha, bajo el QR (de 60 a 85 mm, como el de Estados Unidos).
+const CHILE = {
+  ...BOLIVIA,
+  caja: join(RAIZ, 'public/productos/chile/latterico.png'),
+  recorte: { left: 40, top: 106, width: 720, height: 589 },
+  cajaAncho: 50, cajaIzq: 5, cajaBase: 122, luz: 0.8,
+  tazaAncho: 34, tazaIzq: 58.5, tazaBase: 126,
+};
+
 // `node scripts/componer-fondo-hablador.mjs usa` compone solo los fondos cuyo nombre
-// contiene «usa» (o «bolivia», «salon», «gimnasio», «naturista»): así un fondo nuevo no reescribe los que ya
+// contiene «usa» (o «bolivia», «chile», «salon», «gimnasio», «naturista»): así un fondo nuevo no reescribe los que ya
 // están publicados.
 const SOLO = process.argv[2];
 const toca = (archivo) => !SOLO || archivo.includes(SOLO);
@@ -303,6 +316,7 @@ for (const [archivo, fondo, capas] of [
   ['fondo-cafe-ganocafe-grande-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(GRANDE)]],
   ['fondo-cafe-ganocafe-usa-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(USA)]],
   ['fondo-cafe-pioir-bolivia-v1.jpg', { r: 0, g: 0, b: 0 }, () => montajeBolivia()],
+  ['fondo-cafe-latterico-chile-v1.jpg', { r: 0, g: 0, b: 0 }, () => montajeBolivia(CHILE)],
   ['fondo-salon-v3.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(SALON)]],
   ['fondo-gimnasio-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(GIMNASIO)]],
   ['fondo-naturista-v1.jpg', { r: 0, g: 0, b: 0 }, async () => [await escenaGanocafe(NATURISTA)]],
@@ -329,6 +343,7 @@ if (existsSync(ICC)) {
     ['fondo-cafe-ganocafe-grande-v1.jpg', 'fondo-ganocafe-grande-cmyk-v1.jpg'],
     ['fondo-cafe-ganocafe-usa-v1.jpg', 'fondo-ganocafe-usa-cmyk-v1.jpg'],
     ['fondo-cafe-pioir-bolivia-v1.jpg', 'fondo-pioir-bolivia-cmyk-v1.jpg'],
+    ['fondo-cafe-latterico-chile-v1.jpg', 'fondo-latterico-chile-cmyk-v1.jpg'],
     ['fondo-salon-v3.jpg', 'fondo-salon-cmyk-v3.jpg'],
     ['fondo-gimnasio-v1.jpg', 'fondo-gimnasio-cmyk-v1.jpg'],
     ['fondo-naturista-v1.jpg', 'fondo-naturista-cmyk-v1.jpg'],

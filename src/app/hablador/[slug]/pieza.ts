@@ -20,6 +20,10 @@ export const BAJADA = 'Bebidas enriquecidas, suplementos y cuidado personal.'
 // cuidado personal (src/app/productos/catalogo-bolivia.ts). La propuso Claude y subió con el hablador
 // por orden del Director; si él la cambia, se cambia aquí.
 export const BAJADA_BO = 'Café, chocolate y cápsulas con extracto de Ganoderma.'
+// Chile (7 dic 2026): Gano iTouch vende tres Ganocafé con trufa (sin Ganoderma) y cuidado
+// personal (src/app/productos/catalogo-chile.ts). La propuso Claude por orden del
+// Director («soluciona»); si él la cambia, se cambia aquí.
+export const BAJADA_CL = 'Café y chocolate con trufa, y cuidado personal.'
 export const PASOS = 'Escanee · Pregunte · Pida por WhatsApp'
 
 /**
@@ -33,6 +37,9 @@ export const PASOS = 'Escanee · Pregunte · Pida por WhatsApp'
  *     se leía como material oficial de Gano Excel.
  *   · Bolivia: el aviso de distribuidor, el registro SENASAG y la frase de que no
  *     diagnostica ni trata, como sus flyers (la publicidad allá la vigila AGEMED).
+ *   · Chile (7 dic 2026, propuesta de Claude pendiente del visto bueno del Director):
+ *     el aviso de distribuidor, quién importa y la misma frase de que no diagnostica
+ *     ni trata. Gano iTouch no publica un número de registro que citar.
  * ⛔ El del salón no la lleva (Director, 6 dic 2026): champú y acondicionador son
  * cosméticos.
  */
@@ -43,6 +50,7 @@ export const LEYENDAS = {
   US: `${AVISO_DISTRIBUIDOR} ${DESCARGO_FDA}`,
   // El número va pegado a «N.º» (espacio que no se parte): si no, el renglón los separaba.
   BO: `${AVISO_DISTRIBUIDOR} Registro sanitario ${REGISTRO_SENASAG.replace(/ (?=\d)/g, '\u00a0')}. ${NO_DIAGNOSTICA}`,
+  CL: `${AVISO_DISTRIBUIDOR} Importa Gano Excel SpA (Gano iTouch Chile). ${NO_DIAGNOSTICA}`,
 } as const
 export function leyendaDe(pais: keyof typeof LEYENDAS, negocio: Negocio): string {
   return negocio === 'salon' ? '' : LEYENDAS[pais]

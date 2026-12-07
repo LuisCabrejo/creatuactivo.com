@@ -368,11 +368,12 @@ export default async function DestinoRoute({
   // `hablador-us` (27 nov 2026): el QR del hablador de Estados Unidos. Cuenta igual y
   // abre el catálogo de allá, aunque el socio esté inscrito en Colombia.
   // `hablador-bo` (6 dic 2026): el del hablador de Bolivia, igual, con el catálogo de allá.
+  // `hablador-cl` (7 dic 2026): el del hablador de Chile, igual.
   // `hablador-salon`, `hablador-gimnasio` y `hablador-naturista` (27 nov 2026): el QR del hablador de cada tipo
   // de negocio (NEGOCIOS en src/app/hablador/[slug]/pieza.ts). Cuenta aparte y abre el
   // catálogo en la línea del negocio (el del salón, en Cuidado personal).
   const negocioQr = negocioDelDestino(destino)
-  const paisQr = destino === 'hablador-us' ? 'us' : destino === 'hablador-bo' ? 'bo' : null
+  const paisQr = destino === 'hablador-us' ? 'us' : destino === 'hablador-bo' ? 'bo' : destino === 'hablador-cl' ? 'cl' : null
   if (paisQr || negocioQr) {
     const cabeceras = headers()
     const agente = cabeceras.get('user-agent')

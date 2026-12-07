@@ -757,6 +757,8 @@ export interface FotoDictada {
   nombre: string;
   /** El mensaje pidió SOLO la foto: la pregunta de cierre va en el pie y el turno se cierra. */
   cierraTurno: boolean;
+  /** El producto de la foto (2.25b); sin él es una línea o el portafolio. */
+  producto?: { slug: string; nombre: string };
 }
 
 /**
@@ -847,6 +849,7 @@ export function atenderFoto(mensaje: string, historial: Turno[], slugSocio?: str
     pie: slugSocio ? pieDeFotoSocio(slugSocio, { producto }) : pieDeFoto(producto, seguimiento),
     nombre: producto.nombre,
     cierraTurno: soloFoto,
+    producto: { slug: producto.slug, nombre: producto.nombre },
   };
 }
 
@@ -1120,6 +1123,20 @@ export function atenderPiezaDeProductosSocio(mensaje: string, ultimoBot = ''): R
   }
   // Una línea sin producto, o «un flyer» a secas: B.
   return { nodo: '2.49b pieza del socio: su Centro de Mando', texto: TEXTO_NO_PIEZAS_SOCIO };
+}
+
+/**
+ * Al SOCIO, la foto que pide tampoco sale por WhatsApp (Director, 7 dic 2026:
+ * «córtalo»). Un producto → A, con el enlace de su flyer; una línea o el
+ * portafolio → B. El turno se cierra con el texto, aunque el mensaje traiga otra
+ * pregunta: si siguiera al motor, el hilo no guardaría el enlace y C no sabría
+ * que ya se lo dijimos.
+ */
+export function centroDeMandoEnLugarDeFoto(foto: Pick<FotoDictada, 'nodo' | 'producto'>): RespuestaConductor {
+  return {
+    nodo: `${foto.nodo} → socio: su Centro de Mando`,
+    texto: foto.producto ? textoPiezasEnCentroDeMando([foto.producto]) : TEXTO_NO_PIEZAS_SOCIO,
+  };
 }
 
 export function atenderPidePieza(mensaje: string, ultimoBot = '', socio = false): RespuestaConductor | null {

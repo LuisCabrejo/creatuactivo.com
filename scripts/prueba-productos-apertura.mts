@@ -17,7 +17,7 @@ import {
   APERTURA_PRODUCTOS_OPCIONES,
 } from '../src/lib/wa-apertura.ts';
 import { readFileSync } from 'node:fs';
-import { atenderFoto, atenderPidePieza, atenderPiezaDeProductosSocio, detectarPidePieza, detectarPidePiezaPublico, TEXTO_NO_PIEZAS, TEXTO_NO_PIEZAS_OTRA_VEZ, TEXTO_NO_PIEZAS_SOCIO, TEXTO_PIEZAS_SOCIO_INSISTE } from '../src/lib/queswa-conductor.ts';
+import { atenderFoto, atenderPidePieza, atenderPiezaDeProductosSocio, centroDeMandoEnLugarDeFoto, detectarPidePieza, detectarPidePiezaPublico, TEXTO_NO_PIEZAS, TEXTO_NO_PIEZAS_OTRA_VEZ, TEXTO_NO_PIEZAS_SOCIO, TEXTO_PIEZAS_SOCIO_INSISTE } from '../src/lib/queswa-conductor.ts';
 import { familiaOfrecida, pideImagen, detectarFamilia } from '../src/lib/wa-productos.ts';
 import { detectarClaimSaludEnSalida } from '../src/lib/wa-guardarrail-salud.ts';
 
@@ -131,6 +131,11 @@ console.log('\n── 3b. La foto que pide el SOCIO lleva su enlace (11 nov 2026
   es(atenderPiezaDeProductosSocio('mándemelos por aquí', tadys?.texto ?? '')?.texto === TEXTO_PIEZAS_SOCIO_INSISTE, 'tras A, «mándemelos por aquí» → C');
   es(atenderPiezaDeProductosSocio('gracias, ya lo abro', tadys?.texto ?? '') === null, 'tras A, un gracias sigue libre');
   es(atenderPiezaDeProductosSocio('cómo va mi semana') === null, 'sin pieza, nada');
+  // «Córtalo» (7 dic 2026): la foto que pide el socio tampoco sale por WhatsApp.
+  const fotoProd = centroDeMandoEnLugarDeFoto(prod!).texto ?? '';
+  es(fotoProd.includes('producto=ganocafe-3-en-1') && !/creatuactivo\.com/.test(fotoProd), 'la foto de un producto al socio → A con su flyer');
+  es(centroDeMandoEnLugarDeFoto(linea!).texto === TEXTO_NO_PIEZAS_SOCIO, 'la foto de una línea al socio → B');
+  es(centroDeMandoEnLugarDeFoto({ nodo: 'botón: portafolio' }).texto === TEXTO_NO_PIEZAS_SOCIO, 'el portafolio al socio → B');
   console.log(`   A:\n${tadys?.texto}\n   B:\n${TEXTO_NO_PIEZAS_SOCIO}\n   C:\n${TEXTO_PIEZAS_SOCIO_INSISTE}`);
   console.log(`   pie del socio:\n${prod?.pie}`);
 }

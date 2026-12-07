@@ -171,7 +171,7 @@ import { gestoAfirma, preguntaFinalSiNo, ESPERA_GESTO_S, VIGENCIA_PREGUNTA_H } f
 import { esCodigoDeCuenta, avisarFalloDeCuenta } from '@/lib/wa-alerta-cuenta';
 import { motivoParaCallar, type TurnoReciente } from '@/lib/wa-remitente-automatico';
 import {
-  atenderEnlaceCatalogo, RE_ENLACE_CATALOGO_DADO, atenderHiloNiveles, atenderFoto, atenderSocio, atenderPidePieza, atenderPiezaDeProductosSocio, detectarPidePieza, atenderCubrirCompra,
+  atenderEnlaceCatalogo, RE_ENLACE_CATALOGO_DADO, atenderHiloNiveles, atenderFoto, atenderSocio, atenderPidePieza, atenderPiezaDeProductosSocio, centroDeMandoEnLugarDeFoto, detectarPidePieza, atenderCubrirCompra,
   slugDelSocio, textoDeCandado, paisDeTelefono, preguntaPorModoWaze, atenderModoWaze,
   atenderDistribuidorActivo, esSocioNuestroPorNombre,
 } from '@/lib/queswa-conductor';
@@ -1856,7 +1856,14 @@ async function procesarEntrante(body: any): Promise<void> {
     // Los dos botones de la apertura de PRODUCTOS (9 sep 2026): el portafolio es
     // la imagen aprobada con el conteo por línea; la lista de precios es el
     // enlace del catálogo con el ref del socio, que emite el backend.
-    if (opcionElegida === 'productos_portafolio') {
+    if (opcionElegida === 'productos_portafolio' && socioQueEscribe) {
+      const r = centroDeMandoEnLugarDeFoto({ nodo: 'botón: portafolio' });
+      const enviado = await sendText(phoneNumber, r.texto!);
+      if (enviado.ok) {
+        await persistirTurnoDictado(supabase, waFingerprint, messageText, r.texto!, r.nodo);
+        return;
+      }
+    } else if (opcionElegida === 'productos_portafolio') {
       const pie = pieDeFotoFamilia('portafolio', FAMILIAS_WA.portafolio.seguimiento);
       const enviada = await sendImage(phoneNumber, urlImagenFamilia('portafolio'), pie);
       if (enviada.ok) {
@@ -2565,7 +2572,17 @@ async function procesarEntrante(body: any): Promise<void> {
     {
       // Al socio, la foto le llega con su enlace: la pide para reenviarla.
       const foto = atenderFoto(messageText, historial, socioQueEscribe?.slug ?? null);
-      if (foto) {
+      // Al socio, desde el 7 dic 2026, no va la foto: va su Centro de Mando.
+      if (foto && socioQueEscribe) {
+        const r = centroDeMandoEnLugarDeFoto(foto);
+        await pisoDeEscritura();
+        const enviado = await sendText(phoneNumber, r.texto!);
+        if (enviado.ok) {
+          await persistirTurnoDictado(supabase, waFingerprint, messageText, r.texto!, r.nodo);
+          console.log(`🎬 [WA Webhook] ${r.nodo} — /${socioQueEscribe.slug}, turno cerrado sin motor`);
+          return;
+        }
+      } else if (foto) {
         await pisoDeEscritura();
         const enviada = await sendImage(phoneNumber, foto.url, foto.pie);
         if (enviada.ok) {
@@ -3610,7 +3627,16 @@ Si algo le llama la atención mientras mira, me escribe por aquí — o toca el 
         const prod = detectarProducto(messageText);
         const fam = detectarFamilia(messageText);
         console.error(`🖼️ [WA Red] El borrador niega una imagen que existe («${niega}») — ${phoneNumber}`);
-        if (prod || fam) {
+        if ((prod || fam) && socioQueEscribe) {
+          // Al socio, su Centro de Mando en lugar de la imagen (7 dic 2026).
+          const r = centroDeMandoEnLugarDeFoto({ nodo: '3.9', producto: prod ? { slug: prod.slug, nombre: prod.nombre } : undefined });
+          const enviado = await sendText(phoneNumber, r.texto!);
+          if (enviado.ok) {
+            await corregirTurnoEnvenenado(supabase, waFingerprint, queswaReply, r.texto!, `negó la imagen: ${niega}`);
+            console.log(`🎬 [WA Red] ${r.nodo} — /${socioQueEscribe.slug}`);
+            return;
+          }
+        } else if (prod || fam) {
           const url = prod ? urlImagen(prod) : urlImagenFamilia(fam!);
           const slugSocio = socioQueEscribe?.slug ?? null;
           const pie = slugSocio

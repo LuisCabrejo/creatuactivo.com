@@ -68,7 +68,8 @@
  *    socio es otro y desde el 16 nov 2026 lo pone él: de usted por defecto, de tú
  *    si le habla de tú a Queswa. Lo decide el código del Dashboard
  *    (`src/lib/trato-socio.ts` de ese repo) y llega como «TRATO CON ESTE SOCIO».
- *    En WhatsApp esa línea no llega todavía, así que allí sigue de usted.
+ *    Desde el 7 dic 2026 la línea llega también a WhatsApp: el webhook la pide
+ *    al Dashboard (`src/lib/wa-contexto-socio.ts`) y va en el MODO SOCIO.
  *
  * 6. **NO EXISTE UN QUINTO ESTADO para el «volcado narrativo».** Una auditoría
  *    externa propuso uno: el socio que narra una historia larga con carga emocional

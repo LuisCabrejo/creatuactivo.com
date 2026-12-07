@@ -68,6 +68,7 @@ import {
 import { extraerMomento, guardarAcuerdo, guardarPuertaAbierta } from '@/lib/wa-acuerdos';
 import { botonDelLunes, proximasDosPM, respuestaRecordar, QUE_LUNES, CUERPO_FORMULARIO } from '@/lib/wa-lunes-socio';
 import { botPidioCumple, socioDiceSuCumple, pareceIntentoDeFecha, guardarCumpleEnDashboard, respuestaGuardado, RESPUESTA_NO_ENTENDI } from '@/lib/wa-cumpleanos-socio';
+import { contextoDelSocio } from '@/lib/wa-contexto-socio';
 import { esBotonPendientes, atenderVerPendientes } from '@/lib/wa-pendientes-socio';
 import {
   destinoDelSocio, leerFormularioDestino, atenderFormularioDestino, enviarFormularioDestino, atenderModoWazeSocio, type DestinoSocio,
@@ -3340,6 +3341,17 @@ Si algo le llama la atención mientras mira, me escribe por aquí — o toca el 
         ? `whatsapp_ctwa${isMapaCTA ? '_mapa_de_salida' : ''}`
         : 'whatsapp_inbound';
 
+    // Lo que el Centro de Mando sabe del socio (7 dic 2026): su trato, su nombre,
+    // los países con material y su meta «cada uno por sus 2». Lo arma el Dashboard
+    // y se pide ya, en paralelo; se espera justo antes de llamar al motor. Si el
+    // puente falla, el turno sigue como antes (src/lib/wa-contexto-socio.ts).
+    const _contextoSocio = pageContext === 'whatsapp_socio' && socioQueEscribe
+      ? contextoDelSocio(socioQueEscribe.constructorId, [
+          messageText ?? '',
+          ...historial.filter((m) => m.role === 'user').map((m) => m.content).reverse(),
+        ])
+      : Promise.resolve(null);
+
     // "Escribiendo…" se apaga solo a los 25 s. Cuando el motor pasa de ahí, el
     // indicador desaparece justo antes de que llegue el texto — y ese hueco es
     // el que se siente como abandono. Mientras se espera al motor, se renueva
@@ -3426,6 +3438,7 @@ Si algo le llama la atención mientras mira, me escribe por aquí — o toca el 
             // para la persona del equipo que se reactiva. Esa página trae el video de
             // Colombia: al socio de Estados Unidos no se le da (igual que el Dashboard).
             socioEnlaceVideo:     paisQueEscribe === 'US' ? null : enlaceVideoComoFunciona(socioQueEscribe.slug),
+            socioContexto:        (await _contextoSocio)?.bloque ?? null,
           } : {}),
         }),
       });

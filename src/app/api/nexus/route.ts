@@ -4804,7 +4804,7 @@ export async function POST(req: Request) {
     });
 
   try {
-    const { messages: _messagesEntrada, sessionId, fingerprint: _fingerprintEntrada, constructorId, consentGiven, isReturningUser, pageContext: pageContextEntrada, paisPagina, socioEnlace, socioEnlaceProductos, socioEnlaceVideo, modoCatalogo: modoCatalogoEntrada } = await req.json();
+    const { messages: _messagesEntrada, sessionId, fingerprint: _fingerprintEntrada, constructorId, consentGiven, isReturningUser, pageContext: pageContextEntrada, paisPagina, socioEnlace, socioEnlaceProductos, socioEnlaceVideo, socioContexto, modoCatalogo: modoCatalogoEntrada } = await req.json();
     // ⛔ El chat de la web en localhost no escribe fichas (Director, 11 oct 2026):
     // sin huella el motor responde igual —así llega parte del tráfico web real—
     // pero no crea ni actualiza el prospecto, y el Dashboard no anuncia una prueba
@@ -6488,7 +6488,9 @@ entrega en persona.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Esta persona YA compró y ya tiene su sistema. Nada de convencerla, nada de
 explicarle el modelo, nada de ofrecerle los paquetes: eso ya pasó.
-
+${typeof socioContexto === 'string' && socioContexto.trim() ? `
+${socioContexto.slice(0, 8000)}
+` : ''}
 ✅ SU TRABAJO AQUÍ es que él avance con SU sistema:
 • Redactarle el mensaje para una PERSONA concreta —su amigo, su hermana, un
   conocido con oficio—, cuando le diga a quién le va a escribir. Se le entrega

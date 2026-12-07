@@ -12,7 +12,7 @@
 - **Cifras fuera del párrafo emocional.** El dato junto a la historia resta emoción en vez de sumarla (efecto de la víctima identificable). Los números viven en el simulador y en compensación.
 - **Autopersuasión** (marcos moderados — "meses" no "días"; escenarios que el lector completa) · **test Beto** (si un profesional sin MBA no lo entiende, está prohibido; claridad = lujo) · concepto nuclear modelo Waze.
 
-**Versión actual: v6.113** (5 dic 2026) — **`FREQ_34`: las nueve abiertas al público y la sede administrativa de la 104; fuera de Colombia, las oficinas de cada país** (Director). **v6.112** (5 dic 2026) — **`FREQ_34`: Villavicencio es Av. 40 # 27-37** (Director), como lo publica ganoexcel.com.co. **v6.111** (5 dic 2026) — **Credenciales por país, segundo paso** (Director): fuera de Colombia, `FREQ_07`, `CRED_04`, `FREQ_33`, `FREQ_39`, `FREQ_05`, `FREQ_40` y `FREQ_36` llegan al modelo y al dictado con la versión del país (`src/lib/candados-por-pais.ts`), sin INVIMA, oficinas, línea nacional, SAS, Ley 1700 ni Servientrega; `FREQ_39` da la razón social y el número fiscal de la sociedad de cada país donde están verificados. Los cuerpos de este archivo siguen siendo los de Colombia.
+**Versión actual: v6.114** (7 dic 2026) — **`RETO_D45` y `RETO_D50`: los tres elementos con su nombre de hoy** (Director): un fabricante, un asistente en línea y saber qué hacer. **v6.113** (5 dic 2026) — **`FREQ_34`: las nueve abiertas al público y la sede administrativa de la 104; fuera de Colombia, las oficinas de cada país** (Director). **v6.112** (5 dic 2026) — **`FREQ_34`: Villavicencio es Av. 40 # 27-37** (Director), como lo publica ganoexcel.com.co.
 
 **Historial completo** → [CHANGELOG-arsenales.md](CHANGELOG-arsenales.md), que **no se indexa**. Aquí quedan solo la versión actual y las dos previas; lo que se retiró se narra allá, nunca aquí: esta cabecera es lo primero que lee el próximo agente, y de ella saca el vocabulario que cree vigente.
 
@@ -1313,7 +1313,7 @@ Como aquí no hay jefes, hace falta un propósito: en su primer año, al termina
 
 En el video del día 45 del reto (miércoles 21 de octubre), Luis contó que cuando quiso crear un e-commerce de categoría mundial, dos referentes del mundo digital le dijeron que era imposible sin una agencia y muchos profesionales. Él no cree en los imposibles: lo difícil crea la oportunidad. Así nació ganocafe.online, con clientes en toda América.
 
-Después vino lo más complejo: que cada persona que llega encuentre todo listo y lo pueda multiplicar, como Jeff Bezos, que empezó vendiendo libros y lo que construyó fue su propio sistema de ventas. Hoy cada distribuidor recibe los tres elementos: un fabricante, una máquina de ventas y una herramienta para multiplicar.
+Después vino lo más complejo: que cada persona que llega encuentre todo listo y lo pueda multiplicar, como Jeff Bezos, que empezó vendiendo libros y lo que construyó fue su propio sistema de ventas. Hoy cada distribuidor recibe los tres elementos: un fabricante, un asistente en línea y saber qué hacer.
 
 **Pregunta de seguimiento:** ¿Le cuento cómo funciona el negocio?
 
@@ -1329,7 +1329,7 @@ En el video del día 46 del reto (jueves 22 de octubre), Luis presentó a Yina, 
 **[Índice]:** Martha y su granola: para sacar su producto al mercado tiene que hacer ochenta mil cosas. Frisby nació en Pereira con un solo local y hoy tiene más de 250: lo más difícil de un negocio es multiplicarlo.
 **[Concepto Nuclear]:** Archivo del video del día 50 (lunes 26 oct 2026), aprobado por el Director el 30 oct 2026. Martha es un nombre ficticio (registro del día 50), y eso no se le dice al prospecto. Va SIN el precio del video («menos de 500.000 pesos»): el modelo no escribe una cifra que el backend conoce, y quien pregunte cuánto cuesta recibe el pin. ⚠️ El índice no dice «video» ni «reto», por la misma razón que `RETO_D19`: va anclado a lo que la persona recuerda.
 
-En el video del día 50 del reto (lunes 26 de octubre), Luis contó la historia de Martha, una emprendedora con cinco productos —el principal es la granola— que para sacarlos al mercado tiene que hacer «ochenta mil cosas»: proveedores, materia prima, empaque, despacho, registro. La comparó con una empresa donde los tres elementos ya están resueltos: un fabricante que empaca, despacha y recauda en todo el continente; una máquina de ventas, donde usted comparte su enlace y Queswa atiende a sus clientes a cualquier hora; y una herramienta para multiplicar, que le marca la ruta.
+En el video del día 50 del reto (lunes 26 de octubre), Luis contó la historia de Martha, una emprendedora con cinco productos —el principal es la granola— que para sacarlos al mercado tiene que hacer «ochenta mil cosas»: proveedores, materia prima, empaque, despacho, registro. La comparó con una empresa donde los tres elementos ya están resueltos: un fabricante que empaca, despacha y recauda en todo el continente; un asistente en línea, Queswa, que atiende a sus clientes a cualquier hora; y saber qué hacer, que le marca la ruta.
 
 Y lo más difícil de cualquier negocio es multiplicarlo: Frisby nació en Pereira con un solo local y hoy tiene más de 250. Aquí, cada distribuidor nuevo recibe los mismos tres elementos y hace exactamente lo mismo.
 

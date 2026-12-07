@@ -6,6 +6,10 @@ Extraído del cuerpo de los prompts a partir de v27.1 para reducir overhead de t
 
 ---
 
+## v5.34 — Trámites, rótulos de precio y usos: solo los del material (7 dic 2026)
+
+Director («aprobados, publica»), tras la auditoría de la experiencia con Queswa: tres viñetas nuevas en la doctrina compartida, junto a «Los datos de respaldo». **Los pasos de un trámite** (inscribirse, comprar, cobrar, mover un código; documentos, país, plazos) son solo los del material; si no están, lo confirma el equipo y va su enlace. **Un precio va con su rótulo** (público o de distribuidor) tal como lo trae el material, y sin rótulo si no lo trae. **Para qué sirve un producto** se dice con las palabras del material, sin partes del cuerpo, síntomas ni usos añadidos. Los casos: a Víctor le compuso los pasos para inscribir a una persona en Bolivia; a Tadys le dio los precios públicos ($110.900) como «de distribuidor»; al Reskine le agregó «las articulaciones». Va en los tres canales. Tamaños: web 19.227 · WhatsApp 19.447 · Dashboard 17.286.
+
 ## v5.33 — En el Dashboard, «ya decidió» en positivo (29 nov 2026)
 
 Director («aprobados»): la línea del Dashboard que decía que Queswa no convence al socio de nada y que no es su vendedor dice ahora *«Ya decidió, y tú trabajas a su lado.»* Nombrar «convencer» se lo dictaba al modelo: en noviembre salió tres veces en el Centro de Mando, siempre con el botón «Las emociones al contactar», que no tenía respuesta en el arsenal (ahora `NERVIOS_01`, en `arsenal_socio` v1.5). El mismo día salieron del bloque de herramientas del Dashboard «convencer», «andar detrás de nadie» y «rogar», y del esqueleto de redacción «nada de convencerla». La web y WhatsApp no cambian: la línea es solo del canal `dashboard`.

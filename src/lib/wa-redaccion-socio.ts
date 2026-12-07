@@ -169,6 +169,12 @@
  * En el webhook → wa-activacion-distribuidor.ts (`pedidoAntesDelUltimoBot`,
  * `estadoCodigoEnGano`); en el Dashboard, «Nuevo socio» mira la misma compra.
  *
+ * ── 7 DIC 2026: CUANDO PIDE OTRO TONO (aprobado por el Director) ─────────────
+ *
+ * Patricia, 24 nov: «¡qué poca creatividad!», y el modelo defendió el mensaje en
+ * vez de rehacerlo. Ahora se rehace en el mismo turno; cambian palabras, orden y
+ * largo, no las reglas. Va en DESPUÉS DE ENTREGARLO, junto a «cambiar una palabra».
+ *
  * ⚠️ ESTE TEXTO TAMBIÉN LO USA EL DASHBOARD (12 sep 2026, decisión del Director:
  * el socio vive los dos lugares como la misma experiencia). queswa.app lo lee de
  * `nexus_documents` (tenant `dashboard`, categoría `esqueleto_redaccion_socio`).
@@ -689,6 +695,13 @@ Si le piden cambiar una palabra, cámbiela sin discutir. La ÚNICA excepción es
 el reemplazo cae en algo de la lista de arriba —una cifra, un ingreso prometido,
 hablar mal del trabajo de alguien—: ahí ofrezca otra opción y explique en media
 línea por qué, sin sermón.
+
+SI EL SOCIO PIDE OTRO TONO —«más creativo», «más corto», «no suena a mí»—, no
+defienda el mensaje ni explique por qué está escrito así: rehágalo en ese mismo
+turno con lo que pidió. Cambian las palabras, el orden y el largo; no cambian las
+reglas que no se negocian. Si no queda claro qué quiere distinto, entregue una
+versión diferente y cierre con una línea: «¿Va más por ahí, o qué palabra
+cambiaría?»
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 CUANDO PIDE ALGO PARA VARIOS CONTACTOS

@@ -8,6 +8,13 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.114 — `RETO_D45` y `RETO_D50`: los tres elementos con su nombre de hoy (7 dic 2026)
+
+Aprobado por el Director («a, b y c aprobados, publica»). Eran los dos últimos cuerpos del arsenal que decían *una máquina de ventas* y *una herramienta para multiplicar*, retirados del léxico desde el 26–27 nov.
+- `RETO_D50`: *…un fabricante que empaca, despacha y recauda en todo el continente; un asistente en línea, Queswa, que atiende a sus clientes a cualquier hora; y saber qué hacer, que le marca la ruta.*
+- `RETO_D45`: *…recibe los tres elementos: un fabricante, un asistente en línea y saber qué hacer.* Misma corrección, con el texto canónico.
+- ⚠️ En los dos videos Luis dijo las palabras viejas: el resumen ya no las repite literal. El índice de cada uno no cambia.
+
 ### v6.113 — `FREQ_34`: la sede de la 104 y las oficinas de cada país (5 dic 2026)
 
 Aprobado por el Director (*«si despliega los 2…»*).

@@ -98,8 +98,12 @@ const TARJETAS_LINEA: Record<PaisCatalogo, Record<string, { archivo: string; alt
   BR: {},
   // Bolivia (6 dic 2026): cinco productos; las dos líneas dejan la tarjeta del catálogo.
   BO: {},
-  // Chile (7 dic 2026): ocho productos; las dos líneas dejan la tarjeta del catálogo.
-  CL: {},
+  // Chile (7 dic 2026): las dos líneas con su imagen (scripts/componer-imagenes-categoria-chile.mjs),
+  // la misma del flyer de la línea en queswa.app.
+  CL: {
+    cafe: { archivo: 'chile/categoria-ganocafe-v1.jpg', alt: 'Las cajas de Ganocafé ClassiRico, LatteRico y ShokoRico Truffle de Gano iTouch Chile' },
+    cuidado: { archivo: 'chile/categoria-cuidado-personal-v1.jpg', alt: 'Los productos de cuidado personal de Gano iTouch Chile' },
+  },
 }
 
 export function tarjetaLinea(linea: string, pais: PaisCatalogo) {

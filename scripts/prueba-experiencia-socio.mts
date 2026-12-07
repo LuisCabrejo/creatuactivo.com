@@ -251,7 +251,7 @@ es(/queswa\.app/.test(TEXTO_ACCESO_ENVIADO) && /mismo chat/.test(TEXTO_ACCESO_EN
 es(/en su Centro de Mando sí/.test(invitacionAlDashboard('Patricia', 'redaccion', true)), 'si insiste, una línea y la misma puerta');
 es(atenderPidePieza('hazme un video para instagram')?.texto === TEXTO_NO_PIEZAS && detectarPideFuncionDashboard('hazme un video para instagram') === null,
    'una pieza para publicar sigue en su negativa, no va al Dashboard');
-es(/Le redacto el mensaje/.test(saludoNuevo('Ana', 'ana-x')), 'el saludo del socio sigue ofreciendo redactar (para personas)');
+es(/Le redacto (el mensaje|la invitación)/.test(saludoNuevo('Ana', 'ana-x')), 'el saludo del socio sigue ofreciendo redactar (para personas)');
 // 28 sep 2026: ver la lista es del Centro de Mando, y el saludo cierra con UNA pregunta.
 const { SEMANA_EN_SALUDO_SOCIO } = require('../src/lib/wa-lunes-socio.ts') as typeof import('../src/lib/wa-lunes-socio.ts');
 const sNuevo = saludoNuevo('Ana', 'ana-x');

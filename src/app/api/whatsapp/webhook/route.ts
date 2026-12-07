@@ -2469,21 +2469,19 @@ async function procesarEntrante(body: any): Promise<void> {
     // ─── 2.49 Pide una pieza publicitaria ─────────────────────────────────────
     // Queswa no redacta guiones, videos ni diapositivas desde WhatsApp (Director,
     // 9 sep 2026); ofrece las imágenes aprobadas. El «sí» va por 2.25a.
-    // 2.49b — Al SOCIO que pide un flyer de productos que nombra, la foto de cada
-    // uno con su enlace (Tadys, 30 nov 2026; ver atenderPiezaDeProductosSocio).
+    // 2.49b/c — Al SOCIO, las piezas no salen por WhatsApp: el enlace de su
+    // Centro de Mando, con el flyer de cada producto que nombra ya elegido
+    // (Director, 7 dic 2026; ver atenderPiezaDeProductosSocio). Hasta ese día
+    // se le mandaba aquí la foto de cada producto.
     if (socioQueEscribe) {
-      const fotos = atenderPiezaDeProductosSocio(messageText, socioQueEscribe.slug);
-      if (fotos?.length) {
+      const _ultimoBotSocio = [...historial].reverse().find((m) => m.role === 'assistant')?.content ?? '';
+      const nodoSocio = atenderPiezaDeProductosSocio(messageText, _ultimoBotSocio);
+      if (nodoSocio?.texto) {
         await pisoDeEscritura();
-        const enviadas: string[] = [];
-        for (const foto of fotos) {
-          const r = await sendImage(phoneNumber, foto.url, foto.pie);
-          if (r.ok) enviadas.push(foto.pie);
-          else console.warn(`⚠️ [WA Webhook] ${foto.nodo} no se pudo enviar: ${r.error}`);
-        }
-        if (enviadas.length) {
-          await persistirTurnoDictado(supabase, waFingerprint, messageText, enviadas.join('\n\n'), fotos[0].nodo);
-          console.log(`📷 [WA Webhook] 2.49b ${enviadas.length} foto(s) al socio /${socioQueEscribe.slug} — turno cerrado sin motor`);
+        const enviado = await sendText(phoneNumber, nodoSocio.texto);
+        if (enviado.ok) {
+          await persistirTurnoDictado(supabase, waFingerprint, messageText, nodoSocio.texto, nodoSocio.nodo);
+          console.log(`🎬 [WA Webhook] ${nodoSocio.nodo} — /${socioQueEscribe.slug}, turno cerrado sin motor`);
           return;
         }
       }

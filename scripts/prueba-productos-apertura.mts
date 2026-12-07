@@ -17,7 +17,7 @@ import {
   APERTURA_PRODUCTOS_OPCIONES,
 } from '../src/lib/wa-apertura.ts';
 import { readFileSync } from 'node:fs';
-import { atenderFoto, atenderPidePieza, detectarPidePieza, detectarPidePiezaPublico, TEXTO_NO_PIEZAS, TEXTO_NO_PIEZAS_OTRA_VEZ, TEXTO_NO_PIEZAS_SOCIO } from '../src/lib/queswa-conductor.ts';
+import { atenderFoto, atenderPidePieza, atenderPiezaDeProductosSocio, detectarPidePieza, detectarPidePiezaPublico, TEXTO_NO_PIEZAS, TEXTO_NO_PIEZAS_OTRA_VEZ, TEXTO_NO_PIEZAS_SOCIO, TEXTO_PIEZAS_SOCIO_INSISTE } from '../src/lib/queswa-conductor.ts';
 import { familiaOfrecida, pideImagen, detectarFamilia } from '../src/lib/wa-productos.ts';
 import { detectarClaimSaludEnSalida } from '../src/lib/wa-guardarrail-salud.ts';
 
@@ -117,10 +117,21 @@ console.log('\n── 3b. La foto que pide el SOCIO lleva su enlace (11 nov 2026
   es(!!linea && linea.pie.split('\n')[1] === `Catálogo y pedidos: https://creatuactivo.com/productos/${SLUG}`, 'una línea → el catálogo del socio, antes de la lista');
   const prospecto = atenderFoto('dame la foto del ganocafé 3 en 1', []);
   es(!!prospecto && !prospecto.pie.includes('/productos/') && /\?/.test(prospecto.pie), 'al prospecto, el pie de siempre');
-  const neg = atenderPidePieza('hazme un flyer del ganocafé', '', true)?.texto ?? '';
-  es(neg === TEXTO_NO_PIEZAS_SOCIO && neg.startsWith(TEXTO_NO_PIEZAS.slice(0, 40)), 'al socio, la negativa con el enlace y queswa.app');
-  es(familiaOfrecida(TEXTO_NO_PIEZAS_SOCIO) === 'portafolio' && !detectarClaimSaludEnSalida(TEXTO_NO_PIEZAS_SOCIO), 'su «sí» sigue siendo el portafolio, y pasa el filtro de salud');
-  es(atenderPidePieza('armeme el guión', TEXTO_NO_PIEZAS_SOCIO, true)?.texto === TEXTO_NO_PIEZAS_OTRA_VEZ, 'insistir tras la negativa del socio → segunda negativa');
+  // Desde el 7 dic 2026 las piezas del socio viven en su Centro de Mando.
+  const neg = atenderPidePieza('hazme una publicidad', '', true)?.texto ?? '';
+  es(neg === TEXTO_NO_PIEZAS_SOCIO && neg.includes('queswa.app/centro-de-expansion?tab=bienestar'), 'al socio, B: su Centro de Mando');
+  es(familiaOfrecida(TEXTO_NO_PIEZAS_SOCIO) === null && !detectarClaimSaludEnSalida(TEXTO_NO_PIEZAS_SOCIO), 'B no ofrece foto, y pasa el filtro de salud');
+  es(atenderPidePieza('armeme el guión', TEXTO_NO_PIEZAS_SOCIO, true)?.texto === TEXTO_PIEZAS_SOCIO_INSISTE, 'insistir tras B → C');
+  es(atenderPidePieza('armeme el guión', '', false)?.texto === TEXTO_NO_PIEZAS, 'al prospecto, la negativa de siempre');
+  const tadys = atenderPiezaDeProductosSocio('quiero un flyer de ganas chocolate y de mocha rico');
+  es(!!tadys && /producto=gano-schokoladde/.test(tadys.texto!) && /producto=ganorico-mocha-rico/.test(tadys.texto!) && !/https:\/\/creatuactivo/.test(tadys.texto!), 'Tadys → A, un enlace por producto, sin fotos');
+  const uno = atenderPiezaDeProductosSocio('hazme un flyer del ganocafé 3 en 1')?.texto ?? '';
+  es(uno.includes('producto=ganocafe-3-en-1') && uno.endsWith('Ábralo y compártalo desde ahí.'), 'un producto → A en singular');
+  es(atenderPiezaDeProductosSocio('hazme un flyer de las bebidas')?.texto === TEXTO_NO_PIEZAS_SOCIO, 'una línea sin producto → B');
+  es(atenderPiezaDeProductosSocio('mándemelos por aquí', tadys?.texto ?? '')?.texto === TEXTO_PIEZAS_SOCIO_INSISTE, 'tras A, «mándemelos por aquí» → C');
+  es(atenderPiezaDeProductosSocio('gracias, ya lo abro', tadys?.texto ?? '') === null, 'tras A, un gracias sigue libre');
+  es(atenderPiezaDeProductosSocio('cómo va mi semana') === null, 'sin pieza, nada');
+  console.log(`   A:\n${tadys?.texto}\n   B:\n${TEXTO_NO_PIEZAS_SOCIO}\n   C:\n${TEXTO_PIEZAS_SOCIO_INSISTE}`);
   console.log(`   pie del socio:\n${prod?.pie}`);
 }
 

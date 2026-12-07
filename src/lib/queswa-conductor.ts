@@ -1017,16 +1017,34 @@ export const TEXTO_NO_PIEZAS =
   '¿Le mando la del portafolio?';
 
 /**
- * La negativa, al SOCIO (11 nov 2026). La misma primera frase —el «ya se lo dije»
- * de abajo compara el comienzo—, y lo que cambia es lo que se le ofrece: la
- * imagen va con su enlace, y el flyer de bienestar, con el enlace impreso, ya lo
- * genera él en queswa.app.
+ * Al SOCIO, el material para publicar no sale por WhatsApp: está en su Centro de
+ * Mando, y al compartirlo desde ahí sale con su enlace (Director, 7 dic 2026: «no me gusta la idea de que
+ * los distribuidores usen WhatsApp para ellos, prefiero que sea en el Dashboard»).
+ * Tres textos aprobados ese día: A nombra los productos (`textoPiezasEnCentroDeMando`),
+ * B no nombra ninguno, C es para quien insiste en recibirlos por aquí.
  */
+export const URL_BIENESTAR_DASHBOARD = 'https://queswa.app/centro-de-expansion?tab=bienestar';
+
 export const TEXTO_NO_PIEZAS_SOCIO =
-  'Eso no lo hago por aquí: una pieza para publicar sobre los productos tiene reglas propias, y las que existen ya están hechas y aprobadas. ' +
-  'Lo que sí le mando ahora mismo es la imagen del portafolio, o la de cualquier línea o producto, con su enlace para que quien la reciba pueda pedir. ' +
-  'Las piezas de bienestar, con su enlace impreso, las genera en queswa.app, en Compartir. ' +
-  '¿Le mando la del portafolio?';
+  'Sus flyers, imágenes y videos para publicar están en su Centro de Mando, y al compartirlos salen con su enlace:\n' +
+  URL_BIENESTAR_DASHBOARD + '\n\n' +
+  'Elija el producto y compártalo desde ahí. Si no encuentra lo que busca, me escribe.';
+
+export const TEXTO_PIEZAS_SOCIO_INSISTE =
+  'Por aquí no se los mando: desde su Centro de Mando salen con su enlace, que es lo que hace que el pedido quede a su nombre. ' +
+  'Este es el acceso directo:\n' + URL_BIENESTAR_DASHBOARD;
+
+/** A: el enlace de cada producto abre su flyer ya generado en el Dashboard. */
+export function textoPiezasEnCentroDeMando(productos: { slug: string; nombre: string }[]): string {
+  const enlace = (slug: string) => `${URL_BIENESTAR_DASHBOARD}&producto=${slug}`;
+  const nombres = productos.length === 1 ? productos[0].nombre
+    : productos.slice(0, -1).map((p) => p.nombre).join(', ') + ' y ' + productos[productos.length - 1].nombre;
+  const enlaces = productos.length === 1 ? enlace(productos[0].slug)
+    : productos.map((p) => `${p.nombre}: ${enlace(p.slug)}`).join('\n');
+  return `Sus flyers de ${nombres} están listos en su Centro de Mando; al compartirlos salen con su enlace, para que quien los vea pueda pedir:\n` +
+    enlaces + '\n\n' +
+    (productos.length === 1 ? 'Ábralo y compártalo desde ahí.' : 'Abra cada uno y compártalo desde ahí.');
+}
 
 export function detectarPidePieza(texto: string): boolean {
   if (!RE_PIDE_PIEZA.test(texto || '')) return false;
@@ -1065,20 +1083,29 @@ export function detectarPidePiezaPublico(texto: string): boolean {
 }
 
 /**
- * El SOCIO pide un flyer o una pieza de productos que nombra (30 nov 2026).
- * Tadys: «quiero un flyer de ganas chocolate y de mocha rico». Recibió la
- * negativa —«Eso no lo hago por aquí… ¿Le mando la del portafolio?»—, dijo
- * «independiente cada uno», le preguntaron «¿Con cuál arrancamos?» y se fue sin
- * nada. Lo que la negativa ofrece es justo la imagen aprobada de cada producto
- * con su enlace, y aquí sale sin preguntar: una por producto nombrado (hasta
- * tres), o la de la línea si nombra una línea y ningún producto. Guion, video,
- * reel y diapositivas siguen en 2.49: son texto para publicar.
+ * El SOCIO pide un flyer o una pieza de productos (30 nov 2026; Dashboard desde el
+ * 7 dic 2026). Tadys: «quiero un flyer de ganas chocolate y de mocha rico». Hasta
+ * el 7 dic recibía la foto de cada producto por aquí; ahora recibe el enlace de
+ * cada flyer en su Centro de Mando (A), o el de Bienestar si no nombra producto
+ * (B, en `atenderPidePieza`). Si ya se lo dijimos e insiste, C. Al prospecto no le
+ * toca nada de esto.
  */
 const RE_PIEZA_IMAGEN = /\b(flyers?|fl[aá]yer|volantes?|piezas?|afiches?|carteles?|banners?|posts?|publicaci[oó]n(es)?|historias?|estados?|im[aá]gen(es)?|fotos?|publicidad)\b/i;
 const RE_PIEZA_TEXTO = /\b(gui[oó]n(es)?|v[ií]deos?|reels?|diapositivas?|slides?|textos?|mensajes?|copys?)\b/i;
+// «Mándemelos por aquí», «por WhatsApp»: el socio que ya recibió A o B y los quiere acá.
+const RE_LOS_QUIERE_POR_AQUI = /\bpor\s+(aqu[ií]|ac[aá]|whats?app|wasap|este\s+medio)\b|\b(m[aá]nd|envi|env[ií]|p[aá]s)[aeá](me)?(l[oa]s?)\b/i;
 
-export function atenderPiezaDeProductosSocio(mensaje: string, slugSocio: string): FotoDictada[] | null {
+/** ¿El turno anterior del bot fue A, B o C? */
+export function yaLeDijoCentroDeMando(ultimoBot: string): boolean {
+  return ultimoBot.includes(URL_BIENESTAR_DASHBOARD);
+}
+
+export function atenderPiezaDeProductosSocio(mensaje: string, ultimoBot = ''): RespuestaConductor | null {
   const m = mensaje || '';
+  if (yaLeDijoCentroDeMando(ultimoBot)
+    && (RE_LOS_QUIERE_POR_AQUI.test(m) || detectarPidePieza(m) || RE_NOMBRA_PIEZA.test(m) || pideImagen(m))) {
+    return { nodo: '2.49c el socio insiste en recibir las piezas por WhatsApp', texto: TEXTO_PIEZAS_SOCIO_INSISTE };
+  }
   if (!RE_PIEZA_IMAGEN.test(m) || RE_PIEZA_TEXTO.test(m)) return null;
   if (!detectarPidePieza(m) && !pideImagen(m)) return null;
   // Cada tramo entre «y», comas u «o» nombra a lo sumo un producto.
@@ -1089,31 +1116,20 @@ export function atenderPiezaDeProductosSocio(mensaje: string, slugSocio: string)
       .map((p) => [p.slug, p] as const),
   ).values()].slice(0, 3);
   if (productos.length) {
-    return productos.map((p) => ({
-      nodo: `2.49b pieza del socio: foto de ${p.slug}`,
-      url: urlImagen(p),
-      pie: pieDeFotoSocio(slugSocio, { producto: p }),
-      nombre: p.nombre,
-      cierraTurno: true,
-    }));
+    return { nodo: `2.49b pieza del socio: su Centro de Mando (${productos.map((p) => p.slug).join(', ')})`, texto: textoPiezasEnCentroDeMando(productos) };
   }
-  const familia = detectarFamilia(m);
-  if (familia) {
-    return [{
-      nodo: `2.49b pieza del socio: foto de la línea ${familia}`,
-      url: urlImagenFamilia(familia),
-      pie: pieDeFotoSocio(slugSocio, { familia }),
-      nombre: FAMILIAS_WA[familia].titulo,
-      cierraTurno: true,
-    }];
-  }
-  return null;
+  // Una línea sin producto, o «un flyer» a secas: B.
+  return { nodo: '2.49b pieza del socio: su Centro de Mando', texto: TEXTO_NO_PIEZAS_SOCIO };
 }
 
 export function atenderPidePieza(mensaje: string, ultimoBot = '', socio = false): RespuestaConductor | null {
   if (detectarPidePieza(mensaje) || detectarPidePiezaPublico(mensaje)) {
+    // Al socio: su Centro de Mando (B), y si ya se lo dijimos, C.
+    if (socio) return yaLeDijoCentroDeMando(ultimoBot)
+      ? { nodo: '2.49c el socio insiste en recibir las piezas por WhatsApp', texto: TEXTO_PIEZAS_SOCIO_INSISTE }
+      : { nodo: '2.49 pide una pieza publicitaria (socio)', texto: TEXTO_NO_PIEZAS_SOCIO };
     const yaDijoQueNo = ultimoBot.startsWith(TEXTO_NO_PIEZAS.slice(0, 40));
-    return { nodo: '2.49 pide una pieza publicitaria', texto: yaDijoQueNo ? TEXTO_NO_PIEZAS_OTRA_VEZ : socio ? TEXTO_NO_PIEZAS_SOCIO : TEXTO_NO_PIEZAS };
+    return { nodo: '2.49 pide una pieza publicitaria', texto: yaDijoQueNo ? TEXTO_NO_PIEZAS_OTRA_VEZ : TEXTO_NO_PIEZAS };
   }
   // La repregunta sin verbo, justo después de la negativa.
   if (ultimoBot.startsWith(TEXTO_NO_PIEZAS.slice(0, 40)) && RE_NOMBRA_PIEZA.test(mensaje || '')) {

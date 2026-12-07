@@ -245,6 +245,7 @@ export function esLunesBogota(ahora: Date): boolean { return bogota(ahora).getUT
  */
 export const LUNES_SIN_MENSAJE: Record<string, string> = {
   '2026-11-16': 'Taller en línea «Dos socios nuevos» a las 8:00 a. m.: ese día el mensaje es el del taller.',
+  '2026-12-07': 'El Director detuvo el mensaje por defecto: el de hoy se redacta con él y sale a mano.',
 };
 
 /** Si hoy (en Bogotá) es un lunes sin mensaje, la razón; si no, null. */

@@ -21,15 +21,19 @@
  *
  * Bolivia (6 dic 2026, catalogo-bolivia.ts) sí lo ve el socio inscrito allá: cinco
  * productos en bolivianos, y el pedido sale directo a su WhatsApp (`pedidoAlSocio`).
+ *
+ * Chile (7 dic 2026, catalogo-chile.ts) igual que Bolivia: el socio inscrito allá lo
+ * ve, ocho productos en pesos chilenos, y el pedido sale directo a su WhatsApp.
  */
 
 import { productData, LINEAS, PREGUNTAS, MAS_PEDIDO, imagenVitrina, pesos, type Product } from './catalogo-datos'
 import { productDataUS, LINEAS_US, PREGUNTAS_US, MAS_PEDIDO_US } from './catalogo-usa'
 import { productDataBR, LINEAS_BR, PREGUNTAS_BR, MAS_PEDIDO_BR, reais } from './catalogo-brasil'
 import { productDataBO, LINEAS_BO, PREGUNTAS_BO, MAS_PEDIDO_BO, bolivianos } from './catalogo-bolivia'
+import { productDataCL, LINEAS_CL, PREGUNTAS_CL, MAS_PEDIDO_CL, pesosChilenos } from './catalogo-chile'
 import { TEXTOS, type TextosTienda } from './textos-tienda'
 
-export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO'
+export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO' | 'CL'
 
 export interface Catalogo {
   pais: PaisCatalogo
@@ -93,6 +97,17 @@ export const CATALOGOS: Record<PaisCatalogo, Catalogo> = {
       paso3Texto: () => 'Acuerdan el pago, por QR, transferencia o en efectivo, y la entrega.',
     },
   },
+  CL: {
+    pais: 'CL', productos: productDataCL, lineas: LINEAS_CL, preguntas: PREGUNTAS_CL, masPedido: MAS_PEDIDO_CL,
+    imagen: (id) => productDataCL[id]?.image ?? '', precio: pesosChilenos, claveCarrito: 'carrito_catalogo_cl',
+    idioma: 'es', moneda: 'pesos chilenos', pedidoPorWhatsApp: true, pedidoAlSocio: true,
+    textos: {
+      bajada: 'Ganocafé con trufa y cuidado personal de Gano iTouch. Elija aquí y envíe su pedido por WhatsApp.',
+      rol: 'Distribuidor independiente · Fabrica Gano Excel',
+      paso2: ['Envíelo por WhatsApp', 'Le llega directo a su distribuidor, con los productos y el total en pesos chilenos.'],
+      paso3Texto: () => 'Acuerdan el pago, por transferencia o en efectivo, y la entrega.',
+    },
+  },
 }
 
 /** Los textos de la vitrina de un catálogo: los de su idioma, con los propios del país encima. */
@@ -101,10 +116,10 @@ export function textosDe(cat: Catalogo): TextosTienda {
 }
 
 /**
- * El país del catálogo a partir del de la cuenta del socio («US», «BO», «CO», null…).
+ * El país del catálogo a partir del de la cuenta del socio («US», «BO», «CL», «CO», null…).
  * «BR» todavía cae en Colombia: Brasil se abre solo con ?pais=br (ver arriba).
  */
 export function paisCatalogo(pais: string | null | undefined): PaisCatalogo {
   const p = (pais || '').toUpperCase()
-  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : 'CO'
+  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'CL' ? 'CL' : 'CO'
 }

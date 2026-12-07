@@ -153,15 +153,17 @@ export const HISTORIA_BO = 'El fundador de Gano Excel, un micólogo malasio que 
 /**
  * El pedido que sale directo al WhatsApp del socio, con el precio de cada línea y
  * el total en bolivianos (la Ley 453 pide el precio total en moneda nacional).
+ * Chile (7 dic 2026) lo usa igual, con `formato` en pesos chilenos.
  */
 export function mensajePedidoAlSocio(
   lineas: { id: string; cantidad: number }[],
   productos: Record<string, Product> = productDataBO,
+  formato: (n: number) => string = bolivianos,
 ): string {
   const validas = lineas.filter((l) => productos[l.id])
-  const filas = validas.map((l) => `${l.cantidad} x ${productos[l.id].name} · ${bolivianos(productos[l.id].price * l.cantidad)}`).join('\n')
+  const filas = validas.map((l) => `${l.cantidad} x ${productos[l.id].name} · ${formato(productos[l.id].price * l.cantidad)}`).join('\n')
   const total = validas.reduce((s, l) => s + productos[l.id].price * l.cantidad, 0)
-  return `Hola, quiero pedir:\n\n${filas}\n\nTotal: ${bolivianos(total)}`
+  return `Hola, quiero pedir:\n\n${filas}\n\nTotal: ${formato(total)}`
 }
 
 // ─── Preguntas ───────────────────────────────────────────────────────────────

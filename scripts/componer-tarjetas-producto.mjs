@@ -18,7 +18,7 @@
  * La versión del nombre sale de src/app/productos/og.ts.
  *
  * node scripts/componer-tarjetas-producto.mjs           (todas)
- * node scripts/componer-tarjetas-producto.mjs brasil    (solo las de una carpeta: usa, brasil)
+ * node scripts/componer-tarjetas-producto.mjs brasil    (solo las de una carpeta: usa, brasil, bolivia, chile)
  */
 import sharp from 'sharp';
 import { readFileSync, readdirSync, mkdirSync, statSync, existsSync } from 'fs';
@@ -51,6 +51,9 @@ for (const f of readdirSync(BRASIL).filter((f) => f.endsWith('.png'))) fuentes.p
 // Bolivia (6 dic 2026): las fotos del back office de Gano iTouch Bolivia, en tarjetas/bolivia/.
 const BOLIVIA = join(RAIZ, 'public/productos/bolivia');
 for (const f of readdirSync(BOLIVIA).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(BOLIVIA, f), join(DESTINO, 'bolivia')]);
+// Chile (7 dic 2026): las cajas de ganoitouch.cl y el cuidado personal, en tarjetas/chile/.
+const CHILE = join(RAIZ, 'public/productos/chile');
+for (const f of readdirSync(CHILE).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(CHILE, f), join(DESTINO, 'chile')]);
 
 const v = version();
 const solo = process.argv[2];

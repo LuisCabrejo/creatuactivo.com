@@ -12,7 +12,7 @@ import { cache } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import type { Socio } from './page'
 import { tienePagoGano } from '@/lib/socio-ref'
-import { paisCatalogo, type PaisCatalogo } from './catalogo'
+import { CATALOGOS, paisCatalogo, type PaisCatalogo } from './catalogo'
 
 const RE_REF = /^[a-z0-9-]{2,80}$/
 
@@ -87,7 +87,8 @@ export const resolver = cache(async (refCrudo: string): Promise<Resuelto | null>
   const pagoEnSuPais = pagoGano && (pais ?? 'CO') === 'CO'
   const paisDelCatalogo = paisCatalogo(pais)
   const digitos = (usuario.data.whatsapp ?? '').replace(/\D/g, '')
-  const whatsapp = paisDelCatalogo === 'BO' && digitos.length >= 8 ? digitos : null
+  // Bolivia y Chile (7 dic 2026): el pedido sale directo al WhatsApp del socio.
+  const whatsapp = CATALOGOS[paisDelCatalogo].pedidoAlSocio && digitos.length >= 8 ? digitos : null
   return { slug: fila.slug, constructorId: fila.constructor_id, nombre: usuario.data.name, foto: fila.foto_url, pagoGano: pagoEnSuPais, pais: paisDelCatalogo, whatsapp }
 })
 
@@ -101,10 +102,10 @@ export function aSocio(r: Resuelto): Socio {
  * `?pais=co` lo fuerzan, para revisar un catálogo antes de que exista un socio de
  * ese país (como en la Presentación). `?pais=br` (5 dic 2026) abre el de Brasil, que
  * todavía no le toca a ningún socio por su inscripción (catalogo.ts), y `?pais=bo`
- * (6 dic 2026) el de Bolivia. Sin socio, Colombia.
+ * (6 dic 2026) el de Bolivia, y `?pais=cl` (7 dic 2026) el de Chile. Sin socio, Colombia.
  */
 export function paisDeLaVisita(r: Resuelto | null, busqueda?: Record<string, string | string[] | undefined>): PaisCatalogo {
   const forzado = typeof busqueda?.pais === 'string' ? busqueda.pais.toUpperCase() : ''
-  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR' || forzado === 'BO') return forzado
+  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR' || forzado === 'BO' || forzado === 'CL') return forzado
   return r?.pais ?? 'CO'
 }

@@ -54,6 +54,8 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
   const titulo = pais === 'BR' ? 'Catálogo Gano Excel 2026: cafés e chocolate trufados'
     // Bolivia (6 dic 2026): la línea PIOIR, cinco productos.
     : pais === 'BO' ? 'Catálogo Gano Excel Bolivia 2026: café, chocolate y cápsulas de Ganoderma'
+    // Chile (7 dic 2026): Gano iTouch, café con trufa y cuidado personal.
+    : pais === 'CL' ? 'Catálogo Gano iTouch Chile 2026: Ganocafé con trufa y cuidado personal'
     : 'Catálogo Gano Excel 2026: café, bebidas y suplementos con Ganoderma'
   // El país va en la dirección de la tarjeta: Facebook abre el og:url, y sin él un
   // catálogo de Estados Unidos compartido por un socio de Colombia abría el de aquí.
@@ -70,6 +72,8 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     ? `As quatro bebidas trufadas da Gano Excel no Brasil: 3 em 1, Clássico, Latte e Chocolate.${r ? ` Quem atende você: ${aSocio(r).nombre}.` : ''}`
     : pais === 'BO'
     ? `Café 3 en 1, Café Negro, Chocolate y cápsulas PIOIR, con su precio en bolivianos.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
+    : pais === 'CL'
+    ? `Ganocafé ClassiRico, LatteRico y ShokoRico, y el cuidado personal de Gano iTouch, con su precio en pesos chilenos.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : esUS
     ? `Los 17 productos de Gano Excel USA con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido se hace con ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : r
@@ -84,7 +88,7 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     // La imagen se declara: al definir su propio openGraph, la página deja de heredar
     // la de /productos y la tarjeta salía sin imagen. Es la misma (og.ts).
     openGraph: {
-      title: titulo, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'BO' ? 'es_BO' : esUS ? 'es_US' : 'es_CO', type: 'website',
+      title: titulo, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'BO' ? 'es_BO' : pais === 'CL' ? 'es_CL' : esUS ? 'es_US' : 'es_CO', type: 'website',
       // Cada país con su tarjeta (27 nov 2026): la de allá lleva la caja del Gano Café 3-in-1.
       images: [linea ?? tarjetaCatalogo(pais)],
     },

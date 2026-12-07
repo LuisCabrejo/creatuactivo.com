@@ -111,13 +111,27 @@ export const CUERPO_LUNES_V9 =
   '✍️ Dígame a quién tiene en mente y le redacto el mensaje con su voz.\n\n' +
   '💬 Soy todo oídos.';
 
+// v10 (7 dic 2026, Director: «vamos con el A»): la última semana de «cada uno por
+// sus 2» cuenta presentaciones, no socios. El diagnóstico del Director: uno llegó
+// a 2, varios llevan 1, y lo que tienen en común es que hicieron presentaciones;
+// quien no tiene a nadie no las ha hecho. Del estudio de ese día: contar la acción
+// que el socio controla (4DX), pedir a quién y qué día (intenciones de
+// implementación), mostrar el patrón y no «solo uno lo logró» (una norma de
+// minoría sale al revés) y verbos de invitación, sin «debe».
+export const CUERPO_LUNES_V10 =
+  'Hola {{1}} 👋, iniciamos la última semana de «cada uno va por sus 2», y le cuento lo que vimos en el equipo: quienes ya sumaron a alguien tienen algo en común, hicieron presentaciones.\n\n' +
+  '🎯 Por eso esta semana la cuenta es una sola: una presentación.\n\n' +
+  '📅 ¿A quién se la hace, y qué día?\n\n' +
+  '✍️ Dígame el nombre y le redacto la invitación con su voz.\n\n' +
+  '💬 Soy todo oídos.';
+
 const PLANTILLAS = [
   {
-    name: 'lunes_socio_v9',
+    name: 'lunes_socio_v10',
     language: 'es',
     category: 'MARKETING',
     components: [
-      { type: 'BODY', text: CUERPO_LUNES_V9, example: { body_text: [['Liliana']] } },
+      { type: 'BODY', text: CUERPO_LUNES_V10, example: { body_text: [['Liliana']] } },
     ],
   },
 ];

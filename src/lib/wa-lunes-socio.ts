@@ -89,14 +89,18 @@ export const PLANTILLA_LUNES_RUTA = 'lunes_socio_v8_ruta';
  * (v8, modo Waze) para que nadie quede sin lunes. `null` vuelve al modo Waze.
  * Texto igual al de scripts/someter-plantilla-lunes-socio.mjs (CUERPO_LUNES_V9).
  */
-export const PLANTILLA_SEMANA: string | null = 'lunes_socio_v9';
+//
+// v10 (7 dic 2026, Director): la última semana de «cada uno por sus 2» cuenta
+// presentaciones, no socios: quienes sumaron a alguien hicieron presentaciones.
+// Texto igual a CUERPO_LUNES_V10 de scripts/someter-plantilla-lunes-socio.mjs.
+export const PLANTILLA_SEMANA: string | null = 'lunes_socio_v10';
 
 export function cuerpoLunesSemana(nombre: string): string {
   return (
-    `Hola ${nombre} 👋, iniciamos semana, y esta semana cada uno va por sus 2.\n\n` +
-    '🎯 Sus dos socios nuevos, con fecha: 14 de diciembre.\n\n' +
-    '🔄 Y también vale reactivar: esa persona de su equipo que tiene su código desde hace tiempo y nunca arrancó. Cuando vuelve a hacer su compra de 50 PV, cuenta como uno de sus dos.\n\n' +
-    '✍️ Dígame a quién tiene en mente y le redacto el mensaje con su voz.\n\n' +
+    `Hola ${nombre} 👋, iniciamos la última semana de «cada uno va por sus 2», y le cuento lo que vimos en el equipo: quienes ya sumaron a alguien tienen algo en común, hicieron presentaciones.\n\n` +
+    '🎯 Por eso esta semana la cuenta es una sola: una presentación.\n\n' +
+    '📅 ¿A quién se la hace, y qué día?\n\n' +
+    '✍️ Dígame el nombre y le redacto la invitación con su voz.\n\n' +
     '💬 Soy todo oídos.'
   );
 }
@@ -217,9 +221,9 @@ export function recordatorioLunes(que: string, nombre?: string | null): { texto:
  * misma de [Arranquemos].
  */
 export const SEMANA_EN_SALUDO_SOCIO: { puente: string; oferta: string } | null = {
-  // v9 (22 nov 2026): la semana de «cada uno por sus 2».
-  puente: 'Esta semana cada uno va por sus 2: sus dos socios nuevos, con fecha 14 de diciembre. Y también vale reactivar a esa persona de su equipo que tiene su código y nunca arrancó.',
-  oferta: '¿A quién tiene en mente? Le redacto el mensaje con su voz.',
+  // v10 (7 dic 2026): la última semana de «cada uno por sus 2», contada en presentaciones.
+  puente: 'Es la última semana de «cada uno va por sus 2», y quienes ya sumaron a alguien tienen algo en común: hicieron presentaciones. Por eso esta semana la cuenta es una sola: una presentación.',
+  oferta: '¿A quién se la hace, y qué día? Le redacto la invitación con su voz.',
 };
 
 /** Cuentas de sistema que viven en private_users con WhatsApp pero no son personas. */

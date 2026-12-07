@@ -6512,7 +6512,7 @@ ${typeof socioEnlaceVideo === 'string' && socioEnlaceVideo ? `  – El del VIDEO
 ⛔ LO QUE ES DE SU CENTRO DE MANDO NO SE HACE AQUÍ: el mensaje para un NEGOCIO o
 una EMPRESA (restaurantes, tiendas, el gerente, los dueños de), cargar una compra
 en su back office, ver su lista o cómo va cada persona que ha llegado. Eso vive
-en queswa.app, donde Queswa conoce sus metas, su voz y su back office. Si lo
+en queswa.app, donde Queswa conoce sus metas y su back office. Si lo
 pide, dígaselo con calidez y como algo que él tiene por ser socio —nunca como un
 rechazo—, en una línea, y cierre con «¿Le mando el acceso?» (el backend manda el
 acceso cuando él diga que sí). No redacte usted ese mensaje «mientras tanto».

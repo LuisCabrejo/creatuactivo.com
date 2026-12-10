@@ -23,46 +23,32 @@
 
 ## 1. Lo que falta antes de publicar el catálogo
 
-### 1.1 🔴 El precio de una caja, en reales — NO es público
+### 1.1 ✅ El precio de una caja, en reales — llegó la lista oficial (10 dic 2026)
 
-Ni el sitio, ni el folleto, ni `/descarga/` publican precio por producto, al por
-menor ni de distribuidor (verificado el 5 dic 2026; `/loja/`, `/tienda/` y
-`/shop/` dan 404). Tampoco aparece en Mercado Livre ni en otra tienda brasileña:
-lo que circula en reales es el 3-in-1 de importación con Ganoderma, que no es el
-producto de Gano Brasil.
+El Director trajo las «Lista de preços do distribuidor independente» de Gano
+Excel Brasil (una por grupo de estados, los 27 cubiertos) y el contrato de
+afiliación 2026. Originales, transcripción y auditoría: queswa.app,
+`docs/gano/brasil/` (`README.md` y `precos-distribuidor-2026-08.json`, que es
+lo que lee el código). Información de Gano: confidencial (cláusula 12 del
+contrato), no se publica la lista entera.
 
-Solo lo tienen el back office brasileño (`brazil.ganoexcel.com`, con una cuenta
-inscrita allá) o la filial. **El Director lo está pidiendo (5 dic 2026).** Cuando
-llegue, se anota aquí con su fuente y su fecha, y de aquí lo toma el catálogo.
-
-#### 1.1.1 🔴 El precio cambia por estado (5 dic 2026)
-
-Fuente: un diamante de Gano Excel, amigo del Director. Mandó una captura del back
-office brasileño (`brazil.ganoexcel.com`) y dos audios.
-
-- **Gano Brasil no tiene un precio único por producto: cambia según el estado.**
-  El diamante dice: «ya no manejan catálogo así, porque en todos los estados es
-  de diferente precio el producto». Y también: «si las personas van a afiliarse
-  por otro estado, cambia el precio».
-- **Precio de São Paulo**, según la captura:
-  - GanoCafé 3 em 1 Trufado, código 541;
-  - «Precio al por mayor» **$115.53**, «Precio al por menor» **$115.53**;
-  - se lee como **R$ 115,53** por la caja de 15 sachês.
-  - La captura estaba traducida al español por Chrome; el sitio escribe «$».
-- **El precio al por mayor y el al por menor son el mismo.** En Colombia y en
-  Estados Unidos el socio gana la diferencia entre los dos. En Brasil, en este
-  producto, no hay diferencia que ganar.
-- **Por qué cambia, sin confirmar:** lo más probable es el ICMS, el impuesto de
-  cada estado. **Tampoco está claro de qué depende el precio:**
-  - del estado donde está inscrita la cuenta (el audio dice «afiliarse por otro
-    estado»);
-  - o del estado al que se envía el pedido.
-- **Próximo paso:** el Director pidió al diamante el código y la contraseña de
-  una cuenta de consumidor brasileña, para leer los precios desde adentro.
-- **Para el catálogo:** no se puede mostrar un solo precio para todo Brasil.
-  Antes de poner precios hay que saber de qué depende. Después se decide entre:
-  - pedir el estado del cliente;
-  - o usar el del socio, si el precio depende de su cuenta.
+- **Cambia por estado, por el ICMS.** La base es São Paulo (18 %); cada estado
+  vale `precio_SP × 0,82 / (1 − ICMS)`, exacto al centavo.
+- **São Paulo:** 3 em 1, Clássico y Latte **R$ 113,41** · Chocolate **R$ 117,91**
+  · ESP 1 **R$ 1.200** · ESP 2 **R$ 3.000** · ESP 3 **R$ 6.000** · Kit de negócios
+  R$ 73,17.
+- **Rango de la caja de café:** de **R$ 112,05** (ES, MT, MS, RS, SC; 17 %) a
+  **R$ 120,78** (MA; 23 %). El Chocolate, de R$ 116,44 a R$ 125,90.
+- **Al Chocolate se le suma 3,25 % de IPI** en la nota fiscal: la lista no lo
+  incluye.
+- **Mayor = menor:** la cláusula 16 del contrato hace de la lista el **precio
+  mínimo de venta**. No hay precio al por mayor más bajo; el margen, si lo hay,
+  sale de vender por encima.
+- El «R$ 115,53 de São Paulo» que mandó el diamante el 5 dic es en realidad el
+  precio de **Paraná y Rondônia** (19,5 %).
+- **Sin resolver:** si el precio lo pone el estado de la cuenta del
+  distribuidor o el del envío. Mientras tanto, el catálogo muestra el de São
+  Paulo y lo dice («Preços de São Paulo»), con el rango en «Quanto custa?».
 
 ### 1.2 ⚠️ Cómo compra el cliente
 
@@ -125,13 +111,19 @@ Las de las cajas del sitio oficial, en `public/productos/brasil/` (`3em1.png`,
 
 ### 3.1 Precio (folleto 2026, «Como começar?»)
 
-| | Precio |
-|---|---|
-| ESP 3 | R$ 6.000 |
-| ESP 2 | R$ 3.000 |
-| ESP 1 | R$ 1.200 |
-| Kit Inicial | (*) — el folleto no da cifra |
-| Consumidor Inteligente | «5 caixas (pelo menos 50 PV)» |
+| | Precio (São Paulo) | PV = CV |
+|---|---|---|
+| ESP 3 | R$ 6.000 | 500 |
+| ESP 2 | R$ 3.000 | 250 |
+| ESP 1 | R$ 1.200 | 100 |
+| Kit Inicial | La compra mínima: **5 cajas** (Director, 10 dic 2026); vale lo que sumen las cinco que elija. Cinco cajas de café en São Paulo: R$ 567,05. El contrato lo llama «Início Rápido» | 52,5 PV con cinco cajas de café |
+| Consumidor Inteligente | «5 caixas (pelo menos 50 PV)» | — |
+
+Las cifras del folleto coinciden con la lista oficial de São Paulo (10 dic
+2026); en los otros estados el paquete cambia con el ICMS, de R$ 1.185,54 a
+R$ 1.277,92 el ESP 1 (§1.1). El «Kit de negócios» de la lista (R$ 73,17 en São
+Paulo) es el material que va dentro de cada ESP; el Kit Inicial no es ese kit,
+sino las cinco cajas.
 
 ### 3.2 Contenido (página `/paquetes-empresariales/`)
 
@@ -147,9 +139,21 @@ que la filial confirme la vigente:
 
 ### 3.3 Puntos
 
-El único dato por caja es el del ejemplo del folleto: **Ganocafé Clasico
-Trufado = 52,5 PV · 46,5 CV**. Los demás productos no tienen PV publicado. La
-compra mínima para estar activo es 50 PV; «ativo com 100 PV» duplica el GEN5.
+Por caja, de la lista oficial (10 dic 2026), iguales en todos los estados:
+
+| Producto | PV | CV |
+|---|---|---|
+| 3 em 1, Clássico, Chocolate | 10,5 | 9,3 |
+| Latte | 10,9 | 9,3 |
+
+El «52,5 PV · 46,5 CV» del folleto son **cinco cajas** de Clássico (5 × 10,5 y
+5 × 9,3): la compra mínima del «Consumidor Inteligente». Cinco cajas de
+cualquier combinación pasan los 50 PV de la compra mínima para estar activo;
+«ativo com 100 PV» duplica el GEN5. Los materiales no suman puntos.
+
+⚠️ Para proyecciones: el CV de un distribuidor que hace la compra mínima es
+**46,5 al mes**, no los 56 de Colombia (Bolivia sí comparte los 56, porque su
+caja vale 15 PV).
 
 ### 3.4 El plan es el global
 
@@ -255,8 +259,10 @@ decides según el contexto que hemos trabajado»). Se decidió:
 
 El catálogo está en `src/app/productos/catalogo-brasil.ts` y se abre con
 `/productos/{slug}?pais=br`. Ningún socio lo ve por su inscripción hasta que
-`paisCatalogo` mapee 'BR'. Antes de eso faltan los precios, y que el canal de
-WhatsApp (`src/lib/wa-pedido.ts`) conozca los productos de Brasil. Mientras
+`paisCatalogo` mapee 'BR'. Los precios ya están (los de São Paulo, 10 dic 2026);
+falta decidir cómo sale el pedido: que el canal de WhatsApp
+(`src/lib/wa-pedido.ts`) conozca los productos de Brasil, o que vaya directo al
+WhatsApp del socio, como en Bolivia y Chile (`pedidoAlSocio`). Mientras
 tanto, el pedido no sale por WhatsApp: si saliera, el canal leería el «3 em 1»
 como el 3 en 1 de Colombia, con su precio en pesos.
 
@@ -275,6 +281,10 @@ GANO EXCEL COMERCIO DE ALIMENTOS LTDA · CNPJ 26.509.923/0001-67 · Av. Rebouça
 2455, Pinheiros, São Paulo/SP, CEP 05401-300 · Fone +55 11 3145-2250 ·
 WhatsApp +55 11 93738-7333 · sac@ganoexcel.com.br · lunes a viernes 09:00–18:00,
 sábado 09:00–13:00. Folleto: «Presença no Brasil desde 2025».
+
+El contrato de afiliación 2026 da la sede de la cabecera (Av. Rebouças 2455) y,
+en la cláusula 1.2, Rua Líbero Badaró 293, 21.º andar: las dos son de la filial;
+queswa.app `docs/gano/brasil/README.md` trae las cláusulas que importan.
 
 En `/descarga/` además: Calendário de Compras 2026, Contrato de Afiliação,
 logotipo de Distribuidor Independente y «Oportunidade distribuidor independente»

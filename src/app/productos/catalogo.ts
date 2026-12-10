@@ -16,8 +16,9 @@
  * Colombia hasta que exista su lista de precios.
  *
  * Brasil (5 dic 2026) está construido, en portugués, pero solo se abre con
- * `?pais=br` (socio.ts): `paisCatalogo` no lo mapea hasta que haya precios en reais
- * y el canal de WhatsApp sepa tomar su pedido (`pedidoPorWhatsApp`).
+ * `?pais=br` (socio.ts): `paisCatalogo` no lo mapea todavía. Desde el 10 dic 2026 tiene
+ * los precios oficiales (los de São Paulo); falta decidir cómo sale el pedido
+ * (`pedidoPorWhatsApp`, o directo al socio como Bolivia y Chile).
  *
  * Bolivia (6 dic 2026, catalogo-bolivia.ts) sí lo ve el socio inscrito allá: cinco
  * productos en bolivianos, y el pedido sale directo a su WhatsApp (`pedidoAlSocio`).
@@ -85,6 +86,8 @@ export const CATALOGOS: Record<PaisCatalogo, Catalogo> = {
     pais: 'BR', productos: productDataBR, lineas: LINEAS_BR, preguntas: PREGUNTAS_BR, masPedido: MAS_PEDIDO_BR,
     imagen: (id) => productDataBR[id]?.image ?? '', precio: reais, claveCarrito: 'carrito_catalogo_br',
     idioma: 'pt', moneda: 'reais', pedidoPorWhatsApp: false,
+    // Los precios son los de São Paulo: en Brasil cambian por estado (catalogo-brasil.ts).
+    textos: { ceja: () => 'Catálogo 2026 · Preços de São Paulo, em reais' },
   },
   BO: {
     pais: 'BO', productos: productDataBO, lineas: LINEAS_BO, preguntas: PREGUNTAS_BO, masPedido: MAS_PEDIDO_BO,

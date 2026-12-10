@@ -13,8 +13,13 @@
  *   · Nombre, presentación, preparación e ingredientes: la página de cada
  *     producto en ganoexcel.com.br, su tabla nutricional y la caja (§2).
  *   · Las fotos son las oficiales de ganoexcel.com.br (public/productos/brasil).
- *   · El precio está en 0 hasta que el Director traiga la lista de la filial:
- *     `reais(0)` escribe «Preço a confirmar».
+ *   · El precio es el de São Paulo en la «Lista de preços do distribuidor
+ *     independente» oficial (10 dic 2026; queswa.app, docs/gano/brasil/
+ *     precos-distribuidor-2026-08.json). En Brasil cambia por estado con el ICMS,
+ *     de R$ 112,05 a R$ 120,78 la caja de café: la ceja dice que es el de São
+ *     Paulo y la pregunta «Quanto custa?» da el rango. Por la cláusula 16 del
+ *     contrato es también el precio mínimo de venta. Al Chocolate se le suma
+ *     3,25 % de IPI en la nota fiscal, que la lista no incluye.
  *
  * ⚠️ SIN GANODERMA Y SIN DECLARACIONES DE SALUD. En Brasil la línea es «trufada»:
  * los cuatro productos llevan «trufa em pó» y ninguno nombra el Ganoderma (§4.2.1).
@@ -41,7 +46,7 @@ export const productDataBR: Record<string, Product> = {
   '3em1': {
     ...base,
     name: 'GanoCafé 3 em 1 Trufado',
-    price: 0,
+    price: 113.41,
     image: '/productos/brasil/3em1.png',
     presentacion: 'Caixa com 15 sachês de 21 g',
     shortDescription: 'O café da manhã pronto num sachê: café arábica, creme e açúcar, com a trufa exclusiva da Gano Excel. É só água quente.',
@@ -61,7 +66,7 @@ export const productDataBR: Record<string, Product> = {
   'clasico': {
     ...base,
     name: 'GanoCafé Clássico Trufado',
-    price: 0,
+    price: 113.41,
     image: '/productos/brasil/clasico.png',
     presentacion: 'Caixa com 20 sachês de 3 g',
     shortDescription: 'O café preto de sempre, com trufa em pó. Na fórmula, só café e trufa: o resto você decide.',
@@ -81,7 +86,7 @@ export const productDataBR: Record<string, Product> = {
   'latte': {
     ...base,
     name: 'GanoCafé Latte Trufado',
-    price: 0,
+    price: 113.41,
     image: '/productos/brasil/latte.png',
     presentacion: 'Caixa com 15 sachês de 15 g',
     shortDescription: 'Café com leite cremoso e um toque de trufa, que deixa o café mais aromático. Sabor de cafeteria, preparado em casa.',
@@ -101,7 +106,7 @@ export const productDataBR: Record<string, Product> = {
   'chocolate': {
     ...base,
     name: 'GanoCafé Chocolate Trufado',
-    price: 0,
+    price: 117.91,
     image: '/productos/brasil/chocolate.png',
     presentacion: 'Caixa com 12 sachês de 23 g',
     shortDescription: 'Chocolate cremoso com cacau, leite, malte e baunilha, e um toque de trufa. Quente no fim do dia ou gelado numa tarde de calor. Não leva café.',
@@ -138,7 +143,7 @@ export function reais(n: number): string {
 export const HISTORIA_BR = 'Os quatro levam trufa em pó. A trufa é um cogumelo comestível, considerado no mundo inteiro uma iguaria de alto valor pelo seu sabor característico e pelo aroma. Não é o bombom: é o cogumelo da alta gastronomia, que a Gano Excel coloca em cada sachê para deixar a bebida mais aromática.'
 
 // ─── Preguntas ───────────────────────────────────────────────────────────────
-// El precio sale de la ficha: mientras esté en 0, la respuesta dice que se confirma.
+// El precio sale de la ficha (São Paulo); el rango por estado, de la lista oficial.
 
 const precio3em1 = productDataBR['3em1'].price
 
@@ -154,7 +159,7 @@ export const PREGUNTAS_BR: { p: string; r: string }[] = [
   {
     p: 'Quanto custa?',
     r: precio3em1
-      ? `O GanoCafé 3 em 1 Trufado (caixa com 15 sachês) custa ${reais(precio3em1)}. Todos os preços deste catálogo estão em reais.`
+      ? `Os preços deste catálogo são os de São Paulo: o GanoCafé 3 em 1 Trufado (caixa com 15 sachês) custa ${reais(precio3em1)}. No Brasil o preço muda de um estado para outro por causa do ICMS: a caixa de café vai de ${reais(112.05)} a ${reais(120.78)}. O seu distribuidor confirma o valor do seu estado. No Chocolate, a nota fiscal soma 3,25 % de IPI.`
       : 'Os preços em reais estão sendo confirmados com a Gano Excel Brasil. O seu distribuidor informa o valor de cada produto.',
   },
   {

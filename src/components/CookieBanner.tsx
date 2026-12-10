@@ -9,7 +9,10 @@ export default function CookieBanner() {
   const bannerRef = useRef<HTMLDivElement>(null);
   // En la Presentación (/servilleta y sus países), una sola franja baja (Director, 6 dic
   // 2026): en el teléfono el aviso de dos pisos tapaba el pie de todas las pantallas.
-  const compacto = usePathname()?.startsWith('/servilleta') ?? false;
+  const ruta = usePathname();
+  const compacto = ruta?.startsWith('/servilleta') ?? false;
+  // La Presentación de Brasil (6 dic 2026) va en portugués: el aviso también.
+  const pt = ruta?.startsWith('/servilleta/brasil') ?? false;
 
   useEffect(() => {
     // Verificar si el usuario ya dio consentimiento
@@ -79,7 +82,7 @@ export default function CookieBanner() {
               <p className="leading-tight">
                 Usamos cookies.{' '}
                 <Link href="/privacidad" className="underline" style={{ color: '#E5C279' }} target="_blank">
-                  Privacidad
+                  {pt ? 'Privacidade' : 'Privacidad'}
                 </Link>
               </p>
             ) : (
@@ -109,7 +112,7 @@ export default function CookieBanner() {
                 borderRadius: 'var(--radius-action)',
               }}
             >
-              Rechazar
+              {pt ? 'Recusar' : 'Rechazar'}
             </button>
             <button
               onClick={handleAccept}
@@ -125,7 +128,7 @@ export default function CookieBanner() {
                 border: '1px solid var(--color-brand)',
               }}
             >
-              Aceptar
+              {pt ? 'Aceitar' : 'Aceptar'}
             </button>
           </div>
         </div>

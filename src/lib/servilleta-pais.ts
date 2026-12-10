@@ -22,20 +22,28 @@
  * BOLIVIA (6 dic 2026): /servilleta/bolivia, en bolivianos, para los socios
  * inscritos en Gano Itouch Bolivia (el primero, Erick Novoa). Sus datos viven en
  * el deck y en la guía, junto a los de los otros dos.
+ *
+ * BRASIL (6 dic 2026; aprobada por el Director el 10 dic 2026): /servilleta/brasil,
+ * en portugués y en reales (los precios de São Paulo), con los datos de
+ * knowledge_base/paises/BRASIL_2026.md. El mismo deck traduce cada texto
+ * (`t(es, pt)` en page.tsx). La abren el socio que comparte para Brasil o está
+ * inscrito allá, y `?pais=BR`.
  */
 
-export type PaisServilleta = 'CO' | 'US' | 'BO';
+export type PaisServilleta = 'CO' | 'US' | 'BO' | 'BR';
 
 export const RUTA_SERVILLETA: Record<PaisServilleta, string> = {
   CO: '/servilleta',
   US: '/servilleta/estados-unidos',
   BO: '/servilleta/bolivia',
+  BR: '/servilleta/brasil',
 };
 
 /** El país de la Presentación según la dirección en la que se abrió. */
 export function paisDeRuta(pathname: string | null | undefined): PaisServilleta {
   if (pathname?.startsWith(RUTA_SERVILLETA.US)) return 'US';
   if (pathname?.startsWith(RUTA_SERVILLETA.BO)) return 'BO';
+  if (pathname?.startsWith(RUTA_SERVILLETA.BR)) return 'BR';
   return 'CO';
 }
 
@@ -44,7 +52,7 @@ export function paisDeRuta(pathname: string | null | undefined): PaisServilleta 
  *  resto, la de Colombia. */
 export function paisServilleta(codigo: string | null | undefined): PaisServilleta {
   const c = (codigo || '').trim().toUpperCase();
-  return c === 'US' || c === 'BO' ? c : 'CO';
+  return c === 'US' || c === 'BO' || c === 'BR' ? c : 'CO';
 }
 
 /** El país de la Presentación para un socio, por el país de su WhatsApp
@@ -59,5 +67,6 @@ export const IDIOMAS_SERVILLETA = {
   'es-CO': RUTA_SERVILLETA.CO,
   'es-US': RUTA_SERVILLETA.US,
   'es-BO': RUTA_SERVILLETA.BO,
+  'pt-BR': RUTA_SERVILLETA.BR,
   'x-default': RUTA_SERVILLETA.CO,
 };

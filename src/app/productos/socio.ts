@@ -101,7 +101,7 @@ export function aSocio(r: Resuelto): Socio {
  * El país del catálogo en esta visita: el de la cuenta del socio. `?pais=us` o
  * `?pais=co` lo fuerzan, para revisar un catálogo antes de que exista un socio de
  * ese país (como en la Presentación). `?pais=br` (5 dic 2026) abre el de Brasil, que
- * todavía no le toca a ningún socio por su inscripción (catalogo.ts), y `?pais=bo`
+ * desde el 10 dic 2026 también ve el socio inscrito allá (catalogo.ts), y `?pais=bo`
  * (6 dic 2026) el de Bolivia, y `?pais=cl` (7 dic 2026) el de Chile. Sin socio, Colombia.
  */
 export function paisDeLaVisita(r: Resuelto | null, busqueda?: Record<string, string | string[] | undefined>): PaisCatalogo {

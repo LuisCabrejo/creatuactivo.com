@@ -185,6 +185,7 @@ import { WHATSAPP_QUESWA } from '@/lib/telefonos-equipo';
 import { paisDeRuta, RUTA_SERVILLETA, type PaisServilleta } from '@/lib/servilleta-pais';
 import CicloPropiedad from './CicloPropiedad';
 import ImagenAmpliable from './ImagenAmpliable';
+import GuiaPlanServilletaBR from './GuiaPlanServilletaBR';
 import { VIDEO_PLAN_SERVILLETA, VIDEO_PLAN_SERVILLETA_US } from '@/lib/reels';
 import { marcarVioComoFunciona } from '@/lib/orbe-config';
 import { dispositivoDe } from '@/lib/dispositivo';
@@ -266,6 +267,26 @@ const PUNTOS_DIFERENCIA: { t: string; s: string; oro?: boolean }[] = [
   { t: 'Eso es un activo', s: 'Sigue produciendo aunque usted no esté presente.' },
 ];
 
+/** BRASIL (6 dic 2026; aprobada el 10 dic): los mismos textos en portugués de Brasil, con «você»
+ *  (BRASIL_2026.md, decisión del 5 dic). ⛔ El fabricante NO promete despacho: en Brasil
+ *  el pago y la entrega los acuerda el distribuidor hasta saber cómo compra el cliente.
+ *  Queswa es masculino: «o Queswa». */
+const ELEMENTOS_BR: typeof ELEMENTOS = [
+  { label: 'Um fabricante', sub: 'A Gano Excel fabrica os produtos e paga as comissões.', icono: 'fabrica' },
+  { label: 'Um assistente online', sub: 'Atende e orienta cada interessado a qualquer hora.', icono: 'conversa', boton: 'queswa' },
+  { label: 'Saber o que fazer', sub: 'A cada dia, o próximo passo.', icono: 'celular', boton: 'app' },
+];
+const ACCIONES_BR: typeof ACCIONES = [
+  { rotulo: 'Passo 1', titulo: 'Compartilhar', sub: 'Seu link, para quem você quiser.' },
+  { rotulo: 'Queswa', titulo: 'Queswa', sub: 'O Queswa conversa e tira as dúvidas, sem pressão.', queswa: true },
+  { rotulo: 'Passo 2', titulo: 'Receber', sub: 'Você recebe a pessoa informada e com interesse.', campana: true },
+];
+const PUNTOS_DIFERENCIA_BR: typeof PUNTOS_DIFERENCIA = [
+  { t: 'Cada cliente fica no seu nome', s: 'O cliente que chega pelo seu link fica registrado no seu sistema.' },
+  { t: 'Uma porcentagem em cada recompra', s: 'Cada vez que ele volta a comprar, uma porcentagem fica para você.', oro: true },
+  { t: 'Isso é um ativo', s: 'Continua produzindo mesmo quando você não está presente.' },
+];
+
 /** Los íconos de las tarjetas, dibujados aquí (trazo de 1,5, como el resto del deck). */
 function IconoElemento({ cual }: { cual: 'fabrica' | 'conversa' | 'celular' }) {
   const comun = { width: 30, height: 30, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
@@ -308,6 +329,14 @@ const PARES_MODERNIZACION_US: [string, string][] = [
   ['Taxis', 'Uber'],
   ['Hoteles', 'Airbnb'],
   ['Blockbuster', 'Netflix'],
+];
+
+/** En BRASIL (6 dic 2026; aprobada el 10 dic): los tres de la voz de Colombia y Estados Unidos, con
+ *  la locadora de vídeo, que allá todos recuerdan, en el lugar de la llamada al exterior. */
+const PARES_MODERNIZACION_BR: [string, string][] = [
+  ['Táxis', 'Uber'],
+  ['Hotéis', 'Airbnb'],
+  ['Locadoras de vídeo', 'Netflix'],
 ];
 
 /** LAS CUATRO LÍNEAS, CADA UNA CON SU FICHA (Director, 9 nov 2026: «quitémosle
@@ -435,6 +464,26 @@ const CATEGORIAS_BO: typeof CATEGORIAS = [
   },
 ];
 
+/** LA LÍNEA DE BRASIL (6 dic 2026; aprobada el 10 dic): los cuatro Trufado del catálogo de Gano
+ *  Excel Brasil (BRASIL_2026.md §2 y src/app/productos/catalogo-brasil.ts). La imagen se
+ *  compone con `scripts/componer-imagenes-categoria-brasil.mjs`.
+ *  ⛔ SIN GANODERMA: ningún producto de Brasil lo nombra; el ingrediente es «trufa em pó».
+ *  ⛔ Sin declaraciones de salud (ANVISA): sabor, presentación y momento. La trufa se
+ *  aclara una vez, como la presenta Gano Brasil: un hongo comestible, no el bombón. */
+const CATEGORIAS_BR: typeof CATEGORIAS = [
+  {
+    label: 'TRUFADO', img: '/productos/compuestas/brasil/categoria-trufado-v1.jpg', n: 4,
+    titulo: 'A xícara de cada momento',
+    texto: 'Três cafés e um chocolate com trufa em pó. A trufa é um cogumelo comestível, uma iguaria muito valorizada, e não o bombom.',
+    rasgos: [
+      ['3 em 1', 'Café, creme e açúcar em um sachê'],
+      ['Clássico', 'Café preto solúvel com trufa'],
+      ['Latte', 'Café com leite, levemente cremoso'],
+      ['Chocolate', 'Sem café: frio ou quente'],
+    ],
+  },
+];
+
 /** Proyección 2×2 sobre 12 niveles — misma tabla que NIVELES_02 del arsenal
  *  (v6.8: 10% del CV emparejado, cada distribuidor consumiendo 56 CV al mes).
  *  `people` = distribuidores NUEVOS en ese nivel. Copiada de /12-niveles: si allá
@@ -449,7 +498,11 @@ const CATEGORIAS_BO: typeof CATEGORIAS = [
 /*  BOLIVIA (6 dic 2026): la misma tabla de Colombia. Allá la caja de café 3 en 1 vale
  *  15 PV, igual que aquí, y los paquetes 100, 250 y 500 PV (back office de Bolivia,
  *  31 oct 2026), así que el supuesto de 56 CV al mes por distribuidor se sostiene. */
-const CV_POR_DISTRIBUIDOR: Record<PaisServilleta, number> = { CO: 56, US: 115.2, BO: 56 };
+/*  BRASIL (10 dic 2026): la compra mínima, 5 cajas = 46,5 CV al mes. Allá la caja vale
+ *  10,5 PV y 9,3 CV (10,9 PV el Latte), no 15 PV como en Colombia: lista oficial de
+ *  Gano Excel Brasil, queswa.app docs/gano/brasil. El «52,5 PV · 46,5 CV» del folleto
+ *  son esas cinco cajas. Como en Estados Unidos, la nota de la pantalla lo dice. */
+const CV_POR_DISTRIBUIDOR: Record<PaisServilleta, number> = { CO: 56, US: 115.2, BO: 56, BR: 46.5 };
 
 const PROYECCION_12: { level: number; people: number; income: number }[] = [
   { level: 1, people: 2, income: 25200 },
@@ -472,10 +525,12 @@ const PROYECCION_12: { level: number; people: number; income: number }[] = [
  *  rango. Por eso la pantalla lo dice cada vez que se elige uno de los tres — sin
  *  esa línea, el nivel 12 al 17% sería una cifra que el plan no paga. */
 const TARIFAS_12 = [
-  { pct: 10, nombre: 'Kit', paquete: 'Kit de Inicio', meses: 0 },
-  { pct: 15, nombre: 'Inicial', paquete: 'paquete Inicial', meses: 2 },
-  { pct: 16, nombre: 'Empresarial', paquete: 'paquete Empresarial', meses: 4 },
-  { pct: 17, nombre: 'Visionario', paquete: 'paquete Visionario', meses: 6 },
+  // `nombreBR` y `paqueteBR`: Brasil los nombra como su folleto 2026 (ESP 1, 2, 3 y Kit
+  // Inicial). ⚠️ Los meses de cada porcentaje no están confirmados para Brasil.
+  { pct: 10, nombre: 'Kit', paquete: 'Kit de Inicio', nombreBR: 'Kit', paqueteBR: 'Kit Inicial', meses: 0 },
+  { pct: 15, nombre: 'Inicial', paquete: 'paquete Inicial', nombreBR: 'ESP 1', paqueteBR: 'ESP 1', meses: 2 },
+  { pct: 16, nombre: 'Empresarial', paquete: 'paquete Empresarial', nombreBR: 'ESP 2', paqueteBR: 'ESP 2', meses: 4 },
+  { pct: 17, nombre: 'Visionario', paquete: 'paquete Visionario', nombreBR: 'ESP 3', paqueteBR: 'ESP 3', meses: 6 },
 ] as const;
 
 /** El titular del credo, en palabras para escribirlo a máquina (pantalla 1). */
@@ -493,6 +548,10 @@ const palabrasConOro = (antes: string, oro: string, despues = '') => [
  *  día la pregunta iba en Inter negrita, mayúscula sostenida y toda en oro (`pd-bisagra`). */
 const PREGUNTA_PALABRAS = palabrasConOro('¿Y usted, qué plan tiene para que', 'trabajar, pagar cuentas y repetir', 'no sea su vida entera?');
 const CIERRE_PALABRAS = palabrasConOro('Creemos que el trabajo de cada persona debería convertirse en un', 'activo.');
+/** Las tres, en portugués de Brasil (6 dic 2026; aprobada el 10 dic). */
+const CREDO_PALABRAS_BR = 'Acreditamos que ninguém deveria entregar a vida inteira ao ciclo de trabalhar, pagar contas e repetir.'.split(' ');
+const PREGUNTA_PALABRAS_BR = palabrasConOro('E você, que plano tem para que', 'trabalhar, pagar contas e repetir', 'não seja a sua vida inteira?');
+const CIERRE_PALABRAS_BR = palabrasConOro('Acreditamos que o trabalho de cada pessoa deveria se transformar em um', 'ativo.');
 
 /** Escrita a máquina: cada palabra a su turno, el cursor cian en la que se escribe (`.pd-tw`). */
 function Escrita({ palabras }: { palabras: { w: string; oro: boolean }[] }) {
@@ -634,11 +693,38 @@ const CIFRAS_PROBLEMA_BO: typeof CIFRAS_PROBLEMA = [
   },
 ];
 
+/** Las cifras del dolor en BRASIL (6 dic 2026; aprobada el 10 dic): la misma historia, hoy no
+ *  alcanza → así termina. Las dos verificadas en la fuente primaria el 6 dic 2026:
+ *  · ANBIMA y Datafolha, Raio X do Investidor Brasileiro, 9.ª edición (23 abr 2026;
+ *    5.832 personas de 16 años o más): «um terço dos brasileiros (33%) conseguiu
+ *    poupar em 2025». «2 em cada 3» no lo lograron.
+ *  · Boletim Estatístico da Previdência Social, vol. 30 n.º 12 (dic 2025), cuadro 16:
+ *    de 41.641.941 beneficios, el 2,36 % paga menos de un piso y el 68,24 % un piso
+ *    (un salario mínimo): 70,60 % hasta un salario mínimo. Solo el RGPS da ≈65 %; «7 em
+ *    cada 10» cuenta todos los beneficios del INSS, como dice la tarjeta.
+ *  ⛔ Sin «sem aposentadoria»: el BPC y la rural cubren a buena parte, y la tarjeta
+ *  diría algo que no es. */
+const CIFRAS_PROBLEMA_BR: typeof CIFRAS_PROBLEMA = [
+  {
+    n: '2 em cada 3',
+    texto: 'Brasileiros que não conseguiram poupar em 2025',
+    fuente: 'ANBIMA · Datafolha, Raio X do Investidor 2026',
+    icono: { tipo: 'persona', de: 3, en: 2 },
+  },
+  {
+    n: '7 em cada 10',
+    texto: 'Benefícios do INSS que pagam até um salário mínimo',
+    fuente: 'Previdência Social · Boletim Estatístico, dez. 2025',
+    icono: { tipo: 'persona', de: 10, en: 7 },
+  },
+];
+
 /** Las cifras del dolor de cada país. */
 const CIFRAS_POR_PAIS: Record<PaisServilleta, typeof CIFRAS_PROBLEMA> = {
   CO: CIFRAS_PROBLEMA,
   US: CIFRAS_PROBLEMA_US,
   BO: CIFRAS_PROBLEMA_BO,
+  BR: CIFRAS_PROBLEMA_BR,
 };
 
 /** Las credenciales de Gano Excel al pie de los números, por país. Las de Estados
@@ -652,6 +738,8 @@ const CREDENCIALES: Record<PaisServilleta, string> = {
   CO: '30 años · Más de 60 países · Nueve sedes en Colombia',
   US: '30 años · Más de 60 países · En Estados Unidos desde 2003',
   BO: '30 años · Más de 60 países',
+  // «Presença no Brasil desde 2025» (folleto de Gano Excel Brasil, 2026).
+  BR: '30 anos · Mais de 60 países · No Brasil desde 2025',
 };
 
 /** Tasa fija del fabricante para más de 60 países. No es la TRM del mercado. */
@@ -661,6 +749,10 @@ const TRM = 4500;
  *  tipo de cambio del mercado (unos Bs 11,7). ⚠️ Sin verificar que los bonos se
  *  liquiden a esa misma tasa: falta ver una liquidación de un socio de Bolivia. */
 const BS_POR_USD = 10;
+/** REAIS POR DÓLAR en el folleto de Gano Excel Brasil 2026 («US$ 1 = R$ 6»): el ESP 3
+ *  vale R$ 6.000 y USD 1.000, y el GEN 1 del ESP 3 R$ 900 y USD 150. No es el cambio del
+ *  mercado: el plan paga en dólares y se convierte. */
+const BRL_POR_USD = 6;
 /** Bono GEN5 por paquete, generación por generación (USD) — COMP_GEN5_04 del arsenal
  *  de compensación. Cada paquete que se compra deja bono en su generación y en las
  *  cuatro de arriba, y el paquete propio es el techo: el ejemplo supone el mismo
@@ -675,10 +767,10 @@ const GEN5_POR_GENERACION: Record<'ESP1' | 'ESP2' | 'ESP3', number[]> = {
 };
 
 /** Las columnas de la tabla del bono: el Visionario primero, como anclaje. */
-const PAQUETES_GEN5: { k: 'ESP1' | 'ESP2' | 'ESP3'; nombre: string }[] = [
-  { k: 'ESP3', nombre: 'Visionario' },
-  { k: 'ESP2', nombre: 'Empresarial' },
-  { k: 'ESP1', nombre: 'Inicial' },
+const PAQUETES_GEN5: { k: 'ESP1' | 'ESP2' | 'ESP3'; nombre: string; nombreBR: string }[] = [
+  { k: 'ESP3', nombre: 'Visionario', nombreBR: 'ESP 3' },
+  { k: 'ESP2', nombre: 'Empresarial', nombreBR: 'ESP 2' },
+  { k: 'ESP1', nombre: 'Inicial', nombreBR: 'ESP 1' },
 ];
 
 const enUSD = (n: number) => n.toLocaleString('en-US');
@@ -687,9 +779,9 @@ const enCOP = (n: number) => n.toLocaleString('es-CO');
 const enBOB = enCOP;
 /** Lo que cada país ve en el botón de moneda: Colombia pesos o dólares, Estados
  *  Unidos solo dólares, Bolivia bolivianos o dólares. */
-type Moneda = 'COP' | 'USD' | 'BOB';
-const MONEDAS: Record<PaisServilleta, readonly Moneda[]> = { CO: ['COP', 'USD'], US: ['USD'], BO: ['BOB', 'USD'] };
-const ROTULO_MONEDA: Record<Moneda, string> = { COP: 'COP', USD: 'USD', BOB: 'Bs' };
+type Moneda = 'COP' | 'USD' | 'BOB' | 'BRL';
+const MONEDAS: Record<PaisServilleta, readonly Moneda[]> = { CO: ['COP', 'USD'], US: ['USD'], BO: ['BOB', 'USD'], BR: ['BRL', 'USD'] };
+const ROTULO_MONEDA: Record<Moneda, string> = { COP: 'COP', USD: 'USD', BOB: 'Bs', BRL: 'R$' };
 
 export default function PitchDeckPage() {
   const [slide, setSlide] = useState(1);
@@ -740,11 +832,30 @@ export default function PitchDeckPage() {
   const enUS = pais === 'US';
   const enBO = pais === 'BO';
   const sinKit = enUS || enBO;
+  // BRASIL (6 dic 2026; aprobada el 10 dic): el mismo deck en portugués. Cada texto visible pasa
+  // por `t(español, portugués)`; los datos tienen su versión _BR. Brasil sí tiene Kit
+  // Inicial (el 10 %), así que no entra en `sinKit`.
+  const pt = pais === 'BR';
+  const t = (es: string, ptBR: string) => (pt ? ptBR : es);
+  const elementos = pt ? ELEMENTOS_BR : ELEMENTOS;
+  const acciones = pt ? ACCIONES_BR : ACCIONES;
+  const puntosDiferencia = pt ? PUNTOS_DIFERENCIA_BR : PUNTOS_DIFERENCIA;
+  const credoPalabras = pt ? CREDO_PALABRAS_BR : CREDO_PALABRAS;
+  // El <html> de la raíz dice «es»: en Brasil el lector de pantalla y el traductor del
+  // navegador deben saber que la página está en portugués.
+  useEffect(() => {
+    if (!pt) return;
+    const antes = document.documentElement.lang;
+    document.documentElement.lang = 'pt-BR';
+    return () => { document.documentElement.lang = antes; };
+  }, [pt]);
   // Bolivia todavía no tiene video (6 dic 2026): el de Colombia dice las cifras del DANE
-  // y los montos en pesos. Sin video, no va el botón ni se abre con `?video=1`.
-  const hayVideo = !enBO;
-  // Las líneas del producto: cuatro en Colombia, tres en Estados Unidos, dos en Bolivia.
-  const lineas = enUS ? CATEGORIAS_US : enBO ? CATEGORIAS_BO : CATEGORIAS;
+  // y los montos en pesos. Sin video, no va el botón ni se abre con `?video=1`. Brasil
+  // tampoco: su video sería en portugués.
+  const hayVideo = !enBO && !pt;
+  // Las líneas del producto: cuatro en Colombia, tres en Estados Unidos, dos en Bolivia,
+  // una en Brasil (Trufado).
+  const lineas = enUS ? CATEGORIAS_US : enBO ? CATEGORIAS_BO : pt ? CATEGORIAS_BR : CATEGORIAS;
   const [moneda, setMonedaEstado] = useState<Moneda>(MONEDAS[pais][0]);
   const monedaElegida = useRef(false);
   const setMoneda = (m: Moneda) => { monedaElegida.current = true; setMonedaEstado(m); };
@@ -804,7 +915,7 @@ export default function PitchDeckPage() {
       .then((d) => { if (d?.nombre) setSocio({ nombre: d.nombre, whatsapp: d.whatsapp ?? null }); else setSinSocio(true); })
       .catch(() => setSinSocio(true));
   }, []);
-  const waEquipo = `https://wa.me/${WHATSAPP_SIN_SOCIO}?text=${encodeURIComponent('Hola, acabo de ver la presentación de CreaTuActivo.')}`;
+  const waEquipo = `https://wa.me/${WHATSAPP_SIN_SOCIO}?text=${encodeURIComponent(t('Hola, acabo de ver la presentación de CreaTuActivo.', 'Olá, acabei de ver a apresentação da CreaTuActivo.'))}`;
 
   // ── Hasta dónde llegó (1 oct 2026) ─────────────────────────────────────────
   // De quien abría la presentación solo se sabía la página: no si pasó de la
@@ -832,7 +943,7 @@ export default function PitchDeckPage() {
   }, []);
   const primerNombre = socio?.nombre?.trim().split(/\s+/)[0] ?? null;
   const waSocio = socio?.whatsapp && primerNombre
-    ? `https://wa.me/${socio.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola ${primerNombre}, acabo de ver la presentación de CreaTuActivo.`)}`
+    ? `https://wa.me/${socio.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t(`Hola ${primerNombre}, acabo de ver la presentación de CreaTuActivo.`, `Olá ${primerNombre}, acabei de ver a apresentação da CreaTuActivo.`))}`
     : null;
 
   // EL NOMBRE DEL PROSPECTO, EN VIVO (Director, 30 sep 2026). El socio presenta a
@@ -908,11 +1019,14 @@ export default function PitchDeckPage() {
     ? <>${enCOP(cop)}<span className="u"> COP</span></>
     : moneda === 'BOB'
       ? <><span className="u">Bs </span>{enBOB(Math.round(cop / TRM * BS_POR_USD))}</>
-      : <>${enUSD(Math.round(cop / TRM))}<span className="u"> USD</span></>;
+      : moneda === 'BRL'
+        ? <><span className="u">R$ </span>{enBOB(Math.round(cop / TRM * BRL_POR_USD))}</>
+        : <>${enUSD(Math.round(cop / TRM))}<span className="u"> USD</span></>;
   const montoCorto = (cop: number) =>
     moneda === 'COP' ? `$${enCOP(cop)}`
       : moneda === 'BOB' ? `Bs ${enBOB(Math.round(cop / TRM * BS_POR_USD))}`
-        : `$${enUSD(Math.round(cop / TRM))}`;
+        : moneda === 'BRL' ? `R$ ${enBOB(Math.round(cop / TRM * BRL_POR_USD))}`
+          : `$${enUSD(Math.round(cop / TRM))}`;
 
   // Bola de nieve: el thumb crece con el nivel (la metáfora, literal).
 
@@ -2651,15 +2765,16 @@ export default function PitchDeckPage() {
                 país es su propia dirección (src/lib/servilleta-pais.ts); el botón lleva a
                 la otra con el socio y la pantalla en la que va. En el kiosco no va: ahí
                 manda la página de afuera. */}
+            {/* Brasil entra al botón el 10 dic 2026, cuando el Director aprobó su versión. */}
             {!isKiosk && (
-              <div className="pd-pais" role="group" aria-label="País de la presentación">
-                {(['CO', 'US', 'BO'] as const).map((p) => (
+              <div className="pd-pais" role="group" aria-label={pt ? 'País da apresentação' : 'País de la presentación'}>
+                {(['CO', 'US', 'BO', 'BR'] as const).map((p) => (
                   <button
                     key={p}
                     type="button"
                     className={pais === p ? 'active' : ''}
                     aria-pressed={pais === p}
-                    aria-label={p === 'CO' ? 'Colombia' : p === 'US' ? 'Estados Unidos' : 'Bolivia'}
+                    aria-label={p === 'CO' ? 'Colombia' : p === 'US' ? 'Estados Unidos' : p === 'BO' ? 'Bolivia' : 'Brasil'}
                     onClick={(e) => {
                       e.stopPropagation();
                       if (p === pais) return;
@@ -2670,7 +2785,7 @@ export default function PitchDeckPage() {
                       window.location.href = `${RUTA_SERVILLETA[p]}${qs ? `?${qs}` : ''}`;
                     }}
                   >
-                    {p === 'CO' ? 'CO' : p === 'US' ? 'EE. UU.' : 'BO'}
+                    {p === 'CO' ? 'CO' : p === 'US' ? 'EE. UU.' : p}
                   </button>
                 ))}
               </div>
@@ -2684,7 +2799,7 @@ export default function PitchDeckPage() {
                   type="button"
                   className={`pd-dot ${n === slide ? 'active' : ''} ${n < slide ? 'done' : ''}`}
                   onClick={() => irA(n)}
-                  aria-label={`Ir a la pantalla ${PANTALLAS.indexOf(n) + 1}`}
+                  aria-label={`${t('Ir a la pantalla', 'Ir para a tela')} ${PANTALLAS.indexOf(n) + 1}`}
                 />
               ))}
             </div>
@@ -2693,8 +2808,8 @@ export default function PitchDeckPage() {
                 type="button"
                 className="pd-fs pd-vertical"
                 onClick={() => setVerticalMode(true)}
-                title="Modo vertical (para Meet)"
-                aria-label="Modo vertical, para presentar en Meet"
+                title={t('Modo vertical (para Meet)', 'Modo vertical (para o Meet)')}
+                aria-label={t('Modo vertical, para presentar en Meet', 'Modo vertical, para apresentar no Meet')}
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -2707,9 +2822,9 @@ export default function PitchDeckPage() {
               type="button"
               className="pd-fs pd-fs-principal"
               onClick={toggleFullscreen}
-              aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+              aria-label={isFullscreen ? t('Salir de pantalla completa', 'Sair da tela cheia') : t('Pantalla completa', 'Tela cheia')}
             >
-              <span className="pd-fs-largo">{isFullscreen ? 'SALIR' : 'PANTALLA COMPLETA'}</span>
+              <span className="pd-fs-largo">{isFullscreen ? t('SALIR', 'SAIR') : t('PANTALLA COMPLETA', 'TELA CHEIA')}</span>
               <span className="pd-fs-corto" aria-hidden="true">
                 {isFullscreen ? (
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -2728,15 +2843,15 @@ export default function PitchDeckPage() {
         {/* ── 1 · EN QUÉ CREEMOS (primera mitad) ─────────────────────── */}
         <section className={`pd-slide pd-movil-arriba pd-credo pd-credo--solo ${yaEscrita(1)} ${slide === 1 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap">
-            <p className="pd-eyebrow">En qué creemos</p>
+            <p className="pd-eyebrow">{t('En qué creemos', 'No que acreditamos')}</p>
             {/* h2 y no h1: el único h1 de la página es el de la guía de abajo
                 (GuiaPlanServilleta.tsx) — dos h1 rompen SEO y accesibilidad. */}
             {/* A máquina (Director, 26 nov 2026, como en el video v19): palabra por palabra,
                 con el cursor cian que va en la palabra que se escribe, en ~2 s. */}
             <h2 className="pd-credo-titulo">
-              {CREDO_PALABRAS.map((w, i) => (
+              {credoPalabras.map((w, i) => (
                 <span key={i}>
-                  <span className={`pd-tw ${i === CREDO_PALABRAS.length - 1 ? 'fin' : ''}`}
+                  <span className={`pd-tw ${i === credoPalabras.length - 1 ? 'fin' : ''}`}
                     style={{ ['--i' as string]: i } as React.CSSProperties}>{w}</span>{' '}
                 </span>
               ))}
@@ -2776,7 +2891,7 @@ export default function PitchDeckPage() {
           <div className="pd-wrap pd-cifras" style={{ maxWidth: 1040 }}>
             {/* Una historia en dos cifras: hoy no alcanza → así termina (Colombia y
                 Estados Unidos, desde el 29 nov 2026). */}
-            <p className="pd-eyebrow">El dolor, en cifras</p>
+            <p className="pd-eyebrow">{t('El dolor, en cifras', 'A dor, em números')}</p>
             <div className="pd-cifras-lista pd-cifras-lista--tres pd-cifras-lista--dos">
               {/* La llave es el texto: en Bolivia las dos cifras dicen «8 de cada 10». */}
               {CIFRAS_POR_PAIS[pais].map((c, ci) => (
@@ -2814,7 +2929,7 @@ export default function PitchDeckPage() {
                 tamaño de la pregunta del cierre, no en gris pequeño. */}
             {/* Sin la mayúscula sostenida (6 dic 2026, Director): en mayúsculas sonaba a grito;
                 se queda el oro y el tamaño. */}
-            <p className="pd-bisagra pd-bisagra--suave">Hoy, la mayoría de las personas siente que tiene que hacer algo.</p>
+            <p className="pd-bisagra pd-bisagra--suave">{t('Hoy, la mayoría de las personas siente que tiene que hacer algo.', 'Hoje, a maioria das pessoas sente que precisa fazer alguma coisa.')}</p>
           </div>
         </section>
 
@@ -2823,12 +2938,12 @@ export default function PitchDeckPage() {
             es la imagen, y el patrón se entiende sin explicarlo. */}
         <section className={`pd-slide pd-movil-arriba ${slide === 3 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap">
-            <p className="pd-eyebrow">La oportunidad</p>
+            <p className="pd-eyebrow">{t('La oportunidad', 'A oportunidade')}</p>
             <h2 className="pd-h2 pd-h2--media">
               {/* Corto (Director, 7 nov 2026): decía «Hay una oportunidad enorme en
                   modernizar industrias…»; «oportunidad» ya la dice el rótulo. */}
               {/* 6 dic 2026 (Director): una frase completa, en pasado, como en el video. */}
-              Muchas industrias se modernizaron frente a nuestros ojos.
+              {t('Muchas industrias se modernizaron frente a nuestros ojos.', 'Muitas indústrias se modernizaram diante dos nossos olhos.')}
             </h2>
             <ul className="pd-pares">
               {/* El trazo (2 nov 2026, Director: «si»), como en el video v10: al entrar, un
@@ -2836,7 +2951,7 @@ export default function PitchDeckPage() {
                   y lo nuevo nace en oro y asienta en blanco, una fila tras otra. Es solo
                   CSS: sin animación (movimiento reducido o la captura del video) queda el
                   cuadro final. */}
-              {(enUS ? PARES_MODERNIZACION_US : PARES_MODERNIZACION).map(([de, a], k) => (
+              {(enUS ? PARES_MODERNIZACION_US : pt ? PARES_MODERNIZACION_BR : PARES_MODERNIZACION).map(([de, a], k) => (
                 <li key={a} style={{ '--k': k } as React.CSSProperties}>
                   <span className="de">{de}</span>
                   <span className="fl">→</span>
@@ -2848,7 +2963,7 @@ export default function PitchDeckPage() {
                 network marketing; me siento haciendo empresa». Reemplaza a la pantalla
                 «Dos sectores por modernizar». Entra después del último par, con el mismo
                 nacimiento en oro que asienta en blanco. */}
-            <p className="pd-forma">Ahora le toca a la forma de hacer empresa.</p>
+            <p className="pd-forma">{t('Ahora le toca a la forma de hacer empresa.', 'Agora é a vez da forma de empreender.')}</p>
           </div>
         </section>
 
@@ -2866,7 +2981,7 @@ export default function PitchDeckPage() {
               abría este beat se mudó a la del dolor (hoy la 2), y aquí se abre directo. */}
           <div className={`pd-beat ${slide === 5 && beat === 0 ? 'on' : ''}`}>
             <div className="pd-remate">
-              <p className="pd-eyebrow" style={{ textAlign: 'center' }}>La solución</p>
+              <p className="pd-eyebrow" style={{ textAlign: 'center' }}>{t('La solución', 'A solução')}</p>
               {/* (Director, 28 oct 2026, probado en /servilleta/borrador): la pantalla lleva SOLO la
                   solución y el obstáculo. La definición completa —«todo lo que
                   necesita… desde el celular» y la analogía de Uber (su empresa vende
@@ -2888,8 +3003,8 @@ export default function PitchDeckPage() {
                   Se descartó «ingresos apalancados»: en Colombia apalancarse es endeudarse,
                   «palanca» es rosca y nombra el resultado, no el mecanismo. */}
               <p className="pd-propuesta pd-propuesta--solucion">
-                <span className="pd-activo-titular">Ser dueño</span>{' '}
-                de un sistema de distribución que cabe en su celular.
+                <span className="pd-activo-titular">{t('Ser dueño', 'Ser dono')}</span>{' '}
+                {t('de un sistema de distribución que cabe en su celular.', 'de um sistema de distribuição que cabe no seu celular.')}
               </p>
               {/* El obstáculo con precio, en lugar de «Se requieren tres elementos»:
                   un requisito es una lista que aprender; un obstáculo es algo que la
@@ -2910,7 +3025,7 @@ export default function PitchDeckPage() {
                   voz, con lo que se paga tradicionalmente: fábrica, vendedores, tecnología). */}
               {/* Desde el 26 nov 2026 (Director): la palanca dicha en verbos llanos, sin
                   «empresa». Vuelve a gris: el único oro es «Ser dueño». */}
-              <p className="pd-obstaculo">Usted no construye las piezas: se apoya en tres que ya existen.</p>
+              <p className="pd-obstaculo">{t('Usted no construye las piezas: se apoya en tres que ya existen.', 'Você não constrói as peças: se apoia em três que já existem.')}</p>
             </div>
           </div>
 
@@ -2920,12 +3035,12 @@ export default function PitchDeckPage() {
               se conserva sin pedirle un toque a nadie. */}
           <div className={`pd-beat ${slide === 5 && beat === 1 ? 'on' : ''}`}>
             <div className="pd-tarjetas-wrap">
-              <p className="pd-eyebrow">Cómo funciona</p>
+              <p className="pd-eyebrow">{t('Cómo funciona', 'Como funciona')}</p>
               <p className="pd-tarjetas-titulo">
-                Tres elementos en <span className="pd-gold">Queswa.app</span>
+                {t('Tres elementos en', 'Três elementos no')} <span className="pd-gold">Queswa.app</span>
               </p>
               <div className="pd-tarjetas">
-                {ELEMENTOS.map((el) => (
+                {elementos.map((el) => (
                   <div key={el.label} className={`pd-tarjeta ${el.icono === 'conversa' ? 'pd-tarjeta--queswa-icono' : ''}`}>
                     <span className="pd-tarjeta-icono"><IconoElemento cual={el.icono} /></span>
                     <p className="pd-tarjeta-titulo">{el.label}</p>
@@ -2939,7 +3054,7 @@ export default function PitchDeckPage() {
                           window.dispatchEvent(new CustomEvent('open-queswa'));
                         }}
                       >
-                        PREGÚNTELE ALGO AHORA →
+                        {t('PREGÚNTELE ALGO AHORA →', 'PERGUNTE ALGO AGORA →')}
                       </button>
                     )}
                     {el.boton === 'app' && (
@@ -2948,7 +3063,7 @@ export default function PitchDeckPage() {
                         className="pd-demo pd-demo--tarjeta"
                         onClick={(e) => { e.stopPropagation(); abrirQueswaAppPorDentro(); }}
                       >
-                        VERLA POR DENTRO →
+                        {t('VERLA POR DENTRO →', 'VEJA POR DENTRO →')}
                       </button>
                     )}
                   </div>
@@ -2963,9 +3078,9 @@ export default function PitchDeckPage() {
               y la sencillez se muestra, no se adjetiva). */}
           <div className={`pd-beat ${slide === 5 && beat === 2 ? 'on' : ''}`}>
             <div className="pd-tarjetas-wrap">
-              <p className="pd-tarjetas-titulo">Lo suyo son dos pasos</p>
+              <p className="pd-tarjetas-titulo">{t('Lo suyo son dos pasos', 'Da sua parte, são dois passos')}</p>
               <div className="pd-flujo pd-flujo--pasos">
-                {ACCIONES.map((ac, i) => (
+                {acciones.map((ac, i) => (
                   <div key={ac.rotulo} className="pd-flujo-paso">
                     {i > 0 && <span className={`pd-luz pd-luz--${i}`} aria-hidden="true" />}
                     {ac.queswa ? (
@@ -2977,7 +3092,7 @@ export default function PitchDeckPage() {
                     ) : (
                     <div className="pd-tarjeta">
                       {ac.campana && (
-                        <span className="pd-campana" aria-label="Una notificación nueva">
+                        <span className="pd-campana" aria-label={t('Una notificación nueva', 'Uma notificação nova')}>
                           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
@@ -3013,7 +3128,7 @@ export default function PitchDeckPage() {
           <div className={`pd-beat ${slide === 5 && beat === 3 ? 'on' : ''}`}>
             <div className="pd-remate pd-con-ciclo">
               <div className="pd-con-ciclo-texto">
-              <p className="pd-eyebrow">La diferencia</p>
+              <p className="pd-eyebrow">{t('La diferencia', 'A diferença')}</p>
               {/* «Crecimiento por acumulación» (9 nov 2026, Director): la frase que era el
                   titular («cada cliente que llega a su empresa queda a su nombre») pasó al
                   punto 01. Los tres puntos, numerados como los propuso Gemini, se encienden
@@ -3023,9 +3138,9 @@ export default function PitchDeckPage() {
                   empresario. */}
               {/* «La propiedad» (28 nov 2026, Director): la diferencia es la propiedad; la acumulación es una
                   ventaja adicional y va después, en la línea de la suma. */}
-              <p className="grande pd-grande-blanco">La propiedad</p>
+              <p className="grande pd-grande-blanco">{t('La propiedad', 'A propriedade')}</p>
               <ol className="pd-dif-puntos">
-                {PUNTOS_DIFERENCIA.map((p, i) => (
+                {puntosDiferencia.map((p, i) => (
                   <li key={p.t} className={`pd-dif ${p.oro ? 'oro' : ''} ${etapaDif === i || etapaDif === 4 ? 'on' : ''} ${etapaDif > i && etapaDif !== 4 ? 'antes' : ''}`}>
                     <span className="n">{String(i + 1).padStart(2, '0')}</span>
                     <span className="t">{p.t}</span>
@@ -3033,9 +3148,9 @@ export default function PitchDeckPage() {
                   </li>
                 ))}
               </ol>
-              <p className={`pd-dif-suma ${etapaDif >= 3 ? 'on' : ''}`}>Los clientes de hoy se suman a los de mañana.</p>
+              <p className={`pd-dif-suma ${etapaDif >= 3 ? 'on' : ''}`}>{t('Los clientes de hoy se suman a los de mañana.', 'Os clientes de hoje se somam aos de amanhã.')}</p>
               </div>
-              <CicloPropiedad modo="propiedad" activo={slide === 5 && beat === 3} onEtapa={setEtapaDif} />
+              <CicloPropiedad modo="propiedad" activo={slide === 5 && beat === 3} onEtapa={setEtapaDif} pt={pt} />
             </div>
           </div>
 
@@ -3055,7 +3170,7 @@ export default function PitchDeckPage() {
           <div className="pd-wrap">
             <div className="pd-producto">
               <div>
-                <p className="pd-eyebrow">El producto</p>
+                <p className="pd-eyebrow">{t('El producto', 'O produto')}</p>
                 {/* LA TAZA ES LA PUERTA DE ENTRADA, NO EL CAFÉ DE SIEMPRE (Director, 26 sep
                     2026). Decía «Un hábito que no cambia» y «El café de siempre»: el marco
                     del consumo diario, vetado porque pone el producto en el estante del
@@ -3063,19 +3178,40 @@ export default function PitchDeckPage() {
                     ⛔ Sin ciencia usada para vender (NUCLEO_EVIDENCIA): el 3 en 1 está
                     registrado como ALIMENTO. Lo sensorial (BEB_07) vive en la ficha de
                     Bebidas desde el 9 nov 2026. */}
-                <h2 className="pd-h2">Todo empieza con una taza premium.</h2>
+                <h2 className="pd-h2">{t('Todo empieza con una taza premium.', 'Tudo começa com uma xícara premium.')}</h2>
                 {/* LA RECOMPRA POR RESULTADO, verbatim de PROD_01 (aprobado 24 sep 2026).
                     Prepara la pantalla 8. ⚠️ Nunca «vuelve porque se le acaba»: vuelve
                     porque nota la diferencia. */}
                 <p className="pd-p pd-gold">
-                  Su cliente lo incorpora a su rutina, nota la diferencia y vuelve a pedirlo
-                  el mes siguiente.
+                  {t('Su cliente lo incorpora a su rutina, nota la diferencia y vuelve a pedirlo el mes siguiente.',
+                    'Seu cliente o incorpora à rotina, nota a diferença e volta a pedir no mês seguinte.')}
                 </p>
                 {/* EL GANODERMA EN TRES HECHOS (Director, 9 nov 2026: «darle realce a…
                     las seis variedades, etc., hidrosoluble»). Oficio, no ciencia (26 sep):
                     cómo se hace, nunca lo que hace en el cuerpo. De CIENCIA_01/04/05.
                     ⛔ La composición se afirma; la absorción no: «se disuelve por completo»
                     sí, «se absorbe» nunca. Los seis puntos son los seis colores del Reishi. */}
+                {/* BRASIL: sin el bloque del Ganoderma (ningún producto de allá lo lleva).
+                    Tres hechos de la línea Trufado, del folleto y del sitio de Gano Brasil. */}
+                {pt ? (
+                <div className="pd-gano">
+                  <p className="pd-gano-titulo">Linha Trufado · com trufa em pó</p>
+                  <div className="pd-gano-datos">
+                    <div className="pd-gano-dato">
+                      <p className="n">4</p>
+                      <p className="t">bebidas: 3 em 1, Clássico, Latte e Chocolate</p>
+                    </div>
+                    <div className="pd-gano-dato">
+                      <p className="n">1 sachê</p>
+                      <p className="t">e água quente: assim se prepara cada xícara</p>
+                    </div>
+                    <div className="pd-gano-dato">
+                      <p className="n">2025</p>
+                      <p className="t">o ano em que a Gano Excel chegou ao Brasil</p>
+                    </div>
+                  </div>
+                </div>
+                ) : (
                 <div className="pd-gano">
                   <p className="pd-gano-titulo">Ganoderma lucidum · cultivo y extracción propios</p>
                   <div className="pd-gano-datos">
@@ -3098,13 +3234,14 @@ export default function PitchDeckPage() {
                     </div>
                   </div>
                 </div>
+                )}
                 {/* En Estados Unidos, sus tres líneas con las fotos de allá (CATEGORIAS_US). */}
                 <button
                   type="button"
                   className="pd-demo"
                   onClick={(e) => { e.stopPropagation(); setLinea(0); }}
                 >
-                  {enUS ? 'VER LAS TRES LÍNEAS →' : enBO ? 'VER LAS DOS LÍNEAS →' : 'VER LAS CUATRO LÍNEAS →'}
+                  {enUS ? 'VER LAS TRES LÍNEAS →' : enBO ? 'VER LAS DOS LÍNEAS →' : pt ? 'VER OS QUATRO PRODUTOS →' : 'VER LAS CUATRO LÍNEAS →'}
                 </button>
               </div>
             </div>
@@ -3127,7 +3264,7 @@ export default function PitchDeckPage() {
                 FTC. Esta va igual en Colombia y en Estados Unidos. */}
             {/* 6 dic 2026 (Director): con el estilo del video, Playfair en blanco, escrita a
                 máquina, y en oro solo el ciclo (ver PREGUNTA_PALABRAS). */}
-            <p className="pd-pregunta-texto"><Escrita palabras={PREGUNTA_PALABRAS} /></p>
+            <p className="pd-pregunta-texto"><Escrita palabras={pt ? PREGUNTA_PALABRAS_BR : PREGUNTA_PALABRAS} /></p>
           </div>
         </section>
 
@@ -3143,17 +3280,17 @@ export default function PitchDeckPage() {
                 y el paquete es una caja que entra a su empresa por su propio camino. */}
             <div className="pd-remate pd-con-ciclo">
               <div className="pd-con-ciclo-texto">
-              <p className="pd-eyebrow">Cómo se gana</p>
+              <p className="pd-eyebrow">{t('Cómo se gana', 'Como se ganha')}</p>
               {/* Las dos compras, por su nombre (Director, 7 nov 2026): «lo que se compra en su
                   sistema» no dejaba claro que se gana por el producto y por los paquetes.
                   ⛔ Sin «sistema de consumo»: un sistema no consume ni compra. */}
-              <p className="pd-propuesta">Se gana por las compras que hacen sus clientes y distribuidores:</p>
+              <p className="pd-propuesta">{t('Se gana por las compras que hacen sus clientes y distribuidores:', 'Ganha-se com as compras que seus clientes e distribuidores fazem:')}</p>
               <div style={{ marginTop: '1.4rem' }}>
-                <p className="pd-p pd-cierre-linea pd-gold">de producto</p>
-                <p className="pd-p pd-cierre-linea pd-gold">y de paquetes empresariales.</p>
+                <p className="pd-p pd-cierre-linea pd-gold">{t('de producto', 'de produto')}</p>
+                <p className="pd-p pd-cierre-linea pd-gold">{t('y de paquetes empresariales.', 'e de pacotes empresariais.')}</p>
               </div>
               </div>
-              <CicloPropiedad modo="gana" activo={slide === 8 && beat === 0} />
+              <CicloPropiedad modo="gana" activo={slide === 8 && beat === 0} pt={pt} />
             </div>
           </div>
 
@@ -3163,14 +3300,15 @@ export default function PitchDeckPage() {
               cada uno recibe lo mismo. Se habla de quien inicia, nunca de reclutar. */}
           <div className={`pd-beat ${slide === 8 && beat === 1 ? 'on' : ''}`}>
             <div className="pd-wrap pd-mismos-wrap">
-              <p className="pd-eyebrow">Cómo se gana</p>
-              <h2 className="pd-h2 pd-mismos-titulo">Los mismos tres elementos</h2>
+              <p className="pd-eyebrow">{t('Cómo se gana', 'Como se ganha')}</p>
+              <h2 className="pd-h2 pd-mismos-titulo">{t('Los mismos tres elementos', 'Os mesmos três elementos')}</h2>
               <p className="pd-p pd-mismos-lead">
-                Quien quiera distribuir recibe los mismos tres elementos y hace lo mismo que usted.
+                {t('Quien quiera distribuir recibe los mismos tres elementos y hace lo mismo que usted.',
+                  'Quem quiser distribuir recebe os mesmos três elementos e faz o mesmo que você.')}
               </p>
               <div className="pd-mismos" aria-hidden="true">
                 <div className="pd-mismos-nodo pd-mismos-nodo--usted">
-                  <p className="pd-mismos-quien">Usted</p>
+                  <p className="pd-mismos-quien">{t('Usted', 'Você')}</p>
                   <div className="pd-mismos-iconos">
                     {ELEMENTOS.map((el) => (
                       <span key={el.icono} className={`pd-mismos-ico pd-mismos-ico--${el.icono}`}><IconoElemento cual={el.icono} /></span>
@@ -3180,7 +3318,7 @@ export default function PitchDeckPage() {
                 <div className="pd-mismos-hijos">
                   {[0, 1].map((k) => (
                     <div key={k} className="pd-mismos-nodo pd-mismos-nodo--hijo" style={{ '--k': k } as React.CSSProperties}>
-                      <p className="pd-mismos-quien">Quien inicia</p>
+                      <p className="pd-mismos-quien">{t('Quien inicia', 'Quem começa')}</p>
                       <div className="pd-mismos-iconos">
                         {ELEMENTOS.map((el) => (
                           <span key={el.icono} className={`pd-mismos-ico pd-mismos-ico--${el.icono}`}><IconoElemento cual={el.icono} /></span>
@@ -3191,7 +3329,7 @@ export default function PitchDeckPage() {
                 </div>
               </div>
               <p className="pd-mismos-leyenda">
-                {ELEMENTOS.map((el) => el.label).join(' · ')}
+                {elementos.map((el) => el.label).join(' · ')}
               </p>
             </div>
           </div>
@@ -3201,8 +3339,8 @@ export default function PitchDeckPage() {
           <div className={`pd-beat ${slide === 8 && beat === 2 ? 'on' : ''}`}>
             <div className="pd-wrap" style={{ maxWidth: 1040 }}>
               <div className="pd-numeros-top">
-                <p className="pd-eyebrow">Cómo se gana</p>
-                <div className="pd-moneda" role="group" aria-label="Moneda">
+                <p className="pd-eyebrow">{t('Cómo se gana', 'Como se ganha')}</p>
+                <div className="pd-moneda" role="group" aria-label={t('Moneda', 'Moeda')}>
                   {/* En Estados Unidos queda solo el rótulo USD: allá no hay pesos. */}
                   {MONEDAS[pais].map((m) => (
                     <button
@@ -3222,10 +3360,10 @@ export default function PitchDeckPage() {
                   que el titular pasa a ser lo nuevo —la proyección— y los
                   distribuidores, que la 5 no nombró, quedan en la línea de abajo. */}
               <h2 className="pd-h2">
-                Así se ve su activo si crece de a dos.
+                {t('Así se ve su activo si crece de a dos.', 'Assim fica o seu ativo se ele cresce de dois em dois.')}
               </h2>
               <p className="pd-p pd-numeros-lead">
-                Suma lo que vuelven a pedir sus clientes y sus distribuidores.
+                {t('Suma lo que vuelven a pedir sus clientes y sus distribuidores.', 'Soma o que seus clientes e distribuidores voltam a pedir.')}
               </p>
               <div className="pd-paneles pd-paneles--uno">
                 {/* Panel B — los 12 niveles (2×2), de /12-niveles.
@@ -3240,7 +3378,7 @@ export default function PitchDeckPage() {
                     de abajo lo dice cada vez que se elige uno (ver TARIFAS_12). */}
                 <div className="panel">
                   {/* Sin «(2×2)» (Director, 7 nov 2026): era jerga; el titular ya dice «de a dos». */}
-                  <h3>Los 12 niveles</h3>
+                  <h3>{t('Los 12 niveles', 'Os 12 níveis')}</h3>
                   {/* BARRAS (9 nov 2026, Director: «las barras se ven corporativas,
                       empresariales; nos alejan de los círculos»). Se tocan igual que los
                       círculos que reemplazan. ⚠️ NO van a escala real (Director, el mismo
@@ -3248,14 +3386,14 @@ export default function PitchDeckPage() {
                       no pasaba nada. El alto es la regalía elevada a 0,35: cada nivel crece
                       a la vista y la curva sigue subiendo hacia el 12. La cifra exacta la
                       dice el número grande. */}
-                  <div className="pd-barras" role="group" aria-label="Los 12 niveles">
+                  <div className="pd-barras" role="group" aria-label={t('Los 12 niveles', 'Os 12 níveis')}>
                     {PROYECCION_12.map((n) => (
                       <button
                         key={n.level}
                         type="button"
                         className={`pd-barra ${n.level === nivel12 ? 'active' : ''} ${n.level < nivel12 ? 'done' : ''}`}
                         onClick={() => setNivel12(n.level)}
-                        aria-label={`Nivel ${n.level}`}
+                        aria-label={`${t('Nivel', 'Nível')} ${n.level}`}
                       >
                         <span className="c">
                           <span className="b" style={{ height: `${(Math.pow(n.income / PROYECCION_12[PROYECCION_12.length - 1].income, 0.35) * 100).toFixed(2)}%` }} />
@@ -3267,8 +3405,7 @@ export default function PitchDeckPage() {
 
                   <div className="pd-display">{monto(Math.round(nivelSel.income * (CV_POR_DISTRIBUIDOR[pais] / CV_POR_DISTRIBUIDOR.CO) * tarifa.pct / 10))}</div>
                   <div className="pd-sub">
-                    {(enUS ? enUSD : enCOP)(nivelSel.people)} distribuidores nuevos · {(enUS ? enUSD : enCOP)(totalDistribuidores)} en
-                    total
+                    {(enUS ? enUSD : enCOP)(nivelSel.people)} {t('distribuidores nuevos', 'distribuidores novos')} · {(enUS ? enUSD : enCOP)(totalDistribuidores)} {t('en total', 'no total')}
                   </div>
 
                   <div className="pd-pkgs">
@@ -3282,7 +3419,7 @@ export default function PitchDeckPage() {
                         {/* En Estados Unidos (USA_2026.md) y en Bolivia no hay Kit de
                             Inicio: el 10 % es la base, la que queda cuando vence el de
                             cada paquete. */}
-                        {sinKit && t.meses === 0 ? 'Base' : t.nombre}<b>{t.pct}%</b>
+                        {sinKit && t.meses === 0 ? 'Base' : pt ? t.nombreBR : t.nombre}<b>{t.pct}%</b>
                       </button>
                     ))}
                   </div>
@@ -3304,8 +3441,9 @@ export default function PitchDeckPage() {
                         cada mes a usted le queda el X % de lo emparejado: la Regalía de Equipo.»
                         La duplicación ya la dice el titular («si crece de a dos»). */}
                     <p className="pd-insight pd-tarifa-general">
-                      Cada mes le queda el {tarifa.pct}&nbsp;% de lo que se empareja entre sus dos
-                      canales: la Regalía de Equipo.
+                      {pt
+                        ? <>Todo mês fica com você {tarifa.pct}&nbsp;% do que se emparelha entre os seus dois lados: o Bônus Binário.</>
+                        : <>Cada mes le queda el {tarifa.pct}&nbsp;% de lo que se empareja entre sus dos canales: la Regalía de Equipo.</>}
                     </p>
                     <div className="pd-vigencias">
                       {TARIFAS_12.map((t, i) => (
@@ -3314,8 +3452,9 @@ export default function PitchDeckPage() {
                           className={`pd-insight ${tarifa12 === i && t.meses > 0 ? 'on' : ''}`}
                           aria-hidden={tarifa12 !== i || t.meses === 0}
                         >
-                          {t.meses > 0 &&
-                            `Con el ${t.paquete}, el ${t.pct}% rige los primeros ${t.meses} meses; después aplica el más alto entre el 10% base y el de su rango.`}
+                          {t.meses > 0 && (pt
+                            ? `Com o ${t.paqueteBR}, os ${t.pct}% valem nos primeiros ${t.meses} meses; depois vale o maior entre os 10% base e o do seu nível.`
+                            : `Con el ${t.paquete}, el ${t.pct}% rige los primeros ${t.meses} meses; después aplica el más alto entre el 10% base y el de su rango.`)}
                         </p>
                       ))}
                     </div>
@@ -3327,7 +3466,7 @@ export default function PitchDeckPage() {
               <p className="pd-nota">
                 {enUS
                   ? 'Ejemplo del cálculo del plan con 6 cajas al mes por distribuidor, no un ingreso esperado ni garantizado.'
-                  : 'Ejemplo del cálculo del plan, no un ingreso esperado ni garantizado.'}
+                  : t('Ejemplo del cálculo del plan, no un ingreso esperado ni garantizado.', 'Exemplo do cálculo do plano com a compra mínima de 5 caixas por distribuidor ao mês, não uma renda esperada nem garantida.')}
               </p>
             </div>
           </div>
@@ -3348,8 +3487,8 @@ export default function PitchDeckPage() {
           <div className={`pd-beat pd-beat--gen5 ${slide === 8 && beat === 3 ? 'on' : ''}`}>
             <div className="pd-wrap" style={{ maxWidth: 1040 }}>
               <div className="pd-numeros-top">
-                <p className="pd-eyebrow">Cómo se gana</p>
-                <div className="pd-moneda" role="group" aria-label="Moneda">
+                <p className="pd-eyebrow">{t('Cómo se gana', 'Como se ganha')}</p>
+                <div className="pd-moneda" role="group" aria-label={t('Moneda', 'Moeda')}>
                   {/* En Estados Unidos queda solo el rótulo USD: allá no hay pesos. */}
                   {MONEDAS[pais].map((m) => (
                     <button
@@ -3365,50 +3504,50 @@ export default function PitchDeckPage() {
               </div>
               {/* Corto (Director, 7 nov 2026): decía «Y cada paquete empresarial que se compra
                   en su sistema le deja un bono.» La tabla ya dice «paquetes comprados». */}
-              <h2 className="pd-h2 pd-h2--gen5">Un bono por cada paquete empresarial</h2>
+              <h2 className="pd-h2 pd-h2--gen5">{t('Un bono por cada paquete empresarial', 'Um bônus por cada pacote empresarial')}</h2>
               {/* Sin línea de apoyo (Director, 2 nov 2026): «hasta la quinta generación»
                   ya lo muestran las cinco filas, y lo dice quien presenta. El espacio
                   se lo quedan las filas. */}
               {!verTablaGen5 && (
-                <div className="pd-bono" aria-label="Un paquete empresarial que se compra en su sistema le deja un bono a usted">
+                <div className="pd-bono" aria-label={t('Un paquete empresarial que se compra en su sistema le deja un bono a usted', 'Um pacote empresarial comprado no seu sistema deixa um bônus para você')}>
                   <div className="pd-bono-nodo">
                     <span className="pd-bono-ico" aria-hidden="true">
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
                     </span>
-                    <span className="pd-bono-t">Paquete empresarial</span>
+                    <span className="pd-bono-t">{t('Paquete empresarial', 'Pacote empresarial')}</span>
                   </div>
                   <span className="pd-bono-fl" aria-hidden="true" />
                   <div className="pd-bono-nodo">
                     <span className="pd-bono-ico" aria-hidden="true">
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="2.2" /><circle cx="5" cy="18" r="2.2" /><circle cx="19" cy="18" r="2.2" /><path d="M12 7.2v4.3M12 11.5l-5.6 4.8M12 11.5l5.6 4.8" /></svg>
                     </span>
-                    <span className="pd-bono-t">Su sistema</span>
+                    <span className="pd-bono-t">{t('Su sistema', 'Seu sistema')}</span>
                   </div>
                   <span className="pd-bono-fl" aria-hidden="true" />
                   <div className="pd-bono-nodo pd-bono-nodo--oro">
                     <span className="pd-bono-ico" aria-hidden="true">
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5" /><path d="M3 12h18M12 8v13" /><path d="M12 8c-1.5-3-5-3.5-5-1.2S10 8 12 8Zm0 0c1.5-3 5-3.5 5-1.2S14 8 12 8Z" /></svg>
                     </span>
-                    <span className="pd-bono-t">Bono</span>
+                    <span className="pd-bono-t">{t('Bono', 'Bônus')}</span>
                   </div>
                   <span className="pd-bono-fl" aria-hidden="true" />
                   <div className="pd-bono-nodo pd-bono-nodo--usted">
                     <span className="pd-bono-ico" aria-hidden="true">
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
                     </span>
-                    <span className="pd-bono-t">Usted</span>
+                    <span className="pd-bono-t">{t('Usted', 'Você')}</span>
                   </div>
                 </div>
               )}
               {!verTablaGen5 && (
                 <>
-                  <p className="pd-bono-paga">Lo paga Gano Excel, cada semana, los viernes.</p>
+                  <p className="pd-bono-paga">{t('Lo paga Gano Excel, cada semana, los viernes.', 'Quem paga é a Gano Excel, toda semana, às sextas-feiras.')}</p>
                   <button
                     type="button"
                     className="pd-demo pd-bono-ver"
                     onClick={(e) => { e.stopPropagation(); setVerTablaGen5(true); }}
                   >
-                    VER LA TABLA →
+                    {t('VER LA TABLA →', 'VER A TABELA →')}
                   </button>
                 </>
               )}
@@ -3420,14 +3559,14 @@ export default function PitchDeckPage() {
                   <button
                     type="button"
                     className="pd-gen5-cerrar"
-                    aria-label="Cerrar la tabla"
-                    title="Cerrar la tabla"
+                    aria-label={t('Cerrar la tabla', 'Fechar a tabela')}
+                    title={t('Cerrar la tabla', 'Fechar a tabela')}
                     onClick={(e) => { e.stopPropagation(); setVerTablaGen5(false); }}
                   >
                     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   </button>
                   {/* El bono por su nombre del plan, como la pantalla del Flow. */}
-                  <h3>Bono GEN5 · Paquetes comprados</h3>
+                  <h3>{t('Bono GEN5 · Paquetes comprados', 'Bônus GEN5 · Pacotes comprados')}</h3>
                   {/* LA TABLA LIMPIA (9 nov 2026, Director: «más comprensible que la que
                       tenemos, que se ve saturada»). Las tres formas de iniciar lado a lado,
                       el Visionario primero como anclaje, y UN paquete en cada generación:
@@ -3440,7 +3579,7 @@ export default function PitchDeckPage() {
                       en cada generación… me había tomado tiempo entenderlo, es fricción»).
                       Sale la cabecera y queda una columna, la del Visionario de entrada;
                       Empresarial e Inicial se tocan. En el computador, las tres. */}
-                  <div className="pd-pkgs pd-gen5-paqs" role="group" aria-label="Paquete">
+                  <div className="pd-pkgs pd-gen5-paqs" role="group" aria-label={t('Paquete', 'Pacote')}>
                     {PAQUETES_GEN5.map((p) => (
                       <button
                         key={p.k}
@@ -3449,14 +3588,14 @@ export default function PitchDeckPage() {
                         aria-pressed={gen5Paq === p.k}
                         onClick={() => setGen5Paq(p.k)}
                       >
-                        {p.nombre}
+                        {pt ? p.nombreBR : p.nombre}
                       </button>
                     ))}
                   </div>
                   <div className={`pd-gen5-filas ${gen5Sumando ? 'sumando' : ''}`}>
                     <div className="pd-gen5-fila pd-gen5-fila--cab" aria-hidden="true">
-                      <span className="g">Un paquete en cada generación</span>
-                      {PAQUETES_GEN5.map((p) => <span key={p.k} className={`v ${p.k === 'ESP3' ? 'oro' : ''}`}>{p.nombre}</span>)}
+                      <span className="g">{t('Un paquete en cada generación', 'Um pacote em cada geração')}</span>
+                      {PAQUETES_GEN5.map((p) => <span key={p.k} className={`v ${p.k === 'ESP3' ? 'oro' : ''}`}>{pt ? p.nombreBR : p.nombre}</span>)}
                     </div>
                     {[0, 1, 2, 3, 4].map((i) => (
                       <div
@@ -3465,13 +3604,13 @@ export default function PitchDeckPage() {
                         role="button"
                         tabIndex={0}
                         aria-pressed={gen5Activa === i}
-                        aria-label={`Generación ${i + 1}`}
+                        aria-label={`${t('Generación', 'Geração')} ${i + 1}`}
                         onClick={() => setGen5Activa(gen5Activa === i ? null : i)}
                         onKeyDown={(e) => { if (e.key === 'Enter') setGen5Activa(gen5Activa === i ? null : i); }}
                       >
                         <span className="g">
-                          <span className="pd-gen5-largo">Generación</span>
-                          <span className="pd-gen5-corto">Gen</span> {i + 1}
+                          <span className="pd-gen5-largo">{t('Generación', 'Geração')}</span>
+                          <span className="pd-gen5-corto">{t('Gen', 'Ger')}</span> {i + 1}
                         </span>
                         {PAQUETES_GEN5.map((p) => <span key={p.k} className={`st ${gen5Paq === p.k ? 'sel' : ''}`}>{montoCorto(GEN5_POR_GENERACION[p.k][i] * TRM)}</span>)}
                       </div>
@@ -3480,11 +3619,11 @@ export default function PitchDeckPage() {
                       className="pd-gen5-fila pd-gen5-fila--total"
                       role="button"
                       tabIndex={0}
-                      aria-label="Encender la suma"
+                      aria-label={t('Encender la suma', 'Acender a soma')}
                       onClick={encenderSumaGen5}
                       onKeyDown={(e) => { if (e.key === 'Enter') encenderSumaGen5(); }}
                     >
-                      <span className="g">Su bono por esas 5 compras</span>
+                      <span className="g">{t('Su bono por esas 5 compras', 'Seu bônus por essas 5 compras')}</span>
                       {PAQUETES_GEN5.map((p) => (
                         <span key={p.k} className={`st ${gen5Paq === p.k ? 'sel' : ''}`}>{montoCorto(GEN5_POR_GENERACION[p.k].reduce((a, b) => a + b, 0) * TRM)}</span>
                       ))}
@@ -3499,7 +3638,7 @@ export default function PitchDeckPage() {
                   dice su línea de abajo; con la tabla, esta. */}
               {verTablaGen5 && (
                 <p className="pd-nota">
-                  Las comisiones las paga el fabricante, Gano Excel, cada semana, los viernes.
+                  {t('Las comisiones las paga el fabricante, Gano Excel, cada semana, los viernes.', 'As comissões são pagas pelo fabricante, a Gano Excel, toda semana, às sextas-feiras.')}
                 </p>
               )}
               <p className="pd-credenciales">{CREDENCIALES[pais]}</p>
@@ -3513,31 +3652,31 @@ export default function PitchDeckPage() {
             La conversación es con el socio del ?ref, para cuando el deck se envía. */}
         <section className={`pd-slide pd-movil-arriba pd-final ${yaEscrita(9)} ${slide === 9 ? 'on' : ''}`} onClick={onClickSlide}>
           <div className="pd-wrap">
-            <p className="pd-eyebrow">En qué creemos</p>
+            <p className="pd-eyebrow">{t('En qué creemos', 'No que acreditamos')}</p>
             {/* La frase de identidad vigente (Director, 30 oct 2026, la misma del video
                 de la presentación): «un activo», no «capital real». */}
             {/* Escrito a máquina y con «activo.» en oro, como en el video (6 dic 2026). */}
-            <p className="pd-final-credo"><Escrita palabras={CIERRE_PALABRAS} /></p>
+            <p className="pd-final-credo"><Escrita palabras={pt ? CIERRE_PALABRAS_BR : CIERRE_PALABRAS} /></p>
             {/* Menos texto (9 nov 2026, Director: prefirió el cierre de la prueba). Salió
                 «En 16 países de América,» que abría la línea (Director, 6 nov 2026); el
                 hecho sigue en /nosotros y /paquetes. Las credenciales de Gano quedan en la 8. */}
             <p className="pd-p">
-              Acompañamos a cada socio nuevo uno a uno, desde el día en que empieza a
-              construir su activo.
+              {t('Acompañamos a cada socio nuevo uno a uno, desde el día en que empieza a construir su activo.',
+                'Acompanhamos cada novo sócio, um a um, desde o dia em que ele começa a construir o seu ativo.')}
             </p>
             <p className="pd-bisagra">
-              El siguiente paso es una conversación
+              {t('El siguiente paso es una conversación', 'O próximo passo é uma conversa')}
               {nombreVisible && (
                 <>
-                  {' con '}
+                  {t(' con ', ' com ')}
                   {editandoNombre ? (
                     <input
                       className="pd-nombre-input"
                       autoFocus
                       value={nombreEscrito}
                       maxLength={24}
-                      placeholder="Nombre"
-                      aria-label="Escriba el nombre de la persona"
+                      placeholder={t('Nombre', 'Nome')}
+                      aria-label={t('Escriba el nombre de la persona', 'Escreva o nome da pessoa')}
                       style={{ width: `${Math.max(6, nombreEscrito.length + 1)}ch` }}
                       onClick={(e) => e.stopPropagation()}
                       onChange={(e) => setNombreEscrito(e.target.value)}
@@ -3551,7 +3690,7 @@ export default function PitchDeckPage() {
                     <button
                       type="button"
                       className="pd-nombre"
-                      title="Toque para escribir el nombre de la persona"
+                      title={t('Toque para escribir el nombre de la persona', 'Toque para escrever o nome da pessoa')}
                       onClick={(e) => {
                         e.stopPropagation();
                         setNombreEscrito('');
@@ -3563,7 +3702,7 @@ export default function PitchDeckPage() {
                   )}
                 </>
               )}
-              {!nombreVisible && sinSocio && ' con Queswa'}
+              {!nombreVisible && sinSocio && t(' con Queswa', ' com o Queswa')}
               .
             </p>
             {!waSocio && sinSocio && (
@@ -3574,12 +3713,12 @@ export default function PitchDeckPage() {
                 rel="noopener noreferrer"
                 onClick={(e) => { e.stopPropagation(); reportarAvance({ whatsapp: true }); }}
               >
-                ESCRIBIRLE A QUESWA POR WHATSAPP →
+                {t('ESCRIBIRLE A QUESWA POR WHATSAPP →', 'ESCREVER PARA O QUESWA PELO WHATSAPP →')}
               </a>
             )}
             {waSocio && (nombreDemo ? (
               <span className="pd-demo pd-socio" aria-hidden="true">
-                ESCRIBIRLE A {nombreDemo.toUpperCase()} POR WHATSAPP →
+                {t('ESCRIBIRLE A', 'ESCREVER PARA')} {nombreDemo.toUpperCase()} {t('POR WHATSAPP →', 'PELO WHATSAPP →')}
               </span>
             ) : (
               <a
@@ -3589,7 +3728,7 @@ export default function PitchDeckPage() {
                 rel="noopener noreferrer"
                 onClick={(e) => { e.stopPropagation(); reportarAvance({ whatsapp: true }); }}
               >
-                ESCRIBIRLE A {primerNombre!.toUpperCase()} POR WHATSAPP →
+                {t('ESCRIBIRLE A', 'ESCREVER PARA')} {primerNombre!.toUpperCase()} {t('POR WHATSAPP →', 'PELO WHATSAPP →')}
               </a>
             ))}
             {/* La línea y «CreaTuActivo.com» salieron (Director, 7 nov 2026): la marca va
@@ -3603,7 +3742,7 @@ export default function PitchDeckPage() {
               avanza. En pantalla completa y en el kiosco no aparece. */}
           {slide === TOTAL_SLIDES && !isKiosk && (
             <a className="pd-a-la-guia" href="#guia-plan-servilleta" onClick={irALaGuia}>
-              LA PRESENTACIÓN, EN TEXTO
+              {t('LA PRESENTACIÓN, EN TEXTO', 'A APRESENTAÇÃO, EM TEXTO')}
               <span className="flecha" aria-hidden="true">↓</span>
             </a>
           )}
@@ -3679,7 +3818,7 @@ export default function PitchDeckPage() {
             className="pd-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label={`Línea ${lineas[linea].label}`}
+            aria-label={`${t('Línea', 'Linha')} ${lineas[linea].label}`}
             onClick={() => setLinea(null)}
           >
             <div className="pd-modal pd-linea" onClick={(e) => e.stopPropagation()}>
@@ -3687,7 +3826,7 @@ export default function PitchDeckPage() {
                 type="button"
                 className="pd-close"
                 onClick={() => setLinea(null)}
-                aria-label="Cerrar"
+                aria-label={t('Cerrar', 'Fechar')}
               >
                 ×
               </button>
@@ -3705,9 +3844,9 @@ export default function PitchDeckPage() {
                 ))}
               </div>
               <div className="pd-linea-cuerpo" key={linea}>
-                <ImagenAmpliable src={lineas[linea].img} alt={`Línea ${lineas[linea].label}`} />
+                <ImagenAmpliable src={lineas[linea].img} alt={`${t('Línea', 'Linha')} ${lineas[linea].label}`} />
                 <div>
-                  <p className="pd-linea-n">{lineas[linea].n} productos</p>
+                  <p className="pd-linea-n">{lineas[linea].n} {t('productos', 'produtos')}</p>
                   <p className="pd-linea-titulo">{lineas[linea].titulo}</p>
                   <p className="pd-linea-texto">{lineas[linea].texto}</p>
                   <ul className="pd-linea-rasgos">
@@ -3725,7 +3864,7 @@ export default function PitchDeckPage() {
       {/* LA GUÍA EN TEXTO — segundo piso, fuera del deck a propósito: ahí no la
           alcanzan el clic que avanza ni el swipe, y Google la lee sin interacción.
           Lleva el único h1 de la página. En pantalla completa se oculta. */}
-      <GuiaPlanServilleta pais={pais} />
+      {pt ? <GuiaPlanServilletaBR /> : <GuiaPlanServilleta pais={pais} />}
 
       {/* MODO VERTICAL — la presentación en un marco de celular, para Meet. Abre
           en la pantalla donde va el socio y con su ?ref; el teclado pasa al marco
@@ -3736,7 +3875,7 @@ export default function PitchDeckPage() {
             <iframe
               ref={vIframeRef}
               src={`${RUTA_SERVILLETA[pais]}?kiosk=1&pantalla=${slide}${refSocio ? `&ref=${encodeURIComponent(refSocio)}` : ''}`}
-              title="Presentación en modo vertical"
+              title={t('Presentación en modo vertical', 'Apresentação no modo vertical')}
               onLoad={() => vIframeRef.current?.contentWindow?.focus()}
             />
           </div>
@@ -3744,8 +3883,8 @@ export default function PitchDeckPage() {
             type="button"
             className="pd-vertical-salir"
             onClick={() => setVerticalMode(false)}
-            aria-label="Salir del modo vertical"
-            title="Salir (Esc)"
+            aria-label={t('Salir del modo vertical', 'Sair do modo vertical')}
+            title={t('Salir (Esc)', 'Sair (Esc)')}
           >
             ✕
           </button>

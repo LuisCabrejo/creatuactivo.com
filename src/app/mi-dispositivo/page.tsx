@@ -33,6 +33,8 @@ const DESTINOS: Record<string, { ruta: (constructorId: string) => string; titulo
   'presentacion-us': { ruta: (c) => `/servilleta/estados-unidos?ref=${encodeURIComponent(c)}`, titulo: 'Abriendo su presentación…' },
   // La de Bolivia (6 dic 2026): el Dashboard la pide cuando el socio comparte para allá.
   'presentacion-bo': { ruta: (c) => `/servilleta/bolivia?ref=${encodeURIComponent(c)}`, titulo: 'Abriendo su presentación…' },
+  // La de Brasil (10 dic 2026), en portugués: el Dashboard la pide cuando el socio comparte para allá.
+  'presentacion-br': { ruta: (c) => `/servilleta/brasil?ref=${encodeURIComponent(c)}`, titulo: 'Abriendo su presentación…' },
   productos: { ruta: (c) => `/productos/${encodeURIComponent(c)}`, titulo: 'Abriendo su catálogo…' },
   // El catálogo de un país (27 nov 2026): el Dashboard lo pide cuando el socio comparte
   // para un país que no es el de su inscripción en Gano.

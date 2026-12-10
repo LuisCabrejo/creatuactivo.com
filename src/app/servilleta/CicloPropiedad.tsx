@@ -74,7 +74,8 @@ function figura(x: number, y: number, e: number) {
   return `<g transform="translate(${x} ${y}) scale(${e})"><circle cx="12" cy="6.8" r="4.3"/><path d="M3.2 22c0-5.2 3.9-8.6 8.8-8.6s8.8 3.4 8.8 8.6z"/></g>`;
 }
 
-export default function CicloPropiedad({ modo, activo, onEtapa }: { modo: 'propiedad' | 'gana'; activo: boolean; onEtapa?: (etapa: number) => void }) {
+/** `pt`: Brasil (6 dic 2026), los rótulos en portugués. */
+export default function CicloPropiedad({ modo, activo, onEtapa, pt = false }: { modo: 'propiedad' | 'gana'; activo: boolean; onEtapa?: (etapa: number) => void; pt?: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const avisar = useRef(onEtapa);
   avisar.current = onEtapa;
@@ -251,14 +252,18 @@ export default function CicloPropiedad({ modo, activo, onEtapa }: { modo: 'propi
       className="pd-ciclo"
       viewBox={`0 0 ${W} ${A}`}
       role="img"
-      aria-label={gana
-        ? 'La compra del cliente recorre un ciclo con su empresa y un paquete entra a su empresa; cada vuelta y cada paquete le dejan a usted un porcentaje.'
-        : 'El cliente llega a su empresa y queda a su nombre; cada vez que vuelve a comprar, a usted le queda un porcentaje, aunque usted no esté presente. Después llegan otros clientes con su propio ciclo, y los porcentajes se van sumando junto a usted.'}
+      aria-label={pt
+        ? (gana
+          ? 'A compra do cliente percorre um ciclo com o seu sistema e um pacote entra no seu sistema; cada volta e cada pacote deixam uma porcentagem para você.'
+          : 'O cliente chega ao seu sistema e fica no seu nome; cada vez que volta a comprar, uma porcentagem fica para você, mesmo quando você não está presente. Depois chegam outros clientes com o seu próprio ciclo, e as porcentagens vão se somando ao seu lado.')
+        : gana
+          ? 'La compra del cliente recorre un ciclo con su empresa y un paquete entra a su empresa; cada vuelta y cada paquete le dejan a usted un porcentaje.'
+          : 'El cliente llega a su empresa y queda a su nombre; cada vez que vuelve a comprar, a usted le queda un porcentaje, aunque usted no esté presente. Después llegan otros clientes con su propio ciclo, y los porcentajes se van sumando junto a usted.'}
     >
       <path data-p="ciclo" d={d} fill="none" stroke={ORO} strokeWidth={1.6} strokeLinecap="round" style={oculto} />
       {!gana && <line data-p="flecha" x1={CX + RX - 22} y1={CY} x2={CX - RX + 34} y2={CY} stroke={ORO} strokeWidth={1.4} style={oculto} />}
       {gana && <line data-p="camino" x1={-6} y1={CY + 48} x2={CX - RX - 34} y2={CY + 12} stroke={ORO} strokeWidth={1.3} strokeDasharray="3 5" opacity={0} />}
-      {!gana && <text data-p="nombre" x={CX} y={CY - 8} textAnchor="middle" style={{ ...MONO, fill: ORO, opacity: 0 }}>A su nombre</text>}
+      {!gana && <text data-p="nombre" x={CX} y={CY - 8} textAnchor="middle" style={{ ...MONO, fill: ORO, opacity: 0 }}>{pt ? 'No seu nome' : 'A su nombre'}</text>}
       <g data-p="empresa" style={oculto}>
         <g transform={`translate(${CX - RX - 26} ${CY - 26}) scale(0.52)`}>
           <polygon points="6,11 46,6 46,95 6,89" fill="#E7D6B7" />
@@ -268,9 +273,9 @@ export default function CicloPropiedad({ modo, activo, onEtapa }: { modo: 'propi
       <g data-p="cliente" fill="#E5E5E5" style={oculto} dangerouslySetInnerHTML={{ __html: figura(CX + RX - 13, CY - 15, 1.1) }} />
       <g data-p="fig-usted" fill="#E5E5E5" style={oculto} dangerouslySetInnerHTML={{ __html: figura(CX - RX - 13, A - 64, 1.1) }} />
       <text data-p="rot-cliente" x={CX + RX + 17} y={CY + 4} style={{ ...MONO, fill: 'var(--pd-muted)', opacity: 0 }}>Cliente</text>
-      <text data-p="rot-empresa" x={CX - RX - 13} y={CY - 52} textAnchor="middle" style={{ ...MONO, fill: 'var(--pd-muted)', opacity: 0 }}>Su sistema</text>
+      <text data-p="rot-empresa" x={CX - RX - 13} y={CY - 52} textAnchor="middle" style={{ ...MONO, fill: 'var(--pd-muted)', opacity: 0 }}>{pt ? 'Seu sistema' : 'Su sistema'}</text>
       <text data-p="usted" x={CX - RX} y={A - 14} textAnchor="middle"
-        style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 15, letterSpacing: 0.4, textTransform: 'uppercase', fill: '#FFFFFF', opacity: 0 }}>Usted</text>
+        style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 15, letterSpacing: 0.4, textTransform: 'uppercase', fill: '#FFFFFF', opacity: 0 }}>{pt ? 'Você' : 'Usted'}</text>
       <circle data-p="compra" r={4.2} fill={ORO} style={oculto} />
       {otros.map((c, i) => (
         <g key={i}>
@@ -293,7 +298,7 @@ export default function CicloPropiedad({ modo, activo, onEtapa }: { modo: 'propi
           </g>
         </g>
       )}
-      {gana && <text data-p="rot-caja" x={22} y={CY + 72} textAnchor="middle" style={{ ...MONO, fill: 'var(--pd-muted)', opacity: 0 }}>Paquete</text>}
+      {gana && <text data-p="rot-caja" x={22} y={CY + 72} textAnchor="middle" style={{ ...MONO, fill: 'var(--pd-muted)', opacity: 0 }}>{pt ? 'Pacote' : 'Paquete'}</text>}
       {(gana ? [0, 1] : [0, 1, 2, 3]).map((i) => (
         <text key={i} data-p="pct" x={0} y={0} textAnchor="middle"
           style={{ fontFamily: 'var(--font-mono)', fontSize: 15, fontWeight: 700, fill: ORO, opacity: 0 }}>%</text>

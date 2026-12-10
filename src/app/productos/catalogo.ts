@@ -15,10 +15,10 @@
  * Solo Colombia y Estados Unidos tienen catálogo; los demás países ven el de
  * Colombia hasta que exista su lista de precios.
  *
- * Brasil (5 dic 2026) está construido, en portugués, pero solo se abre con
- * `?pais=br` (socio.ts): `paisCatalogo` no lo mapea todavía. Desde el 10 dic 2026 tiene
- * los precios oficiales (los de São Paulo); falta decidir cómo sale el pedido
- * (`pedidoPorWhatsApp`, o directo al socio como Bolivia y Chile).
+ * Brasil (5 dic 2026), en portugués, con los precios oficiales de São Paulo (10 dic
+ * 2026). Desde el 10 dic 2026 lo ve el socio inscrito allá (`paisCatalogo`) y se abre
+ * con `?pais=br`. El pedido no sale por WhatsApp (Director, 10 dic 2026): el cliente
+ * arma su lista y se la muestra al socio.
  *
  * Bolivia (6 dic 2026, catalogo-bolivia.ts) sí lo ve el socio inscrito allá: cinco
  * productos en bolivianos, y el pedido sale directo a su WhatsApp (`pedidoAlSocio`).
@@ -119,10 +119,9 @@ export function textosDe(cat: Catalogo): TextosTienda {
 }
 
 /**
- * El país del catálogo a partir del de la cuenta del socio («US», «BO», «CL», «CO», null…).
- * «BR» todavía cae en Colombia: Brasil se abre solo con ?pais=br (ver arriba).
+ * El país del catálogo a partir del de la cuenta del socio («US», «BO», «BR», «CL», «CO», null…).
  */
 export function paisCatalogo(pais: string | null | undefined): PaisCatalogo {
   const p = (pais || '').toUpperCase()
-  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'CL' ? 'CL' : 'CO'
+  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'BR' ? 'BR' : p === 'CL' ? 'CL' : 'CO'
 }

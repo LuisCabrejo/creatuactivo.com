@@ -465,10 +465,11 @@ export default async function DestinoRoute({
   // en Colombia. Si la consulta falla, va la de Colombia: el botón del país sigue
   // a un toque. El `pais` del enlace no viaja al destino.
   if (esPresentacion(destino) && base.startsWith(`${RUTA_SERVILLETA.CO}?`)) {
-    // Bolivia tiene la suya desde el 6 dic 2026 (/servilleta/bolivia, en bolivianos).
+    // Bolivia tiene la suya desde el 6 dic 2026 (/servilleta/bolivia, en bolivianos) y
+    // Brasil desde el 10 dic 2026 (/servilleta/brasil, en portugués).
     const pedido = typeof searchParams?.pais === 'string' ? searchParams.pais.trim().toUpperCase() : ''
     let paisDeck: PaisServilleta
-    if (pedido === 'US' || pedido === 'CO' || pedido === 'BO') {
+    if (pedido === 'US' || pedido === 'CO' || pedido === 'BO' || pedido === 'BR') {
       paisDeck = pedido
     } else {
       const { data: pu } = await supabase

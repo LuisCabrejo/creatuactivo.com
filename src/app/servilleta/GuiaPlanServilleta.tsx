@@ -80,7 +80,7 @@ const FORMAS_DE_EMPEZAR_BO = [
   { nombre: 'ESP-1 Inicial', detalle: 'Bs 2.000 en producto · Binario 15 % por 2 meses · Bono GEN5 activo' },
 ];
 
-const CSS = `
+export const CSS_GUIA = `
   .guia-servilleta {
     position: relative;
     background: var(--color-bg-primary);
@@ -139,7 +139,7 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
   const sinKit = enUS || enBO;
   return (
     <section id="guia-plan-servilleta" className="guia-servilleta" aria-labelledby="guia-servilleta-titulo">
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: CSS_GUIA }} />
       <div className="guia-wrap">
         <h1 id="guia-servilleta-titulo">
           {enUS
@@ -357,7 +357,7 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
         <h2>Si usted ya es distribuidor: cómo presentar el plan servilleta</h2>
         <p>
           Esta presentación está hecha para una conversación uno a uno. Avanza con un clic, con las
-          flechas del teclado o deslizando el dedo, y la tecla F la pone en pantalla completa. En la tabla del Bono GEN5, tocar una generación la resalta y tocar el total enciende la suma; desde el teclado, las teclas 1 a 5 resaltan la generación y la 0 enciende la suma.
+          flechas del teclado o deslizando el dedo, y la tecla F la pone en pantalla completa. El Bono GEN5 se muestra primero como escena; «Ver la tabla» abre la tabla y la X de su esquina (o la tecla Esc) la cierra. En la tabla, tocar una generación la resalta y tocar el total enciende la suma; desde el teclado, las teclas 1 a 5 resaltan la generación y la 0 enciende la suma.
           Algunas pantallas avanzan por partes, una idea por clic; el resto lo pone quien presenta.
           Si la comparte con su enlace, la última pantalla muestra su nombre y su WhatsApp.
         </p>

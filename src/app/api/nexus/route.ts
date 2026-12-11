@@ -5285,11 +5285,15 @@ Esos datos ya los dio: se usan, no se vuelven a pedir.
 
             if (summaryParts.length > 0) {
               // Fix 2: Agregar datos del usuario al resumen
+              // ⚠️ Al SOCIO no se le pasa el correo de su ficha de prospecto (10 dic
+              // 2026): Ruth había escrito el suyo con un espacio, la ficha guardó
+              // «1967@gmail.com» y el modelo le ofreció mandarle el acceso ahí. El
+              // acceso del socio sale por WhatsApp (nodos 2.22 y 2.226), no por correo.
               const userDataSection = userData.name || userData.email || userData.whatsapp ? `
 
 **DATOS DEL USUARIO (ya capturados previamente):**
 ${userData.name ? `- Nombre: ${userData.name}` : ''}
-${userData.email ? `- Email: ${userData.email}` : ''}
+${userData.email && pageContext !== 'whatsapp_socio' ? `- Email: ${userData.email}` : ''}
 ${userData.whatsapp ? `- WhatsApp: ${userData.whatsapp}` : ''}
 ${userData.archetype ? `- Arquetipo: ${userData.archetype}` : ''}
 ${userData.consent_granted ? `- Consentimiento de datos: ✅ YA OTORGADO (no volver a pedir)` : ''}

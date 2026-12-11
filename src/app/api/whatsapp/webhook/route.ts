@@ -161,6 +161,7 @@ import {
   avisarSocioPideEquipo, avisarPausaDeMensajes,
 } from '@/lib/wa-avisos-contexto';
 import { socioPideEquipo } from '@/lib/wa-socio-pide-equipo';
+import { socioPreguntaComoInstalar, textoComoInstalar, esSoloCuatroCifras, pidioAccesoHacePoco, textoCodigoEscritoAqui } from '@/lib/wa-socio-app';
 import {
   pedidoDePausa, pideReanudar, pausaDelSocio, pausaDeLaFicha, pausarSocio, reanudarSocio, pausarProspecto, reanudarProspecto,
   cancelarAcuerdosPendientes, pausarPorStopDeMeta, textoPausa, textoPausaProspecto, textoReanudar, type NivelPausa,
@@ -2180,6 +2181,20 @@ async function procesarEntrante(body: any): Promise<void> {
         await persistirTurnoDictado(supabase, waFingerprint, messageText, registro, '2.22 acceso al Centro de Mando');
         return;
       }
+      // ─── 2.2292 El código de acceso, escrito aquí (10 dic 2026) ────────────
+      // Ruth, 9 dic: pidió el código en queswa.app, le llegó a este chat y lo
+      // escribió AQUÍ («5708»). El modelo le contestó que no sabía qué era ese
+      // número. Solo dispara si hace minutos pidió un acceso; si Queswa le
+      // acababa de pedir los datos de un distribuidor, las cifras son de eso.
+      // Motivo y texto → wa-socio-app.ts.
+      if (messageText && esSoloCuatroCifras(messageText) && !botPidioDatosDistribuidor(_ultimoBotSocio)
+        && await pidioAccesoHacePoco(supabase, socioQueEscribe)) {
+        const texto = textoCodigoEscritoAqui(socioQueEscribe.nombre);
+        await sendWhatsAppMessage(phoneNumber, texto, { wamid });
+        await persistirTurnoDictado(supabase, waFingerprint, messageText, texto, '2.2292 el código de acceso se escribe en queswa.app');
+        console.log(`🔢 [WA Webhook] 2.2292 el socio /${socioQueEscribe.slug} escribió aquí su código de acceso`);
+        return;
+      }
       // 2.221 Los 12 Niveles con su paquete (2 oct 2026, Miguel Barahona,
       // Visionario): la tarifa del paquete con su vigencia —vence— y su caso en su
       // Centro de Mando, donde Queswa se lo calcula. El modelo la componía mal. Ver wa-simulador.ts.
@@ -2275,6 +2290,19 @@ async function procesarEntrante(body: any): Promise<void> {
         await sendWhatsAppMessage(phoneNumber, texto, { wamid });
         await persistirTurnoDictado(supabase, waFingerprint, messageText, texto, `2.226 acceso directo${envio.ok ? '' : ' (NO enviado)'}`);
         console.log(`🔑 [WA Webhook] 2.226 el socio /${socioQueEscribe.slug} pidió su acceso → ${envio.ok ? 'enviado' : 'falló'}`);
+        return;
+      }
+      // ─── 2.2291 «¿Cómo descargo la aplicación?» (10 dic 2026) ──────────────
+      // Ruth, 9 dic: el mensaje cayó al vector, que le sirvió el fragmento del
+      // prospecto («no hay nada que descargar… el acceso le llega a su correo»)
+      // y le ofreció un correo recortado de su ficha. Recibe los pasos de su
+      // teléfono, con la guía en video, y cómo se entra. Va después del 2.226:
+      // quien ya la tiene y no puede entrar recibe el acceso. → wa-socio-app.ts.
+      if (messageText && socioPreguntaComoInstalar(messageText)) {
+        const texto = textoComoInstalar(socioQueEscribe.nombre);
+        await sendWhatsAppMessage(phoneNumber, texto, { wamid });
+        await persistirTurnoDictado(supabase, waFingerprint, messageText, texto, '2.2291 cómo instalar la aplicación');
+        console.log(`📲 [WA Webhook] 2.2291 el socio /${socioQueEscribe.slug} preguntó cómo instalar la aplicación`);
         return;
       }
       const motivo = detectarPideFuncionDashboard(messageText);

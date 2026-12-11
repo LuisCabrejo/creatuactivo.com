@@ -45,6 +45,7 @@ import { afirmacionComoSi } from '../src/lib/texto-normalizar.ts';
 import { paisDeLaPregunta } from '../src/lib/candados-por-pais.ts';
 import { rechazaElGen5 } from '../src/lib/rechaza-gen5.ts';
 import { detectarSocioNoEntraReunion, detectarSocioQuiereSalir, detectarSocioPidePersona } from '../src/lib/wa-socio-pide-equipo.ts';
+import { socioPreguntaComoInstalar } from '../src/lib/wa-socio-app.ts';
 import { pedidoDePausa, pideReanudar } from '../src/lib/wa-pausa-mensajes.ts';
 import { esSoloSaludo, vieneDelVideoComoFunciona, vieneDelVideoDoceNiveles, videoDeReelVisto, niegaHaberVistoVideo } from '../src/lib/wa-apertura.ts';
 
@@ -181,6 +182,8 @@ const CASOS: { nombre: string; fn: (t: string) => unknown; frase: string; llaves
   { nombre: 'la estrategia en detalle (2.223, socio)', fn: (t) => pasoNivelesSocio(t, '', false) === 'detalle', frase: 'los doce niveles en detalle', llaves: ['doce', 'niveles', 'detalle'], tope: 0 },
   { nombre: 'el socio pide su acceso (2.226)', fn: detectarPideAcceso, frase: 'mándeme el acceso a queswa.app', llaves: ['mándeme', 'acceso'], tope: 0,
     nota: 'Miguel Barahona, 3 oct 2026: si no dispara, el modelo compone que el equipo ya se lo envió' },
+  { nombre: 'el socio pregunta cómo instalar la app (2.2291)', fn: socioPreguntaComoInstalar, frase: 'cómo descargo la aplicación en mi celular', llaves: ['descargo', 'aplicación'], tope: 0,
+    nota: 'Ruth Mabilia, 9 dic 2026: si no dispara, el vector le sirve el fragmento del prospecto («el acceso le llega a su correo»)' },
   { nombre: 'distribuidor del socio quiere activarse (2.225)', fn: (t) => detectarDistribuidorQuiereActivarse(t, ''), frase: 'tiene código conmigo y quiere trabajar', llaves: ['código', 'conmigo', 'quiere'], tope: 0,
     nota: 'Carolina, 3 oct 2026: si no dispara, su distribuidora recibe la invitación de frío con el enlace de prospecto' },
   { nombre: 'ya tiene su código (2.51)', fn: (t) => RE_TENGO_CODIGO.test(t), frase: 'ya soy distribuidor, tengo mi codigo', llaves: ['tengo', 'codigo'], tope: 0,

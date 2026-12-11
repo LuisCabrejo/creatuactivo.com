@@ -24,7 +24,5 @@
 
 | Tarea | Comando | Lo que hay que saber |
 |---|---|---|
-
 | Ensayar una conversación por el webhook sin enviar nada | `NEXT_PUBLIC_SITE_URL=http://localhost:3055 WA_DRY_RUN=1 npx next dev -p 3055` y luego `npx tsx scripts/repetir-por-webhook.mts --log <log>` | La única prueba que ve webhook, conductor y motor juntos; en una **copia** si ya hay un `next dev` aquí |
-
 | Categoría real de las plantillas del WABA | `node scripts/auditar-plantillas-whatsapp.mjs` | Meta recategoriza sin avisar |

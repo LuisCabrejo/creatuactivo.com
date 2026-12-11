@@ -17,7 +17,6 @@
 
 | Tarea | Comando | Lo que hay que saber |
 |---|---|---|
-
 | Desplegar un fragmento del arsenal | `node scripts/desplegar-arsenal.mjs <arsenal>` · `--dry` | La receta entera sin ventana, y deshace si algo falla → [QUESWA.md](docs/claude/QUESWA.md#updating-queswa-knowledge) |
 | ¿Lo desplegado es lo que dice el `.txt`? | `node scripts/verificar-arsenal-supabase.mjs <arsenal>\|--todos` · `--voyage` · `--sellar` | Cuerpo, título y sello del índice por tenant, y los clones contra su origen; `--voyage` re-embebe y compara el vector |
 | Lo que vive solo en el Dashboard | `npx tsx scripts/desplegar-redaccion-socio.mts` · `node scripts/desplegar-arsenal-ciencia-socio.mjs` · `node scripts/desplegar-arsenal-socio.mjs` | El esqueleto de redacción, cada vez que se toque `wa-redaccion-socio.ts` |

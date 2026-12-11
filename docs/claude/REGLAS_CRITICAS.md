@@ -157,7 +157,7 @@ Meta sanciona estas cosas en el canal, y en Colombia el Estatuto del Consumidor 
 - ⛔ **No comitee un archivo que depende de otro modificado que no es suyo**: van juntos o ninguno. Si arma un blob sobre HEAD, re-verifique HEAD antes del `update-index` y el `--stat` antes de comitear.
 - ⛔ **Nunca corra el CLI de Vercel en esta carpeta**: crea un proyecto `marketing` duplicado. El hook `.claude/hooks/bloquear-vercel.sh` lo impide; el que sirve el sitio es `creatuactivo-com`, por GitHub.
 - ❌ **Ni `.env.local` ni secretos en git; nada de PII en localStorage**, y nada de capturas con datos de personas o tokens en `public/`.
-- ❌ **Un solo `<h1>` por página, vía [IndustrialHeader](src/components/IndustrialHeader.tsx)**; los títulos visuales adicionales van en `<h2>`.
+- ❌ **Un solo `<h1>` por página**: el de [IndustrialHeader](src/components/IndustrialHeader.tsx) donde la página lo usa, o el suyo propio; los títulos visuales adicionales van en `<h2>`.
 - ❌ **Solo las fuentes cargadas** (Playfair Display, Inter, Roboto Mono). Nada de `clip-path` biselado, de `backdropFilter: blur()` en las cards de la Home ni de `priority` en imágenes decorativas del hero.
 - ❌ **El consentimiento vive solo en [CookieBanner.tsx](src/components/CookieBanner.tsx)**, y los `*.tsx.bak` no se editan.
 - ⚠️ **`queswa.app` es otro repositorio** (`/Users/luiscabrejo/Cta/Dashboard`), igual que luiscabrejo.com.

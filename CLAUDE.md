@@ -10,9 +10,9 @@ Guía para Claude Code en este repositorio: **creatuactivo.com** y el motor de *
 
 **Se cargan solos al trabajar en su carpeta** (y se leen **antes** de tocar los archivos de `src/lib` que nombran):
 - `knowledge_base/CLAUDE.md`: arsenales, fragmentos, candados, despliegue de un arsenal.
-- `src/app/api/nexus/CLAUDE.md`: el motor (puertas, clasificación, FSM, guardarraíles, Camino A) y `src/lib/queswa-conductor.ts`, `respuestas-maestras.ts`, `query-rewrite.ts`.
+- `src/app/api/nexus/CLAUDE.md`: el motor (puertas, clasificación, FSM, guardarraíles, Camino A) y `src/lib/queswa-conductor.ts`, `respuestas-maestras.ts`, `query-rewrite.ts`, `puerta-*.ts`, `queswa-videos-web.ts`.
 - `src/app/api/whatsapp/CLAUDE.md`: el canal, el webhook y todo `src/lib/wa-*.ts` (ventana de 24 h, BSUID, alertas de la cuenta, Flows, plantillas).
-- `src/app/productos/CLAUDE.md` (catálogo y promociones) · `src/app/servilleta/CLAUDE.md` · `src/app/[slug]/[destino]/CLAUDE.md` (`DESTINO_MAP`).
+- `src/app/productos/CLAUDE.md` (catálogo y promociones; `src/lib/promociones-gano.ts`) · `src/app/servilleta/CLAUDE.md` (`src/lib/servilleta-pais.ts`) · `src/app/[slug]/[destino]/CLAUDE.md` (`DESTINO_MAP`).
 
 **Se leen cuando la tarea lo pida:** [COMANDOS.md](docs/claude/COMANDOS.md) · [REGLAS_CRITICAS.md](docs/claude/REGLAS_CRITICAS.md) (cada regla con su porqué) · [QUESWA.md](docs/claude/QUESWA.md) · [WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md) · [LEXICO_Y_VOZ.md](docs/claude/LEXICO_Y_VOZ.md) · [BRANDING.md](BRANDING.md) · [docs/SERVILLETA.md](docs/SERVILLETA.md) · reels: [scripts/dankoe-video/PIPELINE.md](scripts/dankoe-video/PIPELINE.md) (**antes** de ensamblar) · WABA: [WABA_REFERENCIA.md](docs/handoff/queswa/WABA_REFERENCIA.md) · negocio: [HANDOFF_CONTEXTO_COMPLETO.md](HANDOFF_CONTEXTO_COMPLETO.md), [ESTRATEGIA_CONTENIDO_Y_VOZ.md](docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md), [NARRATIVA_Y_FLUIDEZ.md](docs/handoff/negocio/NARRATIVA_Y_FLUIDEZ.md), [EPIPHANY_BRIDGE_OFICIAL.md](EPIPHANY_BRIDGE_OFICIAL.md) · historial: [CHANGELOG-arsenales.md](knowledge_base/CHANGELOG-arsenales.md), [CHANGELOG-system-prompts.md](knowledge_base/CHANGELOG-system-prompts.md) · índice: [docs/README.md](docs/README.md).
 
@@ -68,7 +68,7 @@ Meta sanciona estas cosas en el canal, y en Colombia el Estatuto del Consumidor 
 - ⛔ **No comitee un archivo que depende de otro modificado que no es suyo**: van juntos o ninguno. Si arma un blob sobre HEAD, re-verifique HEAD antes del `update-index` y el `--stat` antes de comitear.
 - ⛔ **Nunca corra el CLI de Vercel en esta carpeta**: crea un proyecto `marketing` duplicado (el hook `.claude/hooks/bloquear-vercel.sh` lo impide).
 - ❌ **Ni `.env.local` ni secretos en git; nada de PII en localStorage**, y nada de capturas con datos de personas o tokens en `public/`.
-- ❌ **Un solo `<h1>` por página, vía `src/components/IndustrialHeader.tsx`**; los títulos visuales adicionales van en `<h2>`.
+- ❌ **Un solo `<h1>` por página**: el de `src/components/IndustrialHeader.tsx` donde la página lo usa, o el suyo propio; los títulos visuales adicionales van en `<h2>`.
 - ❌ **Solo las fuentes cargadas** (Playfair Display, Inter, Roboto Mono). Nada de `clip-path` biselado, de `backdropFilter: blur()` en las cards de la Home ni de `priority` en imágenes decorativas del hero.
 - ❌ **El consentimiento vive solo en `src/components/CookieBanner.tsx`**, y los `*.tsx.bak` no se editan.
 - ⛔ **Un asset que cambia lleva nombre nuevo** (service worker cache-first para estáticos).
@@ -108,7 +108,7 @@ Guía completa → [BRANDING.md](BRANDING.md). «Quiet Luxury meets Private Equi
 | **Titanio (la estructura)** | `--color-titanium` | `#94A3B8` | Iconos activos, navegación (hover → oro) |
 | **Cian (el dato)** | `--color-data` | `#22D3EE` | Labels técnicos en mono, líneas REF, Queswa en línea. ~5 %. Nunca en CTAs, títulos ni dinero |
 | **Fondo** | `--color-bg-primary` | `#0F1115` | Carbón; alterna con `#15171C` elevado |
-| **Texto** | `--color-text-primary` | `#E5E5E5` | Cuerpo; `#FFFFFF` solo en titulares |
+| **Texto** | `--color-text-primary` | `#E0DFDB` | Cuerpo; `#FFFFFF` solo en titulares |
 | Estado | | `#10B981` / `#FBBF24` / `#F43F5E` | Éxito / pendiente / alerta |
 
 - Los iconos arrancan en titanio y pasan a oro en hover; solo CTAs, cifras y logros nacen dorados (`ICON_COLORS` en `src/lib/branding.ts`). Borde de card: glass neutro `rgba(255,255,255,0.1)`; el dorado, solo en hover.

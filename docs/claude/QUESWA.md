@@ -35,12 +35,12 @@ De esa sencillez salen **la multiplicación del negocio y el aumento de la factu
 | Proyecto | Rol de Queswa | System Prompt | Estado |
 |----------|---------------|---------------|--------|
 | `creatuactivo.com` | Filtrar prospectos para funnel Fundadores | `nexus_main` | Activo |
-| `luiscabrejo.com` | Marca personal — posicionar a Luis, redirigir a creatuactivo.com | `marca_personal_v1.0` | Activo (Mar 2026) |
+| `luiscabrejo.com` | Marca personal — posicionar a Luis, redirigir a creatuactivo.com | `luiscabrejo_main` | Activo (Mar 2026) |
 | `queswa.app` | Chief of Staff del Director Ejecutivo — CRM + pipeline + mensajes | `queswa_dashboard` (tenant `dashboard`, mismo archivo fuente) | Activo (Mar 2026) |
 | `ganocafe.online` | Soporte de producto + venta directa e-commerce | `ganocafe_main` | Activo (Mar 2026) |
 | **WABA WhatsApp** | Responde prospectos inbound desde anuncios Meta + orgánico | `queswa_whatsapp` — consultar la versión viva (ver abajo) | Activo — negocio **verificado** y WABA **APPROVED** |
 
-**Regla crítica multi-proyecto**: Un cambio en `system_prompts.nexus_main` afecta SOLO `creatuactivo.com` (caché 5 min). `luiscabrejo.com` usa `marca_personal_v1.0` — prompts independientes desde Mar 2026.
+**Regla crítica multi-proyecto**: Un cambio en `system_prompts.nexus_main` afecta SOLO `creatuactivo.com` (caché 5 min). `luiscabrejo.com` usa `luiscabrejo_main`, que su motor lee por `tenant_id = 'marca_personal'` y no por nombre — prompts independientes desde Mar 2026.
 
 **En `luiscabrejo.com`**: tenant hardcodeado como `marca_personal` en `route.ts` (sin middleware — repo siempre es ese tenant). La ruta `/api/claude-chat/route.ts` es legacy sin uso.
 
@@ -406,7 +406,7 @@ Ver [.env.example](../../.env.example) para la lista completa con instrucciones 
 | Dominio | Prompt name | Script de actualización |
 |---------|-------------|------------------------|
 | `creatuactivo.com` + WABA + `queswa.app` | `nexus_main` · `queswa_whatsapp` · `queswa_dashboard` | `actualizar-system-prompt-queswa.mjs` — un solo archivo fuente (`system-prompt-queswa.md`), tres filas. Verificar siempre con `leer-system-prompt.mjs` |
-| `luiscabrejo.com` | `marca_personal_v1.0` | `actualizar-system-prompt-marca-personal-v1.mjs` |
+| `luiscabrejo.com` | `luiscabrejo_main` | `actualizar-system-prompt-marca-personal-v1.mjs` |
 | `ganocafe.online` | `ganocafe_main` | `actualizar-system-prompt-ganocafe-v1.3.mjs` (latest: **v1.5_ganocafe_alias_coloquiales**) — ⚠️ tiene catálogo de precios hardcodeado: sincronizar con `arsenal_ganocafe.txt` al cambiar precios |
 
 3. Clear cache (restart dev server or wait 5 minutes)
@@ -700,7 +700,7 @@ Detalle → [QUESWA.md](docs/claude/QUESWA.md).
 | creatuactivo.com | `creatuactivo_marketing` | `nexus_main` | La web; respaldo del canal |
 | WhatsApp (WABA) | `whatsapp` | `queswa_whatsapp` | Webhook `/api/whatsapp/webhook` → motor |
 | queswa.app (otro repo) | `dashboard` | `queswa_dashboard` | El Dashboard del socio; suma sus bloques en `buildSystemBlocks()` |
-| luiscabrejo.com (otro repo) | `marca_personal` | `marca_personal_v1.0` | Su propio `/api/nexus` |
+| luiscabrejo.com (otro repo) | `marca_personal` | `luiscabrejo_main` | Su propio `/api/nexus` |
 | ganocafe.online | `ecommerce` | `ganocafe_main` | Widget que llama a este `/api/nexus` con `x-tenant-id: ecommerce` |
 
 Todos comparten el mismo Supabase; los tres primeros prompts salen del mismo archivo.

@@ -59,7 +59,7 @@
 | NEXUS health check | `curl http://localhost:3000/api/nexus` |
 | ¿Lo desplegado es lo que dice el `.txt`? | `node scripts/verificar-arsenal-supabase.mjs <arsenal>\|--todos [--voyage] [--sellar]` — por tenant: conteos, cuerpo, título y el sello del índice (`metadata.embed_sha256`), y los clones contra su origen; `--voyage` re-embebe y exige coseno ≥ 0,995; `--sellar` (con `--voyage`) escribe el sello en las filas que lo prueban. Exit 1 si algo difiere; «sin sello» es aviso |
 
-**Multi-tenant prompt names**: `nexus_main` (creatuactivo.com) · `marca_personal_v1.0` (luiscabrejo.com) · `ganocafe_main` (ganocafe.online) · `queswa_dashboard` (queswa.app — tenant `dashboard`, mismo archivo fuente que la web y WhatsApp) · `queswa_whatsapp` (WABA WhatsApp — tenant: `whatsapp`)
+**Multi-tenant prompt names**: `nexus_main` (creatuactivo.com) · `luiscabrejo_main` (luiscabrejo.com) · `ganocafe_main` (ganocafe.online) · `queswa_dashboard` (queswa.app — tenant `dashboard`, mismo archivo fuente que la web y WhatsApp) · `queswa_whatsapp` (WABA WhatsApp — tenant: `whatsapp`)
 
 ## Development Commands
 

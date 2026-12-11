@@ -28,7 +28,7 @@
 | creatuactivo.com | `creatuactivo_marketing` | `nexus_main` | La web; respaldo del canal |
 | WhatsApp (WABA) | `whatsapp` | `queswa_whatsapp` | Webhook `/api/whatsapp/webhook` → motor |
 | queswa.app (otro repo) | `dashboard` | `queswa_dashboard` | El Dashboard del socio; suma sus bloques en `buildSystemBlocks()` |
-| luiscabrejo.com (otro repo) | `marca_personal` | `marca_personal_v1.0` | Su propio `/api/nexus` |
+| luiscabrejo.com (otro repo) | `marca_personal` | `luiscabrejo_main` | Su propio `/api/nexus` |
 | ganocafe.online | `ecommerce` | `ganocafe_main` | Widget que llama a este `/api/nexus` con `x-tenant-id: ecommerce` |
 
 Todos comparten el mismo Supabase; los tres primeros prompts salen del mismo archivo.

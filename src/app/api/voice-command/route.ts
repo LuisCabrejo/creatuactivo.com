@@ -59,7 +59,7 @@ const _promptCache = new Map<string, { content: string; ts: number }>()
 // Permite que cada proyecto cargue su propio entrenamiento.
 const TENANT_PROMPT_NAME: Record<string, string> = {
   creatuactivo_marketing: 'nexus_main',
-  marca_personal:         'marca_personal',   // fila real en system_prompts (antes 'luiscabrejo_main' → no existía → caía al fallback)
+  marca_personal:         'luiscabrejo_main', // la fila de system_prompts con tenant_id 'marca_personal'; con otro nombre no hay fila y cae al fallback sin avisar
   ecommerce:              'ganocafe_main',
   queswa_dashboard:       'queswa_dashboard',
 }

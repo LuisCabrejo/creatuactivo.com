@@ -157,6 +157,13 @@ const nextConfig = {
       { source: '/calculadora/:ref', destination: '/?ref=:ref', permanent: true },
       { source: '/presentacion-empresarial', destination: '/servilleta', permanent: true },
       { source: '/presentacion-empresarial/:ref', destination: '/servilleta?ref=:ref', permanent: true },
+      // 11 dic 2026 — archivadas en la auditoría de léxico (siguen en git, 6b1fd077):
+      // el deck de SER PRO de junio y los renderizadores Canvas de los reels de junio,
+      // que mostraban en URL pública términos retirados. Los reels se producen hoy
+      // con scripts/dankoe-video. Sin la redirección, caerían en [slug]/[destino].
+      { source: '/activo-que-sobrevive-a-su-ausencia', destination: '/', permanent: true },
+      { source: '/animaciones', destination: '/', permanent: true },
+      { source: '/animaciones/:path*', destination: '/', permanent: true },
       // La página de Brasil decía «Lançamento Oficial 2025» y «Gano Excel Oficial»: un
       // distribuidor no puede presentarse como la página oficial de la marca, y el
       // contenido estaba vencido. Si Brasil se vuelve mercado, se escribe una nueva.

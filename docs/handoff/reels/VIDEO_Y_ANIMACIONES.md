@@ -28,7 +28,9 @@ python3 scripts/davinci_naval.py --input video.mp4 --name nombre # exporta 1080p
 
 ⚠️ DaVinci debe estar **abierto** antes de correr el script. Si `naval_style.cube` se borra, se regenera con el primer comando.
 
-## 3. Canvas Animation Videos (`src/app/animaciones/`)
+## 3. Canvas Animation Videos (`src/app/animaciones/`), archivadas
+
+> **Archivadas el 11 dic 2026** (auditoría de léxico): las páginas eran públicas en creatuactivo.com/animaciones/* y mostraban términos retirados (apalancamiento, soberanía, infraestructura del Arquitecto). Hoy los reels se producen con `scripts/dankoe-video` (ver su `PIPELINE.md`). El código sigue en git: `git show 6b1fd077:src/app/animaciones/dia7/page.tsx`, y `/animaciones/*` redirige a la Home. Los reels ya publicados no se corrigen. Lo que sigue describe cómo funcionaban.
 
 Videos verticales estilo Dan Koe renderizados en el navegador con Canvas API + React. Para contenido de redes.
 

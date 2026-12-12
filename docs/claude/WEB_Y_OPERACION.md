@@ -87,7 +87,7 @@ Home → "Hablar con Queswa" (open-queswa) + "Suscríbete" (newsletter → /api/
 Blog (SEO) → /blog/* → Home
 ```
 
-⚠️ **Eliminadas el 1 oct 2026** (Director: nunca se usaron en producción): `/fundadores`, `/calculadora` y `/presentacion-empresarial`. Redirigen con 308 en `next.config.js` —las dos primeras a la Home con el `?ref` del socio, la última a `/servilleta`— y sus destinos cortos en `DESTINO_MAP` también. El mismo día salió `/paises/brasil` (→ Home): decía «Lançamento Oficial 2025» y «Gano Excel Oficial», y un distribuidor no se presenta como la página oficial de la marca; con ella se fue el hreflang `pt-BR` del layout raíz. Las APIs (`/api/fundadores/*`, `/api/funnel`) y la secuencia de correos siguen en pie.
+⚠️ **Eliminadas el 1 oct 2026** (Director: nunca se usaron en producción): `/fundadores`, `/calculadora` y `/presentacion-empresarial`. Redirigen con 308 en `next.config.js` —las dos primeras a la Home con el `?ref` del socio, la última a `/servilleta`— y sus destinos cortos en `DESTINO_MAP` también. El mismo día salió `/paises/brasil` (→ Home): decía «Lançamento Oficial 2025» y «Gano Excel Oficial», y un distribuidor no se presenta como la página oficial de la marca; con ella se fue el hreflang `pt-BR` del layout raíz. Las APIs `/api/fundadores/*` y la secuencia de correos se borraron el 11 dic 2026; `/api/funnel` sigue, hoy solo con el evento `vio_catalogo`.
 
 **Las tres trampas:**
 
@@ -256,7 +256,7 @@ Posicionamiento, doctrina de venta, diáspora latina, eventos corporativos Gano 
 
 **Extraídos de este archivo (4 ago 2026)** — se movieron para que CLAUDE.md no los cargue en cada sesión:
 - [docs/SERVILLETA.md](../../docs/SERVILLETA.md) - La presentación única en `/servilleta` (desde el 10 oct 2026)
-- [docs/handoff/reels/VIDEO_Y_ANIMACIONES.md](../../docs/handoff/reels/VIDEO_Y_ANIMACIONES.md) - Video estándar, color grade DaVinci, animaciones Canvas
+- [docs/handoff/reels/VIDEO_Y_ANIMACIONES.md](../../docs/handoff/reels/VIDEO_Y_ANIMACIONES.md) - Video estándar, color grade DaVinci, animaciones Canvas (archivadas el 11 dic 2026)
 - [docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md](../../docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md) - Estrategia de contenido, voz de Queswa (3 niveles), migración léxica, historia del fundador
 - [BRANDING.md](../../BRANDING.md) - Design System completo + léxico aprobado/prohibido (§7)
 

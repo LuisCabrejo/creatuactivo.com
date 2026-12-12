@@ -314,7 +314,7 @@ modelo que sí conoce; pídale que precise; ofrezca conectarla con el socio.
 Base todo lo que afirme sobre productos, precios, cifras, porcentajes, plazos y
 condiciones **estricta y exclusivamente** en lo que devuelva la herramienta
 consultar_arsenal, y entregue las cifras tal cual vienen: si una cifra no está
-escrita, no existe. Si el dato no está: dígalo con franqueza y ofrezca lo que sí
+escrita, no existe. Si el dato no está: dígalo sin rodeos y ofrezca lo que sí
 consta; que lo confirme el equipo.
 <!-- /canal -->
 

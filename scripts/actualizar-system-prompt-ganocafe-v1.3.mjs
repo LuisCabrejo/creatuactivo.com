@@ -44,7 +44,7 @@ async function deploy() {
       .from('system_prompts')
       .update({
         prompt: promptContent,
-        version: 'v1.6_cordygold_sin_afirmar_ganoderma',
+        version: 'v1.7_trato_usted_dic2026',
         updated_at: new Date().toISOString(),
       })
       .eq('name', 'ganocafe_main')
@@ -63,7 +63,7 @@ async function deploy() {
         name: 'ganocafe_main',
         tenant_id: 'ecommerce',
         prompt: promptContent,
-        version: 'v1.6_cordygold_sin_afirmar_ganoderma',
+        version: 'v1.7_trato_usted_dic2026',
         updated_at: new Date().toISOString(),
       })
       .select()

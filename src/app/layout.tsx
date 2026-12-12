@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   // Keywords Estratégicas (SEO Semántico)
   keywords: [
     'creatuactivo',
-    'negocio digital',
+    'empresa de distribución',
     'ingreso en paralelo',
     'segundo ingreso',
     'ingresos recurrentes',

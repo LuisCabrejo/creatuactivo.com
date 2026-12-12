@@ -749,7 +749,7 @@ export default function UnifiedQueswaOrb() {
               {isRecording   && <span>Escuchando<span className="qw-dots">...</span></span>}
               {isProcessing  && 'Procesando...'}
               {isSpeaking    && 'Respondiendo'}
-              {isError       && (errorMsg || 'No te escuché — intenta de nuevo')}
+              {isError       && (errorMsg || 'No le escuché — intente de nuevo')}
             </div>
 
             {/* Transcripción Whisper (aparece durante speaking) */}

@@ -1,6 +1,6 @@
 # Arsenal Conversacional: Los 12 Niveles — la versión vigente está en «Versión actual», abajo
 
-**Versión actual: v6.27** (29 nov 2026) — **`NIVELES_01` 🔒 dice lo mismo que el video «Los 12 Niveles» v4** (Director: «de acuerdo con todo»): *la forma más pequeña de iniciar es el Kit de Inicio* (el verbo es iniciar, veto del 3 sep), la cifra como *en el ejemplo del plan*, contada en compras (*con cuatro cajas al mes cada uno*), y sin la frase que después de la cifra sugería ganar más que ella. **v6.26** (29 oct 2026) — **`INV_00` abre validando sin calificar la pregunta**: «Cuidar con cuánto se empieza es lo correcto: en cualquier negocio es la primera decisión» (antes «Buena pregunta, y de buen criterio…»; la red que quita el elogio se llevaba la frase entera). **v6.25** (16 oct 2026) — **`INV_02` dice que la tecnología viene sin costo.** «Incluidos» dejaba creer que hacía parte del precio del paquete (Director). Sin más cambios.
+**Versión actual: v6.28** (11 dic 2026) — **Léxico: `INV_03` nombra el *Centro de Maestría* completo** (Director: «audita y aplica el léxico»). **v6.27** (29 nov 2026) — **`NIVELES_01` 🔒 dice lo mismo que el video «Los 12 Niveles» v4** (Director: «de acuerdo con todo»): *la forma más pequeña de iniciar es el Kit de Inicio* (el verbo es iniciar, veto del 3 sep), la cifra como *en el ejemplo del plan*, contada en compras (*con cuatro cajas al mes cada uno*), y sin la frase que después de la cifra sugería ganar más que ella. **v6.26** (29 oct 2026) — **`INV_00` abre validando sin calificar la pregunta**: «Cuidar con cuánto se empieza es lo correcto: en cualquier negocio es la primera decisión» (antes «Buena pregunta, y de buen criterio…»; la red que quita el elogio se llevaba la frase entera). **v6.25** (16 oct 2026) — **`INV_02` dice que la tecnología viene sin costo.** «Incluidos» dejaba creer que hacía parte del precio del paquete (Director). Sin más cambios.
 
 **Historial anterior** → [CHANGELOG-arsenales.md](CHANGELOG-arsenales.md) (aquí solo la versión actual y las dos previas).
 
@@ -268,7 +268,7 @@ Todos los paquetes incluyen:
 
 **4. Mentoría y soporte:**
 - Acompañamiento del equipo de creatuactivo.com
-- Formación continua en la sección Maestría de queswa.app
+- Formación continua en el Centro de Maestría de queswa.app
 
 **La diferencia real entre paquetes:**
 

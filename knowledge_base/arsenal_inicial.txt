@@ -12,7 +12,7 @@
 - **Cifras fuera del párrafo emocional.** El dato junto a la historia resta emoción en vez de sumarla (efecto de la víctima identificable). Los números viven en el simulador y en compensación.
 - **Autopersuasión** (marcos moderados — "meses" no "días"; escenarios que el lector completa) · **test Beto** (si un profesional sin MBA no lo entiende, está prohibido; claridad = lujo) · concepto nuclear modelo Waze.
 
-**Versión actual: v6.114** (7 dic 2026) — **`RETO_D45` y `RETO_D50`: los tres elementos con su nombre de hoy** (Director): un fabricante, un asistente en línea y saber qué hacer. **v6.113** (5 dic 2026) — **`FREQ_34`: las nueve abiertas al público y la sede administrativa de la 104; fuera de Colombia, las oficinas de cada país** (Director). **v6.112** (5 dic 2026) — **`FREQ_34`: Villavicencio es Av. 40 # 27-37** (Director), como lo publica ganoexcel.com.co.
+**Versión actual: v6.116** (11 dic 2026) — **Léxico: la academia de queswa.app se nombra completa, *Centro de Maestría*, en `FREQ_35` y `FREQ_26`** (Director: «audita y aplica el léxico»). **v6.115** (11 dic 2026) — **Léxico: `PERFIL_02` dice *multiplicar*, `FREQ_24` nombra el *Centro de Mando* y `FREQ_10` habla del *respaldo* ya montado** (Director, auditoría de léxico). **v6.114** (7 dic 2026) — **`RETO_D45` y `RETO_D50`: los tres elementos con su nombre de hoy** (Director): un fabricante, un asistente en línea y saber qué hacer. **v6.113** (5 dic 2026) — **`FREQ_34`: las nueve abiertas al público y la sede administrativa de la 104; fuera de Colombia, las oficinas de cada país** (Director). **v6.112** (5 dic 2026) — **`FREQ_34`: Villavicencio es Av. 40 # 27-37** (Director), como lo publica ganoexcel.com.co.
 
 **Historial completo** → [CHANGELOG-arsenales.md](CHANGELOG-arsenales.md), que **no se indexa**. Aquí quedan solo la versión actual y las dos previas; lo que se retiró se narra allá, nunca aquí: esta cabecera es lo primero que lee el próximo agente, y de ella saca el vocabulario que cree vigente.
 
@@ -252,7 +252,7 @@ Aquí el trabajo pesado lo lleva Gano Excel: fabrica, almacena y despacha cada p
 
 Y la conversación la llevo yo. Hablo con cada persona que llega a su sistema. Le resuelvo las dudas y maduro su decisión de avanzar, mientras usted está en lo suyo. Esa es la tecnología: creatuactivo.com y queswa.app, ya armados. Sumar clientes no le suma horas al día.
 
-Eso es escalar. Usted cobra por lo que compran todos sus clientes, no solo por lo que alcance a hacer usted mismo. Y el sistema sigue corriendo sin que usted tenga que estar encima.
+Eso es multiplicar. Usted cobra por lo que compran todos sus clientes, no solo por lo que alcance a hacer usted mismo. Y el sistema sigue corriendo sin que usted tenga que estar encima.
 </verbatim_lock>
 
 **Pregunta de seguimiento:** ¿Le muestro qué haría usted en el día a día?
@@ -467,7 +467,7 @@ Usted ve después, en su aplicación, quién llegó y en qué quedó cada conver
 **[Índice]:** Hacen reuniones, tengo que asistir a eventos o capacitaciones, hay llamadas obligatorias, cada cuánto se reúnen, me va a tocar sacar tiempo para juntas.
 **[Concepto Nuclear]:** Es **la pregunta más cargada del multinivel**, y hasta el 25 ago 2026 nadie la respondía —medido: *«hacen reuniones?»* devolvía el té Rooibos—. ⚠️ **Está calibrada para DOS personas a la vez:** quien la hace con miedo, que es la mayoría, necesita oír *nada obligatorio*; quien la hace buscando respaldo necesita oír *no queda solo*. Las dos frases van, en ese orden. ⚠️ **Se dice *nada obligatorio*, nunca *no hay reuniones***: Gano Excel hace dos eventos internacionales al año pagados por la empresa —son premio, no deber, y viven en `ADV_VAL_05`—, así que negarlos aquí nos deja en contradicción con nuestro propio corpus. ⛔ **NO se compara con «el modelo de antes»** (Director, 25 ago 2026). Una versión intermedia cerraba con *«el modelo de antes pedía cuadrar agendas y llenar salones»*: eso **nos mete dentro de esa industria como su versión mejorada**, y se lo cuenta a alguien que no lo sabía. `NET_01` sí puede hacer esa comparación, porque allá la persona ya dijo que viene del mercadeo en red — el tema lo trajo ella. ⚠️ **CONTEXTO REAL, para que nadie crea que esto esconde algo** (Director, 25 ago 2026): **los espacios SÍ existen y son opcionales.** Gano Excel y el liderazgo desarrollan espacios de bienestar y de liderazgo, la mayoría en línea, y el Director asiste a algunos. **No se nombran aquí por una razón de sistema, no de verdad:** Queswa vive en WhatsApp, y Meta restringe a la industria del mercadeo en red — nombrar encuentros en línea en un mensaje saliente es el marcador más reconocible de esa industria. Por eso la respuesta dice *nada obligatorio*, que es exacto, en vez de describir los espacios. ⚠️ **El reparto real:** los espacios de bienestar y liderazgo vienen de **Gano Excel y su liderazgo**; lo que pone **creatuactivo.com** es la inteligencia artificial y las herramientas — somos el único equipo tomando lo mejor de Gano Excel con IA. Eso es lo que responde `FREQ_14`. ⚠️ Cierra hacia **EAM_01**: si no hay reuniones, la pregunta que queda viva es qué hace uno entonces.
 
-Nada a lo que usted tenga que asistir. El sistema se construye desde el celular, y la formación de Maestría está ahí cuando usted pueda.
+Nada a lo que usted tenga que asistir. El sistema se construye desde el celular, y la formación del Centro de Maestría está ahí cuando usted pueda.
 
 Lo que sí hay es acompañamiento directo: alguien del equipo se sienta con usted a montar su sistema en los primeros días, y yo estoy a toda hora para lo que necesite.
 
@@ -688,7 +688,7 @@ Son dos herramientas, y cada una hace algo distinto.
 
 El **back office** es la oficina virtual que Gano Excel le da a cada distribuidor: ahí compra inventario, registra códigos nuevos y ve sus volúmenes y comisiones. Es el sistema administrativo, igual para todos los distribuidores del mundo.
 
-**queswa.app** es nuestro, no de Gano Excel. Ahí estoy yo: converso con sus interesados, les explico y le aviso cuando alguien está listo. Y ahí tiene la sección Maestría, para su propia formación.
+**queswa.app** es nuestro, no de Gano Excel. Ahí estoy yo: converso con sus interesados, les explico y le aviso cuando alguien está listo. Y ahí tiene el Centro de Maestría, para su propia formación.
 
 En corto: el back office administra; yo converso con cada interesado.
 
@@ -704,7 +704,7 @@ Es de las cosas más sencillas del modelo: **usted no diligencia nada.**
 
 Me pasa los datos —documento, correo, dirección de envío y teléfono— y nosotros abrimos el código el mismo día. Da igual si es el suyo o el de alguien que usted trae; y si prefiere, lo armamos juntos por aquí, dato por dato.
 
-De ahí en adelante esa persona le compra directamente a Gano Excel, que cobra, empaca y despacha a su puerta. A usted le queda la comisión, y en su Dashboard ve cómo va su consumo.
+De ahí en adelante esa persona le compra directamente a Gano Excel, que cobra, empaca y despacha a su puerta. A usted le queda la comisión, y en su Centro de Mando ve cómo va su consumo.
 
 **Pregunta de seguimiento:** ¿Le muestro cuánto se mueve con un sistema de puros clientes?
 
@@ -776,13 +776,13 @@ La gran diferencia está en quién asume el riesgo, y de qué tamaño es la reco
 
 En un negocio tradicional usted carga con todo el peso: arriesga sus ahorros, paga el local y se lleva el estrés. Y vender no significa ganar — primero hay que cubrir todos los costos del negocio.
 
-Al construir su sistema de distribución con nosotros, la ecuación se invierte. Como esos costos de operación no corren por su cuenta, la ganancia es directa: usted recibe un porcentaje de cada producto que se mueve por su sistema de distribución. Hay una infraestructura entera ya montada trabajando a su favor:
+Al construir su sistema de distribución con nosotros, la ecuación se invierte. Como esos costos de operación no corren por su cuenta, la ganancia es directa: usted recibe un porcentaje de cada producto que se mueve por su sistema de distribución. Hay todo un respaldo ya montado trabajando a su favor:
 
 ↳ **Gano Excel asume el riesgo físico:** fabricar, almacenar y despachar a más de 60 países.
 
 ↳ **Yo y la plataforma ponemos el resto:** la inteligencia artificial, el paso a paso y la formación.
 
-Usted se apoya en esa infraestructura para ser el dueño de su sistema de clientes. Y la ganancia no se queda en el primer pedido: el cliente que nota la diferencia vuelve a comprar, y esa recompra es la que le sostiene el ingreso.
+Usted se apoya en ese respaldo para ser el dueño de su sistema de clientes. Y la ganancia no se queda en el primer pedido: el cliente que nota la diferencia vuelve a comprar, y esa recompra es la que le sostiene el ingreso.
 
 **Pregunta de seguimiento:** ¿Le muestro cómo se gana?
 

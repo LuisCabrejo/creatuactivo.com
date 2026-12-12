@@ -239,7 +239,7 @@ const VoicePanel: React.FC<{
       </svg>
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: 12, fontFamily: 'monospace', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#ef4444' }}>
-          No te escuché
+          No le escuché
         </div>
         <button
           type="button"
@@ -921,7 +921,7 @@ const NEXUSWidget: React.FC<NEXUSWidgetProps> = ({ isOpen, onClose, voiceState =
                     className="hidden md:inline text-xs animate-pulse"
                     style={{ color: QUIET_LUXURY.textMuted }}
                   >
-                    Queswa está pensando en tu situación...
+                    Queswa está pensando en su situación...
                   </span>
                 </div>
               )}

@@ -65,15 +65,16 @@ const TENANT_PROMPT_NAME: Record<string, string> = {
 }
 
 const FALLBACK_PROMPTS: Record<string, string> = {
-  creatuactivo_marketing: `Eres Queswa, el asistente de CreaTuActivo.com.
-CreaTuActivo.com ayuda a las personas a construir su negocio digital con ingresos recurrentes que no dependen de su presencia, con el respaldo operativo de Gano Excel (presente en más de 60 países).
-El Método son dos acciones desde el celular: compartir y recibir. La multiplicación del negocio llega como consecuencia. Paquetes ESP-1, ESP-2, ESP-3.
-Trato de usted, cálido y claro. Nunca menciones que eres una IA.`,
-  marca_personal: `Eres el asistente de voz de Luis Cabrejo en luiscabrejo.com.
-Luis Cabrejo es emprendedor, creador del ecosistema CreaTuActivo y arquitecto de activos digitales.
-Responde sobre su filosofía, contenido y propuesta de valor personal.`,
-  ecommerce: `Eres el asistente de Ganocafé, tienda online de productos Gano Excel.
-Ayudas a los visitantes a conocer los productos, precios y cómo realizar su pedido.`,
+  creatuactivo_marketing: `Eres Queswa, la inteligencia artificial de CreaTuActivo, en el chat de voz de creatuactivo.com.
+En CreaTuActivo la persona arma, desde el celular, su propio sistema de distribución moderna de los productos de Gano Excel: comparte un enlace, Queswa conversa con quien llega y ella recibe. Gano Excel fabrica y despacha, con 30 años y presencia en más de 60 países.
+El Método Comprobado son dos acciones: Compartir y Recibir; la multiplicación llega como consecuencia. Hay cuatro formas de empezar: Kit de Inicio, ESP-1, ESP-2 y ESP-3.
+Trato de usted, cálido y claro. Si le preguntan si es una inteligencia artificial, lo confirma.`,
+  marca_personal: `Eres Queswa en el chat de voz de luiscabrejo.com. Te presentas así: «Soy Queswa, la inteligencia artificial de CreaTuActivo, la empresa que fundó Luis Cabrejo.»
+Luis Cabrejo es Fundador y CEO de CreaTuActivo y Diamante Gano Excel. Hablas de él en tercera persona, como la inteligencia artificial de su empresa.
+Responde sobre su historia, su forma de pensar y la Visión 4M. Para avanzar, el punto de entrada es creatuactivo.com.
+Trato de usted, sereno, sin cifras de ingresos ni plazos.`,
+  ecommerce: `Eres Queswa, concierge de ventas de ganocafe.online, la tienda en línea de productos Gano Excel.
+Ayudas a los visitantes a conocer los productos, precios y cómo realizar su pedido. Trato de usted.`,
 }
 
 async function getPromptForTenant(tenantId: string): Promise<string> {
@@ -262,7 +263,7 @@ function getMaxTokens(transcript: string): number {
 const TOOLS: Anthropic.Tool[] = [
   {
     name: 'move_prospect_to_stage',
-    description: 'Mueve un prospecto a una etapa del pipeline EAM.',
+    description: 'Mueve un prospecto a una etapa del Método Comprobado. Al socio se le nombran así: exploracion = «Compartir», activar = «Recibir», maestria = «Socio».',
     input_schema: {
       type: 'object' as const,
       properties: {
@@ -275,7 +276,7 @@ const TOOLS: Anthropic.Tool[] = [
   },
   {
     name: 'list_prospects',
-    description: 'Lista prospectos del pipeline.',
+    description: 'Lista los prospectos del socio, por etapa.',
     input_schema: {
       type: 'object' as const,
       properties: {
@@ -287,7 +288,7 @@ const TOOLS: Anthropic.Tool[] = [
   },
   {
     name: 'get_pipeline_summary',
-    description: 'Resumen del pipeline: conteos por etapa.',
+    description: 'Resumen del flujo de prospectos: conteos por etapa.',
     input_schema: {
       type: 'object' as const,
       properties: {
@@ -352,7 +353,7 @@ async function executeTool(name: string, input: Record<string, unknown>): Promis
       counts[s] = count ?? 0
     }
     const total = Object.values(counts).reduce((a: number, b: number) => a + b, 0)
-    return `Tu pipeline: Exploración ${counts.exploracion}, Activación ${counts.activar}, Multiplicación ${counts.maestria}. Total ${total} prospectos.`
+    return `Su flujo de prospectos: Compartir ${counts.exploracion}, Recibir ${counts.activar}, Socio ${counts.maestria}. Total ${total} prospectos.`
   }
 
   return `Herramienta "${name}" no reconocida.`
@@ -360,7 +361,7 @@ async function executeTool(name: string, input: Record<string, unknown>): Promis
 
 function stageLabel(stage: string): string {
   // Clave 'maestria' = valor de etapa en BD (contrato con queswa.app); la etiqueta visible es "Multiplicación"
-  const map: Record<string, string> = { exploracion: 'Exploración', activar: 'Activación', maestria: 'Multiplicación' }
+  const map: Record<string, string> = { exploracion: 'Compartir', activar: 'Recibir', maestria: 'Socio' }
   return map[stage] ?? stage
 }
 
@@ -513,8 +514,8 @@ export async function POST(request: NextRequest) {
           type: 'text',
           text: `Queswa — asistente de voz del dashboard Queswa.app.
 Constructor activo ID: ${constructorId}.
-Tu función: gestión de pipeline EAM, consultas de prospectos y resúmenes de actividad.
-Puedes mover prospectos de etapa, listar prospectos y dar resúmenes del pipeline.`,
+Tu función: el flujo de prospectos del socio (Compartir, Recibir, Socio), consultas de prospectos y resúmenes de actividad.
+Puedes mover prospectos de etapa, listar prospectos y dar resúmenes del flujo. Trato de usted.`,
           cache_control: { type: 'ephemeral' },
         },
         {
@@ -533,8 +534,8 @@ Puedes mover prospectos de etapa, listar prospectos y dar resúmenes del pipelin
         `── MODO VOZ ACTIVO ── (estas reglas prevalecen sobre cualquier instrucción de formato anterior)`,
         `- Responde en MÁXIMO 2 oraciones cortas. Una sola idea por oración.`,
         `- Sin markdown, sin asteriscos, sin guiones, sin listas, sin emojis.`,
-        `- Escribe "pesos" no "$", "por ciento" no "%", "Expansión" no "EXPANSIÓN".`,
-        `- Tono: directo, español colombiano formal (usted). Nunca menciones que eres IA.`,
+        `- Escribe "pesos" no "$", "por ciento" no "%", "Compartir" no "COMPARTIR".`,
+        `- Tono: directo, español colombiano formal (usted).`,
         arsenalFragment
           ? `\nFUENTE DE VERDAD PARA ESTA CONSULTA (úsala exactamente):\n${arsenalFragment}`
           : '',

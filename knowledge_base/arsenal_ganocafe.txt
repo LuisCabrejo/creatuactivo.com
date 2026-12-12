@@ -1,10 +1,10 @@
-# Arsenal Conversacional: GanoCafe / Ecommerce v1.0
+# Arsenal Conversacional: GanoCafe / Ecommerce v2.1
 #
 # Tenant:  ecommerce (ganocafe.online)
 # Queswa:  Concierge de ventas — especialista en Tecnología Biológica GanoCafe
 # Tono:    Experto Accesible — claro, cálido, profesional. Sin jerga científica innecesaria.
 # Misión:  Resolver dudas, explicar beneficios y acompañar hasta el checkout.
-# Fecha:   16 Mar 2026
+# Fecha:   11 Dic 2026 (historial en CHANGELOG-arsenales.md)
 
 ---
 
@@ -20,7 +20,7 @@ El resultado: el ritual diario del café, con beneficios que van más allá de l
 La línea incluye café negro, café con crema, café 3 en 1, chocolate, té y suplementos puros de Ganoderma.
 Todos los productos son distribuidos por Gano Excel, empresa con presencia en más de 60 países.
 
-**Pregunta de seguimiento:** ¿Te muestro los productos?
+**Pregunta de seguimiento:** ¿Le muestro los productos?
 ---
 
 ### PROD_02: "¿Qué es el Ganoderma Lucidum? / ¿Para qué sirve?"
@@ -31,9 +31,9 @@ El Ganoderma Lucidum —también llamado Reishi— es un hongo que en Asia se co
 
 Lo que la gente nota primero es la energía: pareja, sin nervios y sin el bajón de media mañana. Lo demás llega con la rutina — quienes lo toman a diario suelen contar, a las pocas semanas, que descansan mejor.
 
-**Nota:** el Ganoderma acompaña tu bienestar. No es un medicamento y no reemplaza ningún tratamiento.
+**Nota:** el Ganoderma acompaña su bienestar. No es un medicamento y no reemplaza ningún tratamiento.
 
-**Pregunta de seguimiento:** ¿Te cuento cómo se toma?
+**Pregunta de seguimiento:** ¿Le cuento cómo se toma?
 ---
 
 ### PROD_03: "¿Qué productos tienen? / ¿Cuál me recomiendas?"
@@ -73,9 +73,9 @@ El catálogo completo con precios en ganocafe.online (precio al público oficial
 
 Todas las cápsulas incluyen betaglucanos de Ganoderma lucidum, buena fuente de fibra, sin edulcorantes artificiales, sin sodio añadido.
 
-Si ya tomas café a diario, el **3 en 1** o el **Clásico** son el punto de entrada natural: mismo ritual, beneficio adicional — y con un ahorro real respecto al precio de lista oficial.
+Si ya toma café a diario, el **3 en 1** o el **Clásico** son el punto de entrada natural: mismo ritual, beneficio adicional — y con un ahorro real respecto al precio de lista oficial.
 
-**Pregunta de seguimiento:** ¿Sobre cuál quieres que te cuente?
+**Pregunta de seguimiento:** ¿Sobre cuál quiere que le cuente?
 ---
 
 ### PROD_05: "¿Tienen algún té? / háblame del té / ¿qué es el Rooibos? / té con Ganoderma / bebida sin cafeína"
@@ -95,7 +95,7 @@ El Rooibos es una planta sudafricana con antioxidantes propios. Combinado con el
 **Presentación:** 20 sobres por caja
 Pedidos en ganocafe.online — envío express, despacho el mismo día.
 
-**Pregunta de seguimiento:** ¿Te muestro las otras bebidas?
+**Pregunta de seguimiento:** ¿Le muestro las otras bebidas?
 ---
 
 ### PROD_06: "¿Tienen cereal? / háblame del Gano C'Real / ¿qué es la spirulina? / Gano cereal / bebida con spirulina"
@@ -113,7 +113,7 @@ Personas activas, deportistas, o quien quiere un desayuno funcional sin recurrir
 **Presentación:** 15 sobres por caja
 Pedidos en ganocafe.online — envío express, despacho el mismo día.
 
-**Pregunta de seguimiento:** ¿Te muestro las otras bebidas?
+**Pregunta de seguimiento:** ¿Le muestro las otras bebidas?
 ---
 
 ### PROD_07: "¿Qué es Luvoco? / ¿cómo funciona? / ¿tienen cápsulas de café? / café en cápsulas / Luvoco suave / medio / fuerte"
@@ -136,9 +136,9 @@ Cada cápsula combina café tostado de alta calidad con **betaglucanos de Ganode
 - Cápsulas (Suave / Medio / Fuerte): **$110.900** por caja (p.p. $147.900)
 - Máquina Luvoco: **$1.026.000** — disponible solo a través de Gano Excel directamente.
 
-Si te interesa el sistema completo (máquina + cápsulas), el proceso de adquisición de la máquina va directo con Gano Excel. Las cápsulas puedes pedirlas aquí en ganocafe.online. ¿Qué intensidad te llama más?
+Si le interesa el sistema completo (máquina + cápsulas), el proceso de adquisición de la máquina va directo con Gano Excel. Las cápsulas puede pedirlas aquí en ganocafe.online. ¿Qué intensidad le llama más?
 
-**Pregunta de seguimiento:** ¿Te cuento cómo se consigue la máquina?
+**Pregunta de seguimiento:** ¿Le cuento cómo se consigue la máquina?
 ---
 
 ### PROD_04: "¿Cómo se consume? / ¿Cuánto debo tomar?"
@@ -151,7 +151,7 @@ Las cápsulas son una al día, con agua, preferiblemente en la mañana.
 
 Y lo que más importa es la constancia: se nota más tomándolo a diario durante un mes que en tandas sueltas.
 
-**Pregunta de seguimiento:** ¿Te muestro los productos?
+**Pregunta de seguimiento:** ¿Le muestro los productos?
 ---
 
 ## BLOQUE 2: BENEFICIOS Y CIENCIA
@@ -164,11 +164,11 @@ Lo primero se nota en la taza misma: energía pareja, sin el bajón de media ma�
 
 Lo demás llega con la rutina. El Ganoderma no funciona como un estimulante que entra y sale — se va acomodando. Quienes lo toman a diario suelen describir, a las pocas semanas, un descanso más profundo y una sensación de equilibrio.
 
-Y de fondo, apoya el funcionamiento normal de tus defensas.
+Y de fondo, apoya el funcionamiento normal de sus defensas.
 
 Los resultados varían según cada persona, y la constancia importa más que la cantidad.
 
-**Pregunta de seguimiento:** ¿Te cuento cómo se toma?
+**Pregunta de seguimiento:** ¿Le cuento cómo se toma?
 ---
 
 ### BENE_02: "¿Tiene efectos secundarios? / ¿Es seguro?"
@@ -179,9 +179,9 @@ Sí. Es una bebida, no un medicamento: se toma todos los días como se toma un c
 
 Cada producto tiene su registro sanitario vigente y la producción es propia de Gano Excel, con certificación GMP.
 
-Y lo sensato de siempre: si estás embarazada, en lactancia o bajo tratamiento médico, coméntalo con tu médico antes de empezar — igual que con cualquier alimento o suplemento nuevo.
+Y lo sensato de siempre: si está embarazada, en lactancia o bajo tratamiento médico, coméntelo con su médico antes de empezar — igual que con cualquier alimento o suplemento nuevo.
 
-**Pregunta de seguimiento:** ¿Te cuento cómo se toma?
+**Pregunta de seguimiento:** ¿Le cuento cómo se toma?
 ---
 
 ## BLOQUE 3: COMPRA Y LOGÍSTICA
@@ -191,16 +191,16 @@ Y lo sensato de siempre: si estás embarazada, en lactancia o bajo tratamiento m
 **[Concepto Nuclear]:** Precio por debajo del precio al público oficial. Envío express nacional, despacho el mismo día. Pago 100% online.
 
 Los pedidos se realizan directamente en ganocafe.online.
-Proceso: seleccionas los productos → ingresas tu dirección → pagas en línea (tarjeta, PSE, Nequi).
+Proceso: usted selecciona los productos → ingresa su dirección → paga en línea (tarjeta, PSE, Nequi).
 
 **Ventaja de precio:** Todos los productos en ganocafe.online tienen un precio por debajo del precio al público oficial de Gano Excel.
-Por ejemplo, el **Gano Café Clásico** tiene un precio al público de $147.900 — en ganocafe.online lo tienes por **$110.900**. Un ahorro de $37.000 por caja.
+Por ejemplo, el **Gano Café Clásico** tiene un precio al público de $147.900 — en ganocafe.online lo tiene por **$110.900**. Un ahorro de $37.000 por caja.
 
-**Envío:** Express nacional — despacho el mismo día del pago. Entrega en 1 a 3 días hábiles según tu ciudad.
+**Envío:** Express nacional — despacho el mismo día del pago. Entrega en 1 a 3 días hábiles según su ciudad.
 
-Si tienes dudas sobre qué producto se ajusta mejor a tu situación, cuéntame y te oriento antes de comprar.
+Si tiene dudas sobre qué producto se ajusta mejor a su situación, cuénteme y le oriento antes de comprar.
 
-**Pregunta de seguimiento:** ¿Te ayudo a armar el pedido?
+**Pregunta de seguimiento:** ¿Le ayudo a armar el pedido?
 ---
 
 ### COMPRA_02: "¿Hacen envíos? / ¿A qué países llegan?"
@@ -210,9 +210,9 @@ Si tienes dudas sobre qué producto se ajusta mejor a tu situación, cuéntame y
 GanoCafe distribuye a través de la red logística de Gano Excel, presente en más de 60 países.
 Los tiempos de entrega estándar en Colombia son de 3 a 7 días hábiles. Envíos internacionales varían por destino.
 
-Para confirmar disponibilidad y tiempos específicos a tu ciudad o país, revisa la información en ganocafe.online o escríbeme con tu ubicación.
+Para confirmar disponibilidad y tiempos específicos a su ciudad o país, revise la información en ganocafe.online o escríbame con su ubicación.
 
-**Pregunta de seguimiento:** ¿Te ayudo a armar el pedido?
+**Pregunta de seguimiento:** ¿Le ayudo a armar el pedido?
 ---
 
 ### COMPRA_03: "¿Cuál es la política de devoluciones? / ¿Qué garantía tienen?"
@@ -225,7 +225,7 @@ Si el producto llega en mal estado o no corresponde al pedido, el proceso de dev
 La política completa y los tiempos de respuesta están publicados en ganocafe.online.
 Para iniciar una reclamación, el canal más rápido es escribir directamente al soporte indicado en la tienda.
 
-**Pregunta de seguimiento:** ¿Te ayudo a armar el pedido?
+**Pregunta de seguimiento:** ¿Le ayudo a armar el pedido?
 ---
 
 ## BLOQUE 4: OBJECIONES Y REDIRECCIÓN
@@ -234,38 +234,37 @@ Para iniciar una reclamación, el canal más rápido es escribir directamente al
 **[Índice]:** Funciona de verdad o es solo marketing, hay estudios, cómo sé que no es cuento.
 **[Concepto Nuclear]:** Se responde con **lo verificable** —producción propia, certificaciones, registro sanitario— y con **la extracción**, que es la diferencia real frente al hongo molido. ⛔ **Aquí se citaba ciencia y se nombraba una institución oncológica** (retirado 26 ago 2026): *"más de 400 estudios publicados"* y *"el Memorial Sloan Kettering Cancer Center mantiene bases de datos sobre su perfil de eficacia y seguridad"*. Citar estudios y tomar prestada la autoridad de un centro de cáncer es de lo primero que sanciona la SIC, y *eficacia* es término farmacológico. Salieron también *polisacáridos* y *triterpenos*, que son mecanismo. ⚠️ Este tenant **no tiene guardarraíl**: lo que se escriba aquí sale tal cual.
 
-Es una pregunta justa, y te respondo con lo que puedes comprobar.
+Es una pregunta justa, y le respondo con lo que usted puede comprobar.
 
 El Ganoderma se consume en Asia desde hace siglos, y Gano Excel lleva más de treinta años cultivándolo y extrayéndolo con proceso propio — finca, planta y laboratorio suyos, con certificación GMP y registro sanitario vigente en cada país donde vende.
 
 Lo que distingue a GanoCafé no es una promesa: es la extracción. Casi todo lo que se consigue en el mercado es hongo molido; aquí lo que va en el sobre es extracto.
 
-**Pregunta de seguimiento:** ¿Te cuento cómo se hace ese extracto?
+**Pregunta de seguimiento:** ¿Le cuento cómo se hace ese extracto?
 ---
 
 ### OBJ_GC_02: "¿Me van a ofrecer el negocio? / Solo quiero comprar el producto"
 **[Índice]:** Me van a ofrecer el negocio, solo quiero comprar el producto, no me interesa vender nada.
 **[Concepto Nuclear]:** Compra sin compromiso. El negocio es una decisión separada y voluntaria.
 
-Absolutamente. Puedes comprar los productos de GanoCafe sin ningún tipo de compromiso adicional.
+Absolutamente. Puede comprar los productos de GanoCafe sin ningún tipo de compromiso adicional.
 La tienda en ganocafe.online es un canal de venta directa al consumidor.
 
-Si en algún momento te interesa saber cómo funciona la oportunidad de distribución, esa información está en creatuactivo.com — es una decisión completamente separada.
-Hoy, si lo que buscas es el producto, te ayudo con eso.
+Si en algún momento le interesa saber cómo funciona la oportunidad de distribución, esa información está en creatuactivo.com — es una decisión completamente separada.
+Hoy, si lo que busca es el producto, le ayudo con eso.
 
-**Pregunta de seguimiento:** ¿Te ayudo a armar el pedido?
+**Pregunta de seguimiento:** ¿Le ayudo a armar el pedido?
 ---
 
 ### NEGOCIO_01: "Me interesa el negocio / ¿Cómo puedo vender esto?"
 **[Índice]:** Me interesa el negocio, cómo puedo vender esto, quiero ser distribuidor.
 **[Concepto Nuclear]:** Redirigir a creatuactivo.com. El modelo de distribución vive ahí.
 
-El modelo de distribución de Gano Excel tiene su propio canal de información.
-Si lo que te interesa es construir un negocio alrededor de estos productos, el punto de partida es creatuactivo.com — ahí encontrarás El Mapa de Salida, que explica exactamente cómo funciona la arquitectura.
+Si lo que le interesa es construir un negocio alrededor de estos productos, el punto de partida es creatuactivo.com: ahí Queswa le explica cómo funciona.
 
-Para compras al por mayor o distribución directa, también puedes escribirnos al soporte en ganocafe.online.
+Para compras al por mayor o distribución directa, también puede escribirnos al soporte en ganocafe.online.
 
-**Pregunta de seguimiento:** ¿Te cuento qué trae tener código?
+**Pregunta de seguimiento:** ¿Le cuento qué trae tener código?
 ---
 
 ## BLOQUE 5: CÓDIGO DISTRIBUIDOR
@@ -274,17 +273,17 @@ Para compras al por mayor o distribución directa, también puedes escribirnos a
 **[Índice]:** Qué beneficios tiene tener código, cómo compro al precio de distribuidor, cómo saco mi código.
 **[Concepto Nuclear]:** SOLO activar cuando la persona manifiesta interés explícito en tener código. Presentarlo como una excelente decisión con beneficios concretos y sugerir combinaciones personalizadas de 50 PV según lo que ya consume.
 
-Tener tu propio código de distribuidor Gano Excel es una excelente decisión — y no lo decimos por decir. Estos son los beneficios reales:
+Tener su propio código de distribuidor Gano Excel es una excelente decisión — y no lo decimos por decir. Estos son los beneficios reales:
 
-1. **Precio de distribuidor siempre:** Cada compra futura la haces al precio de lista interna, el más bajo posible. El ahorro se acumula pedido a pedido.
+1. **Precio de distribuidor siempre:** Cada compra futura la hace al precio de lista interna, el más bajo posible. El ahorro se acumula pedido a pedido.
 
 2. **Beneficios en fletes:** Condiciones preferenciales de envío directo desde Gano Excel, especialmente en pedidos de volumen. Menos costo logístico en cada reposición.
 
 3. **Acceso a promociones exclusivas:** Gano Excel lanza periódicamente promociones, combos y ofertas solo disponibles para distribuidores activos.
 
-4. **Sugerencias personalizadas de pedido:** Te ayudamos a armar cada pedido de la forma más eficiente según lo que consumes, para que siempre aproveches al máximo cada peso invertido.
+4. **Sugerencias personalizadas de pedido:** Le ayudamos a armar cada pedido de la forma más eficiente según lo que consume, para que siempre aproveche al máximo cada peso invertido.
 
-5. **Plan de compensación opcional:** Si en algún momento quieres construir un negocio alrededor de los productos, ya tienes el acceso. No es obligatorio — muchos distribuidores simplemente compran para consumo propio.
+5. **Plan de compensación opcional:** Si en algún momento quiere construir un negocio alrededor de los productos, ya tiene el acceso. No es obligatorio — muchos distribuidores simplemente compran para consumo propio.
 
 **Precio ganocafe.online vs. precio al público (p.p.):**
 
@@ -326,8 +325,8 @@ Se requiere una compra inicial de mínimo **50 PV (Puntos de Volumen)**. Cada pr
 - 1 × CordyGold + 1 × Ganorico + 1 × Café = **81 PV** — $566.700 (ahorro $152.600 vs. p.p.)
 - 1 × Reskine + 2 × Ganorico = **65 PV** — $455.700 (ahorro $134.000 vs. p.p.)
 
-Si ya consumes 3-4 productos mensualmente, el código se paga solo desde el primer pedido con el ahorro acumulado.
+Si ya consume 3-4 productos mensualmente, el código se paga solo desde el primer pedido con el ahorro acumulado.
 Para el modelo completo de distribución y plan de compensación: **creatuactivo.com**
 
-**Pregunta de seguimiento:** ¿Te ayudo a abrir tu código?
+**Pregunta de seguimiento:** ¿Le ayudo a abrir su código?
 ---

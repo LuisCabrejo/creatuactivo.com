@@ -7,7 +7,7 @@
 ❌ **No se despliega copy sin proponerlo antes en el chat.** El Director decide sobre el texto propuesto en prosa, y solo entonces se tocan archivos, arsenal o prompt: el copy se conversa, no se entrega hecho (orden de decisión del proyecto, 8-9 oct 2026).
 
 > 📖 **Estrategia de contenido, voz de Queswa (3 niveles), mapa completo de migración léxica e historia del fundador → [docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md](../../docs/handoff/negocio/ESTRATEGIA_CONTENIDO_Y_VOZ.md)**
-> 📖 **Tablas completas de vocabulario aprobado/prohibido (~60 términos con su razón) → [BRANDING.md §7](../../BRANDING.md#7-léxico-queswa--vocabulario-canónico-aprobado--prohibido)**
+> 📖 **Términos retirados, cada uno con su regex, su fecha y su razón → [lexico-canonico.json](../../knowledge_base/lexico-canonico.json)**. Las tablas de [BRANDING.md §7](../../BRANDING.md#7-léxico-queswa--vocabulario-canónico-aprobado--prohibido) son históricas desde el 11 dic 2026: recetan términos que se retiraron después.
 
 **Regla de oro**: todo texto debe pasar el test "abuela de 75 años". Si requiere contexto técnico para entenderse, está prohibido.
 
@@ -102,7 +102,7 @@
 
 ⭐ **EL FORMATO DE LOS PRECIOS** (Director, 12 sep 2026): **los pesos llevan PUNTO de miles y los dólares coma** — `$110.900 COP` · `$1,000 USD`. Convivían los dos formatos en el mismo catálogo —el cuerpo decía `$336.900` y la tabla `$336,900`— y a una persona real le salió la tabla con comas el 12 sep. Barrido de 95 montos en `arsenal_avanzado`, `arsenal_compensacion` y `catalogo_productos`. ⚠️ **Tres cosas que NO se tocan en ese barrido:** los importes en USD (la coma ahí es correcta), las **comas decimales** (`34,5 CV` · `2,84%`) y los **TÍTULOS** de los fragmentos — llevan las palabras del prospecto y **se vectorizan**, así que cambiarlos mueve la recuperación (por eso el disparador de `FREQ_27` conserva «el dólar está a $3,500»).
 
-**Prohibiciones de alta frecuencia** (el resto → BRANDING.md §7):
+**Prohibiciones de alta frecuencia** (el resto → `knowledge_base/lexico-canonico.json`):
 - **filtrar / filtro / descartar** → conversar · madurar la decisión · reconocer quién está listo ([[feedback_filtrar_prohibido]])
 - **equipo directivo** → **equipo de creatuactivo.com** (decisión del Director, 8 ago 2026; barrido en los dos arsenales). Se conserva solo en el correo interno de handoff (`handoff-sumario.ts`, `route.ts`), que ningún prospecto lee
 - **el marco del hábito de consumo diario** (*"el café que usted ya iba a tomar igual"*, *"productos que de todos modos va a consumir"*, *"lo que destinaba al mercado de la casa"*) → **productos premium de bienestar que el cliente incorpora a su rutina**, y la recompra explicada por **resultado**. El marco viejo planta la comparación con el estante del supermercado antes de que la persona vea un precio. ⚠️ Se retiró de WHY_02 el 8 ago y **reapareció entero en otros cuatro fragmentos el mismo día** ([[feedback_productos_premium_aspiracionales]])

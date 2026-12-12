@@ -148,7 +148,9 @@ Clases canónicas en [globals.css](src/app/globals.css). **Nunca** fondo dorado 
 
 ## 7. Léxico Queswa — Vocabulario Canónico (aprobado / prohibido)
 
-> **Fuente de verdad completa del vocabulario.** CLAUDE.md conserva la doctrina de migración + las prohibiciones más frecuentes en su sección "Queswa Vocabulary — Tabla Canónica"; las **tablas completas** viven aquí. Toda edición de copy de cara al prospecto pasa el test "abuela de 75 años" y usa el **léxico accesible** (columna en negrita), no el canon interno.
+> ⛔ **Histórico desde el 11 dic 2026 (auditoría de léxico). No se aplica.** Las tablas son de julio y la adenda de agosto: recetan términos que el Director retiró después («canal de distribución», «su canal», Apalancamiento estratégico, Matriz Física, Estructura Patrimonial, Pipeline → Tubería/Canal, Cupos Fundadores). El léxico vigente está en, por orden, `knowledge_base/lexico-canonico.json` (lo revisa `Dashboard/scripts/auditar-lexico.mjs`), `CLAUDE.md` § «Léxico y voz» y `docs/claude/LEXICO_Y_VOZ.md`. La columna de reemplazo de esta sección no se usa. Se deja para saber de dónde viene cada decisión.
+
+> **Fuente de verdad completa del vocabulario (hasta el 11 dic 2026).** CLAUDE.md conserva la doctrina de migración + las prohibiciones más frecuentes en su sección "Queswa Vocabulary — Tabla Canónica"; las **tablas completas** viven aquí. Toda edición de copy de cara al prospecto pasa el test "abuela de 75 años" y usa el **léxico accesible** (columna en negrita), no el canon interno.
 
 ### ⚠️ Addendum 8–14 ago 2026 — decisiones POSTERIORES a las tablas de abajo (mandan sobre ellas)
 

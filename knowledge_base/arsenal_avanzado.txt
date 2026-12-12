@@ -5,7 +5,9 @@
 **Propósito:** Arsenal para Queswa - Exclusivo para Mecánica Financiera, Detalles Técnicos, Cierre y El Método Comprobado.
 **Enfoque:** Claridad como lujo (test Beto). Diagnóstico primero. Léxico accesible — sin jerga de consultoría.
 **Categorías:** ADV_OBJ (2) + ADV_TECH (3) + ADV_VAL (5) + ADV_SIST (3) + ADV_ESC (2) + METH (1) = 16 respuestas.
-**Versión actual: v14.10** (2 nov 2026) — **`ADV_VAL_01` nombra el GEN5 por lo que lo mueve y por su alcance** (Director): el bono se paga igual al que inicia y al que lleva décadas, así que la coletilla de etapa sale y queda «hasta la quinta generación». Cifras sin tocar.
+**Versión actual: v14.12** (11 dic 2026) — **Léxico: `ADV_VAL_01` nombra el Bono GEN5 por lo que lo mueve, sin repetir *ingreso inmediato* en el cuerpo, y `ADV_SIST_03` nombra el *Centro de Maestría* completo** (Director: «audita y aplica el léxico»). **v14.11** (11 dic 2026) — **Léxico: `ADV_TECH_03` nombra el *Centro de Mando* y `ADV_SIST_01` dice que el ingreso *se apoya* en el movimiento del producto** (Director, auditoría de léxico).
+
+**v14.10** (2 nov 2026) — **`ADV_VAL_01` nombra el GEN5 por lo que lo mueve y por su alcance** (Director): el bono se paga igual al que inicia y al que lleva décadas, así que la coletilla de etapa sale y queda «hasta la quinta generación». Cifras sin tocar.
 
 **v14.9** (19 oct 2026) — **`ADV_OBJ_02`: título e índice sin «¿para qué quiero esto?»**, que lo volvía imán de preguntas ajenas (*«¿entonces no tengo que vender nada?»*). Medido contra el corpus real: suelta esa consulta (1.º → 4.º) y conserva sus cuatro; `FREQ_10` no pierde ninguna y recupera *«¿para qué esto si ya tengo mi local?»*, que está en su título. Candado y cuerpo sin tocar. Y `ADV_VAL_03` ofrece *las cuatro formas de empezar* (decía *tres*: la oferta tiene que calzar literal con el índice de `FREQ_03`, que es su destino).
 
@@ -97,7 +99,7 @@ Usted tiene cuatro apoyos, y se cubren entre sí.
 
 **Queswa:** converso con cada persona interesada, resuelvo sus dudas y maduro su decisión de avanzar, a toda hora.
 
-**El Dashboard:** ahí ve su sistema, su actividad y sus números, y desde ahí maneja el día a día.
+**El Centro de Mando:** ahí ve su sistema, su actividad y sus números, y desde ahí maneja el día a día.
 
 **Gano Excel:** soporte presencial, manejo del dinero y respuesta directa desde sus oficinas en cada país.
 
@@ -113,7 +115,7 @@ Usted tiene cuatro apoyos, y se cubren entre sí.
 **[Índice]:** Me hablaron del ingreso inmediato y quiero los números: qué es, cuánto paga, cómo se calcula el Bono GEN5 por paquete.
 **[Concepto Nuclear]:** *Ingreso inmediato* es el nombre viejo del **Bono GEN5**, y la vía se nombra por lo que la mueve: **la compra de paquetes empresariales en su sistema**. Lo único que se afirma es *cada vez que ocurre una compra*. Y se cuenta en COMPRAS, nunca en personas que entran.
 
-Eso que le nombraron como ingreso inmediato es el **Bono GEN5**: una comisión por cada paquete empresarial que se compra en su sistema, hasta la quinta generación.
+El **Bono GEN5** es una comisión por cada paquete empresarial que se compra en su sistema, hasta la quinta generación.
 
 Con el nivel ESP-3 (Visionario), las cuentas son así:
 
@@ -181,7 +183,7 @@ Sí. Además de las comisiones, Gano Excel premia con reconocimientos y viajes a
 
 La diferencia es de fondo: en un empleo usted construye la empresa de otro. Aquí construye la suya.
 
-Funciona igual que la diferencia entre pagar arriendo y tener vivienda propia. En el empleo su ingreso está atado a su presencia: si usted para, el dinero se detiene. Aquí su ingreso se apalanca en el movimiento del producto por su sistema.
+Funciona igual que la diferencia entre pagar arriendo y tener vivienda propia. En el empleo su ingreso está atado a su presencia: si usted para, el dinero se detiene. Aquí su ingreso se apoya en el movimiento del producto por su sistema.
 
 Y ese movimiento no depende de que usted esté: Gano Excel fabrica y despacha, y yo converso con cada interesado a toda hora.
 
@@ -209,7 +211,7 @@ Hoy el trabajo está en dejar montados los sistemas por donde va a pasar ese con
 
 No. Usted no tiene que sentarse a enseñarle a cada socio que se vincula a su sistema.
 
-De esa parte nos encargamos Maestría y yo: formamos a cada socio nuevo desde el primer día, a toda hora, con el mismo material para el primero y para el último que llegue.
+De esa parte nos encargamos el Centro de Maestría y yo: formamos a cada socio nuevo desde el primer día, a toda hora, con el mismo material para el primero y para el último que llegue.
 
 Lo suyo es lo que ninguna máquina reemplaza: acompañar a los suyos en lo humano.
 

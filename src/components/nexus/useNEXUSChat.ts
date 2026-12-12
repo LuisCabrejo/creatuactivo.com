@@ -436,7 +436,7 @@ const sendMessage = useCallback(async (content: string) => {
     if (error.name === 'AbortError') {
       errorMessage = `Parece que estoy tardando más de lo esperado en responder. Esto puede pasar cuando hay mucho tráfico.
 
-¿Te gustaría intentar de nuevo o prefieres escribirnos directamente?
+¿Le gustaría intentar de nuevo o prefiere escribirnos directamente?
 
 → [WhatsApp](https://wa.me/573215193909)`;
 
@@ -446,18 +446,18 @@ const sendMessage = useCallback(async (content: string) => {
     } else if (error.message?.includes('fetch')) {
       errorMessage = `Parece que perdimos la conexión por un momento.
 
-Puedes escribirnos directamente y con gusto te atendemos:
+Puede escribirnos directamente y con gusto le atendemos:
 → [WhatsApp](https://wa.me/573215193909)
 
-¿O prefieres que lo intentemos de nuevo?`;
+¿O prefiere que lo intentemos de nuevo?`;
 
     } else {
       errorMessage = `Estoy teniendo dificultades técnicas en este momento.
 
-Puedes escribirnos directamente por WhatsApp y te atendemos de inmediato:
+Puede escribirnos directamente por WhatsApp y le atendemos de inmediato:
 → [WhatsApp](https://wa.me/573215193909)
 
-¿O prefieres que intentemos de nuevo en unos segundos?`;
+¿O prefiere que intentemos de nuevo en unos segundos?`;
     }
 
     setMessages(prev =>
@@ -505,7 +505,7 @@ const contactLiliana = useCallback(() => {
     role: 'assistant',
     content: `📲 **Contacto Directo**
 
-Escríbenos por WhatsApp y nuestro equipo te atiende personalmente:
+Escríbanos por WhatsApp y nuestro equipo le atiende personalmente:
 
 → [WhatsApp](https://wa.me/573215193909)
 

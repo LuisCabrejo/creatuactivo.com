@@ -75,7 +75,7 @@ Guía para Claude Code en este repositorio: **creatuactivo.com** y el motor de *
 | Cada regla crítica con su porqué y su caso | [docs/claude/REGLAS_CRITICAS.md](docs/claude/REGLAS_CRITICAS.md) |
 | Queswa por dentro: motor, clasificación, Camino A, FSM, WABA, fotos, librerías, tablas, arsenales y su despliegue | [docs/claude/QUESWA.md](docs/claude/QUESWA.md) |
 | Páginas y funnel, `/servilleta`, reels, performance, git, despliegue, diseño, índice de documentos | [docs/claude/WEB_Y_OPERACION.md](docs/claude/WEB_Y_OPERACION.md) |
-| Léxico y voz completo: cada regla y cada prohibición con su razón | [docs/claude/LEXICO_Y_VOZ.md](docs/claude/LEXICO_Y_VOZ.md) · tablas en [BRANDING.md §7](BRANDING.md) |
+| Léxico y voz completo: cada regla y cada prohibición con su razón | [docs/claude/LEXICO_Y_VOZ.md](docs/claude/LEXICO_Y_VOZ.md) · términos retirados en [lexico-canonico.json](knowledge_base/lexico-canonico.json) |
 | Design system completo | [BRANDING.md](BRANDING.md) |
 | La presentación | [docs/SERVILLETA.md](docs/SERVILLETA.md) |
 | Post-producción de reels (leer **antes** de ensamblar) | [scripts/dankoe-video/PIPELINE.md](scripts/dankoe-video/PIPELINE.md) |

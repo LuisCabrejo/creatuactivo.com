@@ -140,7 +140,7 @@ Detalle → [QUESWA.md](docs/claude/QUESWA.md#modifying-nexus-behavior).
 
 ## Léxico y voz
 
-El texto completo → [LEXICO_Y_VOZ.md](docs/claude/LEXICO_Y_VOZ.md); las tablas, en [BRANDING.md §7](BRANDING.md). **La fuente viva del copy es `knowledge_base/arsenal_inicial.txt`**: léala antes de escribir. ⏳ **Las prohibiciones caducan**: antes de invocar una, verifique que siga teniendo sentido. ⚠️ **La migración a léxico accesible ya está en código: nunca «corrija» copy accesible hacia el término viejo.**
+El texto completo → [LEXICO_Y_VOZ.md](docs/claude/LEXICO_Y_VOZ.md); lo retirado, con su regex y su fecha, en [lexico-canonico.json](knowledge_base/lexico-canonico.json) (BRANDING.md §7 es histórico desde el 11 dic 2026). **La fuente viva del copy es `knowledge_base/arsenal_inicial.txt`**: léala antes de escribir. ⏳ **Las prohibiciones caducan**: antes de invocar una, verifique que siga teniendo sentido. ⚠️ **La migración a léxico accesible ya está en código: nunca «corrija» copy accesible hacia el término viejo.**
 
 **Regla de oro**: el test de la abuela de 75 años. Audiencia panamericana, y siempre **usted**. Única excepción (Director, 16 nov 2026): en el Dashboard, al socio que le habla de tú se le responde de tú; lo decide el código de ese repo (`tratoDelSocio`).
 

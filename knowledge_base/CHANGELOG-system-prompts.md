@@ -6,6 +6,14 @@ Extraído del cuerpo de los prompts a partir de v27.1 para reducir overhead de t
 
 ---
 
+## v5.35 — «Sin rodeos» en lugar de «con franqueza»; ganocafe habla de usted (11 dic 2026)
+
+Director («hazlo»), con la auditoría de léxico de creatuactivo.com y queswa.app. Tres cambios, medidos antes con `claude-sonnet-4-6` por la Batch API (48 llamadas, 3 muestras por variante, ≈ US$0,44):
+- **Prompt maestro, bloque del Dashboard:** *«Si el dato no está: dígalo con franqueza»* → *«dígalo sin rodeos»*. Es el reemplazo que el léxico prescribe para una instrucción al modelo: nombrar la franqueza la dicta (Director, 29 ago). Solo cambia el canal `dashboard`; web y WhatsApp no tienen esa línea.
+- **Marca personal `v2.8_sin_rodeos_dic2026`:** la misma línea.
+- **ganocafe `v1.7_trato_usted_dic2026`:** el prompt no decía con qué trato hablar. Ahora dice *TRATO: de usted, siempre*, con dos ejemplos. Junto con el arsenal v2.1 en usted, el tuteo pasó de 20 apariciones en 6 respuestas a 0, y *Mapa de Salida* dejó de salir en la pregunta del negocio.
+- ⚠️ **Lo que se midió y NO se aplicó:** pasar a afirmativo el mapeo *«Ingreso pasivo es ingreso recurrente; reclutar es compartir su enlace; su red es su sistema de distribución»* (web y marca personal) y cambiar la lista *«No use: …»* de marca personal por una de palabras vigentes. Salió peor: sin el término viejo al lado del nuevo, el modelo deja de traducir *red* y la adopta (*«construye una red que produce»*, *«distribuidores en su red»*); en marca personal los términos retirados subieron de 10 a 15. El mapeo funciona como tabla de traducción de las palabras del prospecto, y se queda.
+
 ## v5.34 — Trámites, rótulos de precio y usos: solo los del material (7 dic 2026)
 
 Director («aprobados, publica»), tras la auditoría de la experiencia con Queswa: tres viñetas nuevas en la doctrina compartida, junto a «Los datos de respaldo». **Los pasos de un trámite** (inscribirse, comprar, cobrar, mover un código; documentos, país, plazos) son solo los del material; si no están, lo confirma el equipo y va su enlace. **Un precio va con su rótulo** (público o de distribuidor) tal como lo trae el material, y sin rótulo si no lo trae. **Para qué sirve un producto** se dice con las palabras del material, sin partes del cuerpo, síntomas ni usos añadidos. Los casos: a Víctor le compuso los pasos para inscribir a una persona en Bolivia; a Tadys le dio los precios públicos ($110.900) como «de distribuidor»; al Reskine le agregó «las articulaciones». Va en los tres canales. Tamaños: web 19.227 · WhatsApp 19.447 · Dashboard 17.286.

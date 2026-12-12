@@ -1,6 +1,6 @@
 {
-  "$comment": "Léxico canónico legible por máquina. FUENTE DE VERDAD: BRANDING.md §7 (+ Addendum 8–14 ago) y CLAUDE.md § Léxico y voz. Este archivo es su resumen operativo: lo que un auditor puede buscar con una expresión regular. Lo consume Dashboard/scripts/auditar-lexico.mjs. Cuando el Director retire o adopte un término, se agrega aquí la fila con su fecha — y el Dashboard se entera en la próxima auditoría. Las expresiones son sobre texto que ve una persona (copy y prompts), NUNCA sobre identificadores de código.",
-  "version": "2026-11-27",
+  "$comment": "Léxico canónico legible por máquina. FUENTE DE VERDAD: este archivo, marketing/CLAUDE.md § Léxico y voz y docs/claude/LEXICO_Y_VOZ.md (BRANDING.md §7 es histórico desde el 11 dic 2026: sus tablas de julio y su adenda de agosto ya no se aplican). Este archivo es el resumen operativo: lo que un auditor puede buscar con una expresión regular. Lo consume Dashboard/scripts/auditar-lexico.mjs. Cuando el Director retire o adopte un término, se agrega aquí la fila con su fecha — y el Dashboard se entera en la próxima auditoría. Las expresiones son sobre texto que ve una persona (copy y prompts), NUNCA sobre identificadores de código.",
+  "version": "2026-12-11",
   "activo_canonico": "sistema de distribución",
   "encabeza": "Desde el 26 nov 2026 (Director): el vehículo se presenta como «ser dueño de un sistema de distribución que cabe en su celular». «Activo» va al frente donde explica el nombre (H1 de la Home, WHY_01) y en la Presentación remata en la 5.3, siempre con su causa. Antes (1-2 nov): su propio activo (Director, 1-2 nov 2026): «activo» va al frente y «empresa de distribución moderna» lo concreta — «su propio activo: una empresa de distribución moderna que no depende de su presencia». «sistema de distribución» sigue siendo el nombre canónico del vehículo.",
   "sinonimos_vivos": [
@@ -35,7 +35,10 @@
         "canal:",
         "contactar el canal",
         "canal directo",
-        "el canal (est[aá]|queda|responde|no)"
+        "el canal (est[aá]|queda|responde|no)",
+        "el canal m[aá]s r[aá]pido",
+        "canal de venta directa",
+        "un canal (izquierd|derech|del Binario)"
       ]
     },
     {
@@ -53,7 +56,8 @@
       "desde": "2026-08-08",
       "nota": "El rol no se nombra como cargo.",
       "excepciones": [
-        "propietario del (número|dominio|dispositivo)"
+        "propietario del (número|dominio|dispositivo)",
+        "extracto propietario"
       ]
     },
     {
@@ -61,10 +65,20 @@
       "regex": "\\b(su|la|de la) organizaci[oó]n\\b",
       "vigente": "su sistema; y si el colectivo compra o consume, nombrar a quién: sus clientes, sus socios",
       "desde": "2026-08-09",
-      "nota": "Un sistema es una estructura y no consume.",
+      "nota": "Un sistema es una estructura y no consume. La regla vale para el colectivo del prospecto (LEXICO_Y_VOZ: «su organización» salió de los cuatro arsenales). En queswa.app «organización» nombra el árbol leído de Gano (línea descendente, búsqueda, datos de personas), y así quedó aprobado por el Director el 3 dic 2026 (linea-descendente/CLAUDE.md); las excepciones cubren ese uso, auditado el 11 dic 2026.",
       "excepciones": [
         "organización completa",
-        "organización de \\w+ (leída|derivada)"
+        "organización de \\w+ (leída|derivada)",
+        "organizaci[oó]n (leída )?de (Gano|\\$\\{|los l[ií]deres)",
+        "organizaci[oó]n leída",
+        "[Bb]uscar (en|mira) (toda )?la organizaci[oó]n",
+        "c[oó]digo de su organizaci[oó]n",
+        "la organizaci[oó]n de este lado",
+        "(cuentas|socios) de su organizaci[oó]n",
+        "comprando en su organizaci[oó]n",
+        "consultó en la organizaci[oó]n",
+        "personas de la organizaci[oó]n casan",
+        "Gano no comparte [^.]{0,40}de su organizaci[oó]n"
       ]
     },
     {
@@ -112,10 +126,10 @@
     },
     {
       "id": "arquitecto",
-      "regex": "\\bArquitectos? de (Patrimonio|Activos)\\b|\\bel Arquitecto\\b",
+      "regex": "\\bArquitectos? de (Patrimonio|Activos|Ecosistemas)\\b|\\bel Arquitecto\\b",
       "vigente": "socio",
       "desde": "2026-06-16",
-      "nota": "",
+      "nota": "11 dic 2026: suma «de Ecosistemas» (retirado en luiscabrejo.com/CLAUDE.md); «de Activos» ya cubre «de activos digitales».",
       "excepciones": []
     },
     {
@@ -140,7 +154,10 @@
       "vigente": "ingreso recurrente / estabilidad / tranquilidad",
       "desde": "2026-06-16",
       "nota": "",
-      "excepciones": []
+      "excepciones": [
+        "no se trata de lujos",
+        "cumplir tu palabra"
+      ]
     },
     {
       "id": "reclutar",
@@ -164,7 +181,10 @@
         "red social",
         "red WiFi",
         "red móvil",
-        "sin red"
+        "sin red",
+        "Revise la red",
+        "red log[ií]stica",
+        "la red de emprendedores"
       ]
     },
     {
@@ -208,7 +228,9 @@
       "vigente": "la fábrica / lo que ya está montado",
       "desde": "2026-08-03",
       "nota": "Jerga; falla el test Beto.",
-      "excepciones": []
+      "excepciones": [
+        "infraestructura (en la nube|de mensajer[ií]a)"
+      ]
     },
     {
       "id": "pipeline-copy",
@@ -255,17 +277,30 @@
     },
     {
       "id": "tuteo",
-      "regex": "\\b(tú|tus|puedes|tienes|quieres|verifica|ingresa|escribe|toca|sube|completa|intenta|describe|usa) \\b|\\bcontáctalo\\b",
+      "regex": "\\b(tú|tus|puedes|tienes|quieres|verifica|ingresa|escribe|toca|sube|completa|intenta|describe|usa) \\b|\\bcontáctalo\\b|\\b(prefieres|te gustar[ií]a|te atendemos|te escuch[eé]|escr[ií]benos|cu[eé]ntame)",
       "vigente": "siempre usted",
       "desde": "2026-05-28",
-      "nota": "Regla transversal; no requiere aprobación fila por fila. Excepción: el texto de la plantilla AUTHENTICATION de Meta, que no se puede editar.",
+      "nota": "Regla transversal; no requiere aprobación fila por fila. Excepción: el texto de la plantilla AUTHENTICATION de Meta, que no se puede editar. Excepciones del 11 dic 2026: el usted en indicativo se escribe igual que el imperativo de tú («me escribe por aquí», «se usa», «le toca»); el clítico delante o un sujeto delante lo separan. Las citas textuales de las investigaciones se quedan como se dijeron.",
       "excepciones": [
         "tratamos de tú",
         "de tú",
         "tú o usted",
         "usted o tú",
         "tuteo",
-        "tratamiento"
+        "tratamiento",
+        "\\b(me|se|le|les|lo|la|los|las|nos) (escribe|usa|completa|toca|describe|sube|verifica|ingresa|intenta)\\b",
+        "\\b(que|quien|quienes|cuando|c[oó]mo|no|si|usted|socio|persona|alumno|Queswa|sistema|equipo|distribuidor|cliente|Gemini|Deiss|Scalable|Bilbao|Whisper|Chrome|cerebro|informe|pol[ií]tica|investigaci[oó]n|bloque|ticket promedio|tarifa|n[uú]mero) (escribe|usa|completa|toca|describe|sube|verifica|ingresa|intenta)\\b",
+        "\\b(lista|interfaz|tabla|gu[ií]a|historia|rutina|presentaci[oó]n|trayectoria|experiencia|traducci[oó]n|generaci[oó]n|llamada|compra|pantalla|vio|copia) completa\\b",
+        "\\bcompleta (solo|la regla|el agente)\\b",
+        "\\btoca (hacer|redoblar|pasar|esperar|el mensual)\\b",
+        "\\b(Gano|Excel|cat[aá]logo) USA\\b",
+        "el tú va solo",
+        "citas escritas en tú",
+        "citas textuales",
+        "^cu[eé]ntame$",
+        "\\(prefiere\\|prefieres",
+        "quieres iniciar una nueva conversaci\\[",
+        "^(usa|escribe) (emojis|en min[uú]scula|sin tildes)"
       ]
     },
     {
@@ -373,6 +408,229 @@
       "excepciones": [
         "asistente de (Malasia|ventas de)"
       ]
+    },
+    {
+      "id": "oportunidad-de-negocio",
+      "regex": "\\boportunidad(es)? de negocios?\\b",
+      "vigente": "(eliminar; «la oportunidad» a secas es canon)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se elimina; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "propio-jefe",
+      "regex": "\\bpropio jefe\\b|\\btrabaj[ae] desde (la )?casa\\b",
+      "vigente": "(eliminar)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se elimina; BRANDING 7.2; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "convencer",
+      "regex": "\\bconvenc\\w+|\\bconvenz\\w+",
+      "vigente": "(eliminar; planta una objeción)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se elimina; commit 01d57ae6; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "convencional",
+        "convenci[oó]n",
+        "convencerl\\[oa\\]",
+        "\\|convence\\|",
+        "nada de convencer"
+      ]
+    },
+    {
+      "id": "directamente-proporcional",
+      "regex": "\\bdirectamente proporcional\\b|\\bmatem[aá]ticamente\\b",
+      "vigente": "(eliminar)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se elimina; auditar-frases-vetadas; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "consumo-diario",
+      "regex": "\\bconsumo diario\\b|\\bh[aá]bitos de consumo\\b",
+      "vigente": "(el marco del consumo diario se elimina)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se elimina; auditar-frases-vetadas; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "marco del consumo diario",
+        "vetado"
+      ]
+    },
+    {
+      "id": "filtrar-prospecto",
+      "regex": "\\bfiltr\\w* (a |al |a los |a las |los |las )?(prospectos?|interesados?|personas?|curiosos?|gente|candidatos?|contactos?)\\b|\\b(Queswa|el sistema|la IA|el asistente) (\\w+ )?filtr\\w+|\\bfiltro de (prospectos|interesados|personas)\\b",
+      "vigente": "conversar · madurar la decisión · reconocer quién está listo",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se cambia; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "\\[Google Callback\\]"
+      ]
+    },
+    {
+      "id": "equipo-directivo",
+      "regex": "\\bequipo directivo\\b",
+      "vigente": "equipo de creatuactivo.com",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se cambia; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "maestria-eam",
+      "regex": "\\bMaestr[ií]a\\b|\\bEAM\\b|\\bExpansi[oó]n\\s*[·/,-]\\s*Activaci[oó]n\\b",
+      "vigente": "Multiplicación (y el Método Comprobado: Compartir · Recibir)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se cambia; luiscabrejo CLAUDE.md; entra a este archivo en la auditoría de léxico del 11 dic 2026. «Maestría» como tercer paso del método se retiró (→ Multiplicación); «Centro de Maestría» es el nombre vivo de la academia de queswa.app (Dashboard/src/app/centro-de-maestria/CLAUDE.md, mapa del Director del 5 nov 2026) y se nombra completo, nunca «la Maestría» sola.",
+      "excepciones": [
+        "Centro de Maestr[ií]a",
+        "centro-de-maestria",
+        "^Maestr[ií]a$",
+        "«Maestr[ií]a»",
+        "\\[Maestr[ií]a\\]",
+        "counts\\.maestria",
+        "maestria = «",
+        "stage\\.\\w+\\.maestria"
+      ]
+    },
+    {
+      "id": "velocidades",
+      "regex": "\\b(\\d+|doce|dos|dobles?) velocidades\\b|\\bvelocidades de (ingreso|ganancia|cobro|pago)\\b|\\bDoble Velocidad\\b",
+      "vigente": "formas de ganar (doce, sin numerar)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se cambia; BRANDING 7.1; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "pasivo-suelto",
+      "regex": "\\bpasiv[oa]s?\\b",
+      "vigente": "recurrente",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se cambia; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "voz pasiva",
+        "ingresos\\? pasivos\\?",
+        "promotor pasivo",
+        "8,? pasivos"
+      ]
+    },
+    {
+      "id": "operar-usuario",
+      "regex": "\\b(usted|el socio|su sistema|el sistema|la maquinaria) (\\w+ )?oper(a|ar|an|ando)\\b|\\boperador(es)?\\b",
+      "vigente": "trabajar / funcionar; el socio decide · comparte · ve crecer",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se cambia; BRANDING 7.2; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "operador (m[oó]vil|de telefon|celular)",
+        "cada operador",
+        "prefijo",
+        "\\b(Responsable|Encargado|Operador) (del|de la|de) (tratamiento|informaci[oó]n|datos)",
+        "Ley 1266",
+        "Ley 1581",
+        "(del|al|el|para el) Operador\\b",
+        "Identificaci[oó]n del Operador",
+        "^Operador:",
+        "por un operador",
+        "arquitecto operador"
+      ]
+    },
+    {
+      "id": "escalar",
+      "regex": "\\bescal(ar|a|able|abilidad|ando|e)\\b",
+      "vigente": "multiplicar (escalar solo junto a multiplicar)",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en marketing/CLAUDE.md Se cambia; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "multiplic",
+        "\\b(la|una|esta|gran|peque[ñn]a|de|a|en) escala\\b",
+        "scale\\(",
+        "\\bescala de\\b",
+        "etapas-de-escala",
+        "\\.escala\\b",
+        "\\+ escala"
+      ]
+    },
+    {
+      "id": "embudo",
+      "regex": "\\bembudos?\\b",
+      "vigente": "flujo de prospectos",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en BRANDING 7.2 (Pipeline / Embudo); entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "meter-personas",
+      "regex": "\\bmeter (personas|gente)\\b",
+      "vigente": "lo que SÍ paga el plan",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en auditar-frases-vetadas; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "si se paga por meter"
+      ]
+    },
+    {
+      "id": "flujo-de-caja",
+      "regex": "\\bflujo de caja\\b",
+      "vigente": "ingreso / la plata",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en auditar-frases-vetadas; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "maquina-hibrida",
+      "regex": "\\bM[aá]quina H[ií]brida\\b",
+      "vigente": "los tres elementos",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en auditar-frases-vetadas; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "nombres-viejos-identidad",
+      "regex": "\\bSistema 4M\\b|\\bvidas transformadas\\b|\\b2[.,]847\\b|\\bPrograma (de )?Fundadores\\b|\\b150 cupos\\b|app\\.creatuactivo\\.com|\\bMapa de Salida\\b|\\bFramework IAA\\b|\\bReto de (5|cinco) d[ií]as\\b|\\bMotor Cognitivo\\b|\\b15 Diamantes\\b",
+      "vigente": "Visión 4M · Centro de Mando (queswa.app) · sin prueba social",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en luiscabrejo.com/CLAUDE.md (6–8 oct 2026); entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
+    },
+    {
+      "id": "constructor-visible",
+      "regex": "\\bConstructor(es|a|as)?\\b",
+      "vigente": "socio",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en luiscabrejo CLAUDE.md (Constructor user-facing); entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "constructor_",
+        "constructorId",
+        "/constructor",
+        "\\[[\\w ]+\\]",
+        "Constructor (ID|UUID|not found)",
+        "for constructor",
+        "constructor activo"
+      ]
+    },
+    {
+      "id": "dashboard-producto",
+      "regex": "\\b(el|su|del|al|mi) Dashboard\\b",
+      "vigente": "Centro de Mando",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en luiscabrejo CLAUDE.md («Dashboard» as a product name); entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": [
+        "\\[[\\w ]+\\]",
+        "WA_BRIDGE_SECRET",
+        "voyageai",
+        "console\\.anthropic",
+        "puente al Dashboard"
+      ]
+    },
+    {
+      "id": "nodos-viejos",
+      "regex": "\\bNodo de distribuci[oó]n\\b|\\bUnidad de Suministro\\b|\\bNodo Log[ií]stico\\b",
+      "vigente": "sistema de distribución",
+      "desde": "2026-12-11",
+      "nota": "Retirado antes en BRANDING 7.2; entra a este archivo en la auditoría de léxico del 11 dic 2026.",
+      "excepciones": []
     }
   ],
   "$comment_activo": "Desde el 1-2 nov 2026 (Director) «activo» ENCABEZA (Home, WHY_01/02, Presentación, reto) y «empresa de distribución moderna» lo concreta; ver «encabeza». Siguen las condiciones: nunca suelto (definido en la misma frase o detrás de su causa), nunca adjetivo de una persona, y «presencia» en vez de «estar encima». Historia, 12 sep 2026: «Activo» NO es un cuarto sinónimo del sistema: es lo que el sistema produce («su sistema de distribución le permite construir un activo que produce sin que usted tenga que estar encima»). Va siempre pegado a su causa (sus clientes siguen pidiendo) y nunca como adjetivo de una persona (en esta industria «activo» = al día con la compra mensual; del código sí: «su código está activo»).",

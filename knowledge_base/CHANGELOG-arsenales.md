@@ -8,6 +8,24 @@ Cada arsenal vive en `knowledge_base/<nombre>.txt`. Deploy, en un solo comando: 
 
 ## arsenal_inicial
 
+### v6.116 — Centro de Maestría con su nombre completo; el GEN5 sin el fantasma (11 dic 2026)
+
+Pedido del Director: «para mis decisiones, audita y aplica el léxico». Lo resolvió el canon, no una regla nueva.
+- **Centro de Maestría.** La regla «Maestría → Multiplicación» es para el tercer paso del método. *Centro de Maestría* es el nombre vivo de la academia de queswa.app (`Dashboard/src/app/centro-de-maestria/CLAUDE.md`, mapa del Director del 5 nov 2026). Los fragmentos que decían «la Maestría» sola ahora la nombran completa: `FREQ_35` (*…y la formación del Centro de Maestría está ahí cuando usted pueda*) y `FREQ_26` (*Y ahí tiene el Centro de Maestría, para su propia formación*). El encabezado `BLOQUE 8: METODOLOGÍA EAM` no se sirve y los IDs `EAM_*` son identificadores: se quedan.
+- Mismo día, **arsenal_avanzado v14.12**: `ADV_SIST_03` *De esa parte nos encargamos el Centro de Maestría y yo*. `ADV_VAL_01` pasa de *Eso que le nombraron como ingreso inmediato es el **Bono GEN5**: una comisión…* a *El **Bono GEN5** es una comisión por cada paquete empresarial que se compra en su sistema, hasta la quinta generación.* Así nombra la vía por lo que la mueve (LEXICO_Y_VOZ) y no repite el fantasma para corregirlo. El Índice y la pregunta conservan *ingreso inmediato*, porque así llega la búsqueda.
+  - **Medido** (`claude-sonnet-4-6`, canal web, N=3 por variante y pregunta, lote `msgbatch_01DWr9w9U5MfLYGmW3DnVgGE`, unos US$0,15 con la clave de pruebas). A *«Me hablaron del ingreso inmediato. ¿Qué es y cuánto paga?»*: con el texto anterior, Queswa dijo *ingreso inmediato* 3 de 3 veces; con el nuevo, 0 de 3. A *«¿Cómo se calcula el Bono GEN5 por cada paquete?»*: 0 de 3 con los dos textos, y el nuevo nombra el *paquete empresarial* 3 de 3 veces (el anterior, 1 de 3). Las cifras (150 USD en la primera generación, 20 USD de la segunda a la quinta) salieron iguales en las 12 respuestas.
+- Mismo día, **arsenal_12_niveles v6.28**: `INV_03` *Formación continua en el Centro de Maestría de queswa.app*.
+
+### v6.115 — Auditoría de léxico: multiplicar, Centro de Mando, respaldo (11 dic 2026)
+
+Aprobado por el Director («hazlo»), con la auditoría de léxico de creatuactivo.com y queswa.app contra `lexico-canonico.json`. Solo palabras; cifras, índices y estructura sin tocar.
+- `PERFIL_02` 🔒: *Eso es escalar.* → *Eso es multiplicar.* Dentro del candado; el fragmento ya decía *Las horas no se pueden multiplicar*, así que el remate cierra con la misma palabra. No tiene doble en `src/`. El Concepto Nuclear conserva *el eje es ESCALAR* (Director, 23 sep): es la idea, no la palabra, y no se sirve.
+- `FREQ_24`: *en su Dashboard ve cómo va su consumo* → *en su Centro de Mando*.
+- `FREQ_10`: *una infraestructura entera ya montada* → *todo un respaldo ya montado*, y *se apoya en esa infraestructura* → *en ese respaldo*.
+- Mismo día, **arsenal_avanzado v14.11**: `ADV_TECH_03` *El Dashboard:* → *El Centro de Mando:*; `ADV_SIST_01` *se apalanca en el movimiento del producto* → *se apoya*.
+- **arsenal_compensacion**, sin versión nueva ni despliegue: el Concepto Nuclear de la línea 1010 decía *Ganas el diferencial entre precio constructor y precio público*; queda *El socio gana el diferencial entre el precio de distribuidor y el precio público*. El Concepto Nuclear no se sirve; se corrige para quien edite.
+- Se queda `RETO_D77` (*usted recibe la infraestructura para tener… su propio negocio digital*): es lo que dice el video, y el Director lo permitió solo para ese fragmento (su Concepto Nuclear lo anota).
+
 ### v6.114 — `RETO_D45` y `RETO_D50`: los tres elementos con su nombre de hoy (7 dic 2026)
 
 Aprobado por el Director («a, b y c aprobados, publica»). Eran los dos últimos cuerpos del arsenal que decían *una máquina de ventas* y *una herramienta para multiplicar*, retirados del léxico desde el 26–27 nov.
@@ -3219,6 +3237,14 @@ Auditoría completa de los 11, y cierra la revisión de los siete archivos del c
 ---
 
 ## arsenal_ganocafe (tenant `ecommerce`)
+
+### v2.1 — De usted, y `NEGOCIO_01` sin el Mapa de Salida (11 dic 2026)
+
+Aprobado por el Director («hazlo»), con la auditoría de léxico. El canon es *usted* en todas partes y ganocafe.online era el único arsenal que tuteaba al cliente.
+- Todo el cuerpo pasa a *usted*: las preguntas de seguimiento (*¿Le muestro…?*, *¿Le cuento…?*, *¿Le ayudo…?*), el proceso de compra, la remisión al médico de `BENE_02` (*coméntelo con su médico*) y el código de distribuidor. Los `###` y los Índices se quedan con las palabras del cliente: solo sirven para la búsqueda.
+- `NEGOCIO_01`: salen *El Mapa de Salida* (nombre retirado) y *la arquitectura*, y con ellos la línea del *canal de información*. Queda: *Si lo que le interesa es construir un negocio alrededor de estos productos, el punto de partida es creatuactivo.com: ahí Queswa le explica cómo funciona.*
+- El prompt `ganocafe_main` no decía con qué trato hablar; desde hoy lo dice (ver CHANGELOG-system-prompts.md).
+- La cabecera decía v1.0 desde marzo; ahora dice v2.1.
 
 ### v2.0 — El arsenal sin guardarraíl tenía las declaraciones de salud más graves del corpus (26 ago 2026)
 

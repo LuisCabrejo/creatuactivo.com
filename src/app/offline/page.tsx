@@ -28,7 +28,7 @@ export default function OfflinePage() {
         {/* Descripción */}
         <p className="text-slate-400 text-lg mb-8 leading-relaxed">
           Parece que no tiene conexión a internet.
-          Verifica su conexión e intenta nuevamente.
+          Verifique su conexión e intente nuevamente.
         </p>
 
         {/* Botones de acción */}

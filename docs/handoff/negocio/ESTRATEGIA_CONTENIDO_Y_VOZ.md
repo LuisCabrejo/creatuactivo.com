@@ -2,7 +2,7 @@
 
 > Extraído de `CLAUDE.md` el 4 ago 2026. CLAUDE.md conserva solo la **regla de oro del léxico**, las **prohibiciones de alta frecuencia** y las **constantes canónicas**; todo lo demás (estrategia de tráfico, voz de 3 niveles, estado de la migración léxica, historia del fundador) vive aquí.
 >
-> Fuentes hermanas: [BRANDING.md §7](../../../BRANDING.md#7-léxico-queswa--vocabulario-canónico-aprobado--prohibido) (tablas completas aprobado/prohibido, ~60 términos) · [EPIPHANY_BRIDGE_OFICIAL.md](../../../EPIPHANY_BRIDGE_OFICIAL.md) (historia maestra) · [HANDOFF_CONTEXTO_COMPLETO.md](../../../HANDOFF_CONTEXTO_COMPLETO.md) (contexto de negocio).
+> Fuentes hermanas: [lexico-canonico.json](../../../knowledge_base/lexico-canonico.json) (términos retirados con su fecha; las tablas de BRANDING.md §7 son históricas desde el 11 dic 2026) · [EPIPHANY_BRIDGE_OFICIAL.md](../../../EPIPHANY_BRIDGE_OFICIAL.md) (historia maestra) · [HANDOFF_CONTEXTO_COMPLETO.md](../../../HANDOFF_CONTEXTO_COMPLETO.md) (contexto de negocio).
 
 ## 1. Two-Pronged Content Strategy (Enero 2026)
 

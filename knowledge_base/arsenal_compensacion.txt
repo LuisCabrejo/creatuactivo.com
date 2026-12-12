@@ -1007,7 +1007,7 @@ Si ya hace su recompra de 50 PV al mes, el Auto Envío le suma un producto sin c
 ### COMP_VENTA_01: "¿Puedo ganar vendiendo productos? / ¿Qué margen deja el producto?"
 **[Índice]:** Cuánto me deja la venta directa al detal, qué margen tiene, si además de las comisiones el producto vendido deja ganancia.
 
-**[Concepto Nuclear]:** Ganas el diferencial entre precio constructor y precio público.
+**[Concepto Nuclear]:** El socio gana el diferencial entre el precio de distribuidor y el precio público.
 
 **Ejemplo con Ganocafé 3 en 1:**
 | Concepto | Valor |

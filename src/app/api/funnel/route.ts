@@ -1,24 +1,21 @@
 /**
  * Copyright © 2025 CreaTuActivo.com
- * API Funnel — Calculadora de Días de Libertad
+ * API Funnel — eventos de página y guardado de leads
  *
- * Guarda leads de la calculadora en Supabase y dispara el primer correo
- * de la secuencia Soap Opera. Los funnels reto / mapa-de-salida / diagnóstico
- * de 5 días fueron eliminados (jul 2026); este endpoint conserva solo la
- * calculadora y los eventos de tracking de página.
+ * Los funnels reto / diagnóstico de 5 días se eliminaron en jul 2026; la
+ * calculadora, su correo de bienvenida y la secuencia de correos, el 11 dic
+ * 2026 (auditoría de léxico: la página ya no existía desde el 1 oct). Hoy el
+ * único evento que llega es `vio_catalogo`, desde /productos.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { Resend } from 'resend';
-import { render } from '@react-email/render';
-import { Email1Backstory } from '@/emails/soap-opera';
 import { esPeticionLocal } from '@/lib/entorno-local';
 
 const DASHBOARD_URL = process.env.DASHBOARD_URL || 'https://queswa.app'
 
 // Eventos que son solo tracking de página (no requieren email)
-const PAGE_VIEW_STEPS = ['vio_pagina_gracias', 'vio_catalogo', 'vio_calculadora', 'vio_bridge_auditoria']
+const PAGE_VIEW_STEPS = ['vio_pagina_gracias', 'vio_catalogo', 'vio_bridge_auditoria']
 
 // Notifica al constructor en el dashboard (fire-and-forget)
 async function notifyConstructor(constructorId: string, title: string, body: string, url = '/centro-de-expansion') { // 18 oct 2026: /inteligencia/primer-iniciar ya no existe en queswa.app (404 al tocar el aviso)
@@ -73,15 +70,6 @@ async function avisoCatalogoPermitido(fingerprint: unknown): Promise<{ avisar: b
     console.warn('⚠️ [FUNNEL] No se pudo comprobar el aviso del catálogo:', e)
     return { avisar: true, nombre: null }
   }
-}
-
-// Lazy initialization de Resend client
-let resendClient: Resend | null = null;
-function getResendClient(): Resend {
-  if (!resendClient) {
-    resendClient = new Resend(process.env.RESEND_API_KEY);
-  }
-  return resendClient;
 }
 
 // Lazy initialization de Supabase client
@@ -152,48 +140,11 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    if (data.step === 'vio_calculadora' && constructorRef && avisaAlSocio) {
-      notifyConstructor(
-        constructorRef,
-        `🧮 Su prospecto está usando la Calculadora`,
-        `Alguien referido por usted está usando la Calculadora de Días de Libertad.`
-      )
-    }
-
-    if (data.step === 'calculator_completed' && constructorRef && avisaAlSocio) {
-      const nombre = data.name?.split(' ')[0] || 'Un prospecto'
-      notifyConstructor(
-        constructorRef,
-        `✅ ¡${nombre} completó la Calculadora!`,
-        `${nombre} acaba de ver su número de Días de Libertad y entró al embudo.`
-      )
-    }
     // ─────────────────────────────────────────────────────────────────────────
 
     // Si es solo evento de página (sin email), registrar y salir
     if (isPageViewEvent) {
       console.log('📍 [FUNNEL] Page view:', data.step, '| fingerprint:', data.fingerprint, '| ref:', constructorRef)
-
-      // Para vio_calculadora: actualizar DB para disparar Supabase Realtime → bell del dashboard
-      if (data.step === 'vio_calculadora' && data.fingerprint && constructorRef) {
-        ;(async () => {
-          const { data: uuidData } = await getSupabaseClient()
-            .from('private_users')
-            .select('id')
-            .eq('constructor_id', constructorRef)
-            .maybeSingle()
-          const uuid = (uuidData as any)?.id
-          if (uuid) {
-            await (getSupabaseClient().rpc as any)('update_prospect_data', {
-              p_fingerprint_id: data.fingerprint,
-              p_data: { interest_level: 5 },
-              p_constructor_id: uuid,
-            })
-            console.log('✅ [FUNNEL] Prospect actualizado por vio_calculadora')
-          }
-        })().catch(() => {})
-      }
-
       return NextResponse.json({ success: true, message: 'Evento de página registrado' })
     }
 
@@ -225,14 +176,7 @@ export async function POST(request: NextRequest) {
     if (data.passiveIncome) prospectData.calculator_passive_income = data.passiveIncome;
     if (data.freedomDays !== undefined) prospectData.calculator_freedom_days = data.freedomDays;
 
-    // Nivel de interés basado en el paso del funnel
-    if (data.step === 'calculator_completed') {
-      prospectData.interest_level = 6;
-      prospectData.calculator_completed = true;
-      prospectData.calculator_completed_at = new Date().toISOString();
-    } else {
-      prospectData.interest_level = 4;
-    }
+    prospectData.interest_level = 4;
 
     // Resolver el UUID del constructor a partir del constructorRef (slug)
     let constructorUUID: string | null = null
@@ -313,13 +257,6 @@ export async function POST(request: NextRequest) {
         });
     }
 
-    // Enviar primer email de la secuencia (async, no bloquea la respuesta)
-    if (data.step === 'calculator_completed' && data.email) {
-      sendFirstEmail(data.email, data.name, data.freedomDays).catch(err => {
-        console.error('❌ [FUNNEL] Error Email 1:', err);
-      });
-    }
-
     return NextResponse.json({
       success: true,
       message: 'Lead guardado exitosamente',
@@ -332,49 +269,6 @@ export async function POST(request: NextRequest) {
       { error: 'Error interno del servidor' },
       { status: 500 }
     );
-  }
-}
-
-// Función para enviar el primer email de la secuencia
-async function sendFirstEmail(
-  email: string,
-  name: string | null,
-  freedomDays: number | null
-) {
-  const firstName = name?.split(' ')[0] || 'Hola';
-
-  try {
-    const trackingUrl = `https://creatuactivo.com/api/email-open?e=${Buffer.from(email.toLowerCase()).toString('base64')}&id=1`
-    const emailHtml = await render(
-      Email1Backstory({ firstName, freedomDays: freedomDays || 0, trackingUrl })
-    );
-
-    const { data, error } = await getResendClient().emails.send({
-      from: 'Luis de CreaTuActivo <hola@creatuactivo.com>',
-      to: [email],
-      replyTo: 'hola@creatuactivo.com',
-      subject: `${firstName}, tu resultado + mi historia`,
-      html: emailHtml,
-    });
-
-    if (error) {
-      console.error('❌ [EMAIL] Error:', error);
-      return;
-    }
-
-    console.log('📧 [EMAIL] Enviado a', email, '| ID:', data?.id);
-
-    // Actualizar el lead con el tracking
-    await getSupabaseClient()
-      .from('funnel_leads')
-      .update({
-        last_email_sent: 1,
-        last_email_sent_at: new Date().toISOString(),
-      })
-      .eq('email', email.toLowerCase());
-
-  } catch (err) {
-    console.error('❌ [EMAIL] Exception:', err);
   }
 }
 

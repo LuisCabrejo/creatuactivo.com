@@ -227,27 +227,20 @@ Fundamento (investigación corporativa Salesforce/Intercom/HubSpot): el traspaso
 | `/api/nexus/tts` | Edge | 30s | TTS: ElevenLabs → OpenAI fallback |
 | `/api/voice-command` | Node | 60s | Voice pipeline: Whisper → Haiku → ElevenLabs |
 | `/api/nexus/consumer-cron` | Edge | 60s | Legacy queue consumer |
-| `/api/funnel` | Node | 10s | Calculadora de Días de Libertad → soap-opera (Email1) + tracking de página |
+| `/api/funnel` | Node | 10s | Tracking de página (hoy solo llega `vio_catalogo`, desde /productos) + guardado de leads con correo. La calculadora, su correo de bienvenida y la secuencia soap-opera se borraron el 11 dic 2026 |
 | `/api/subscribe` | Node | — | Newsletter "Suscríbete" (jun 2026) — upsert `funnel_leads` (source `newsletter`) + adjunta correo al prospecto (update_prospect_data) + bienvenida institucional (Equipo CreaTuActivo) + aviso a `sistema@`. Single opt-in; pendiente double opt-in + envío real. Ver [[project_newsletter_suscripcion]] |
-| `/api/fundadores` | Node | 10s | Founder registration |
-| `/api/cron/process-emails` | Node | 60s | Soap Opera sequence |
-| `/api/emails/send-sequence` | Node | 30s | Generic email dispatch |
 | `/api/cron/wa-lunes-socio` | Node | 300s | **Mensaje de los lunes a cada distribuidor**, lunes 13:00 UTC = 08:00 Bogotá. Lógica en `src/lib/wa-lunes-socio.ts`: `private_users` activos con WhatsApp y rol constructor, menos las cuentas de sistema. ⭐ **Desde el 5 oct 2026 es el MODO WAZE** (Director): Queswa trabaja con un propósito —el destino del socio—, no con tareas. **Dos plantillas según `socio_referencias`**: `lunes_socio_v8_ruta` a quien anotó las tres (punto de partida, destino y razón con SUS cifras de gasto · [Actualizar destino]) y `lunes_socio_v8` a los demás («¿Ya conoce mi modo Waze?» · [Anotarlo ahora] abre el formulario «Su destino» sin salir de WhatsApp · [Recuérdemelo a las 2], que deja un acuerdo que cumple `/api/cron/wa-acuerdos`). Al guardar el formulario, el nodo 1.391 escribe en la tabla que lee el Dashboard y confirma con un botón que abre queswa.app con la sesión iniciada (`/api/auth/enlace-canal` del Dashboard); si la vida que quiere queda por debajo de lo que necesita hoy, pregunta y reabre el formulario (`cifraDudosa`). ⛔ «Le marco la ruta», nunca «lo llevo»: llevarlo es prometer el resultado. ⛔ El Director descartó en este mensaje ofrecer tareas («¿a quién tiene en mente? Le redacto»): es de propósito. `SEMANA_EN_SALUDO_SOCIO` va en `null`. 🛑 **Una plantilla nueva cada semana** (Director, 20 sep): el texto se aprueba en el chat → se somete con nombre nuevo y se verifica la categoría con `--estado` → al aprobarse se cambian juntos `PLANTILLA_LUNES_SOCIO`/`PLANTILLA_LUNES_RUTA`, los cuerpos y `SEMANA_EN_SALUDO_SOCIO` → la anterior se borra **después** del envío; si la nueva no está aprobada, sale la vigente sin tocar el código. Meta las aprueba MARKETING aunque se sometan UTILITY (~90 pesos, cuenta contra la calificación del número, **no llega a EE. UU.**: a Susana se le manda por correo). 🔴 **La ventana se decide ANTES de enviar** (`src/lib/wa-ventana.ts`): fuera de ella la API acepta el texto libre con 200 + wamid y lo tumba después (131047); dentro, sale el mismo texto con sus botones, sin costo. **Semanal a quien le escribió a Queswa en 30 días, cada 4 semanas al que calla** (`--todos` la salta una vez, como el 5 oct); uno por socio y semana ISO en `wa_lunes_socio_envios` (llave única: una marca de pausa ocupa la semana); horas de silencio 21–07; el envío queda en `nexus_conversations`. `?dry=1` lista sin enviar, `?forzar=1` fuera de lunes. A mano: `npx tsx scripts/enviar-lunes-socio.mts [--todos] [--enviar] [--solo <id> --gancho --plantilla]`. Detalle de la historia en el CLAUDE.md del Dashboard, «Canal de WhatsApp → Mensaje de los lunes» |
 | `/api/cron/wa-pendientes-socio` | Node | 60s | **Los pendientes del socio en modo Waze** (6 oct 2026, aprobado por el Director), jueves 14:00 UTC = 09:00 Bogotá, uno por socio y semana. A quien le falte algo en Ajustes de Cuenta —destino, contraseña de Gano, foto o notificaciones (`push_subscriptions.is_active`)—, plantilla `ruta_pendientes_v1` («estoy en modo Waze para usted… me falta {lista}: cada cosa le abre algo» · [Ver qué me abre]); el botón (nodo 1.394) trae solo lo que le falta, cada cosa con lo que le abre, y el botón a sus Ajustes en la sección que toca. Lógica en `src/lib/wa-pendientes-socio.ts`; la marca de la semana va en `nexus_conversations.metadata.nodo`. ⚠️ En iPhone las notificaciones solo se activan desde la app instalada. `?dry=1` lista sin enviar |
 | `/api/cron/vigilar-motor` | Node | 60s | **Vigilante de las claves de Anthropic y de Voyage** (18 sep 2026; Voyage desde el 3 dic 2026): un token a Haiku y un vector de Voyage cada 15 min, una fila por servicio en `alertas_sistema`; correo a `ALERTA_SISTEMA_EMAIL` (lista por coma; default sistema@ + luiscabrejo7@gmail.com) al caer, al recuperarse y cada 6 h mientras siga caído. Lógica en `src/lib/vigilar-motor.ts` · `?simular=facturacion` · `?sin_correo=1` |
 | `/api/constructor/[id]` | Node | 10s | Constructor dashboard |
-| `/api/fundadores/pre-registro` | Node | 10s | Pre-registration flow |
-| `/api/fundadores/registro-diciembre` | Node | 10s | Legacy December registration |
 | `/api/track/video` | Edge | — | ⚠️ Legacy — las páginas `dia-1..5` de la Auditoría que reportaban aquí fueron eliminadas (jul 2026) |
 | `/api/track/engagement` | Edge | — | Reel engagement tracker — merge **sin retroceder** (`Math.max` numéricos / OR lógico bools) sobre `device_info` vía `update_prospect_data`; dispara webhook Supabase → push en queswa.app. Campos = contrato cerrado con el Dashboard (ver [Video y Reels](./WEB_Y_OPERACION.md#video-y-reels)) |
-| `/api/email-open` | Node | — | Email open pixel tracker |
 | `/api/logo-email` | Edge | — | Logo dinámico (Quiet Luxury) renderizado para emails |
 | `/api/whatsapp/webhook` | Node | 150s | WABA inbound — adaptador de canal WhatsApp → motor `/api/nexus` (ver [Estado integración WABA](#1-nexus-ai-chatbot)) |
 | `/api/test-resend` | Node | — | Dev/debug only (not for production use) |
 
 **Vercel Cron Schedules** (vercel.json):
 ```
-/api/cron/process-emails       → 0 14 * * *   (9:00 Bogotá — secuencia de correos)
 /api/cron/wa-acuerdos          → 0 * * * *    (cada hora — Queswa cumple lo que prometió escribir, incluido el «Recuérdemelo a las 2»)
 /api/cron/wa-lunes-socio       → 0 13 * * 1   (lunes 8:00 Bogotá — el mensaje de los lunes, modo Waze)
 /api/cron/vigilar-motor        → */15 * * * * (claves de Anthropic y Voyage vivas; correo al cambiar de estado)
@@ -259,7 +252,7 @@ Fundamento (investigación corporativa Salesforce/Intercom/HubSpot): el traspaso
 **Important**: Cron routes require `CRON_SECRET` env var for authorization.
 
 **`/api/funnel` — `PAGE_VIEW_STEPS`** (eventos de tracking que no requieren email):
-`vio_pagina_gracias`, `vio_catalogo`, `vio_calculadora`, `vio_bridge_auditoria`
+`vio_pagina_gracias`, `vio_catalogo`, `vio_bridge_auditoria` (`vio_calculadora` salió el 11 dic 2026 con la calculadora)
 
 **Tracking events de video** (páginas `dia-1` a `dia-5`, reportan a `/api/nexus`):
 - `video_play_moduloXX` — al iniciar reproducción
@@ -637,10 +630,7 @@ import type { Z } from '@/types/Z'  // → src/types/Z
 - `tts-normalize.ts` - `normalizarParaVoz()` — convierte símbolos y abreviaturas a palabras antes del TTS (sin esto el motor lee "$200 USD" como "dollar sign 200 U-S-D"). **Fuente única** compartida por `/api/voice-command` y `/api/nexus/tts`
 
 **Email Templates** (in `src/emails/`):
-- `soap-opera/` - Soap Opera sequence (Dia1-5)
-- `FounderConfirmation.tsx` - Founder registration confirmation
-- `Reto12DiasConfirmation.tsx` - 12-level challenge confirmation
-- `PreRegistroAdmin.tsx`, `PreRegistroUser.tsx` - Pre-registration emails
+- ⛔ **Borrados el 11 dic 2026** (auditoría de léxico; nadie los llamaba o solo los llamaban rutas de páginas ya eliminadas): la secuencia `soap-opera/` (Email1-5), `FounderConfirmation`, `Reto12DiasConfirmation`, `PreRegistroAdmin` y `PreRegistroUser`, junto con `/api/fundadores/*`, `/api/cron/process-emails` (y su cron en `vercel.json`), `/api/emails/send-sequence` y `/api/email-open`. El Dashboard borró su copia de `FounderConfirmation` el mismo día.
 
 **Prospect Data Flow**:
 1. Browser → `tracking.js` → RPC `identify_prospect`
@@ -682,7 +672,6 @@ Inventario centralizado de código y rutas legacy. Cada ítem mantiene su nota d
 | RPC `match_documents` + columna `embedding` (1536) | Muerto — camino TS retirado 7 ago 2026 | El RPC compara contra `embedding` (512 rellenado a 1536) y las funciones que lo llamaban mandaban el vector sin rellenar: fallaban siempre. La búsqueda viva es **en memoria** sobre `embedding_512` (`getArsenalFragments` → `searchSimilarDocuments`). La función SQL y la columna siguen en la BD; el Dashboard conserva la misma copia muerta |
 | `src/components/nexus/NEXUSFloatingButton.tsx` | Sin uso | Reemplazado por `UnifiedQueswaOrb`, que también escucha `open-queswa`; solo lo exporta `nexus/index.ts` |
 | `/reto-5-dias/*` · `/mapa-de-salida/*` · `/auditoria-confirmada` · `/empresa-digital/*` · `/diagnostico` · `/confirmacion` | ✅ Eliminadas (jul 2026, `ca6ff59`) | Funnel muerto retirado — páginas + redirects borrados; URLs viejas del funnel → Home (301) |
-| `/api/fundadores/registro-diciembre` | Legacy | Registro Diciembre — reemplazado por flujo Founder actual |
 | `/api/test-resend`, `/api/test-reto-email` | Dev only | No para producción |
 | `scripts/actualizar-system-prompt-whatsapp-v1.mjs` | Legacy — **borrable** | Quedó huérfano con el prompt único (4 sep 2026): hoy los dos canales se despliegan con `actualizar-system-prompt-queswa.mjs`. ⚠️ Esta fila decía que el vigente era `...-whatsapp-v4.mjs`, **que no existe** — auditado 6 sep 2026 |
 | `*.tsx.bak` | Respaldos inactivos | Nunca editar |

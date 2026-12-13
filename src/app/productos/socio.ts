@@ -10,7 +10,7 @@
 
 import { cache } from 'react'
 import { createClient } from '@supabase/supabase-js'
-import type { Socio } from './page'
+import type { Socio } from './CatalogoTienda'
 import { tienePagoGano } from '@/lib/socio-ref'
 import { CATALOGOS, paisCatalogo, type PaisCatalogo } from './catalogo'
 

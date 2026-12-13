@@ -19,7 +19,7 @@
  */
 
 import { permanentRedirect, redirect } from 'next/navigation'
-import CatalogoTienda from '../../page'
+import CatalogoTienda from '../../CatalogoTienda'
 import { CATALOGOS, marcaCatalogo, type PaisCatalogo } from '../../catalogo'
 import { tarjetaProducto } from '../../og'
 import { resolver, aSocio, paisDeLaVisita } from '../../socio'

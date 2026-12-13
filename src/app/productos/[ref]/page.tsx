@@ -21,7 +21,7 @@
  */
 
 import { permanentRedirect } from 'next/navigation'
-import CatalogoTienda from '../page'
+import CatalogoTienda from '../CatalogoTienda'
 import { tarjetaCatalogo, tarjetaLinea } from '../og'
 import { resolver, aSocio, paisDeLaVisita } from '../socio'
 

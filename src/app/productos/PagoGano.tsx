@@ -31,7 +31,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { Truck, Building2, Landmark, Banknote, ChevronLeft, CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react'
-import type { Socio } from './page'
+import type { Socio } from './CatalogoTienda'
 import { productData, pesos } from './catalogo-datos'
 import { DEPARTAMENTOS_CON_ENVIO, OFICINAS_GANO, oficinaGano, direccionOficina } from '@/lib/gano-inventario'
 

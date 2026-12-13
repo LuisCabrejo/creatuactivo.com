@@ -9,10 +9,7 @@
  */
 
 import type { Metadata } from 'next'
-import { productData, LINEAS, PREGUNTAS, imagenVitrina } from './catalogo-datos'
 import { TARJETA_CATALOGO } from './og'
-import { urlPaginaProducto, POLITICA_DEVOLUCION } from './paginas-producto'
-import SoloEnCatalogo from './SoloEnCatalogo'
 
 // URL base del sitio - AJUSTA ESTO A TU DOMINIO REAL
 const siteUrl = 'https://creatuactivo.com'
@@ -66,71 +63,10 @@ export const metadata: Metadata = {
 }
 
 /**
- * Datos estructurados del catálogo (17 oct 2026).
- *
- * Antes: un solo Product (el 3 en 1) con «beneficios para el sistema inmunológico,
- * energía y concentración», un FAQPage con «hongo medicinal», «fortalecer el sistema
- * inmunológico», «reducir estrés», «35% de descuento» y un «envío gratis desde
- * $150.000» que no existe, y una Organization descrita con léxico retirado. Era lo
- * que Google leía de esta página aunque el texto visible ya se hubiera limpiado.
- *
- * Ahora: la lista de los 22 productos con su precio (ItemList de Product/Offer) y
- * las mismas preguntas que se ven en la página (PREGUNTAS de catalogo-datos.ts).
+ * Datos estructurados del catálogo: viven en page.tsx, solo en /productos (13 dic
+ * 2026). Aquí envolvían también los catálogos de los socios de otros países, que los
+ * llevaban escondidos en los datos de la página. La historia, en page.tsx.
  */
-export default function ProductosLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const listaSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Catálogo Gano Excel',
-    // Sin las promociones de Gano: son temporales y no van en los datos para buscadores.
-    itemListElement: LINEAS.flatMap((l) => l.ids).filter((id) => !productData[id].promocion).map((id, i) => {
-      const p = productData[id]
-      // El producto con página propia (paginas-producto.ts) apunta a ella.
-      const propia = urlPaginaProducto(id)
-      return {
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'Product',
-          ...(propia ? { url: propia } : {}),
-          name: p.name,
-          description: p.shortDescription,
-          image: `${siteUrl}${imagenVitrina(id)}`,
-          brand: { '@type': 'Brand', name: 'Gano Excel' },
-          offers: {
-            '@type': 'Offer',
-            url: propia ?? `${siteUrl}/productos`,
-            priceCurrency: 'COP',
-            price: String(p.price),
-            availability: 'https://schema.org/InStock',
-            hasMerchantReturnPolicy: POLITICA_DEVOLUCION,
-          },
-        },
-      }
-    }),
-  }
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: PREGUNTAS.map((q) => ({
-      '@type': 'Question',
-      name: q.p,
-      acceptedAnswer: { '@type': 'Answer', text: q.r },
-    })),
-  }
-
-  return (
-    <>
-      <SoloEnCatalogo>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listaSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      </SoloEnCatalogo>
-      {children}
-    </>
-  )
+export default function ProductosLayout({ children }: { children: React.ReactNode }) {
+  return children
 }

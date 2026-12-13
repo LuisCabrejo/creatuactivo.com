@@ -13,9 +13,9 @@
  *   · Los productos, el precio y la presentación: la tienda de Gano iTouch Panamá
  *     (ganoitouchpanama.com), leída el 13 dic 2026. El back office de Panamá no
  *     tiene pedidos en línea. En dólares, sin impuesto (los recibos de 2024 lo traen
- *     en 0). El precio de la tienda se toma como el del distribuidor: para comprar
- *     pide el código de afiliado, y en 2024 el 3 en 1 costaba $22 al distribuidor y
- *     $29 al público. Queda por confirmar con la primera compra.
+ *     en 0). El precio de la tienda es el del distribuidor: el Director lo confirmó
+ *     el 13 dic 2026 en el checkout, con la sesión de la socia (los precios cuadran
+ *     uno por uno). En 2024 el 3 en 1 costaba $22 al distribuidor y $29 al público.
  *   · Las fotos: las de Ecuador (public/productos/panama), que son las mismas cajas
  *     PIOIR, Luvoco, ShokoRico y RESkINE.
  *   · El Rooibos va como «No disponible» (Director, 13 dic 2026): la tienda lo tiene
@@ -23,8 +23,9 @@
  *     entra al carrito (`agotado`, catalogo-datos.ts). La foto es la caja PIOIR de
  *     Perú: la de la tienda parece hecha por computador. Cuando llegue, se le quita
  *     `agotado` y se le pone la presentación que dé la tienda.
- *   · Quedan fuera: el Gano Plus (sin presentación y con los puntos copiados de otra
- *     ficha) y la máquina Luvoco (sin puntos). Panamá no vende cuidado personal.
+ *   · Quedan fuera: el Gano Plus ($189, 105 PV y 115 CV confirmados por el Director el
+ *     13 dic 2026, pero la tienda no da la presentación) y la máquina Luvoco (sin
+ *     puntos). Panamá no vende cuidado personal.
  *
  * EL COPY VENDE CON LA ESCENA, EN PANAMEÑO (13 dic 2026, Director: «deben ser textos
  * que causen emociones» y «me gusta que aplique regionalismos de cada país»). La

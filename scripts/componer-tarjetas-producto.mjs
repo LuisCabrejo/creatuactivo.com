@@ -18,7 +18,7 @@
  * La versión del nombre sale de src/app/productos/og.ts.
  *
  * node scripts/componer-tarjetas-producto.mjs           (todas)
- * node scripts/componer-tarjetas-producto.mjs brasil    (solo las de una carpeta: usa, brasil, bolivia, chile, peru, ecuador)
+ * node scripts/componer-tarjetas-producto.mjs brasil    (solo las de una carpeta: usa, brasil, bolivia, chile, peru, ecuador, panama)
  */
 import sharp from 'sharp';
 import { readFileSync, readdirSync, mkdirSync, statSync, existsSync } from 'fs';
@@ -60,6 +60,9 @@ for (const f of readdirSync(PERU).filter((f) => f.endsWith('.png'))) fuentes.pus
 // Ecuador (13 dic 2026): las cajas PIOIR, las mismas de Perú y Bolivia, en tarjetas/ecuador/.
 const ECUADOR = join(RAIZ, 'public/productos/ecuador');
 for (const f of readdirSync(ECUADOR).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(ECUADOR, f), join(DESTINO, 'ecuador')]);
+// Panamá (13 dic 2026): las mismas cajas de Ecuador, en tarjetas/panama/.
+const PANAMA = join(RAIZ, 'public/productos/panama');
+for (const f of readdirSync(PANAMA).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(PANAMA, f), join(DESTINO, 'panama')]);
 
 const v = version();
 const solo = process.argv[2];

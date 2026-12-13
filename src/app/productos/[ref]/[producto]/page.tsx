@@ -85,7 +85,7 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     // y lo que comparten los socios también le suma en Google.
     alternates: { canonical: (pais === 'CO' && urlPaginaProducto(id)) || 'https://creatuactivo.com/productos' },
     openGraph: {
-      title: p.name, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'BO' ? 'es_BO' : pais === 'CL' ? 'es_CL' : pais === 'PE' ? 'es_PE' : pais === 'EC' ? 'es_EC' : pais === 'US' ? 'es_US' : 'es_CO', type: 'website',
+      title: p.name, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'BO' ? 'es_BO' : pais === 'CL' ? 'es_CL' : pais === 'PE' ? 'es_PE' : pais === 'EC' ? 'es_EC' : pais === 'PA' ? 'es_PA' : pais === 'US' ? 'es_US' : 'es_CO', type: 'website',
       // Cada producto con su tarjeta, también los de Estados Unidos (27 nov 2026).
       images: [tarjetaProducto(id, p.name, pais)],
     },

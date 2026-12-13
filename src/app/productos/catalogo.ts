@@ -32,6 +32,9 @@
  * Ecuador (13 dic 2026, catalogo-ecuador.ts) igual: ocho productos en dólares con
  * IVA, el registro ARCSA y las leyendas de Gano en cada ficha, y el pedido directo
  * al socio.
+ *
+ * Panamá (13 dic 2026, catalogo-panama.ts) igual: trece productos en dólares, con la
+ * leyenda de Gano iTouch Panamá en cada ficha, y el pedido directo al socio.
  */
 
 import { productData, LINEAS, PREGUNTAS, MAS_PEDIDO, imagenVitrina, pesos, type Product } from './catalogo-datos'
@@ -41,9 +44,10 @@ import { productDataBO, LINEAS_BO, PREGUNTAS_BO, MAS_PEDIDO_BO, bolivianos } fro
 import { productDataCL, LINEAS_CL, PREGUNTAS_CL, MAS_PEDIDO_CL, pesosChilenos } from './catalogo-chile'
 import { productDataPE, LINEAS_PE, PREGUNTAS_PE, MAS_PEDIDO_PE, dolaresPeru } from './catalogo-peru'
 import { productDataEC, LINEAS_EC, PREGUNTAS_EC, MAS_PEDIDO_EC, dolaresEcuador } from './catalogo-ecuador'
+import { productDataPA, LINEAS_PA, PREGUNTAS_PA, MAS_PEDIDO_PA, dolaresPanama } from './catalogo-panama'
 import { TEXTOS, type TextosTienda } from './textos-tienda'
 
-export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO' | 'CL' | 'PE' | 'EC'
+export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO' | 'CL' | 'PE' | 'EC' | 'PA'
 
 export interface Catalogo {
   pais: PaisCatalogo
@@ -76,7 +80,7 @@ export interface Catalogo {
 
 /**
  * La marca del catálogo (13 dic 2026, Director): donde Gano opera como Gano iTouch
- * (Bolivia, Chile, Perú, Ecuador), el catálogo se llama así; en Colombia, Estados
+ * (Bolivia, Chile, Perú, Ecuador, Panamá), el catálogo se llama así; en Colombia, Estados
  * Unidos y Brasil sigue siendo Gano Excel. Gano Excel queda como quien fabrica.
  */
 const MARCA_ITOUCH: Partial<Record<PaisCatalogo, string>> = {
@@ -84,6 +88,7 @@ const MARCA_ITOUCH: Partial<Record<PaisCatalogo, string>> = {
   CL: 'Gano iTouch Chile',
   PE: 'Gano iTouch Perú',
   EC: 'Gano iTouch Ecuador',
+  PA: 'Gano iTouch Panamá',
 }
 
 /** «Gano iTouch Perú» en los países iTouch; «Gano Excel» en los demás. */
@@ -159,6 +164,17 @@ export const CATALOGOS: Record<PaisCatalogo, Catalogo> = {
       paso3Texto: () => 'Acuerdan el pago y la entrega.',
     },
   },
+  PA: {
+    pais: 'PA', productos: productDataPA, lineas: LINEAS_PA, preguntas: PREGUNTAS_PA, masPedido: MAS_PEDIDO_PA,
+    imagen: (id) => productDataPA[id]?.image ?? '', precio: dolaresPanama, claveCarrito: 'carrito_catalogo_pa',
+    idioma: 'es', moneda: 'dólares', pedidoPorWhatsApp: true, pedidoAlSocio: true,
+    textos: {
+      bajada: 'Café, chocolate, cereal y cápsulas de Gano iTouch. Elija aquí y envíe su pedido por WhatsApp.',
+      rol: 'Distribuidor independiente · Fabrica Gano Excel',
+      paso2: ['Envíelo por WhatsApp', 'Le llega directo a su distribuidor, con los productos y el total en dólares.'],
+      paso3Texto: () => 'Acuerdan el pago y la entrega.',
+    },
+  },
 }
 
 /** Los textos de la vitrina de un catálogo: los de su idioma, con los propios del país encima. */
@@ -167,9 +183,9 @@ export function textosDe(cat: Catalogo): TextosTienda {
 }
 
 /**
- * El país del catálogo a partir del de la cuenta del socio («US», «BO», «BR», «CL», «PE», «EC», «CO», null…).
+ * El país del catálogo a partir del de la cuenta del socio («US», «BO», «BR», «CL», «PE», «EC», «PA», «CO», null…).
  */
 export function paisCatalogo(pais: string | null | undefined): PaisCatalogo {
   const p = (pais || '').toUpperCase()
-  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'BR' ? 'BR' : p === 'CL' ? 'CL' : p === 'PE' ? 'PE' : p === 'EC' ? 'EC' : 'CO'
+  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'BR' ? 'BR' : p === 'CL' ? 'CL' : p === 'PE' ? 'PE' : p === 'EC' ? 'EC' : p === 'PA' ? 'PA' : 'CO'
 }

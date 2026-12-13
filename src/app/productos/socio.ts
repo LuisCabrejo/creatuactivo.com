@@ -87,7 +87,7 @@ export const resolver = cache(async (refCrudo: string): Promise<Resuelto | null>
   const pagoEnSuPais = pagoGano && (pais ?? 'CO') === 'CO'
   const paisDelCatalogo = paisCatalogo(pais)
   const digitos = (usuario.data.whatsapp ?? '').replace(/\D/g, '')
-  // Bolivia, Chile (7 dic 2026), Perú (12 dic 2026) y Ecuador (13 dic 2026): el pedido sale directo al WhatsApp del socio.
+  // Bolivia, Chile (7 dic 2026), Perú (12 dic 2026), Ecuador y Panamá (13 dic 2026): el pedido sale directo al WhatsApp del socio.
   const whatsapp = CATALOGOS[paisDelCatalogo].pedidoAlSocio && digitos.length >= 8 ? digitos : null
   return { slug: fila.slug, constructorId: fila.constructor_id, nombre: usuario.data.name, foto: fila.foto_url, pagoGano: pagoEnSuPais, pais: paisDelCatalogo, whatsapp }
 })
@@ -103,10 +103,11 @@ export function aSocio(r: Resuelto): Socio {
  * ese país (como en la Presentación). `?pais=br` (5 dic 2026) abre el de Brasil, que
  * desde el 10 dic 2026 también ve el socio inscrito allá (catalogo.ts), y `?pais=bo`
  * (6 dic 2026) el de Bolivia, `?pais=cl` (7 dic 2026) el de Chile, `?pais=pe` (12 dic
- * 2026) el de Perú y `?pais=ec` (13 dic 2026) el de Ecuador. Sin socio, Colombia.
+ * 2026) el de Perú, `?pais=ec` (13 dic 2026) el de Ecuador y `?pais=pa` (13 dic
+ * 2026) el de Panamá. Sin socio, Colombia.
  */
 export function paisDeLaVisita(r: Resuelto | null, busqueda?: Record<string, string | string[] | undefined>): PaisCatalogo {
   const forzado = typeof busqueda?.pais === 'string' ? busqueda.pais.toUpperCase() : ''
-  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR' || forzado === 'BO' || forzado === 'CL' || forzado === 'PE' || forzado === 'EC') return forzado
+  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR' || forzado === 'BO' || forzado === 'CL' || forzado === 'PE' || forzado === 'EC' || forzado === 'PA') return forzado
   return r?.pais ?? 'CO'
 }

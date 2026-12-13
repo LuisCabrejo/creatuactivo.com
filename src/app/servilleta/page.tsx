@@ -182,7 +182,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import GuiaPlanServilleta from './GuiaPlanServilleta';
 import { WHATSAPP_QUESWA } from '@/lib/telefonos-equipo';
-import { paisDeRuta, RUTA_SERVILLETA, type PaisServilleta } from '@/lib/servilleta-pais';
+import { paisDeRuta, RUTA_SERVILLETA, PAISES_SERVILLETA, NOMBRE_PAIS_SERVILLETA, type PaisServilleta } from '@/lib/servilleta-pais';
 import CicloPropiedad from './CicloPropiedad';
 import ImagenAmpliable from './ImagenAmpliable';
 import GuiaPlanServilletaBR from './GuiaPlanServilletaBR';
@@ -484,6 +484,136 @@ const CATEGORIAS_BR: typeof CATEGORIAS = [
   },
 ];
 
+/** LAS DOS LÍNEAS DE CHILE (13 dic 2026): los ocho productos de Gano iTouch Chile,
+ *  los mismos del catálogo (LINEAS_CL en src/app/productos/catalogo-chile.ts). Las
+ *  imágenes, de `scripts/componer-imagenes-categoria-chile.mjs`.
+ *  ⛔ La línea de café de Chile NO lleva Ganoderma: es trufa en polvo, como en Brasil.
+ *  El extracto de Ganoderma va solo en el cuidado personal (lo dice el envase).
+ *  ⛔ Sin declaraciones de salud: sabor, presentación y momento. */
+const CATEGORIAS_CL: typeof CATEGORIAS = [
+  {
+    label: 'GANOCAFÉ', img: '/productos/compuestas/chile/categoria-ganocafe-v1.jpg', n: 3,
+    titulo: 'La taza de cada momento',
+    texto: 'Dos cafés y un chocolate con trufa en polvo. La trufa es un hongo comestible muy apreciado en la cocina, no el bombón.',
+    rasgos: [
+      ['ClassiRico', 'Café negro con trufa; el azúcar y la leche los pone usted'],
+      ['LatteRico', 'Café con leche en un sobre: solo pide agua caliente'],
+      ['ShokoRico', 'Sin café: cacao y leche, lo toma toda la familia'],
+    ],
+  },
+  {
+    label: 'CUIDADO PERSONAL', img: '/productos/compuestas/chile/categoria-cuidado-personal-v1.jpg', n: 5,
+    titulo: 'Para quien no toma café',
+    texto: 'La línea entra a la casa por el baño: crema dental, jabón, shampoo, acondicionador y exfoliante, con extracto de Ganoderma.',
+    rasgos: [
+      ['Gano Fresh', 'Crema dental con menta, tubo de 150 g'],
+      ['Jabón Transparente', 'Jabón facial con papaya y aloe vera'],
+      ['Piel&Brillo', 'Shampoo, acondicionador y exfoliante corporal'],
+    ],
+  },
+];
+
+/** LAS TRES LÍNEAS DE PERÚ (13 dic 2026): los doce productos de Gano iTouch Perú, los
+ *  del catálogo (LINEAS_PE en src/app/productos/catalogo-peru.ts). Imágenes de
+ *  `scripts/componer-imagenes-categoria-pioir.mjs peru`.
+ *  ⛔ Sin declaraciones de salud (DIGESA registra alimentos, no beneficios). */
+const CATEGORIAS_PE: typeof CATEGORIAS = [
+  {
+    label: 'CAFÉ Y CHOCOLATE', img: '/productos/compuestas/peru/categoria-cafe-v1.jpg', n: 5,
+    titulo: 'La taza de cada momento',
+    texto: 'Café de cuerpo, aroma y el amargo justo de una buena cafetería, con el extracto de Ganoderma de Gano Excel.',
+    rasgos: [
+      ['Café 3 en 1', 'Café, crema y endulzante en un sobre'],
+      ['Café Negro', 'Café y Ganoderma'],
+      ['LatteRico y MochaRico', 'Café con leche, y café con chocolate'],
+      ['Chocolate', 'Sin café: lo toma toda la familia'],
+    ],
+  },
+  {
+    label: 'ROOIBOS, CEREAL Y COLÁGENO', img: '/productos/compuestas/peru/categoria-bebidas-v1.jpg', n: 3,
+    titulo: 'Sin café de por medio',
+    texto: 'Para la noche, el desayuno o quien no toma café.',
+    rasgos: [
+      ['Rooibos', 'Té rooibos en bolsitas'],
+      ["C'real Spirulina", 'Cereal con espirulina, en sobres'],
+      ['RESkINE', 'Colágeno para beber, en sobres de 25 ml'],
+    ],
+  },
+  {
+    label: 'CUIDADO PERSONAL', img: '/productos/compuestas/peru/categoria-cuidado-personal-v1.jpg', n: 4,
+    titulo: 'Para quien no toma café',
+    texto: 'La línea entra a la casa por el baño: crema dental, shampoo, acondicionador y exfoliante, con extracto de Ganoderma.',
+    rasgos: [
+      ['Kibnabalu', 'Crema dental, tubo de 150 g'],
+      ['Piel & Brillo', 'Shampoo, acondicionador y exfoliante corporal'],
+    ],
+  },
+];
+
+/** EL CAFÉ, EL CEREAL Y LAS CÁPSULAS, Y LUVOCO: iguales en Ecuador y en Panamá, que
+ *  comparten las cajas (los catálogos de los dos, 13 dic 2026). */
+const CAFE_PIOIR_6: (typeof CATEGORIAS)[number] = {
+  label: 'CAFÉ Y CHOCOLATE', img: '', n: 6,
+  titulo: 'La taza de cada momento',
+  texto: 'Café de cuerpo, aroma y el amargo justo de una buena cafetería, con el extracto de Ganoderma de Gano Excel.',
+  rasgos: [
+    ['Café 3 en 1', 'Café, crema y endulzante en un sobre'],
+    ['Café Negro', 'Café y Ganoderma'],
+    ['LatteRico y MochaRico', 'Café con leche, y café con chocolate'],
+    ['Sin café', 'Dos chocolates: el Chocolate y el ShokoRico'],
+  ],
+};
+const CEREAL_CAPSULAS_PIOIR: (typeof CATEGORIAS)[number] = {
+  label: 'CEREAL, COLÁGENO Y CÁPSULAS', img: '', n: 4,
+  titulo: 'Sin café de por medio',
+  texto: 'Para el desayuno, o para quien quiere el Ganoderma solo, en cápsula.',
+  rasgos: [
+    ["C'real Spirulina", 'Cereal con espirulina, en sobres'],
+    ['RESkINE', 'Colágeno para beber, en sobres de 25 ml'],
+    ['Ganoderma', 'El cuerpo del hongo, 275 mg por cápsula'],
+    ['Excellium', 'El micelio, el Ganoderma joven, 425 mg por cápsula'],
+  ],
+};
+const LUVOCO_PIOIR: (typeof CATEGORIAS)[number] = {
+  label: 'LUVOCO', img: '', n: 3,
+  titulo: 'El espresso de la casa',
+  texto: 'Cápsulas de café Arábica y Robusta con extracto de Ganoderma, para preparar en casa un espresso con el cuerpo de una cafetería.',
+  rasgos: [
+    ['Tres intensidades', 'Suave, medio y fuerte, por paladar'],
+    ['Quince por caja', 'Para la máquina Luvoco'],
+  ],
+};
+
+/** LAS CUATRO LÍNEAS DE ECUADOR (13 dic 2026): los dieciséis productos de Gano iTouch
+ *  Ecuador (LINEAS_EC en src/app/productos/catalogo-ecuador.ts). Imágenes de
+ *  `scripts/componer-imagenes-categoria-pioir.mjs ecuador`.
+ *  ⛔ Sin declaraciones de salud (ARCSA): sabor, presentación y lo que trae. */
+const CATEGORIAS_EC: typeof CATEGORIAS = [
+  { ...CAFE_PIOIR_6, img: '/productos/compuestas/ecuador/categoria-cafe-v1.jpg' },
+  { ...CEREAL_CAPSULAS_PIOIR, img: '/productos/compuestas/ecuador/categoria-cereal-capsulas-v1.jpg' },
+  { ...LUVOCO_PIOIR, img: '/productos/compuestas/ecuador/categoria-luvoco-v1.jpg' },
+  {
+    label: 'CUIDADO PERSONAL', img: '/productos/compuestas/ecuador/categoria-cuidado-personal-v1.jpg', n: 3,
+    titulo: 'Para quien no toma café',
+    texto: 'La línea entra a la casa por el baño: un jabón, un acondicionador y un exfoliante, con extracto de Ganoderma.',
+    rasgos: [
+      ['Jabón Transparente', 'Con aloe vera'],
+      ['Piel & Brillo', 'Acondicionador y exfoliante corporal'],
+    ],
+  },
+];
+
+/** LAS TRES LÍNEAS DE PANAMÁ (13 dic 2026): los trece productos de Gano iTouch Panamá
+ *  que hoy se consiguen (LINEAS_PA en src/app/productos/catalogo-panama.ts). El
+ *  Rooibos no va: está «No disponible» y queda fuera de lo que comparte el socio
+ *  (Director, 13 dic 2026). Imágenes de `scripts/componer-imagenes-categoria-pioir.mjs panama`.
+ *  ⛔ Sin declaraciones de salud (MINSA): sabor, presentación y lo que trae. */
+const CATEGORIAS_PA: typeof CATEGORIAS = [
+  { ...CAFE_PIOIR_6, img: '/productos/compuestas/panama/categoria-cafe-v1.jpg' },
+  { ...CEREAL_CAPSULAS_PIOIR, img: '/productos/compuestas/panama/categoria-cereal-capsulas-v1.jpg' },
+  { ...LUVOCO_PIOIR, img: '/productos/compuestas/panama/categoria-luvoco-v1.jpg' },
+];
+
 /** Proyección 2×2 sobre 12 niveles — misma tabla que NIVELES_02 del arsenal
  *  (v6.8: 10% del CV emparejado, cada distribuidor consumiendo 56 CV al mes).
  *  `people` = distribuidores NUEVOS en ese nivel. Copiada de /12-niveles: si allá
@@ -503,7 +633,11 @@ const CATEGORIAS_BR: typeof CATEGORIAS = [
  *  10,5 PV y 9,3 CV (10,9 PV el Latte), no 15 PV como en Colombia: lista oficial de
  *  Gano Excel Brasil, queswa.app docs/gano/brasil. El «52,5 PV · 46,5 CV» del folleto
  *  son esas cinco cajas. Como en Estados Unidos, la nota de la pantalla lo dice. */
-const CV_POR_DISTRIBUIDOR: Record<PaisServilleta, number> = { CO: 56, US: 115.2, BO: 56, BR: 46.5 };
+/*  CHILE (13 dic 2026): 4 cajas de Ganocafé ClassiRico = 64 PV y 60,4 CV (15,1 CV la
+ *  caja en el back office de Gano iTouch Chile; tres cajas, 48 PV, no alcanzan los 50).
+ *  PERÚ, ECUADOR Y PANAMÁ: 4 cajas de PIOIR Café 3 en 1 = 60 PV y 56 CV, el ejemplo de
+ *  Colombia (queswa.app docs/gano/<país>/productos-2026.json). */
+const CV_POR_DISTRIBUIDOR: Record<PaisServilleta, number> = { CO: 56, US: 115.2, BO: 56, BR: 46.5, CL: 60.4, PE: 56, EC: 56, PA: 56 };
 
 const PROYECCION_12: { level: number; people: number; income: number }[] = [
   { level: 1, people: 2, income: 25200 },
@@ -720,12 +854,81 @@ const CIFRAS_PROBLEMA_BR: typeof CIFRAS_PROBLEMA = [
   },
 ];
 
+/** CHILE, PERÚ, ECUADOR Y PANAMÁ (13 dic 2026), verificadas en la fuente y redondeadas
+ *  a la baja. La primera, la misma pregunta de Bolivia: Latinobarómetro 2024, S5 («el
+ *  ingreso… ¿le permite cubrir satisfactoriamente sus necesidades?»), sin quienes dicen
+ *  «les alcanza bien, pueden ahorrar»: Chile 89,4 %, Perú 84,3 %, Ecuador 87,0 %, Panamá
+ *  79,8 % (por eso «3 de cada 4»: 8 de cada 10 lo pasaría).
+ *  La segunda:
+ *   · Chile: Fundación SOL, «Pensiones bajo el mínimo» 2025, con datos de la
+ *     Superintendencia de Pensiones: el 74 % de las pensiones, con los subsidios del
+ *     Estado, no llega al sueldo mínimo. ⛔ «Sin pensión» no: la PGU cubre a casi todos.
+ *   · Perú: INEI, mercado laboral III trim. 2026, cuadro 1.20: 69,1 % con empleo informal,
+ *     sin protección social.
+ *   · Ecuador: INEC, boletín REESS de junio 2026: el empleo registrado en el IESS es el
+ *     38,13 % de la PEA; queda fuera el 61,9 %.
+ *   · Panamá: OIT (ILOSTAT), empleo informal 2025: 55,7 %. ⚠️ El INEC publica 45,8 %
+ *     (solo empleo no agrícola): la decide el Director.
+ *  ⛔ Sin cifras de salud. */
+const CIFRA_AHORRO_LB = (de: number, en: number, n: string): (typeof CIFRAS_PROBLEMA)[number] => ({
+  n,
+  texto: 'Hogares a los que el ingreso no les deja ahorrar',
+  fuente: 'Latinobarómetro 2024',
+  icono: { tipo: 'casa', de, en },
+});
+const CIFRAS_PROBLEMA_CL: typeof CIFRAS_PROBLEMA = [
+  CIFRA_AHORRO_LB(10, 8, '8 de cada 10'),
+  {
+    n: '7 de cada 10',
+    texto: 'Pensiones que no llegan al sueldo mínimo, aun con la ayuda del Estado',
+    fuente: 'Fundación SOL con datos de la Superintendencia de Pensiones, 2025',
+    icono: { tipo: 'persona', de: 10, en: 7 },
+  },
+];
+const CIFRAS_PROBLEMA_PE: typeof CIFRAS_PROBLEMA = [
+  CIFRA_AHORRO_LB(10, 8, '8 de cada 10'),
+  {
+    n: '2 de cada 3',
+    texto: 'Trabajan sin aportar para su jubilación',
+    fuente: 'INEI · Encuesta Permanente de Empleo 2026',
+    icono: { tipo: 'persona', de: 3, en: 2 },
+  },
+];
+const CIFRAS_PROBLEMA_EC: typeof CIFRAS_PROBLEMA = [
+  CIFRA_AHORRO_LB(10, 8, '8 de cada 10'),
+  {
+    n: '6 de cada 10',
+    texto: 'Trabajan sin aportar al IESS para su jubilación',
+    fuente: 'INEC · Registro de Empleo en la Seguridad Social 2026',
+    icono: { tipo: 'persona', de: 10, en: 6 },
+  },
+];
+const CIFRAS_PROBLEMA_PA: typeof CIFRAS_PROBLEMA = [
+  CIFRA_AHORRO_LB(4, 3, '3 de cada 4'),
+  {
+    n: '1 de cada 2',
+    texto: 'Trabajan sin aportar para su jubilación',
+    fuente: 'OIT · Encuesta de Mercado Laboral 2025 (INEC)',
+    icono: { tipo: 'persona', de: 2, en: 1 },
+  },
+];
+
+/** Las líneas del producto de cada país (la pantalla del producto). */
+const LINEAS_POR_PAIS: Record<PaisServilleta, typeof CATEGORIAS> = {
+  CO: CATEGORIAS, US: CATEGORIAS_US, BO: CATEGORIAS_BO, BR: CATEGORIAS_BR,
+  CL: CATEGORIAS_CL, PE: CATEGORIAS_PE, EC: CATEGORIAS_EC, PA: CATEGORIAS_PA,
+};
+
 /** Las cifras del dolor de cada país. */
 const CIFRAS_POR_PAIS: Record<PaisServilleta, typeof CIFRAS_PROBLEMA> = {
   CO: CIFRAS_PROBLEMA,
   US: CIFRAS_PROBLEMA_US,
   BO: CIFRAS_PROBLEMA_BO,
   BR: CIFRAS_PROBLEMA_BR,
+  CL: CIFRAS_PROBLEMA_CL,
+  PE: CIFRAS_PROBLEMA_PE,
+  EC: CIFRAS_PROBLEMA_EC,
+  PA: CIFRAS_PROBLEMA_PA,
 };
 
 /** Las credenciales de Gano Excel al pie de los números, por país. Las de Estados
@@ -741,6 +944,12 @@ const CREDENCIALES: Record<PaisServilleta, string> = {
   BO: '30 años · Más de 60 países · En Bolivia desde 2018',
   // «Presença no Brasil desde 2025» (folleto de Gano Excel Brasil, 2026).
   BR: '30 anos · Mais de 60 países · No Brasil desde 2025',
+  // El año de llegada de cada uno, de los catálogos de creatuactivo.com (HISTORIA_*)
+  // y queswa.app docs/gano/<país>: Chile 2023, Perú 2013, Ecuador 2016, Panamá 2015.
+  CL: '30 años · Más de 60 países · En Chile desde 2023',
+  PE: '30 años · Más de 60 países · En Perú desde 2013',
+  EC: '30 años · Más de 60 países · En Ecuador desde 2016',
+  PA: '30 años · Más de 60 países · En Panamá desde 2015',
 };
 
 /** Tasa fija del fabricante para más de 60 países. No es la TRM del mercado. */
@@ -755,6 +964,12 @@ const BS_POR_USD = 10;
  *  vale R$ 6.000 y USD 1.000, y el GEN 1 del ESP 3 R$ 900 y USD 150. No es el cambio del
  *  mercado: el plan paga en dólares y se convierte. */
 const BRL_POR_USD = 6;
+/** PESOS CHILENOS POR DÓLAR DEL PLAN (13 dic 2026): el plan de Chile usa 1.000 pesos
+ *  donde los otros países usan un dólar. El ESP 3 vale $1.000.000 y USD 1.000 en el
+ *  resto del plan; el GEN 1 del ESP 3, $150.000; cada GCV del Binario paga 1.000
+ *  pesos al porcentaje (Plan Servilleta de Gano iTouch Chile, mayo 2025; queswa.app
+ *  docs/gano/chile). No es el cambio del mercado. */
+const CLP_POR_USD = 1000;
 /** Bono GEN5 por paquete, generación por generación (USD) — COMP_GEN5_04 del arsenal
  *  de compensación. Cada paquete que se compra deja bono en su generación y en las
  *  cuatro de arriba, y el paquete propio es el techo: el ejemplo supone el mismo
@@ -777,13 +992,18 @@ const PAQUETES_GEN5: { k: 'ESP1' | 'ESP2' | 'ESP3'; nombre: string; nombreBR: st
 
 const enUSD = (n: number) => n.toLocaleString('en-US');
 const enCOP = (n: number) => n.toLocaleString('es-CO');
-/** Bolivia escribe los miles con punto, como Colombia: «Bs 2.000». */
+/** Bolivia escribe los miles con punto, como Colombia: «Bs 2.000». Chile también. */
 const enBOB = enCOP;
 /** Lo que cada país ve en el botón de moneda: Colombia pesos o dólares, Estados
  *  Unidos solo dólares, Bolivia bolivianos o dólares. */
-type Moneda = 'COP' | 'USD' | 'BOB' | 'BRL';
-const MONEDAS: Record<PaisServilleta, readonly Moneda[]> = { CO: ['COP', 'USD'], US: ['USD'], BO: ['BOB', 'USD'], BR: ['BRL', 'USD'] };
-const ROTULO_MONEDA: Record<Moneda, string> = { COP: 'COP', USD: 'USD', BOB: 'Bs', BRL: 'R$' };
+type Moneda = 'COP' | 'USD' | 'BOB' | 'BRL' | 'CLP';
+/** Chile en pesos chilenos, con el botón para verlo en dólares; Perú, Ecuador y Panamá
+ *  ya cobran en dólares (13 dic 2026). */
+const MONEDAS: Record<PaisServilleta, readonly Moneda[]> = {
+  CO: ['COP', 'USD'], US: ['USD'], BO: ['BOB', 'USD'], BR: ['BRL', 'USD'],
+  CL: ['CLP', 'USD'], PE: ['USD'], EC: ['USD'], PA: ['USD'],
+};
+const ROTULO_MONEDA: Record<Moneda, string> = { COP: 'COP', USD: 'USD', BOB: 'Bs', BRL: 'R$', CLP: 'CLP' };
 
 export default function PitchDeckPage() {
   const [slide, setSlide] = useState(1);
@@ -851,13 +1071,17 @@ export default function PitchDeckPage() {
     document.documentElement.lang = 'pt-BR';
     return () => { document.documentElement.lang = antes; };
   }, [pt]);
-  // Bolivia todavía no tiene video (6 dic 2026): el de Colombia dice las cifras del DANE
-  // y los montos en pesos. Sin video, no va el botón ni se abre con `?video=1`. Brasil
-  // tampoco: su video sería en portugués.
-  const hayVideo = !enBO && !pt;
-  // Las líneas del producto: cuatro en Colombia, tres en Estados Unidos, dos en Bolivia,
-  // una en Brasil (Trufado).
-  const lineas = enUS ? CATEGORIAS_US : enBO ? CATEGORIAS_BO : pt ? CATEGORIAS_BR : CATEGORIAS;
+  // Solo Colombia y Estados Unidos tienen video (13 dic 2026): el de Colombia dice las
+  // cifras del DANE y los montos en pesos. Sin video, no va el botón ni se abre con
+  // `?video=1`. Bolivia, Chile, Perú, Ecuador y Panamá esperan el suyo, con su voz
+  // (memoria «voz por país»); Brasil, el suyo en portugués.
+  const hayVideo = pais === 'CO' || enUS;
+  // Las líneas del producto de cada país: cuatro en Colombia, tres en Estados Unidos,
+  // dos en Bolivia, una en Brasil (Trufado), dos en Chile, tres en Perú, cuatro en
+  // Ecuador y tres en Panamá.
+  const lineas = LINEAS_POR_PAIS[pais];
+  // Chile: su café no lleva Ganoderma (trufa en polvo, como Brasil).
+  const enCL = pais === 'CL';
   const [moneda, setMonedaEstado] = useState<Moneda>(MONEDAS[pais][0]);
   const monedaElegida = useRef(false);
   const setMoneda = (m: Moneda) => { monedaElegida.current = true; setMonedaEstado(m); };
@@ -1023,12 +1247,15 @@ export default function PitchDeckPage() {
       ? <><span className="u">Bs </span>{enBOB(Math.round(cop / TRM * BS_POR_USD))}</>
       : moneda === 'BRL'
         ? <><span className="u">R$ </span>{enBOB(Math.round(cop / TRM * BRL_POR_USD))}</>
-        : <>${enUSD(Math.round(cop / TRM))}<span className="u"> USD</span></>;
+        : moneda === 'CLP'
+          ? <>${enBOB(Math.round(cop / TRM * CLP_POR_USD))}<span className="u"> CLP</span></>
+          : <>${enUSD(Math.round(cop / TRM))}<span className="u"> USD</span></>;
   const montoCorto = (cop: number) =>
     moneda === 'COP' ? `$${enCOP(cop)}`
       : moneda === 'BOB' ? `Bs ${enBOB(Math.round(cop / TRM * BS_POR_USD))}`
         : moneda === 'BRL' ? `R$ ${enBOB(Math.round(cop / TRM * BRL_POR_USD))}`
-          : `$${enUSD(Math.round(cop / TRM))}`;
+          : moneda === 'CLP' ? `$${enBOB(Math.round(cop / TRM * CLP_POR_USD))}`
+            : `$${enUSD(Math.round(cop / TRM))}`;
 
   // Bola de nieve: el thumb crece con el nivel (la metáfora, literal).
 
@@ -1472,14 +1699,20 @@ export default function PitchDeckPage() {
         }
         .pd-hud-right { display: flex; align-items: center; gap: 14px; pointer-events: auto; }
         .pd-hud-left { display: flex; align-items: center; gap: 14px; margin-right: 14px; }
-        .pd-pais { display: flex; gap: 2px; pointer-events: auto; }
-        .pd-pais button {
-          background: transparent; border: 1px solid transparent; border-radius: 4px;
-          color: var(--pd-muted); font-family: var(--font-mono); font-size: 0.58rem;
-          letter-spacing: 0.14em; padding: 3px 6px; cursor: pointer; transition: all 0.2s;
+        .pd-pais { display: flex; pointer-events: auto; position: relative; }
+        .pd-pais .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .pd-pais select {
+          appearance: none; -webkit-appearance: none;
+          background: transparent; border: 1px solid rgba(255,255,255,0.14); border-radius: 4px;
+          color: var(--pd-text); font-family: var(--font-mono); font-size: 0.6rem;
+          letter-spacing: 0.12em; text-transform: uppercase;
+          padding: 4px 20px 4px 8px; cursor: pointer; transition: border-color 0.2s;
+          background-image: linear-gradient(45deg, transparent 50%, #94A3B8 50%), linear-gradient(135deg, #94A3B8 50%, transparent 50%);
+          background-position: calc(100% - 10px) 50%, calc(100% - 6px) 50%;
+          background-size: 4px 4px; background-repeat: no-repeat;
         }
-        .pd-pais button:hover { color: var(--pd-text); }
-        .pd-pais button.active { border-color: rgba(255,255,255,0.14); color: var(--pd-text); }
+        .pd-pais select:hover, .pd-pais select:focus-visible { border-color: rgba(197,160,89,0.45); outline: none; }
+        .pd-pais option { background: #15171C; color: #E5E5E5; text-transform: none; }
         .pd-dots { display: flex; gap: 7px; }
         .pd-dot {
           width: 7px; height: 7px; border-radius: 50%; padding: 0;
@@ -2769,28 +3002,30 @@ export default function PitchDeckPage() {
                 manda la página de afuera. */}
             {/* Brasil entra al botón el 10 dic 2026, cuando el Director aprobó su versión. */}
             {!isKiosk && (
-              <div className="pd-pais" role="group" aria-label={pt ? 'País da apresentação' : 'País de la presentación'}>
-                {(['CO', 'US', 'BO', 'BR'] as const).map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    className={pais === p ? 'active' : ''}
-                    aria-pressed={pais === p}
-                    aria-label={p === 'CO' ? 'Colombia' : p === 'US' ? 'Estados Unidos' : p === 'BO' ? 'Bolivia' : 'Brasil'}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (p === pais) return;
-                      const q = new URLSearchParams();
-                      if (refSocio) q.set('ref', refSocio);
-                      if (slide > 1) q.set('pantalla', String(slide));
-                      const qs = q.toString();
-                      window.location.href = `${RUTA_SERVILLETA[p]}${qs ? `?${qs}` : ''}`;
-                    }}
-                  >
-                    {p === 'CO' ? 'CO' : p === 'US' ? 'EE. UU.' : p}
-                  </button>
-                ))}
-              </div>
+              <label className="pd-pais">
+                <span className="sr-only">{pt ? 'País da apresentação' : 'País de la presentación'}</span>
+                {/* Ocho países no caben como botones a 390 px (13 dic 2026): un selector
+                    con el nombre corto del país y la flecha. */}
+                <select
+                  value={pais}
+                  onClick={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => e.stopPropagation()}
+                  onChange={(e) => {
+                    const p = e.target.value as PaisServilleta;
+                    if (p === pais) return;
+                    const q = new URLSearchParams();
+                    if (refSocio) q.set('ref', refSocio);
+                    if (slide > 1) q.set('pantalla', String(slide));
+                    const qs = q.toString();
+                    window.location.href = `${RUTA_SERVILLETA[p]}${qs ? `?${qs}` : ''}`;
+                  }}
+                >
+                  {PAISES_SERVILLETA.map((p) => (
+                    <option key={p} value={p}>{NOMBRE_PAIS_SERVILLETA[p]}</option>
+                  ))}
+                </select>
+              </label>
             )}
           </div>
           <div className="pd-hud-right">
@@ -3213,6 +3448,26 @@ export default function PitchDeckPage() {
                     </div>
                   </div>
                 </div>
+                ) : enCL ? (
+                /* CHILE: su café no lleva Ganoderma (trufa en polvo); el extracto va en el
+                   cuidado personal. Tres hechos de la línea, del catálogo de Gano iTouch Chile. */
+                <div className="pd-gano">
+                  <p className="pd-gano-titulo">Ganocafé · con trufa en polvo</p>
+                  <div className="pd-gano-datos">
+                    <div className="pd-gano-dato">
+                      <p className="n">3</p>
+                      <p className="t">bebidas: ClassiRico, LatteRico y ShokoRico</p>
+                    </div>
+                    <div className="pd-gano-dato">
+                      <p className="n">1 sobre</p>
+                      <p className="t">y agua caliente: así se prepara cada taza</p>
+                    </div>
+                    <div className="pd-gano-dato">
+                      <p className="n">5</p>
+                      <p className="t">productos de cuidado personal con extracto de Ganoderma</p>
+                    </div>
+                  </div>
+                </div>
                 ) : (
                 <div className="pd-gano">
                   <p className="pd-gano-titulo">Ganoderma lucidum · cultivo y extracción propios</p>
@@ -3243,7 +3498,7 @@ export default function PitchDeckPage() {
                   className="pd-demo"
                   onClick={(e) => { e.stopPropagation(); setLinea(0); }}
                 >
-                  {enUS ? 'VER LAS TRES LÍNEAS →' : enBO ? 'VER LAS DOS LÍNEAS →' : pt ? 'VER OS QUATRO PRODUTOS →' : 'VER LAS CUATRO LÍNEAS →'}
+                  {pt ? 'VER OS QUATRO PRODUTOS →' : `VER LAS ${['', 'UNA', 'DOS', 'TRES', 'CUATRO'][lineas.length]} LÍNEAS →`}
                 </button>
               </div>
             </div>

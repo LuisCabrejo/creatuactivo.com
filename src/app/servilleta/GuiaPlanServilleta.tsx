@@ -84,6 +84,82 @@ const FORMAS_DE_EMPEZAR_BO = [
   { nombre: 'Kit de Inicio', detalle: '4 cajas de PIOIR Café · Bs 980 · su código y su sistema abiertos desde el primer día' },
 ];
 
+/** CHILE, PERÚ, ECUADOR Y PANAMÁ (13 dic 2026): lo que cambia de la guía en cada uno.
+ *  Productos por paquete y catálogo: queswa.app docs/gano/<país> y los catálogos de
+ *  creatuactivo.com (src/app/productos/catalogo-*.ts). Sin precios en las formas de
+ *  empezar, como Colombia: el precio lo da Queswa. El Kit son 4 cajas, como Colombia
+ *  y Bolivia; en Chile, de Ganocafé (su café no es PIOIR). */
+type DatosGuia = {
+  nombre: string;
+  actualizada: { iso: string; texto: string };
+  formas: typeof FORMAS_DE_EMPEZAR;
+  /** Lo que se le va al sueldo, con la palabra de cada país. */
+  gastos: string;
+  /** Las dos cifras del dolor con su fuente (las mismas de CIFRAS_PROBLEMA_* del deck). */
+  cifras: string | null;
+  producto: string;
+  moneda: string;
+  faq: string;
+};
+const forma = (n: string, pct: number, meses: number, productos: number) => ({
+  nombre: n,
+  detalle: `${productos} productos · Binario ${pct} % por ${meses} meses · Bono GEN5 activo`,
+});
+const DATOS_GUIA: Partial<Record<PaisServilleta, DatosGuia>> = {
+  CL: {
+    nombre: 'Chile',
+    actualizada: { iso: '2026-12-13', texto: 'diciembre de 2026' },
+    formas: [
+      forma('ESP-3 Visionario', 17, 6, 36), forma('ESP-2 Empresarial', 16, 4, 18), forma('ESP-1 Inicial', 15, 2, 6),
+      { nombre: 'Kit de Inicio', detalle: '4 cajas de Ganocafé · su código y su sistema abiertos desde el primer día' },
+    ],
+    gastos: 'el arriendo, las cuotas, las cuentas',
+    cifras: '8 de cada 10 hogares chilenos dicen que su ingreso no les deja ahorrar (Latinobarómetro 2024), y 7 de cada 10 pensiones no llegan al sueldo mínimo, aun con la ayuda del Estado (Fundación SOL, con datos de la Superintendencia de Pensiones, 2025).',
+    producto: 'Café y chocolate con trufa en polvo, y una línea de cuidado personal con extracto de Ganoderma: en Chile, 8 productos premium en dos líneas.',
+    moneda: 'pesos chilenos',
+    faq: 'Sí, como Gano iTouch Chile, desde 2023. Hoy se pueden pedir 8 productos.',
+  },
+  PE: {
+    nombre: 'Perú',
+    actualizada: { iso: '2026-12-13', texto: 'diciembre de 2026' },
+    formas: [
+      forma('ESP-3 Visionario', 17, 6, 37), forma('ESP-2 Empresarial', 16, 4, 18), forma('ESP-1 Inicial', 15, 2, 7),
+      { nombre: 'Kit de Inicio', detalle: '4 cajas de PIOIR Café · su código y su sistema abiertos desde el primer día' },
+    ],
+    gastos: 'el alquiler, las cuotas, los recibos',
+    cifras: '8 de cada 10 hogares peruanos dicen que su ingreso no les deja ahorrar (Latinobarómetro 2024), y 2 de cada 3 personas que trabajan lo hacen sin aportar para su jubilación (INEI, Encuesta Permanente de Empleo, 2026).',
+    producto: 'Café y chocolate con Ganoderma, bebidas sin café y una línea de cuidado personal: en Perú, 12 productos premium en tres líneas.',
+    moneda: 'dólares',
+    faq: 'Sí, desde 2013. Hoy se pueden pedir 12 productos, y cada alimento tiene su registro sanitario de DIGESA.',
+  },
+  EC: {
+    nombre: 'Ecuador',
+    actualizada: { iso: '2026-12-13', texto: 'diciembre de 2026' },
+    formas: [
+      forma('ESP-3 Visionario', 17, 6, 35), forma('ESP-2 Empresarial', 16, 4, 19), forma('ESP-1 Inicial', 15, 2, 7),
+      { nombre: 'Kit de Inicio', detalle: '4 cajas de PIOIR Café · su código y su sistema abiertos desde el primer día' },
+    ],
+    gastos: 'el arriendo, las cuotas, las cuentas',
+    cifras: '8 de cada 10 hogares ecuatorianos dicen que su ingreso no les deja ahorrar (Latinobarómetro 2024), y 6 de cada 10 personas que trabajan lo hacen sin aportar al IESS para su jubilación (INEC, Registro de Empleo en la Seguridad Social, 2026).',
+    producto: 'Café, bebidas y suplementos con Ganoderma, las cápsulas Luvoco y una línea de cuidado personal: en Ecuador, 16 productos premium en cuatro líneas.',
+    moneda: 'dólares',
+    faq: 'Sí, como Gano iTouch Ecuador, desde 2016. Hoy se pueden pedir 16 productos.',
+  },
+  PA: {
+    nombre: 'Panamá',
+    actualizada: { iso: '2026-12-13', texto: 'diciembre de 2026' },
+    formas: [
+      forma('ESP-3 Visionario', 17, 6, 34), forma('ESP-2 Empresarial', 16, 4, 18), forma('ESP-1 Inicial', 15, 2, 7),
+      { nombre: 'Kit de Inicio', detalle: '4 cajas de PIOIR Café · su código y su sistema abiertos desde el primer día' },
+    ],
+    gastos: 'el alquiler, las cuotas, las cuentas',
+    cifras: '3 de cada 4 hogares panameños dicen que su ingreso no les deja ahorrar (Latinobarómetro 2024), y 1 de cada 2 personas que trabajan lo hacen sin aportar para su jubilación (OIT, con la Encuesta de Mercado Laboral del INEC, 2025).',
+    producto: 'Café, bebidas y suplementos con Ganoderma, y las cápsulas Luvoco: en Panamá, 13 productos premium en tres líneas.',
+    moneda: 'dólares',
+    faq: 'Sí, desde 2015, con sucursales en Ciudad de Panamá, Santiago de Veraguas y David. Hoy se pueden pedir 13 productos.',
+  },
+};
+
 export const CSS_GUIA = `
   .guia-servilleta {
     position: relative;
@@ -138,15 +214,19 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
   // BOLIVIA (6 dic 2026): sus cifras, sus dos líneas, sus paquetes en bolivianos.
   const enUS = pais === 'US';
   const enBO = pais === 'BO';
-  const actualizada = enUS ? ACTUALIZADA_US : enBO ? ACTUALIZADA_BO : ACTUALIZADA;
-  const formas = enUS ? FORMAS_DE_EMPEZAR_US : enBO ? FORMAS_DE_EMPEZAR_BO : FORMAS_DE_EMPEZAR;
+  // CHILE, PERÚ, ECUADOR Y PANAMÁ (13 dic 2026): DATOS_GUIA.
+  const otro = DATOS_GUIA[pais];
+  const actualizada = otro ? otro.actualizada : enUS ? ACTUALIZADA_US : enBO ? ACTUALIZADA_BO : ACTUALIZADA;
+  const formas = otro ? otro.formas : enUS ? FORMAS_DE_EMPEZAR_US : enBO ? FORMAS_DE_EMPEZAR_BO : FORMAS_DE_EMPEZAR;
   const sinKit = enUS;
   return (
     <section id="guia-plan-servilleta" className="guia-servilleta" aria-labelledby="guia-servilleta-titulo">
       <style dangerouslySetInnerHTML={{ __html: CSS_GUIA }} />
       <div className="guia-wrap">
         <h1 id="guia-servilleta-titulo">
-          {enUS
+          {otro
+            ? `Plan servilleta de Gano Excel en ${otro.nombre}: la presentación del negocio, paso a paso`
+            : enUS
             ? 'Plan servilleta de Gano Excel en Estados Unidos: la presentación del negocio, paso a paso'
             : enBO
               ? 'Plan servilleta de Gano Excel en Bolivia: la presentación del negocio, paso a paso'
@@ -179,7 +259,15 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
             Director. Las cifras de allá: DOLOR_LATINO_USA_NOV2026.md. */}
         {/* Bolivia: las cifras y sus fuentes, en CIFRAS_PROBLEMA_BO del deck. «Sin
             pensión» no va: la Renta Dignidad es universal. */}
-        {enBO ? (
+        {otro ? (
+          <>
+            <p>
+              Usted trabaja el mes entero, pero al día siguiente de que le llega el pago, ese dinero
+              ya tiene dueño: {otro.gastos}. Es un ciclo de trabajar, pagar cuentas y repetir.
+            </p>
+            {otro.cifras && <p>La presentación lo pone en cifras: {otro.cifras}</p>}
+          </>
+        ) : enBO ? (
           <>
             <p>
               Usted trabaja el mes entero, pero al día siguiente de que le llega el pago, ese dinero
@@ -276,7 +364,9 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
 
         <h3>5. El producto</h3>
         <p>
-          {enUS
+          {otro
+            ? otro.producto
+            : enUS
             ? 'Café, bebidas y suplementos con Ganoderma, y productos de cuidado personal: en Estados Unidos, 17 productos premium de bienestar en tres líneas.'
             : enBO
               ? 'Café, chocolate y cápsulas con Ganoderma: en Bolivia, 5 productos premium en dos líneas, bebidas y cápsulas.'
@@ -337,7 +427,9 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
             </li>
           ))}
         </ul>
-        {enBO ? (
+        {otro ? (
+          <p>Los precios en {otro.moneda} se los da Queswa, a cualquier hora.</p>
+        ) : enBO ? (
           <p>El precio de cada producto, en bolivianos, se lo da el distribuidor que le compartió esta presentación.</p>
         ) : enUS ? (
           <p>Los precios en dólares se los da Queswa, a cualquier hora.</p>
@@ -353,7 +445,7 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
           Los dos simuladores de la pantalla de los números aplican las tablas del plan. El primero
           proyecta el Bono Binario nivel por nivel, en la estrategia de los 12 niveles, con el
           porcentaje de la forma de empezar que usted elija. El segundo calcula el Bono GEN5 por los
-          paquetes empresariales que se compran en su sistema.{enUS ? ' En Estados Unidos, el primero supone 6 cajas de producto al mes por distribuidor (102 PV).' : ''}{enBO ? ' En Bolivia, los montos se muestran en bolivianos.' : ''} Las cifras son un ejemplo del cálculo
+          paquetes empresariales que se compran en su sistema.{enUS ? ' En Estados Unidos, el primero supone 6 cajas de producto al mes por distribuidor (102 PV).' : ''}{enBO ? ' En Bolivia, los montos se muestran en bolivianos.' : ''}{otro ? ` En ${otro.nombre}, los montos se muestran en ${otro.moneda}.` : ''} Las cifras son un ejemplo del cálculo
           del plan, no un ingreso esperado ni garantizado: lo que cada quien gana depende de las
           compras que de verdad ocurren en su sistema de distribución.
         </p>
@@ -383,6 +475,12 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
 
           <h3>¿En qué países está Gano Excel?</h3>
           <p>En más de 60. El catálogo y los precios cambian de un país a otro.</p>
+          {otro && (
+            <>
+              <h3>¿Gano Excel está en {otro.nombre}?</h3>
+              <p>{otro.faq}</p>
+            </>
+          )}
           {enBO && (
             <>
               <h3>¿Gano Excel está en Bolivia?</h3>

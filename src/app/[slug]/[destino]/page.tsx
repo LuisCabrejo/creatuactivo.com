@@ -16,7 +16,7 @@ import { OG_PRESENTACION } from '@/app/servilleta/og'
 import { conversaPorWhatsApp, dispositivoDe, esRobot, sistemaDe } from '@/lib/dispositivo'
 import { esHostLocal } from '@/lib/entorno-local'
 import { paisDeContactoWA } from '@/lib/paises'
-import { RUTA_SERVILLETA, paisServilleta, paisServilletaDeSocio, type PaisServilleta } from '@/lib/servilleta-pais'
+import { PAISES_SERVILLETA, RUTA_SERVILLETA, paisServilleta, paisServilletaDeSocio, type PaisServilleta } from '@/lib/servilleta-pais'
 import AbrirQueswaEnWhatsApp from '@/components/AbrirQueswaEnWhatsApp'
 import VideoComoFuncionaPage from '@/components/VideoComoFuncionaPage'
 import { NEGOCIOS, negocioDelDestino } from '@/app/hablador/[slug]/pieza'
@@ -455,7 +455,7 @@ export default async function DestinoRoute({
   // CADA PAÍS ABRE SU VERSIÓN (26-27 nov 2026): la Presentación tiene una dirección
   // por país (src/lib/servilleta-pais.ts). «video» también: cada país rueda su video.
   // Decide, en este orden (Director, 27 nov 2026):
-  //   1. `?pais=us|co|bo` del enlace: el país para el que el socio compartió ESE
+  //   1. `?pais=` del enlace (co, us, bo, br, cl, pe, ec, pa): el país para el que el socio compartió ESE
   //      enlace (lo pone el Dashboard), así un enlace ya enviado no cambia después.
   //   2. `private_users.mercado`: el país para el que comparte hoy («Comparto
   //      para», en Centro de Expansión).
@@ -465,12 +465,14 @@ export default async function DestinoRoute({
   // en Colombia. Si la consulta falla, va la de Colombia: el botón del país sigue
   // a un toque. El `pais` del enlace no viaja al destino.
   if (esPresentacion(destino) && base.startsWith(`${RUTA_SERVILLETA.CO}?`)) {
-    // Bolivia tiene la suya desde el 6 dic 2026 (/servilleta/bolivia, en bolivianos) y
-    // Brasil desde el 10 dic 2026 (/servilleta/brasil, en portugués).
+    // Bolivia tiene la suya desde el 6 dic 2026 (/servilleta/bolivia, en bolivianos),
+    // Brasil desde el 10 dic 2026 (/servilleta/brasil, en portugués) y Chile, Perú,
+    // Ecuador y Panamá desde el 13 dic 2026. Un `?pais=` sin versión propia (MX, …)
+    // sigue al paso 2, como antes.
     const pedido = typeof searchParams?.pais === 'string' ? searchParams.pais.trim().toUpperCase() : ''
     let paisDeck: PaisServilleta
-    if (pedido === 'US' || pedido === 'CO' || pedido === 'BO' || pedido === 'BR') {
-      paisDeck = pedido
+    if (PAISES_SERVILLETA.includes(pedido as PaisServilleta)) {
+      paisDeck = pedido as PaisServilleta
     } else {
       const { data: pu } = await supabase
         .from('private_users')

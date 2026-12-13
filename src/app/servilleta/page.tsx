@@ -495,9 +495,10 @@ const CATEGORIAS_BR: typeof CATEGORIAS = [
  *  pantalla: con 6 cajas la cifra es el doble de la de la compra mínima (50 PV), y
  *  en Estados Unidos una proyección con un supuesto que no se dice es lo que mira la
  *  FTC. Comprobado con su cifra: 10 y 10 al 17 % = $195.84. */
-/*  BOLIVIA (6 dic 2026): la misma tabla de Colombia. Allá la caja de café 3 en 1 vale
- *  15 PV, igual que aquí, y los paquetes 100, 250 y 500 PV (back office de Bolivia,
- *  31 oct 2026), así que el supuesto de 56 CV al mes por distribuidor se sostiene. */
+/*  BOLIVIA (6 dic 2026): la misma tabla de Colombia. Allá la caja de PIOIR Café (3 en 1
+ *  o Negro) vale 15 PV y 14 CV, y los paquetes 100, 250 y 500 PV (lista oficial de Gano
+ *  Itouch Bolivia, mayo 2026): 4 cajas = 60 PV y 56 CV, el mismo ejemplo de Colombia
+ *  (Director, 12 dic 2026). */
 /*  BRASIL (10 dic 2026): la compra mínima, 5 cajas = 46,5 CV al mes. Allá la caja vale
  *  10,5 PV y 9,3 CV (10,9 PV el Latte), no 15 PV como en Colombia: lista oficial de
  *  Gano Excel Brasil, queswa.app docs/gano/brasil. El «52,5 PV · 46,5 CV» del folleto
@@ -732,12 +733,12 @@ const CIFRAS_POR_PAIS: Record<PaisServilleta, typeof CIFRAS_PROBLEMA> = {
  *  mismas cifras que la de Gano Excel USA): en el país desde 2003, sede corporativa
  *  en el sur de California (Pomona). «Más de 60 países» se queda igual en los dos:
  *  ese material dice «más de 70», y la cifra se cambia en todas partes o en ninguna. */
-/*  En Bolivia, sin el dato local: el año de llegada de Gano a Bolivia no está
- *  documentado, y las oficinas (Santa Cruz y La Paz) son de recogida. */
+/*  En Bolivia desde 2018: lo dice el One to One de Gano Itouch Bolivia (mayo 2026, p. 2; queswa.app
+ *  docs/gano/bolivia). Las oficinas (Santa Cruz y La Paz) son de recogida: no se cuentan. */
 const CREDENCIALES: Record<PaisServilleta, string> = {
   CO: '30 años · Más de 60 países · Nueve sedes en Colombia',
   US: '30 años · Más de 60 países · En Estados Unidos desde 2003',
-  BO: '30 años · Más de 60 países',
+  BO: '30 años · Más de 60 países · En Bolivia desde 2018',
   // «Presença no Brasil desde 2025» (folleto de Gano Excel Brasil, 2026).
   BR: '30 anos · Mais de 60 países · No Brasil desde 2025',
 };
@@ -746,8 +747,9 @@ const CREDENCIALES: Record<PaisServilleta, string> = {
 const TRM = 4500;
 /** BOLIVIANOS POR DÓLAR en los precios de Gano Bolivia (6 dic 2026): el ESP1 vale
  *  Bs 2.000 y USD 200 en el resto del plan, el ESP3 Bs 10.000 y USD 1.000. No es el
- *  tipo de cambio del mercado (unos Bs 11,7). ⚠️ Sin verificar que los bonos se
- *  liquiden a esa misma tasa: falta ver una liquidación de un socio de Bolivia. */
+ *  tipo de cambio del mercado (unos Bs 11,7). Los bonos también se liquidan a Bs 10 por
+ *  dólar: lo confirman las cuentas del One to One de Gano Itouch Bolivia (mayo 2026; queswa.app
+ *  docs/gano/bolivia). */
 const BS_POR_USD = 10;
 /** REAIS POR DÓLAR en el folleto de Gano Excel Brasil 2026 («US$ 1 = R$ 6»): el ESP 3
  *  vale R$ 6.000 y USD 1.000, y el GEN 1 del ESP 3 R$ 900 y USD 150. No es el cambio del
@@ -826,12 +828,12 @@ export default function PitchDeckPage() {
   // ESTADOS UNIDOS (26 nov 2026): su versión vive en /servilleta/estados-unidos
   // (src/lib/servilleta-pais.ts). Allá todo va en dólares y sin el botón de moneda.
   // BOLIVIA (6 dic 2026): /servilleta/bolivia, en bolivianos de entrada, con el botón
-  // para verlo en dólares. Allá no hay Kit de Inicio: se inicia con producto o con un
-  // paquete, y el 10 % es la base, como en Estados Unidos.
+  // para verlo en dólares. Se entra con Kit de Inicio, como en Colombia (Director,
+  // 12 dic 2026): el ejemplo son 4 cajas de PIOIR Café, y el 10 % es el del Kit.
   const pais = paisDeRuta(usePathname());
   const enUS = pais === 'US';
   const enBO = pais === 'BO';
-  const sinKit = enUS || enBO;
+  const sinKit = enUS;
   // BRASIL (6 dic 2026; aprobada el 10 dic): el mismo deck en portugués. Cada texto visible pasa
   // por `t(español, portugués)`; los datos tienen su versión _BR. Brasil sí tiene Kit
   // Inicial (el 10 %), así que no entra en `sinKit`.
@@ -3416,9 +3418,9 @@ export default function PitchDeckPage() {
                         className={`pd-pkg ${tarifa12 === i ? 'active' : ''}`}
                         onClick={() => setTarifa12(i)}
                       >
-                        {/* En Estados Unidos (USA_2026.md) y en Bolivia no hay Kit de
-                            Inicio: el 10 % es la base, la que queda cuando vence el de
-                            cada paquete. */}
+                        {/* En Estados Unidos (USA_2026.md) no hay Kit de Inicio: el 10 %
+                            es la base, la que queda cuando vence el de cada paquete.
+                            Bolivia sí lo tiene, como Colombia (Director, 12 dic 2026). */}
                         {sinKit && t.meses === 0 ? 'Base' : pt ? t.nombreBR : t.nombre}<b>{t.pct}%</b>
                       </button>
                     ))}

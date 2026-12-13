@@ -70,14 +70,18 @@ const FORMAS_DE_EMPEZAR_US = [
   { nombre: 'ESP-1 Inicial', detalle: '9 productos · Binario 15 % por 2 meses · Bono GEN5 activo' },
 ];
 
-/** En Bolivia también son tres, sin Kit de Inicio. El precio en bolivianos es el del
- *  back office de Gano Itouch Bolivia (31 oct 2026); las unidades de cada paquete de
- *  allá no están documentadas, por eso no se dicen. La Ley 453 pide el precio total
- *  en moneda nacional. */
+/** En Bolivia son cuatro, como en Colombia (Director, 12 dic 2026: «entrada kit de
+ *  inicio igual que colombia, el minimo es 50pv pero para los ejemplo manejamos 4
+ *  cajas de pioir café»). Precios, PV y cajas de cada paquete: la lista oficial de
+ *  Gano Itouch Bolivia (mayo 2026) y su comunicado de la combinación de los ESP (7 sep
+ *  2026), en queswa.app docs/gano/bolivia. El Kit son 4 cajas de PIOIR Café (3 en 1 o
+ *  Negro, Bs 245 cada una): Bs 980, 60 PV. La Ley 453 pide el precio total en moneda
+ *  nacional, por eso cada forma lleva el suyo. El One to One no se usa (Director). */
 const FORMAS_DE_EMPEZAR_BO = [
-  { nombre: 'ESP-3 Visionario', detalle: 'Bs 10.000 en producto · Binario 17 % por 6 meses · Bono GEN5 activo' },
-  { nombre: 'ESP-2 Empresarial', detalle: 'Bs 5.000 en producto · Binario 16 % por 4 meses · Bono GEN5 activo' },
-  { nombre: 'ESP-1 Inicial', detalle: 'Bs 2.000 en producto · Binario 15 % por 2 meses · Bono GEN5 activo' },
+  { nombre: 'ESP-3 Visionario', detalle: '34 productos · Bs 10.000 · Binario 17 % por 6 meses · Bono GEN5 activo' },
+  { nombre: 'ESP-2 Empresarial', detalle: '18 productos · Bs 5.000 · Binario 16 % por 4 meses · Bono GEN5 activo' },
+  { nombre: 'ESP-1 Inicial', detalle: '7 productos · Bs 2.000 · Binario 15 % por 2 meses · Bono GEN5 activo' },
+  { nombre: 'Kit de Inicio', detalle: '4 cajas de PIOIR Café · Bs 980 · su código y su sistema abiertos desde el primer día' },
 ];
 
 export const CSS_GUIA = `
@@ -136,7 +140,7 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
   const enBO = pais === 'BO';
   const actualizada = enUS ? ACTUALIZADA_US : enBO ? ACTUALIZADA_BO : ACTUALIZADA;
   const formas = enUS ? FORMAS_DE_EMPEZAR_US : enBO ? FORMAS_DE_EMPEZAR_BO : FORMAS_DE_EMPEZAR;
-  const sinKit = enUS || enBO;
+  const sinKit = enUS;
   return (
     <section id="guia-plan-servilleta" className="guia-servilleta" aria-labelledby="guia-servilleta-titulo">
       <style dangerouslySetInnerHTML={{ __html: CSS_GUIA }} />
@@ -383,8 +387,8 @@ export default function GuiaPlanServilleta({ pais = 'CO' }: { pais?: PaisServill
             <>
               <h3>¿Gano Excel está en Bolivia?</h3>
               <p>
-                Sí, como Gano Itouch Bolivia, con oficinas en Santa Cruz y La Paz. El catálogo de
-                allá tiene 5 productos, con su registro sanitario de SENASAG.
+                Sí, como Gano Itouch Bolivia, con oficinas en Santa Cruz y La Paz. Hoy se pueden
+                pedir 5 productos, con su registro sanitario de SENASAG.
               </p>
             </>
           )}

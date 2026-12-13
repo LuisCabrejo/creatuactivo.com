@@ -20,6 +20,15 @@
  *   · Las fotos son las del back office de Bolivia (public/productos/bolivia).
  *   Nada de aquí se copia de catalogo-datos.ts sin verificar: allá el 3 en 1 trae
  *   20 sobres de 21 g y las cápsulas se toman distinto.
+ *   · Coteja con la lista oficial de Gano Itouch Bolivia del 4 may 2026 (queswa.app
+ *     docs/gano/bolivia): mismo precio en los cinco.
+ *
+ * DECISIONES DEL DIRECTOR (12 dic 2026):
+ *   · Solo van los que hoy se pueden pedir, los del back office: «en este momento
+ *     sólo está disponible para pedidos lo del back office». La lista de mayo trae
+ *     nueve; los otros cuatro no entran mientras no se puedan pedir.
+ *   · Ningún producto se presenta como libre de lactosa o sin lactosa, aunque la
+ *     ficha de Gano lo diga del 3 en 1: entre sus ingredientes lleva proteína de leche.
  *
  * ⚠️ SIN DECLARACIONES DE SALUD. Las fichas de Gano Bolivia traen beneficios de
  * salud y la portada habla de «inmunología nutritiva»: nada de eso se importa. En
@@ -50,7 +59,7 @@ export const productDataBO: Record<string, Product> = {
     image: '/productos/bolivia/cafe-3-en-1.png',
     presentacion: 'Caja de 20 sobres de 21 g',
     categoria: 'Alimento',
-    shortDescription: 'El café de todas las mañanas, listo en un sobre: café instantáneo, crema no láctea (libre de lactosa) y endulzante, con el extracto de Ganoderma de Gano Excel. Se sirve el agua caliente y ya está.',
+    shortDescription: 'El café de todas las mañanas, listo en un sobre: café instantáneo, crema no láctea y endulzante, con el extracto de Ganoderma de Gano Excel. Se sirve el agua caliente y ya está.',
     taglineEstrategico: 'El café de la mañana, listo en un sobre',
     usage: 'Vacíe un sobre en una taza, agregue agua caliente y mezcle.',
     ingredients: ['Azúcar', 'Crema no láctea', 'Café instantáneo', 'Extracto de Ganoderma', 'Contiene caseinato de sodio, derivado de la leche'],

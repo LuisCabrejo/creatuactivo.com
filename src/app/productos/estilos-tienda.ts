@@ -79,6 +79,9 @@ export const ESTILOS = `
 .tienda-boton:hover { opacity: .92; }
 .tienda-agregar { width: 100%; font-size: 14px; }
 .tienda-agregar.grande { font-size: 16px; min-height: 52px; }
+.tienda-agotado, .tienda-agotado:hover { background: var(--t-vitrina); color: var(--t-tinta); opacity: .7; cursor: not-allowed; }
+.tienda-agotado:active { transform: none; }
+.tienda-sello.agotado { background: var(--t-tinta); color: var(--t-fondo); }
 .tienda-boton-sec { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid var(--t-tinta); color: var(--t-tinta); background: transparent; border-radius: 999px; min-height: 44px; padding: 0 16px; font-weight: 600; font-size: 14px; }
 .tienda-enlace { display: inline-flex; align-items: center; gap: 4px; color: var(--t-oro-texto); font-weight: 600; font-size: 14px; background: none; border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
 

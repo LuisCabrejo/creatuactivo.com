@@ -273,7 +273,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         })
         .catch(() => {})
     } else if (url) {
-      const lineas = leerCarritoDeUrl(url).filter((l) => productData[l.id])
+      const lineas = leerCarritoDeUrl(url).filter((l) => productData[l.id] && !productData[l.id].agotado)
       if (lineas.length) { setCarrito(lineas); setPedidoAbierto(true); if (abrirPago) setPasoPedido('gano') }
     } else {
       try {
@@ -281,7 +281,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         if (Array.isArray(guardado)) {
           setCarrito(guardado
             .map((x: any) => ({ id: x?.id, cantidad: Number(x?.cantidad ?? x?.quantity) || 0 }))
-            .filter((l: Linea) => productData[l.id] && l.cantidad > 0))
+            .filter((l: Linea) => productData[l.id] && !productData[l.id].agotado && l.cantidad > 0))
         }
       } catch { /* carrito ilegible: se empieza vacío */ }
     }
@@ -306,6 +306,8 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
     // Una promoción de Gano va con su tope por pedido (la 80094: una).
     const tope = productData[id]?.promocion?.limite
     if (tope) cantidad = Math.min(cantidad, tope)
+    // Un producto agotado en el país (el Rooibos de Panamá) se ve, pero no entra.
+    if (productData[id]?.agotado && cantidad > 0) return
     setCarrito((c) => {
       if (cantidad <= 0) return c.filter((l) => l.id !== id)
       if (c.some((l) => l.id === id)) return c.map((l) => (l.id === id ? { ...l, cantidad: Math.min(cantidad, 50) } : l))
@@ -623,6 +625,7 @@ function Tarjeta({ id, p, cantidad, fijar, abrir, pagina }: {
       <button type="button" className="tienda-foto" onClick={abrir} aria-label={T.ver(p.name)}>
         {id === MAS_PEDIDO && <span className="tienda-sello">{T.masPedido}</span>}
         {p.promocion && <span className="tienda-sello">Promoción</span>}
+        {p.agotado && <span className="tienda-sello agotado">No disponible</span>}
         <Image src={imagenVitrina(id)} alt={p.name} fill sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px" />
       </button>
       <div className="tienda-tarjeta-texto">
@@ -632,15 +635,23 @@ function Tarjeta({ id, p, cantidad, fijar, abrir, pagina }: {
         <p className="tienda-presentacion">{p.presentacion}</p>
         <p className="tienda-precio">{pesos(p.price)}</p>
       </div>
-      <Cantidad id={id} nombre={p.name} cantidad={cantidad} fijar={fijar} max={p.promocion?.limite} />
+      <Cantidad id={id} nombre={p.name} cantidad={cantidad} fijar={fijar} max={p.promocion?.limite} agotado={p.agotado} />
     </article>
   )
 }
 
-function Cantidad({ id, nombre, cantidad, fijar, grande = false, max }: {
-  id: string; nombre: string; cantidad: number; fijar: (id: string, n: number) => void; grande?: boolean; max?: number
+/** `agotado` (13 dic 2026): en vez de «Agregar», un botón apagado que dice «No disponible». */
+function Cantidad({ id, nombre, cantidad, fijar, grande = false, max, agotado = false }: {
+  id: string; nombre: string; cantidad: number; fijar: (id: string, n: number) => void; grande?: boolean; max?: number; agotado?: boolean
 }) {
   const T = textosDe(useCatalogo())
+  if (agotado) {
+    return (
+      <button type="button" className={`tienda-boton tienda-agregar tienda-agotado${grande ? ' grande' : ''}`} disabled>
+        No disponible
+      </button>
+    )
+  }
   if (cantidad === 0) {
     return (
       <button type="button" className={`tienda-boton tienda-agregar${grande ? ' grande' : ''}`} onClick={() => fijar(id, 1)}>
@@ -832,7 +843,9 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
                         <button type="button" className="tienda-nombre" onClick={() => abrirOtro(c)}>{productData[c].name}</button>
                         <p className="tienda-precio-chico">{pesos(productData[c].price)}</p>
                       </div>
-                      {cantidadDe(c) === 0
+                      {productData[c].agotado
+                        ? null
+                        : cantidadDe(c) === 0
                         ? <button type="button" className="tienda-mas" onClick={() => fijar(c, 1)} aria-label={T.agregarA(productData[c].name)}><Plus className="h-4 w-4" /></button>
                         : <span className="tienda-ya">✓ {cantidadDe(c)}</span>}
                     </div>
@@ -844,7 +857,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
         </div>
       </div>
       <div className="tienda-hoja-pie">
-        <Cantidad id={id} nombre={p.name} cantidad={cantidad} fijar={fijar} grande max={p.promocion?.limite} />
+        <Cantidad id={id} nombre={p.name} cantidad={cantidad} fijar={fijar} grande max={p.promocion?.limite} agotado={p.agotado} />
         {cantidad > 0 && <p className="tienda-hoja-pie-nota">{T.enSuPedido(cantidad, pesos(p.price * cantidad))}</p>}
         {unidades > 0 && (
           <>

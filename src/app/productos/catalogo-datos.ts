@@ -43,6 +43,11 @@ export interface Product {
   combinacionSugerida?: string[]
   sistemaRecomendado?: string
   downloadUrl?: string
+  /**
+   * Agotado en el país (13 dic 2026, el Rooibos de Panamá): se ve en la vitrina con su
+   * precio y «No disponible», pero no entra al carrito, ni por el botón ni por ?carrito=.
+   */
+  agotado?: true
   /** Solo en las promociones de Gano (22 oct 2026): qué trae y cuántas por pedido. */
   promocion?: { inventoryId: number; contenido: { id: string; cantidad: number }[]; limite: number }
 }

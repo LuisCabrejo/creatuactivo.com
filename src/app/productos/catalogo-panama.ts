@@ -2,7 +2,7 @@
  * Copyright © 2026 CreaTuActivo.com
  * Todos los derechos reservados.
  *
- * LOS 13 PRODUCTOS DEL CATÁLOGO DE PANAMÁ — datos, sin presentación (13 dic 2026).
+ * LOS 14 PRODUCTOS DEL CATÁLOGO DE PANAMÁ — datos, sin presentación (13 dic 2026).
  *
  * Es el catálogo de un socio inscrito en Gano iTouch Panamá (`private_users.pais =
  * 'PA'`, ver ../socio.ts); la primera, María de la Cruz Sánchez. Se revisa con
@@ -18,10 +18,13 @@
  *     $29 al público. Queda por confirmar con la primera compra.
  *   · Las fotos: las de Ecuador (public/productos/panama), que son las mismas cajas
  *     PIOIR, Luvoco, ShokoRico y RESkINE.
- *   · Quedan fuera: el Rooibos (nuevo y agotado, sin puntos ni presentación, y la
- *     foto de la tienda parece hecha por computador), el Gano Plus (sin presentación
- *     y con los puntos copiados de otra ficha) y la máquina Luvoco (sin puntos).
- *     Panamá no vende cuidado personal.
+ *   · El Rooibos va como «No disponible» (Director, 13 dic 2026): la tienda lo tiene
+ *     nuevo y agotado, a $26, sin puntos ni presentación. Se ve con su precio y no
+ *     entra al carrito (`agotado`, catalogo-datos.ts). La foto es la caja PIOIR de
+ *     Perú: la de la tienda parece hecha por computador. Cuando llegue, se le quita
+ *     `agotado` y se le pone la presentación que dé la tienda.
+ *   · Quedan fuera: el Gano Plus (sin presentación y con los puntos copiados de otra
+ *     ficha) y la máquina Luvoco (sin puntos). Panamá no vende cuidado personal.
  *
  * EL COPY VENDE CON LA ESCENA, EN PANAMEÑO (13 dic 2026, Director: «deben ser textos
  * que causen emociones» y «me gusta que aplique regionalismos de cada país»). La
@@ -297,11 +300,33 @@ export const productDataPA: Record<string, Product> = {
     ritual: ['Bien frío es donde mejor sabe: guárdelo en la refrigeradora', 'Uno cabe en la cartera y se toma donde esté, sin agua ni vaso', 'Después de caminar por la Cinta Costera, uno bien frío'],
     combinacionSugerida: ['creal-spirulina', 'latterico'],
   },
+  'rooibos': {
+    ...pioir,
+    agotado: true,
+    name: 'PIOIR Rooibos',
+    price: 26,
+    image: '/productos/panama/rooibos.png',
+    presentacion: 'Agotado por ahora',
+    categoria: 'Infusión',
+    shortDescription: 'Pasó el aguacero, la casa quedó en silencio y hay una taza tibia entre las manos. Rooibos con extracto de Ganoderma, en bolsitas: rojizo como el saril de diciembre, de aroma floral y sin nada de café.',
+    taglineEstrategico: 'Su taza de la noche, la que no lleva café',
+    usage: 'Ponga una bolsita en una taza y agregue agua caliente.',
+    ingredients: ['Rooibos', 'Extracto de Ganoderma lucidum', EN_LA_CAJA],
+    benefits: ['Aroma floral y color rojizo', 'No lleva café: va a cualquier hora', 'Rooibos y extracto de Ganoderma, en bolsitas'],
+    perfilIdeal: 'Para quien quiere algo calientito en la noche, sin café',
+    momentoConsumo: 'En la noche, cuando la casa ya está tranquila',
+    ritual: [
+      'Déjelo reposar unos minutos: el color rojizo le avisa cuándo',
+      'Con una cucharadita de miel, para endulzar la noche',
+      'Frío, con hielo y limón, para las tardes de calor',
+    ],
+    combinacionSugerida: ['chocolate', 'creal-spirulina'],
+  },
 }
 
 export const LINEAS_PA: { id: string; nombre: string; ids: string[] }[] = [
   { id: 'cafe', nombre: 'Café y chocolate', ids: ['cafe-3-en-1', 'cafe-negro', 'latterico', 'mocharico', 'chocolate', 'shokorico'] },
-  { id: 'cereal-capsulas', nombre: 'Cereal, colágeno y cápsulas', ids: ['creal-spirulina', 'reskine', 'capsulas-ganoderma', 'capsulas-excellium'] },
+  { id: 'cereal-capsulas', nombre: 'Cereal, colágeno, cápsulas y rooibos', ids: ['creal-spirulina', 'reskine', 'capsulas-ganoderma', 'capsulas-excellium', 'rooibos'] },
   { id: 'luvoco', nombre: 'Café en cápsula Luvoco', ids: ['luvoco-suave', 'luvoco-medio', 'luvoco-fuerte'] },
 ]
 

@@ -404,6 +404,17 @@ Director pidió +10 % y +15 % y siguió sin oírla, porque 1 dB no mueve nada co
 (umbral 0.08 · ratio 2.5 · ataque 40 · suelta 600) la deja ~5 dB bajo la voz, sin bombeo, y la transcripción sigue
 completa. Se mide la cama atenuada bajo un tramo de habla, no la sonoridad global: la final queda en −14 LUFS igual.
 
+⭐ **El nivel aprobado de la música en los reels de voz IA es 0,18, fijo** (13 dic 2026, Director: «ese es el volumen
+correcto, la música se siente pero no opaca la voz principal»). Con la voz a −14 LUFS, la cama queda en ≈ −27 LUFS. Se
+probó en «Dos cosas»: 0,40 → 0,32 → 0,24 → 0,18. El mismo día: **«que el volumen no suba y baje»**. La causa era el
+`loudnorm` de una pasada sobre la voz: es un control automático que la sube y la baja mientras avanza, y aun así dejaba
+hasta 5 dB entre frases. La voz ahora se iguala frase por frase (`nivelar_reel.igualar`, como la Presentación v34) y se
+lleva a −14 LUFS con una sola ganancia fija. Encima, un limitador de 2 ms solo sobre la voz y antes de la mezcla. Lo
+hace `captions/work/audio_reel_ia.py <carpeta> <nombre> <versión>`, que rehace solo el audio y copia el video
+(`-c:v copy`). Con él salieron las `-ia-v3` de los seis reels. Un reel nuevo arranca así. El piano de suspenso del
+inicio de la Presentación (≈ −23 LUFS bajo la voz) está bien, según el Director. La Presentación v35 y la usa-v7 llevan la misma cama
+(≈ −27 LUFS, fija, sin sidechain) desde «Nosotros creemos…»; el piano, con su sidechain, quedó igual.
+
 ⚠️ **El número del día va en LETRAS en el `--guion`** («ochenta y seis»): el alineador MMS no lee cifras y «86» corrió
 toda la alineación. `pildora.py` lo devuelve en cifras al subtítulo (lista `FUSION`, del 86 al 90). Y **con gráficas en
 la franja de abajo, los subtítulos suben con `--sub-y 0.60`** (por defecto 0.76) → `graficas/README.md`, día 86.

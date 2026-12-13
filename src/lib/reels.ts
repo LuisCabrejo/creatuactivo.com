@@ -147,7 +147,9 @@ export const VIDEO_COMO_FUNCIONA_WA = 'https://tydh3stq7cgynabr.public.blob.verc
 // oraciones, la cifra como «el ejemplo del plan», la 7 «¿…para que trabajar, pagar cuentas y repetir no sea su vida
 // entera?» escrita con la voz y sin «al lado de lo que ya hace» en la 8.1; el piano en la apertura; la registradora en
 // cada % de «La propiedad» (v33); y la voz igualada en timbre y en volumen por frase (v34). 4:11. La -v27 queda sin uso.
-export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v34.mp4'
+// v35 (13 dic 2026, Director: «aprobado»): la v34 con la música de fondo al nivel de los reels (≈ −27 LUFS) y fija, sin
+// sidechain; el piano de la apertura, intacto. Solo cambia el audio (armar_v35.py). La -v34 queda sin uso.
+export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-v35.mp4'
 // La de ESTADOS UNIDOS (26 nov 2026, Director: «aprobado»): la misma receta (armar_usa.py) con la voz de
 // Alejandro (mexicano neutro), las cifras de allá (Pew, Reserva Federal), «tres mil / más de diez mil
 // dólares al mes», Blockbuster → Netflix y el centro comercial → Amazon, tres líneas y la regalía en
@@ -165,7 +167,8 @@ export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.verce
 // oraciones, la cifra como «el ejemplo del plan», la 7 nueva escrita con la voz, la 8.1 sin «al lado de lo que ya
 // hace», el piano en la apertura, la registradora en cada % de la propiedad y la voz igualada; y la 2 con dos cifras
 // (sale la renta). armar_usa5.py (gen_armar_usa5.py). 4:15. La -usa-v5 queda sin uso.
-export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v6.mp4'
+// usa-v7 (13 dic 2026, Director: «aprobado»): la usa-v6 con la música de fondo como la v35 (armar_usa7.py). La -usa-v6 queda sin uso.
+export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v7.mp4'
 
 // «Los 12 Niveles» para el canal (59,5 s, 720×1280, 8,4 MB). La voz es NIVELES_01
 // sin el precio del Kit; en pantalla, el simulador con su advertencia («Potencial

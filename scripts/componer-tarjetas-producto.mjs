@@ -18,7 +18,7 @@
  * La versión del nombre sale de src/app/productos/og.ts.
  *
  * node scripts/componer-tarjetas-producto.mjs           (todas)
- * node scripts/componer-tarjetas-producto.mjs brasil    (solo las de una carpeta: usa, brasil, bolivia, chile)
+ * node scripts/componer-tarjetas-producto.mjs brasil    (solo las de una carpeta: usa, brasil, bolivia, chile, peru)
  */
 import sharp from 'sharp';
 import { readFileSync, readdirSync, mkdirSync, statSync, existsSync } from 'fs';
@@ -54,6 +54,9 @@ for (const f of readdirSync(BOLIVIA).filter((f) => f.endsWith('.png'))) fuentes.
 // Chile (7 dic 2026): las cajas de ganoitouch.cl y el cuidado personal, en tarjetas/chile/.
 const CHILE = join(RAIZ, 'public/productos/chile');
 for (const f of readdirSync(CHILE).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(CHILE, f), join(DESTINO, 'chile')]);
+// Perú (12 dic 2026): las cajas de la línea PIOIR y el cuidado personal de Gano iTouch Perú, en tarjetas/peru/.
+const PERU = join(RAIZ, 'public/productos/peru');
+for (const f of readdirSync(PERU).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(PERU, f), join(DESTINO, 'peru')]);
 
 const v = version();
 const solo = process.argv[2];

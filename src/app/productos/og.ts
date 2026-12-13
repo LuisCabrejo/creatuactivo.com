@@ -62,6 +62,17 @@ export const TARJETA_CATALOGO_CL = {
   alt: 'Las cajas de Ganocafé LatteRico, ClassiRico y ShokoRico Truffle, entre el shampoo Piel&Brillo y el Gano Transparent Soap',
 } as const
 
+/**
+ * La del catálogo de Perú (12 dic 2026): las cajas de la línea PIOIR y el cuidado
+ * personal sobre el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-peru.mjs.
+ */
+export const TARJETA_CATALOGO_PE = {
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-pe-v1.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Las cajas del PIOIR Café 3 en 1, LatteRico, Chocolate y Rooibos, junto al shampoo Piel8Brillo',
+} as const
+
 export const TARJETA_CATALOGO_BR = {
   url: 'https://creatuactivo.com/productos/tarjeta-catalogo-br-v1.jpg',
   width: 1200,
@@ -71,7 +82,7 @@ export const TARJETA_CATALOGO_BR = {
 
 /** La tarjeta del catálogo de ese país. */
 export function tarjetaCatalogo(pais: PaisCatalogo) {
-  return pais === 'US' ? TARJETA_CATALOGO_US : pais === 'BR' ? TARJETA_CATALOGO_BR : pais === 'BO' ? TARJETA_CATALOGO_BO : pais === 'CL' ? TARJETA_CATALOGO_CL : TARJETA_CATALOGO
+  return pais === 'US' ? TARJETA_CATALOGO_US : pais === 'BR' ? TARJETA_CATALOGO_BR : pais === 'BO' ? TARJETA_CATALOGO_BO : pais === 'CL' ? TARJETA_CATALOGO_CL : pais === 'PE' ? TARJETA_CATALOGO_PE : TARJETA_CATALOGO
 }
 
 /**
@@ -104,6 +115,8 @@ const TARJETAS_LINEA: Record<PaisCatalogo, Record<string, { archivo: string; alt
     cafe: { archivo: 'chile/categoria-ganocafe-v1.jpg', alt: 'Las cajas de Ganocafé ClassiRico, LatteRico y ShokoRico Truffle de Gano iTouch Chile' },
     cuidado: { archivo: 'chile/categoria-cuidado-personal-v1.jpg', alt: 'Los productos de cuidado personal de Gano iTouch Chile' },
   },
+  // Perú (12 dic 2026): sin imagen de línea todavía; las tres dejan la tarjeta del catálogo.
+  PE: {},
 }
 
 export function tarjetaLinea(linea: string, pais: PaisCatalogo) {
@@ -125,8 +138,8 @@ export const VERSION_TARJETAS_PRODUCTO = 'v1'
 
 export function tarjetaProducto(id: string, nombre: string, pais: PaisCatalogo = 'CO') {
   return {
-    // Las de Estados Unidos (27 nov 2026), Brasil (5 dic 2026), Bolivia (6 dic 2026) y Chile (7 dic 2026), con la foto de allá, en su carpeta.
-    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : pais === 'BR' ? 'brasil/' : pais === 'BO' ? 'bolivia/' : pais === 'CL' ? 'chile/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
+    // Las de Estados Unidos (27 nov 2026), Brasil (5 dic 2026), Bolivia (6 dic 2026), Chile (7 dic 2026) y Perú (12 dic 2026), con la foto de allá, en su carpeta.
+    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : pais === 'BR' ? 'brasil/' : pais === 'BO' ? 'bolivia/' : pais === 'CL' ? 'chile/' : pais === 'PE' ? 'peru/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
     width: 1200,
     height: 630,
     alt: `${nombre}, la foto del producto`,

@@ -45,6 +45,7 @@ import { DESCARGO_FDA } from './catalogo-usa'
 import { HISTORIA_BR } from './catalogo-brasil'
 import { HISTORIA_BO, mensajePedidoAlSocio } from './catalogo-bolivia'
 import { HISTORIA_CL } from './catalogo-chile'
+import { HISTORIA_PE } from './catalogo-peru'
 // «Pagar a Gano Excel» (17 oct 2026): la hoja de pago directo y el carrito con cantidades en la URL.
 import PagoGano, { ESTILOS_PAGO } from './PagoGano'
 import { ESTILOS } from './estilos-tienda'
@@ -158,6 +159,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
   const esBR = pais === 'BR'
   const esBO = pais === 'BO'
   const esCL = pais === 'CL'
+  const esPE = pais === 'PE'
   // Bolivia y Chile (7 dic 2026): el pedido va directo al socio; Queswa no conoce esos catálogos.
   const directoAlSocio = Boolean(cat.pedidoAlSocio)
   const T = textosDe(cat)
@@ -489,12 +491,12 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         <section className="tienda-historia" aria-labelledby="titulo-historia">
           <h2 id="titulo-historia">{T.historiaTitulo}</h2>
           <p>
-            {esBR ? HISTORIA_BR : esBO ? HISTORIA_BO : esCL ? HISTORIA_CL : 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
+            {esBR ? HISTORIA_BR : esBO ? HISTORIA_BO : esCL ? HISTORIA_CL : esPE ? HISTORIA_PE : 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
               + 'las seis variedades de mayor valor del Reishi y desarrolló un proceso propio para extraerlo. Ese extracto está '
               + 'en toda la línea: las bebidas, los suplementos y el cuidado personal. En el café y las bebidas se disuelve por '
               + 'completo: no queda nada en el fondo de la taza.'}
           </p>
-          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : esBO ? '; en Bolivia, con oficinas en Santa Cruz y La Paz' : esCL ? '; en Chile, con oficina en Santiago' : ''}.</>}</p>
+          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : esBO ? '; en Bolivia, con oficinas en Santa Cruz y La Paz' : esCL ? '; en Chile, con oficina en Santiago' : esPE ? '; en Perú, con oficina en Miraflores, Lima' : ''}.</>}</p>
         </section>
 
         {/* ── Preguntas ─────────────────────────────────────────────────── */}
@@ -727,7 +729,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
                 {copiado ? <><Check className="h-4 w-4" /> {T.enlaceCopiado}</> : <><Share2 className="h-4 w-4" /> {T.compartir}</>}
               </button>
             )}
-            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'BR' || pais === 'BO' || pais === 'CL' ? '' : `${pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} `}{T.entregaAcuerda(atiende ?? T.suDistribuidorMin)}</>}</p>
+            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'BR' || pais === 'BO' || pais === 'CL' || pais === 'PE' ? '' : `${pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} `}{T.entregaAcuerda(atiende ?? T.suDistribuidorMin)}</>}</p>
             <p className="tienda-ficha-desc">{p.shortDescription}</p>
             {p.benefits.length > 0 && (
               <ul className="tienda-ficha-beneficios">

@@ -25,6 +25,9 @@
  *
  * Chile (7 dic 2026, catalogo-chile.ts) igual que Bolivia: el socio inscrito allá lo
  * ve, ocho productos en pesos chilenos, y el pedido sale directo a su WhatsApp.
+ *
+ * Perú (12 dic 2026, catalogo-peru.ts) igual: doce productos en dólares, con el
+ * registro DIGESA en la ficha de cada alimento, y el pedido directo al socio.
  */
 
 import { productData, LINEAS, PREGUNTAS, MAS_PEDIDO, imagenVitrina, pesos, type Product } from './catalogo-datos'
@@ -32,9 +35,10 @@ import { productDataUS, LINEAS_US, PREGUNTAS_US, MAS_PEDIDO_US } from './catalog
 import { productDataBR, LINEAS_BR, PREGUNTAS_BR, MAS_PEDIDO_BR, reais } from './catalogo-brasil'
 import { productDataBO, LINEAS_BO, PREGUNTAS_BO, MAS_PEDIDO_BO, bolivianos } from './catalogo-bolivia'
 import { productDataCL, LINEAS_CL, PREGUNTAS_CL, MAS_PEDIDO_CL, pesosChilenos } from './catalogo-chile'
+import { productDataPE, LINEAS_PE, PREGUNTAS_PE, MAS_PEDIDO_PE, dolaresPeru } from './catalogo-peru'
 import { TEXTOS, type TextosTienda } from './textos-tienda'
 
-export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO' | 'CL'
+export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO' | 'CL' | 'PE'
 
 export interface Catalogo {
   pais: PaisCatalogo
@@ -111,6 +115,17 @@ export const CATALOGOS: Record<PaisCatalogo, Catalogo> = {
       paso3Texto: () => 'Acuerdan el pago, por transferencia o en efectivo, y la entrega.',
     },
   },
+  PE: {
+    pais: 'PE', productos: productDataPE, lineas: LINEAS_PE, preguntas: PREGUNTAS_PE, masPedido: MAS_PEDIDO_PE,
+    imagen: (id) => productDataPE[id]?.image ?? '', precio: dolaresPeru, claveCarrito: 'carrito_catalogo_pe',
+    idioma: 'es', moneda: 'dólares', pedidoPorWhatsApp: true, pedidoAlSocio: true,
+    textos: {
+      bajada: 'Café, chocolate y cuidado personal de Gano iTouch. Elija aquí y envíe su pedido por WhatsApp.',
+      rol: 'Distribuidor independiente · Fabrica Gano Excel',
+      paso2: ['Envíelo por WhatsApp', 'Le llega directo a su distribuidor, con los productos y el total en dólares.'],
+      paso3Texto: () => 'Acuerdan el pago y la entrega.',
+    },
+  },
 }
 
 /** Los textos de la vitrina de un catálogo: los de su idioma, con los propios del país encima. */
@@ -119,9 +134,9 @@ export function textosDe(cat: Catalogo): TextosTienda {
 }
 
 /**
- * El país del catálogo a partir del de la cuenta del socio («US», «BO», «BR», «CL», «CO», null…).
+ * El país del catálogo a partir del de la cuenta del socio («US», «BO», «BR», «CL», «PE», «CO», null…).
  */
 export function paisCatalogo(pais: string | null | undefined): PaisCatalogo {
   const p = (pais || '').toUpperCase()
-  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'BR' ? 'BR' : p === 'CL' ? 'CL' : 'CO'
+  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'BR' ? 'BR' : p === 'CL' ? 'CL' : p === 'PE' ? 'PE' : 'CO'
 }

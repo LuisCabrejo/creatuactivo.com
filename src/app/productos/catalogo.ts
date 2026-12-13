@@ -74,6 +74,23 @@ export interface Catalogo {
   textos?: Partial<TextosTienda>
 }
 
+/**
+ * La marca del catálogo (13 dic 2026, Director): donde Gano opera como Gano iTouch
+ * (Bolivia, Chile, Perú, Ecuador), el catálogo se llama así; en Colombia, Estados
+ * Unidos y Brasil sigue siendo Gano Excel. Gano Excel queda como quien fabrica.
+ */
+const MARCA_ITOUCH: Partial<Record<PaisCatalogo, string>> = {
+  BO: 'Gano iTouch Bolivia',
+  CL: 'Gano iTouch Chile',
+  PE: 'Gano iTouch Perú',
+  EC: 'Gano iTouch Ecuador',
+}
+
+/** «Gano iTouch Perú» en los países iTouch; «Gano Excel» en los demás. */
+export function marcaCatalogo(pais: PaisCatalogo): string {
+  return MARCA_ITOUCH[pais] ?? 'Gano Excel'
+}
+
 /** Dólares con coma de miles y la moneda escrita: «$1,020 USD», «$47.50 USD». */
 export function dolares(n: number): string {
   const [entero, dec] = (Math.round(n * 100) / 100).toFixed(2).split('.')

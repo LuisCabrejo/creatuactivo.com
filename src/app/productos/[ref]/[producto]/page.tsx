@@ -20,7 +20,7 @@
 
 import { permanentRedirect, redirect } from 'next/navigation'
 import CatalogoTienda from '../../page'
-import { CATALOGOS, type PaisCatalogo } from '../../catalogo'
+import { CATALOGOS, marcaCatalogo, type PaisCatalogo } from '../../catalogo'
 import { tarjetaProducto } from '../../og'
 import { resolver, aSocio, paisDeLaVisita } from '../../socio'
 import { urlPaginaProducto } from '../../paginas-producto'
@@ -70,8 +70,9 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
   const p = productoEnlazable(id, pais)
   if (!p) return {}
   const url = `https://creatuactivo.com/productos/${r?.slug ?? params.ref}/${id}${typeof searchParams?.pais === 'string' ? `?pais=${pais.toLowerCase()}` : ''}`
-  // Ecuador (13 dic 2026, Director): la marca allá es Gano iTouch Ecuador.
-  const titulo = `${p.name} · ${pais === 'EC' ? 'Gano iTouch Ecuador' : 'Catálogo Gano Excel'}`
+  // En los países iTouch (13 dic 2026, Director) el título lleva la marca del país.
+  const marca = marcaCatalogo(pais)
+  const titulo = `${p.name} · ${marca === 'Gano Excel' ? 'Catálogo Gano Excel' : marca}`
   // Sin precio en la vista previa (Director, 2 nov 2026): el enlace se comparte para que la
   // persona conozca el producto; el precio lo ve al abrir la ficha. Brasil, en portugués.
   const atiende = r ? (pais === 'BR' ? ` Quem atende você: ${aSocio(r).nombre}.` : ` Le atiende ${aSocio(r).nombre}.`) : ''

@@ -39,7 +39,7 @@ import { Plus, Minus, X, ShoppingBag, MessageCircle, ChevronRight, Truck, Store,
 import StrategicNavigation from '@/components/StrategicNavigation'
 import { mensajePedido, type Product, type LineaCarrito } from './catalogo-datos'
 // El catálogo de cada país (27 nov 2026): la vitrina es una, el inventario y la moneda cambian.
-import { CATALOGOS, textosDe, type Catalogo, type PaisCatalogo } from './catalogo'
+import { CATALOGOS, marcaCatalogo, textosDe, type Catalogo, type PaisCatalogo } from './catalogo'
 import { DESCARGO_FDA } from './catalogo-usa'
 // Brasil (5 dic 2026): la vitrina en portugués y la trufa en lugar del Ganoderma.
 import { HISTORIA_BR } from './catalogo-brasil'
@@ -408,7 +408,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
       <header className="tienda-cabecera">
         <div className="tienda-ancho">
           <p className="tienda-ceja">{T.ceja(cat.moneda)}</p>
-          <h1 className="tienda-titulo">{esEC ? 'Catálogo Gano iTouch Ecuador' : 'Catálogo Gano Excel'}</h1>
+          <h1 className="tienda-titulo">Catálogo {marcaCatalogo(cat.pais)}</h1>
           <p className="tienda-bajada">{pagoGano && socio ? 'Café, bebidas, suplementos y cuidado personal. Elija aquí y pague directo a Gano Excel.' : T.bajada}</p>
           <div className="tienda-socio">
             <div className="tienda-socio-foto" aria-hidden="true">
@@ -498,7 +498,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
               + 'en toda la línea: las bebidas, los suplementos y el cuidado personal. En el café y las bebidas se disuelve por '
               + 'completo: no queda nada en el fondo de la taza.'}
           </p>
-          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : esBO ? '; en Bolivia, con oficinas en Santa Cruz y La Paz' : esCL ? '; en Chile, con oficina en Santiago' : esPE ? '; en Perú, con oficina en Miraflores, Lima' : esEC ? '; en Ecuador, con matriz en Quito y sedes en Guayaquil, Santo Domingo, El Coca y Portoviejo' : ''}.</>}</p>
+          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : esBO ? '; en Bolivia es Gano iTouch, con oficinas en Santa Cruz y La Paz' : esCL ? '; en Chile es Gano iTouch, con oficina en Santiago' : esPE ? '; en Perú es Gano iTouch, con oficina en Miraflores, Lima' : esEC ? '; en Ecuador es Gano iTouch, con matriz en Quito y sedes en Guayaquil, Santo Domingo, El Coca y Portoviejo' : ''}.</>}</p>
         </section>
 
         {/* ── Preguntas ─────────────────────────────────────────────────── */}

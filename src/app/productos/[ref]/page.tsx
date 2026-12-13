@@ -53,7 +53,7 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
   // Brasil (5 dic 2026), en portugués y sin el Ganoderma: allá la línea es trufada.
   const titulo = pais === 'BR' ? 'Catálogo Gano Excel 2026: cafés e chocolate trufados'
     // Bolivia (6 dic 2026): la línea PIOIR, cinco productos.
-    : pais === 'BO' ? 'Catálogo Gano Excel Bolivia 2026: café, chocolate y cápsulas de Ganoderma'
+    : pais === 'BO' ? 'Catálogo Gano iTouch Bolivia 2026: café, chocolate y cápsulas de Ganoderma'
     // Chile (7 dic 2026): Gano iTouch, café con trufa y cuidado personal.
     : pais === 'CL' ? 'Catálogo Gano iTouch Chile 2026: Ganocafé con trufa y cuidado personal'
     // Perú (12 dic 2026): Gano iTouch, la línea PIOIR y el cuidado personal, en dólares.
@@ -75,13 +75,13 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
   const descripcion = pais === 'BR'
     ? `As quatro bebidas trufadas da Gano Excel no Brasil: 3 em 1, Clássico, Latte e Chocolate.${r ? ` Quem atende você: ${aSocio(r).nombre}.` : ''}`
     : pais === 'BO'
-    ? `Café 3 en 1, Café Negro, Chocolate y cápsulas PIOIR, con su precio en bolivianos.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
+    ? `Café 3 en 1, Café Negro, Chocolate y cápsulas PIOIR de Gano iTouch, con su precio en bolivianos.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : pais === 'CL'
     ? `Ganocafé ClassiRico, LatteRico y ShokoRico, y el cuidado personal de Gano iTouch, con su precio en pesos chilenos.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : pais === 'PE'
     ? `Café, chocolate, rooibos y cuidado personal de Gano iTouch, con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : pais === 'EC'
-    ? `Café, chocolate, cereal y cápsulas de la línea PIOIR, con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
+    ? `Café, chocolate, cereal y cápsulas de Gano iTouch, con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : esUS
     ? `Los 17 productos de Gano Excel USA con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido se hace con ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : r

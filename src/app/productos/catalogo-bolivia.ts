@@ -30,6 +30,12 @@
  *   · Ningún producto se presenta como libre de lactosa o sin lactosa, aunque la
  *     ficha de Gano lo diga del 3 en 1: entre sus ingredientes lleva proteína de leche.
  *
+ * EL COPY VENDE CON LA ESCENA, EN BOLIVIANO (13 dic 2026, Director: textos que causen
+ * emociones, con los giros de cada país; la marca del catálogo es Gano iTouch
+ * Bolivia). La regla es la de catalogo-ecuador.ts; aquí, el frío de La Paz y el
+ * calor de Santa Cruz, la marraqueta paceña, el cuñapé, la salteña de media mañana y
+ * los buñuelos con chocolate. Siempre de usted.
+ *
  * ⚠️ SIN DECLARACIONES DE SALUD. Las fichas de Gano Bolivia traen beneficios de
  * salud y la portada habla de «inmunología nutritiva»: nada de eso se importa. En
  * Bolivia AGEMED ya emitió alertas por publicidad en redes con promesas sobre el
@@ -59,14 +65,22 @@ export const productDataBO: Record<string, Product> = {
     image: '/productos/bolivia/cafe-3-en-1.png',
     presentacion: 'Caja de 20 sobres de 21 g',
     categoria: 'Alimento',
-    shortDescription: 'El café de todas las mañanas, listo en un sobre: café instantáneo, crema no láctea y endulzante, con el extracto de Ganoderma de Gano Excel. Se sirve el agua caliente y ya está.',
-    taglineEstrategico: 'El café de la mañana, listo en un sobre',
+    shortDescription: 'En el frío de La Paz o antes de que apriete el calor en Santa Cruz: el agua que hierve y el aroma que llega antes que la taza. Café, crema no láctea y endulzante en un sobre, con el extracto de Ganoderma de Gano Excel: se sirve el agua caliente y ya está.',
+    taglineEstrategico: 'La primera taza del día, la que es solo suya',
     usage: 'Vacíe un sobre en una taza, agregue agua caliente y mezcle.',
     ingredients: ['Azúcar', 'Crema no láctea', 'Café instantáneo', 'Extracto de Ganoderma', 'Contiene caseinato de sodio, derivado de la leche'],
-    benefits: ['Café, crema no láctea y endulzante en un solo sobre', 'Sabor suave y cremoso', 'Veinte sobres por caja'],
-    perfilIdeal: 'Quien toma su café con crema y dulce todas las mañanas',
-    momentoConsumo: 'A primera hora, como su café de siempre',
-    ritual: ['Prepárelo como el café de siempre: un sobre, agua caliente, y a la mesa', 'Si lo prefiere más suave, use un poco más de agua', 'Guárdelo en un lugar fresco y seco'],
+    benefits: [
+      'Cremoso y dulce desde el primer sorbo',
+      'Listo en lo que hierve el agua',
+      'Café, crema no láctea, endulzante y extracto de Ganoderma; veinte sobres por caja',
+    ],
+    perfilIdeal: 'Para quien madruga y no perdona su cafecito con crema y dulce',
+    momentoConsumo: 'A primera hora, antes de salir al trabajo',
+    ritual: [
+      'Con una marraqueta paceña o un cuñapé calentito, es desayuno completo',
+      'Si lo prefiere más suave, un poquito más de agua',
+      'Tómelo caliente, antes de que el día le gane',
+    ],
     combinacionSugerida: ['cafe-negro', 'chocolate'],
   },
   'cafe-negro': {
@@ -76,14 +90,22 @@ export const productDataBO: Record<string, Product> = {
     image: '/productos/bolivia/cafe-negro.png',
     presentacion: 'Caja de 30 sobres de 3 g',
     categoria: 'Alimento',
-    shortDescription: 'El café negro de siempre, con el extracto de Ganoderma. En la fórmula, solo café y Ganoderma: el azúcar y la leche los decide usted.',
-    taglineEstrategico: 'Para quien toma el café negro',
+    shortDescription: 'Negro y sin nada que lo disfrace, como lo toma quien sabe de café. En el sobre, solo café y extracto de Ganoderma: el azúcar y la leche los decide usted.',
+    taglineEstrategico: 'Para quien toma el café negro y no lo negocia',
     usage: 'Vierta un sobre en una taza, agregue 8 onzas (unos 240 ml) de agua caliente y revuelva.',
     ingredients: ['Café', 'Extracto de Ganoderma lucidum'],
-    benefits: ['Solo café y extracto de Ganoderma', 'Sin crema y sin azúcar', 'Treinta sobres por caja'],
-    perfilIdeal: 'Quien toma el café negro, o prefiere ponerle el azúcar a su gusto',
-    momentoConsumo: 'En la mañana y después del almuerzo',
-    ritual: ['Un sobre por taza; para un café más cargado, menos agua', 'Si lo quiere a su manera, agregue leche o endulzante', 'Guárdelo en un lugar fresco y seco'],
+    benefits: [
+      'Sabor a café, sin crema ni azúcar',
+      'Lo cargado lo decide usted: más o menos agua',
+      'Solo café y extracto de Ganoderma; treinta sobres por caja',
+    ],
+    perfilIdeal: 'Para quien toma el café negro, o le pone el azúcar a su gusto',
+    momentoConsumo: 'La mañana, y el cafecito de después del almuerzo',
+    ritual: [
+      'Un sobre por taza; para un café más cargado, menos agua',
+      'A media mañana, con una salteña al lado, es la pausa que se merece',
+      'Si un día lo quiere distinto, un chorrito de leche',
+    ],
     combinacionSugerida: ['cafe-3-en-1', 'capsulas-ganoderma'],
   },
   'chocolate': {
@@ -93,14 +115,22 @@ export const productDataBO: Record<string, Product> = {
     image: '/productos/bolivia/chocolate.png',
     presentacion: 'Caja de 20 sobres de 30 g',
     categoria: 'Alimento',
-    shortDescription: 'Un chocolate caliente en un sobre, con cacao, leche y el extracto de Ganoderma. No lleva café: lo toma toda la familia.',
-    taglineEstrategico: 'El chocolate caliente de toda la familia',
+    shortDescription: 'La tarde que refresca, la familia que va llegando y una taza que calienta las manos. Un chocolate cremoso con cacao, leche y extracto de Ganoderma: ya trae la leche, solo pide agua caliente. No lleva café: lo toman grandes y chicos.',
+    taglineEstrategico: 'El chocolate caliente que junta a la familia',
     usage: 'Vacíe un sobre en una taza, agregue agua caliente y mezcle.',
     ingredients: ['Crema no láctea', 'Azúcar', 'Leche desnatada en polvo', 'Cacao en polvo', 'Extracto de Ganoderma lucidum', 'Contiene leche'],
-    benefits: ['Chocolate caliente, sin café', 'Cremoso: ya trae la leche', 'Solo necesita agua caliente'],
-    perfilIdeal: 'Quien prefiere el chocolate al café, y las familias',
-    momentoConsumo: 'En la tarde o al final del día',
-    ritual: ['Tómelo despacio, al final del día', 'En leche caliente queda más cremoso', 'Guárdelo en un lugar fresco y seco'],
+    benefits: [
+      'Cremoso: ya trae la leche, solo pide agua',
+      'Sin café: lo toma toda la familia',
+      'Cacao, leche y extracto de Ganoderma; veinte sobres por caja',
+    ],
+    perfilIdeal: 'Para quien prefiere el chocolate al café, y para la familia entera',
+    momentoConsumo: 'A la hora del té, o al final del día',
+    ritual: [
+      'Con unos buñuelos o un cuñapé calentito, la merienda está hecha',
+      'En leche caliente queda más cremoso',
+      'En Navidad, con panetón, como en la casa de la abuela',
+    ],
     combinacionSugerida: ['cafe-3-en-1'],
   },
   'capsulas-ganoderma': {
@@ -110,14 +140,18 @@ export const productDataBO: Record<string, Product> = {
     image: '/productos/bolivia/capsulas-ganoderma.png',
     presentacion: 'Frasco de 90 cápsulas',
     categoria: 'Alimento',
-    shortDescription: 'El Ganoderma en cápsula, sin café ni bebida de por medio: 275 mg del cuerpo del hongo en cada una.',
-    taglineEstrategico: 'El Ganoderma solo, en cápsula',
+    shortDescription: 'Para quien ya hizo del Ganoderma parte de su día y lo quiere sin café ni bebida de por medio: una cápsula, un vaso de agua, y sigue con lo suyo. 275 mg del cuerpo fructífero del hongo en cada una.',
+    taglineEstrategico: 'Su hábito de cada día, en una cápsula',
     usage: 'Adultos: de 1 a 2 cápsulas, dos veces al día, con agua. Adolescentes y niños: la mitad.',
     ingredients: ['Reishi (Ganoderma lucidum), cuerpo fructífero: 275 mg por cápsula'],
-    benefits: ['275 mg por cápsula', 'Del cuerpo fructífero del hongo', 'Noventa cápsulas por frasco'],
-    perfilIdeal: 'Quien quiere el Ganoderma solo, sin café ni bebida',
-    momentoConsumo: 'Con las comidas',
-    ritual: ['A la misma hora cada día, para no olvidarlas', 'Con agua, nunca con el café caliente', 'Guárdelas en un lugar fresco y seco'],
+    benefits: ['Sin preparar nada: va a donde usted vaya', 'Sin café ni bebida', '275 mg por cápsula; noventa por frasco'],
+    perfilIdeal: 'Para quien ya conoce el Ganoderma y lo quiere solo',
+    momentoConsumo: 'Con las comidas, a la misma hora',
+    ritual: [
+      'A la misma hora cada día, para no olvidarlas',
+      'Con agua, nunca con el café caliente',
+      'El frasco cabe en la mochila o en la cartera: viaja con usted',
+    ],
     combinacionSugerida: ['capsulas-excellium', 'cafe-negro'],
   },
   'capsulas-excellium': {
@@ -127,14 +161,18 @@ export const productDataBO: Record<string, Product> = {
     image: '/productos/bolivia/capsulas-excellium.png',
     presentacion: 'Frasco de 90 cápsulas',
     categoria: 'Alimento',
-    shortDescription: 'Lo que la distingue es la parte del hongo: el micelio, el Ganoderma joven, 425 mg en cada cápsula.',
+    shortDescription: 'Para quien ya conoce el Ganoderma y quiere ir un paso más allá: el micelio, el hongo joven, 425 mg en cada cápsula. Un vaso de agua con el desayuno, y listo.',
     taglineEstrategico: 'El Ganoderma joven, en cápsula',
     usage: 'Adultos: de 1 a 2 cápsulas, dos veces al día, con agua. Adolescentes y niños: la mitad.',
     ingredients: ['Reishi (Ganoderma lucidum), micelio: 425 mg por cápsula'],
-    benefits: ['425 mg por cápsula', 'Del micelio, el hongo joven', 'Noventa cápsulas por frasco'],
-    perfilIdeal: 'Quien ya conoce el Ganoderma y quiere probar el micelio',
+    benefits: ['Del micelio, el hongo joven', 'Sin preparar nada', '425 mg por cápsula; noventa por frasco'],
+    perfilIdeal: 'Para quien ya toma Ganoderma y quiere conocer el micelio',
     momentoConsumo: 'Con el desayuno',
-    ritual: ['Con el desayuno, a la misma hora cada día', 'Alterne con las Cápsulas Ganoderma si quiere probar las dos', 'Guárdelas en un lugar fresco y seco'],
+    ritual: [
+      'Con el desayuno, a la misma hora cada día',
+      'Alterne con las Cápsulas Ganoderma si quiere probar las dos',
+      'Deje el frasco junto a la taza del desayuno: así no se olvida',
+    ],
     combinacionSugerida: ['capsulas-ganoderma', 'cafe-3-en-1'],
   },
 }
@@ -154,7 +192,7 @@ export function bolivianos(n: number): string {
 }
 
 /** El texto de «lo que tienen en común»: el mismo extracto, sin el cuidado personal que Bolivia no trae. */
-export const HISTORIA_BO = 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
+export const HISTORIA_BO = 'En Bolivia, Gano Excel es Gano iTouch. Su fundador, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
   + 'las seis variedades de mayor valor del Reishi y desarrolló un proceso propio para extraerlo. Ese extracto está en toda '
   + 'la línea PIOIR: los cafés, el chocolate y las cápsulas. En el café y el chocolate se disuelve por completo: no queda nada '
   + 'en el fondo de la taza.'
@@ -182,11 +220,11 @@ const precio3en1 = productDataBO['cafe-3-en-1'].price
 export const PREGUNTAS_BO: { p: string; r: string }[] = [
   {
     p: '¿Qué es la línea PIOIR?',
-    r: 'Es la línea de Gano Excel en Bolivia: el Café 3 en 1, que ya trae crema no láctea y endulzante; el Café Negro; el Chocolate, que no lleva café; y dos cápsulas, Ganoderma y Excellium. Los cinco llevan el extracto de Ganoderma de Gano Excel.',
+    r: 'Es la línea de Gano iTouch Bolivia: el Café 3 en 1, que ya trae crema no láctea y endulzante; el Café Negro; el Chocolate, que no lleva café; y dos cápsulas, Ganoderma y Excellium. Los cinco llevan el extracto de Ganoderma de Gano Excel.',
   },
   {
     p: '¿Cuánto cuesta?',
-    r: `El PIOIR Café 3 en 1 (caja de 20 sobres) cuesta ${bolivianos(precio3en1)}. Todos los precios de este catálogo están en bolivianos y son los de la lista de Gano en Bolivia.`,
+    r: `El PIOIR Café 3 en 1 (caja de 20 sobres) cuesta ${bolivianos(precio3en1)}. Todos los precios de este catálogo están en bolivianos y son los de la lista de Gano iTouch Bolivia.`,
   },
   {
     p: '¿Cómo pago y cómo recibo el pedido?',
@@ -194,10 +232,10 @@ export const PREGUNTAS_BO: { p: string; r: string }[] = [
   },
   {
     p: '¿Tienen registro sanitario?',
-    r: `Sí. Los distribuye en Bolivia Gano Itouch Bolivia SRL, con el registro ${REGISTRO_SENASAG}.`,
+    r: `Sí. Los distribuye en Bolivia Gano iTouch Bolivia S.R.L., con el registro ${REGISTRO_SENASAG}.`,
   },
   {
     p: '¿Quién fabrica estos productos?',
-    r: 'Gano Excel, en Malasia: una empresa con 30 años y presencia en más de 60 países. En Bolivia tiene oficinas en Santa Cruz y La Paz. Quien le atiende es un distribuidor independiente.',
+    r: 'Gano Excel, en Malasia: una empresa con 30 años y presencia en más de 60 países. En Bolivia lo representa Gano iTouch Bolivia, con oficinas en Santa Cruz y La Paz. Quien le atiende es un distribuidor independiente.',
   },
 ]

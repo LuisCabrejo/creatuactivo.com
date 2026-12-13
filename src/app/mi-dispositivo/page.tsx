@@ -47,6 +47,8 @@ const DESTINOS: Record<string, { ruta: (constructorId: string) => string; titulo
   'productos-cl': { ruta: (c) => `/productos/${encodeURIComponent(c)}?pais=cl`, titulo: 'Abriendo su catálogo…' },
   // Perú (12 dic 2026): el Dashboard lo pide cuando el socio comparte para allá.
   'productos-pe': { ruta: (c) => `/productos/${encodeURIComponent(c)}?pais=pe`, titulo: 'Abriendo su catálogo…' },
+  // Ecuador (13 dic 2026): el Dashboard lo pide cuando el socio comparte para allá.
+  'productos-ec': { ruta: (c) => `/productos/${encodeURIComponent(c)}?pais=ec`, titulo: 'Abriendo su catálogo…' },
   home: { ruta: (c) => `/?ref=${encodeURIComponent(c)}`, titulo: 'Abriendo CreaTuActivo.com…' },
 };
 /** Con destino, a los 10 s se sigue aunque la marca no haya terminado. */

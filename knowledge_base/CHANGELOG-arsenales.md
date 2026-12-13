@@ -877,6 +877,16 @@ Es decir: hay **dos** problemas opuestos, y el ejemplo numérico resuelve el seg
 
 ## arsenal_12_niveles
 
+### v6.29 — Primero los paquetes empresariales, al final el Kit de Inicio (13 dic 2026)
+
+Director: «lo correcto al hablar de la forma de inicio es mencionar primero los paquetes empresariales e incluir el kit de inicio… el kit es para quien desea sólo consumir los productos… así en todos los países». Aprobó corregir estos tres lugares, el candado incluido, y desplegar.
+- `NIVELES_01` 🔒: *«La forma más pequeña de iniciar es el Kit de Inicio ([PRECIO_KIT]):…»* → *«Se puede iniciar con uno de los tres paquetes empresariales —ESP-3, ESP-2 o ESP-1— o con el Kit de Inicio ([PRECIO_KIT]), la forma más pequeña:…»*. El resto del candado no cambia. Desde aquí el candado ya no repite la voz del video v4, que abre con el Kit; `notaVideoDoceNivelesVisto()` (wa-apertura.ts) sigue diciendo lo que dice el video.
+- `NIVELES_04`: *«el Kit de Inicio o uno de los tres paquetes empresariales»* → *«uno de los tres paquetes empresariales o el Kit de Inicio»*. El canal ya no pide el paquete así: `pedirDatos()` dice *«Con cuál de las cuatro formas quiere empezar»*.
+- `INV_05`: *«(Kit de Inicio, ESP-1, ESP-2 o ESP-3)… compra mínima mensual de 50 PV»* → *«(ESP-3, ESP-2, ESP-1 o Kit de Inicio)… compra mínima de 50 PV cada cuatro semanas»*.
+- El prompt del socio ya decía *«ESP-3 Visionario, ESP-2 Empresarial, ESP-1 Inicial y el Kit de Inicio»*. En el Dashboard, el mismo orden quedó en los datos de Bolivia, Perú y Brasil (`precios-pais.ts`, a6e19c9).
+
+Desplegado con `desplegar-arsenal.mjs`; `verificar-arsenal-supabase.mjs`: 16 iguales al .txt en los tres tenants.
+
 ### v6.27 — `NIVELES_01` 🔒 dice lo mismo que el video «Los 12 Niveles» v4 (29 nov 2026)
 
 La auditoría de los reels del Dashboard con las investigaciones (la misma vara de la Presentación v28-v34; Director: «de acuerdo con todo»). Tres cambios en el candado, los mismos de la voz del video:

@@ -408,7 +408,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
       <header className="tienda-cabecera">
         <div className="tienda-ancho">
           <p className="tienda-ceja">{T.ceja(cat.moneda)}</p>
-          <h1 className="tienda-titulo">Catálogo Gano Excel</h1>
+          <h1 className="tienda-titulo">{esEC ? 'Catálogo Gano iTouch Ecuador' : 'Catálogo Gano Excel'}</h1>
           <p className="tienda-bajada">{pagoGano && socio ? 'Café, bebidas, suplementos y cuidado personal. Elija aquí y pague directo a Gano Excel.' : T.bajada}</p>
           <div className="tienda-socio">
             <div className="tienda-socio-foto" aria-hidden="true">
@@ -800,7 +800,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
 
             {pais === 'US' && p.categoria !== 'Cosmético' && <p className="tienda-ficha-descargo">{DESCARGO_FDA}</p>}
             {/* Ecuador (13 dic 2026): las leyendas de Gano iTouch Ecuador; ARCSA pide que la publicidad se ajuste al registro. */}
-            {pais === 'EC' && p.categoria !== 'Cosmético' && <p className="tienda-ficha-descargo">{descargoEcuador(p)}</p>}
+            {pais === 'EC' && p.categoria !== 'Cosmético' && descargoEcuador(p) && <p className="tienda-ficha-descargo">{descargoEcuador(p)}</p>}
 
             {id === 'maquina-luvoco' && (
               <>

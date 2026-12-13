@@ -70,7 +70,8 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
   const p = productoEnlazable(id, pais)
   if (!p) return {}
   const url = `https://creatuactivo.com/productos/${r?.slug ?? params.ref}/${id}${typeof searchParams?.pais === 'string' ? `?pais=${pais.toLowerCase()}` : ''}`
-  const titulo = `${p.name} · Catálogo Gano Excel`
+  // Ecuador (13 dic 2026, Director): la marca allá es Gano iTouch Ecuador.
+  const titulo = `${p.name} · ${pais === 'EC' ? 'Gano iTouch Ecuador' : 'Catálogo Gano Excel'}`
   // Sin precio en la vista previa (Director, 2 nov 2026): el enlace se comparte para que la
   // persona conozca el producto; el precio lo ve al abrir la ficha. Brasil, en portugués.
   const atiende = r ? (pais === 'BR' ? ` Quem atende você: ${aSocio(r).nombre}.` : ` Le atiende ${aSocio(r).nombre}.`) : ''

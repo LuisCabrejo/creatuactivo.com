@@ -33,7 +33,7 @@
  * IVA, el registro ARCSA y las leyendas de Gano en cada ficha, y el pedido directo
  * al socio.
  *
- * Panamá (13 dic 2026, catalogo-panama.ts) igual: trece productos en dólares y el
+ * Panamá (13 dic 2026, catalogo-panama.ts) igual: catorce productos en dólares y el
  * Rooibos como «No disponible», con la leyenda de Gano iTouch Panamá en cada ficha,
  * y el pedido directo al socio.
  */

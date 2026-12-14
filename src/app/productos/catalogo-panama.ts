@@ -2,7 +2,7 @@
  * Copyright © 2026 CreaTuActivo.com
  * Todos los derechos reservados.
  *
- * LOS 14 PRODUCTOS DEL CATÁLOGO DE PANAMÁ — datos, sin presentación (13 dic 2026).
+ * LOS 15 PRODUCTOS DEL CATÁLOGO DE PANAMÁ — datos, sin presentación (13 dic 2026).
  *
  * Es el catálogo de un socio inscrito en Gano iTouch Panamá (`private_users.pais =
  * 'PA'`, ver ../socio.ts); la primera, María de la Cruz Sánchez. Se revisa con
@@ -23,9 +23,11 @@
  *     entra al carrito (`agotado`, catalogo-datos.ts). La foto es la caja PIOIR de
  *     Perú: la de la tienda parece hecha por computador. Cuando llegue, se le quita
  *     `agotado` y se le pone la presentación que dé la tienda.
- *   · Quedan fuera: el Gano Plus ($189, 105 PV y 115 CV confirmados por el Director el
- *     13 dic 2026, pero la tienda no da la presentación) y la máquina Luvoco (sin
- *     puntos). Panamá no vende cuidado personal.
+ *   · El Gano Plus entra con lo que confirmó el Director el 13 dic 2026: $189, 105 PV
+ *     y 115 CV, y la caja de 45 sobres de 2 cápsulas (90 cápsulas). La foto es la caja
+ *     de Estados Unidos, que no lleva nada propio de un país. Nada de lo que dice su
+ *     ficha en la tienda («fortalecer tu sistema inmune») ni de los 392 mg de EE. UU.
+ *   · Queda fuera la máquina Luvoco (sin puntos). Panamá no vende cuidado personal.
  *
  * EL COPY VENDE CON LA ESCENA, EN PANAMEÑO (13 dic 2026, Director: «deben ser textos
  * que causen emociones» y «me gusta que aplique regionalismos de cada país»). La
@@ -242,6 +244,27 @@ export const productDataPA: Record<string, Product> = {
     ritual: ['Con el desayuno, a la misma hora cada día', 'Alterne con las Cápsulas Ganoderma si quiere conocer las dos', 'El frasco cabe en cualquier maleta de viaje'],
     combinacionSugerida: ['capsulas-ganoderma', 'cafe-3-en-1'],
   },
+  'gano-plus': {
+    ...pioir,
+    name: 'Gano Plus',
+    price: 189,
+    image: '/productos/panama/gano-plus.png',
+    presentacion: 'Caja de 45 sobres de 2 cápsulas',
+    categoria: 'Cápsulas',
+    shortDescription: 'Un sobre rojo en el bolsillo de la camisa o en la cartera: dos cápsulas que van con usted del tranque de la mañana a la reunión de la tarde, sin cargar frasco. Extracto de Ganoderma en cápsula; noventa por caja.',
+    taglineEstrategico: 'El Ganoderma que cabe en el bolsillo',
+    usage: 'Siga la dosis que indica la caja.',
+    ingredients: ['Extracto de Ganoderma lucidum', EN_LA_CAJA],
+    benefits: ['En sobres de dos cápsulas, para llevar', 'Sin frasco y sin preparar nada', '45 sobres: noventa cápsulas por caja'],
+    perfilIdeal: 'Para quien ya toma las cápsulas y las quiere llevar a todas partes',
+    momentoConsumo: 'Con el almuerzo, donde le toque almorzar',
+    ritual: [
+      'Un sobre con el almuerzo, a la misma hora cada día',
+      'Uno en la guantera o en la cartera, y no se le queda en la casa',
+      'Para irse al interior, cuente los sobres de los días y listo',
+    ],
+    combinacionSugerida: ['capsulas-ganoderma', 'capsulas-excellium'],
+  },
   'luvoco-suave': {
     ...luvoco,
     name: 'Luvoco Suave · 15 cápsulas',
@@ -327,7 +350,7 @@ export const productDataPA: Record<string, Product> = {
 
 export const LINEAS_PA: { id: string; nombre: string; ids: string[] }[] = [
   { id: 'cafe', nombre: 'Café y chocolate', ids: ['cafe-3-en-1', 'cafe-negro', 'latterico', 'mocharico', 'chocolate', 'shokorico'] },
-  { id: 'cereal-capsulas', nombre: 'Cereal, colágeno, cápsulas y rooibos', ids: ['creal-spirulina', 'reskine', 'capsulas-ganoderma', 'capsulas-excellium', 'rooibos'] },
+  { id: 'cereal-capsulas', nombre: 'Cereal, colágeno, cápsulas y rooibos', ids: ['creal-spirulina', 'reskine', 'capsulas-ganoderma', 'capsulas-excellium', 'gano-plus', 'rooibos'] },
   { id: 'luvoco', nombre: 'Café en cápsula Luvoco', ids: ['luvoco-suave', 'luvoco-medio', 'luvoco-fuerte'] },
 ]
 

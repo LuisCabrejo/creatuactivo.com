@@ -65,7 +65,9 @@ export async function POST(request: NextRequest) {
     if (en_vivo === true && di.dispositivo_del_socio !== true) data.dispositivo_del_socio = true
     // Hasta dónde vio la presentación en video (2 nov 2026), sin retroceder dentro de la
     // misma versión; una versión nueva empieza de cero. No avisa: es para medir retención.
-    if (video && typeof video.v === 'string' && /^v\d{1,3}$/.test(video.v)
+    // La versión puede llevar el país (13 dic 2026): `usa-v7`, `pe-v1`, `ec-v1`; hasta ese día
+    // solo pasaba `v35` y el video de Estados Unidos no quedaba medido.
+    if (video && typeof video.v === 'string' && /^(?:[a-z]{2,3}-)?v\d{1,3}$/.test(video.v)
         && Number.isInteger(video.seg) && video.seg >= 0 && video.seg <= 3600
         && Number.isInteger(video.dur) && video.dur > 0 && video.dur <= 3600) {
       const previo = di.presentacion_video as { v?: string; seg?: number; enlace?: boolean } | undefined

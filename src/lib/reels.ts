@@ -169,6 +169,11 @@ export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.verce
 // (sale la renta). armar_usa5.py (gen_armar_usa5.py). 4:15. La -usa-v5 queda sin uso.
 // usa-v7 (13 dic 2026, Director: «aprobado»): la usa-v6 con la música de fondo como la v35 (armar_usa7.py). La -usa-v6 queda sin uso.
 export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v7.mp4'
+// PERÚ y ECUADOR (13 dic 2026, Director: guiones y videos aprobados): la receta de la v35 (gen_armar_pais.py) con las
+// cifras de cada país, los dólares, sus líneas de Gano iTouch y el bono que paga Gano iTouch. Perú con la voz de
+// Roxas (peruano), acelerada un 10 %; Ecuador con Andrés Felipe, la de Colombia. 4:28 y 4:29.
+export const VIDEO_PLAN_SERVILLETA_PE = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-pe-v1.mp4'
+export const VIDEO_PLAN_SERVILLETA_EC = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-ec-v1.mp4'
 
 // «Los 12 Niveles» para el canal (59,5 s, 720×1280, 8,4 MB). La voz es NIVELES_01
 // sin el precio del Kit; en pantalla, el simulador con su advertencia («Potencial

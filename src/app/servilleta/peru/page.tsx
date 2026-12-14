@@ -5,7 +5,7 @@
  * La Presentación para Perú (13 dic 2026): el mismo deck de /servilleta, que se
  * reconoce en esta dirección (`paisDeRuta`) y cambia lo que es de allá: sus cifras
  * del dolor, los dólares, las tres líneas de Gano iTouch Perú y la guía en texto.
- * Sin video todavía. Datos: queswa.app docs/gano/peru.
+ * Con su video (plan-servilleta-pe-v1, 13 dic 2026). Datos: queswa.app docs/gano/peru.
  *
  * Dirección propia para que Google la posicione en Perú; todas se declaran
  * con hreflang. Por qué y cómo → src/lib/servilleta-pais.ts. Es una ruta fija, así

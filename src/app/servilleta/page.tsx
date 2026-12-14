@@ -186,7 +186,7 @@ import { paisDeRuta, RUTA_SERVILLETA, PAISES_SERVILLETA, NOMBRE_PAIS_SERVILLETA,
 import CicloPropiedad from './CicloPropiedad';
 import ImagenAmpliable from './ImagenAmpliable';
 import GuiaPlanServilletaBR from './GuiaPlanServilletaBR';
-import { VIDEO_PLAN_SERVILLETA, VIDEO_PLAN_SERVILLETA_US } from '@/lib/reels';
+import { VIDEO_PLAN_SERVILLETA, VIDEO_PLAN_SERVILLETA_US, VIDEO_PLAN_SERVILLETA_PE, VIDEO_PLAN_SERVILLETA_EC } from '@/lib/reels';
 import { marcarVioComoFunciona } from '@/lib/orbe-config';
 import { dispositivoDe } from '@/lib/dispositivo';
 
@@ -1075,17 +1075,21 @@ export default function PitchDeckPage() {
     document.documentElement.lang = 'pt-BR';
     return () => { document.documentElement.lang = antes; };
   }, [pt]);
-  // Solo Colombia y Estados Unidos tienen video (13 dic 2026): el de Colombia dice las
-  // cifras del DANE y los montos en pesos. Sin video, no va el botón ni se abre con
-  // `?video=1`. Bolivia, Chile, Perú, Ecuador y Panamá esperan el suyo, con su voz
-  // (memoria «voz por país»); Brasil, el suyo en portugués.
-  const hayVideo = pais === 'CO' || enUS;
+  // Tienen video Colombia, Estados Unidos, Perú y Ecuador (13 dic 2026): cada uno dice
+  // sus cifras y su moneda. Sin video, no va el botón ni se abre con `?video=1`.
+  // Bolivia, Chile y Panamá esperan el suyo, con su voz (memoria «voz por país»);
+  // Brasil, el suyo en portugués.
+  const hayVideo = pais === 'CO' || enUS || pais === 'PE' || pais === 'EC';
   // Las líneas del producto de cada país: cuatro en Colombia, tres en Estados Unidos,
   // dos en Bolivia, una en Brasil (Trufado), dos en Chile, tres en Perú, cuatro en
   // Ecuador y tres en Panamá.
   const lineas = LINEAS_POR_PAIS[pais];
   // Chile: su café no lleva Ganoderma (trufa en polvo, como Brasil).
   const enCL = pais === 'CL';
+  // Quién paga el bono (Director, 13 dic 2026): en los países de Gano iTouch (Chile, Perú,
+  // Ecuador y Panamá), Gano iTouch; en los demás, Gano Excel. Gano Excel sigue siendo el
+  // fabricante en todos.
+  const pagaElBono = pais === 'CL' || pais === 'PE' || pais === 'EC' || pais === 'PA' ? 'Gano iTouch' : 'Gano Excel';
   const [moneda, setMonedaEstado] = useState<Moneda>(MONEDAS[pais][0]);
   const monedaElegida = useRef(false);
   const setMoneda = (m: Moneda) => { monedaElegida.current = true; setMonedaEstado(m); };
@@ -1468,9 +1472,13 @@ export default function PitchDeckPage() {
   // ¿Llegó por el enlace directo (?video=1)? Viaja con el reporte, para separar su
   // tráfico del botón de la pantalla 1 (medir-enlace-video.mjs).
   const videoPorEnlace = useRef(false);
-  // Cada país rueda su video (26 nov 2026): el de Estados Unidos se mide como `usa-v1`.
-  const videoPlan = enUS ? VIDEO_PLAN_SERVILLETA_US : VIDEO_PLAN_SERVILLETA;
-  const versionVideo = videoPlan.match(/-((?:usa-)?v\d+)\.mp4$/)?.[1] ?? 'v0';
+  // Cada país rueda su video (26 nov 2026): el de Estados Unidos se mide como `usa-v7`,
+  // el de Perú como `pe-v1` y el de Ecuador como `ec-v1`.
+  const videoPlan = enUS ? VIDEO_PLAN_SERVILLETA_US
+    : pais === 'PE' ? VIDEO_PLAN_SERVILLETA_PE
+    : pais === 'EC' ? VIDEO_PLAN_SERVILLETA_EC
+    : VIDEO_PLAN_SERVILLETA;
+  const versionVideo = videoPlan.match(/-((?:usa-|pe-|ec-)?v\d+)\.mp4$/)?.[1] ?? 'v0';
   const enviarVideoVisto = useCallback(() => {
     const r = videoVisto.current;
     if (!r.dur || r.seg <= r.enviado) return;
@@ -3802,7 +3810,7 @@ export default function PitchDeckPage() {
               )}
               {!verTablaGen5 && (
                 <>
-                  <p className="pd-bono-paga">{t('Lo paga Gano Excel, cada semana, los viernes.', 'Quem paga é a Gano Excel, toda semana, às sextas-feiras.')}</p>
+                  <p className="pd-bono-paga">{t(`Lo paga ${pagaElBono}, cada semana, los viernes.`, 'Quem paga é a Gano Excel, toda semana, às sextas-feiras.')}</p>
                   <button
                     type="button"
                     className="pd-demo pd-bono-ver"

@@ -20,9 +20,10 @@
  *     PIOIR, Luvoco, ShokoRico y RESkINE.
  *   · El Rooibos va como «No disponible» (Director, 13 dic 2026): la tienda lo tiene
  *     nuevo y agotado, a $26, sin puntos ni presentación. Se ve con su precio y no
- *     entra al carrito (`agotado`, catalogo-datos.ts). La foto es la caja PIOIR de
- *     Perú: la de la tienda parece hecha por computador. Cuando llegue, se le quita
- *     `agotado` y se le pone la presentación que dé la tienda.
+ *     entra al carrito (`agotado`, catalogo-datos.ts). La presentación es la de Perú,
+ *     que lo vende al mismo precio y coincide con Panamá en precio, puntos y caja de
+ *     todo lo que venden los dos. La foto es la caja PIOIR de Perú: la de la tienda
+ *     parece hecha por computador. Cuando llegue, se le quita `agotado`.
  *   · El Gano Plus entra con lo que confirmó el Director el 13 dic 2026: $189, 105 PV
  *     y 115 CV, y la caja de 45 sobres de 2 cápsulas (90 cápsulas). La foto es la caja
  *     de Estados Unidos, que no lleva nada propio de un país. Nada de lo que dice su
@@ -330,7 +331,7 @@ export const productDataPA: Record<string, Product> = {
     name: 'PIOIR Rooibos',
     price: 26,
     image: '/productos/panama/rooibos.png',
-    presentacion: 'Agotado por ahora',
+    presentacion: 'Caja de 20 bolsas de té',
     categoria: 'Infusión',
     shortDescription: 'Pasó el aguacero, la casa quedó en silencio y hay una taza tibia entre las manos. Rooibos con extracto de Ganoderma, en bolsitas: rojizo como el saril de diciembre, de aroma floral y sin nada de café.',
     taglineEstrategico: 'Su taza de la noche, la que no lleva café',

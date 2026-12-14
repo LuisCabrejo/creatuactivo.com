@@ -603,14 +603,18 @@ const CATEGORIAS_EC: typeof CATEGORIAS = [
   },
 ];
 
-/** LAS TRES LÍNEAS DE PANAMÁ (13 dic 2026): los trece productos de Gano iTouch Panamá
- *  que hoy se consiguen (LINEAS_PA en src/app/productos/catalogo-panama.ts). El
+/** LAS TRES LÍNEAS DE PANAMÁ (13 dic 2026): los catorce productos de Gano iTouch Panamá
+ *  que hoy se consiguen, con el Gano Plus en la de cereal y cápsulas (LINEAS_PA en src/app/productos/catalogo-panama.ts). El
  *  Rooibos no va: está «No disponible» y queda fuera de lo que comparte el socio
  *  (Director, 13 dic 2026). Imágenes de `scripts/componer-imagenes-categoria-pioir.mjs panama`.
  *  ⛔ Sin declaraciones de salud (MINSA): sabor, presentación y lo que trae. */
 const CATEGORIAS_PA: typeof CATEGORIAS = [
   { ...CAFE_PIOIR_6, img: '/productos/compuestas/panama/categoria-cafe-v1.jpg' },
-  { ...CEREAL_CAPSULAS_PIOIR, img: '/productos/compuestas/panama/categoria-cereal-capsulas-v1.jpg' },
+  {
+    ...CEREAL_CAPSULAS_PIOIR, n: 5,
+    rasgos: [...CEREAL_CAPSULAS_PIOIR.rasgos, ['Gano Plus', 'Extracto de Ganoderma, en sobres de dos cápsulas']],
+    img: '/productos/compuestas/panama/categoria-cereal-capsulas-v2.jpg',
+  },
   { ...LUVOCO_PIOIR, img: '/productos/compuestas/panama/categoria-luvoco-v1.jpg' },
 ];
 

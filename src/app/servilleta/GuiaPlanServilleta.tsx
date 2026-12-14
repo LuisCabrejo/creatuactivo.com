@@ -154,9 +154,9 @@ const DATOS_GUIA: Partial<Record<PaisServilleta, DatosGuia>> = {
     ],
     gastos: 'el alquiler, las cuotas, las cuentas',
     cifras: '3 de cada 4 hogares panameños dicen que su ingreso no les deja ahorrar (Latinobarómetro 2024), y 1 de cada 2 personas que trabajan lo hacen sin aportar para su jubilación (OIT, con la Encuesta de Mercado Laboral del INEC, 2025).',
-    producto: 'Café, bebidas y suplementos con Ganoderma, y las cápsulas Luvoco: en Panamá, 13 productos premium en tres líneas.',
+    producto: 'Café, bebidas y suplementos con Ganoderma, y las cápsulas Luvoco: en Panamá, 14 productos premium en tres líneas.',
     moneda: 'dólares',
-    faq: 'Sí, desde 2015, con sucursales en Ciudad de Panamá, Santiago de Veraguas y David. Hoy se pueden pedir 13 productos.',
+    faq: 'Sí, desde 2015, con sucursales en Ciudad de Panamá, Santiago de Veraguas y David. Hoy se pueden pedir 14 productos.',
   },
 };
 

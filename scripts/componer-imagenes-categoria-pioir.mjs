@@ -12,7 +12,8 @@
  *
  * LAS LÍNEAS: las del catálogo de cada país (LINEAS_PE, LINEAS_EC y LINEAS_PA en
  * src/app/productos/catalogo-*.ts). En Panamá sin el Rooibos: hoy no se consigue
- * (Director, 13 dic 2026) y queda fuera de lo que comparte el socio.
+ * (Director, 13 dic 2026) y queda fuera de lo que comparte el socio. Con el Gano Plus
+ * (13 dic 2026), su línea de cereal y cápsulas lleva cinco y pasa a `-v2`.
  *
  * ⚠️ LA IMAGEN NO LLEVA PRECIO NI PROMESA: solo el nombre de la línea y cuántos
  * productos son. Una imagen que cambia lleva nombre nuevo (el service worker la
@@ -61,6 +62,14 @@ const CEREAL_CAPSULAS = {
   ],
 };
 
+/** Panamá suma el Gano Plus (13 dic 2026): la caja al centro, las cápsulas a los lados. */
+const CEREAL_CAPSULAS_PA = {
+  slug: 'categoria-cereal-capsulas', titulo: 'Cereal, colágeno y cápsulas', version: 'v2',
+  filas: [
+    { sube: 0, gap: 14, productos: [['creal-spirulina', 210, 190], ['capsulas-ganoderma', 280, 140], ['gano-plus', 250, 300], ['capsulas-excellium', 280, 140], ['reskine', 230, 180]] },
+  ],
+};
+
 const PAISES = {
   peru: {
     total: 12,
@@ -89,8 +98,8 @@ const PAISES = {
     ],
   },
   panama: {
-    total: 13,
-    familias: [CAFE_6, CEREAL_CAPSULAS, LUVOCO],
+    total: 14,
+    familias: [CAFE_6, CEREAL_CAPSULAS_PA, LUVOCO],
   },
 };
 
@@ -166,7 +175,7 @@ async function componer(fam) {
     + 'letter-spacing="2.2" fill="#94A3B8" fill-opacity="0.62">QUESWA.APP AI</text>'
     + '</svg>');
 
-  const archivo = `${fam.slug}-${VERSION}.jpg`;
+  const archivo = `${fam.slug}-${fam.version || VERSION}.jpg`;
   await sharp(PLACA)
     .composite([...capas, { input: titulo, left: 0, top: 0 }, { input: isotipo, left: 72, top: 976 }, { input: firma, left: 0, top: 0 }])
     .jpeg({ quality: 88, mozjpeg: true })

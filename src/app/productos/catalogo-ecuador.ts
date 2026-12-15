@@ -23,8 +23,8 @@
  *     3 en 1, Café Negro y Chocolate son las cajas de Bolivia; el C'real dice «450 g
  *     (30 g x 15 sobres)»; las cápsulas, 90 por frasco (275 mg y 425 mg). MochaRico y
  *     LatteRico no tienen foto en el back office de Ecuador: se usan las cajas de
- *     Perú, que son las mismas, y la presentación de allá (20 sobres) está por
- *     confirmar en una caja de Ecuador.
+ *     Perú, que son las mismas. Las cajas de MochaRico, LatteRico y ShokoRico traen
+ *     20 sobres en Ecuador (Director, 15 dic 2026).
  *   · Las fotos: los recortes de Perú y Bolivia, que son las mismas cajas
  *     (public/productos/ecuador). Luvoco, el recorte de Colombia: la misma caja de 15
  *     cápsulas que muestra el back office de Ecuador. Acondicionador y exfoliante, los
@@ -33,10 +33,13 @@
  *     la de Colombia y Chile).
  *     ShokoRico, la foto de la caja de Ecuador que hizo la sesión de ganocafe.online
  *     (sin el podio); RESkINE, la del back office de Ecuador (la caja gris, «Suplemento
- *     líquido con Colágeno…», no la blanca de Gano Plus), las dos recortadas. La caja
- *     de ShokoRico no dice cuántos sobres trae: su presentación queda «Caja de sobres».
- *   · Luvoco y el cuidado personal no tienen número de registro en el sitio de Gano
- *     Ecuador: sus fichas no lo citan.
+ *     líquido con Colágeno…», no la blanca de Gano Plus), las dos recortadas.
+ *   · Los registros salen de las bases de ARCSA (controlsanitario.gob.ec/base-de-datos,
+ *     15 dic 2026). Las cápsulas tienen inscripción nueva: 583-PNE-0426 y 584-PNE-0426
+ *     (los 337 y 338 vencieron el 9 nov 2026). El jabón y el acondicionador citan su
+ *     notificación sanitaria (NSO). Los Rico y las Luvoco son alimentos, y su número,
+ *     como el del exfoliante, está en la base de alimentos que no se puede bajar desde
+ *     Colombia: sus fichas no lo citan hasta que Gano lo dé.
  *
  * ⚠️ PRODUCTO NATURAL DE USO MEDICINAL. En Ecuador las bebidas PIOIR (3 en 1, Café
  * Negro, Chocolate) y las cápsulas están registradas ante ARCSA como «producto
@@ -201,7 +204,7 @@ export const productDataEC: Record<string, Product> = {
     name: 'PIOIR ShokoRico',
     price: 27,
     image: '/productos/ecuador/shokorico.png',
-    presentacion: 'Caja de sobres',
+    presentacion: 'Caja de 20 sobres',
     categoria: 'Chocolate',
     shortDescription: 'Bigotes de chocolate en el desayuno y ese olor a cacao que junta a la familia en la mesa. Una mezcla de cacao en polvo con betaglucanos de Ganoderma, sin café: para los niños y para los grandes.',
     taglineEstrategico: 'El chocolate que piden los niños',
@@ -241,7 +244,7 @@ export const productDataEC: Record<string, Product> = {
   },
   'capsulas-ganoderma': {
     ...pioir,
-    invima: arcsa('337-PNE-1121'),
+    invima: arcsa('583-PNE-0426'),
     name: 'PIOIR Cápsulas Ganoderma',
     price: 58.99,
     image: '/productos/ecuador/capsulas-ganoderma.png',
@@ -259,7 +262,7 @@ export const productDataEC: Record<string, Product> = {
   },
   'capsulas-excellium': {
     ...pioir,
-    invima: arcsa('338-PNE-1121'),
+    invima: arcsa('584-PNE-0426'),
     name: 'PIOIR Cápsulas Excellium',
     price: 58.99,
     image: '/productos/ecuador/capsulas-excellium.png',
@@ -319,6 +322,7 @@ export const productDataEC: Record<string, Product> = {
   },
   'jabon-transparente': {
     ...cuidado,
+    invima: arcsa('NSOC04021-23EC'),
     name: 'Kibnabalu Transparent Soap',
     price: 17,
     image: '/productos/ecuador/jabon-transparente.png',
@@ -335,6 +339,7 @@ export const productDataEC: Record<string, Product> = {
   },
   'acondicionador-piel-brillo': {
     ...cuidado,
+    invima: arcsa('NSOC36157-20EC'),
     name: 'Acondicionador Piel8Brillo',
     price: 16,
     image: '/productos/ecuador/acondicionador-piel-brillo.png',

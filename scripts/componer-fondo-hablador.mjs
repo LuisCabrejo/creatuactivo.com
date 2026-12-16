@@ -229,7 +229,7 @@ async function escenaGanocafe({ ancho = ESCENA_ANCHO, arriba = ESCENA_ARRIBA, iz
 // una foto más grande, se reemplaza aquí.
 const BOLIVIA = {
   caja: join(RAIZ, 'public/productos/bolivia/cafe-3-en-1.png'),
-  recorte: { left: 183, top: 80, width: 413, height: 659 },  // el contorno de la caja en la foto
+  recorte: { left: 0, top: 1, width: 413, height: 659 },  // el contorno de la caja (la foto ya viene recortada: recortar-imagenes-catalogo.mjs)
   cajaAncho: 43, cajaIzq: 8, cajaBase: 121.5, luz: 0.74,
   taza: { x0: 357, x1: 830, base: 1569 },                     // la taza con su asa, en producto-cafe.webp
   tazaAncho: 37, tazaIzq: 55.5, tazaBase: 126,
@@ -298,7 +298,7 @@ async function montajeBolivia({ caja, recorte, cajaAncho, cajaIzq, cajaBase, luz
 const CHILE = {
   ...BOLIVIA,
   caja: join(RAIZ, 'public/productos/chile/latterico.png'),
-  recorte: { left: 40, top: 106, width: 720, height: 589 },
+  recorte: { left: 0, top: 0, width: 720, height: 589 },
   cajaAncho: 50, cajaIzq: 5, cajaBase: 122, luz: 0.8,
   tazaAncho: 34, tazaIzq: 58.5, tazaBase: 126,
 };

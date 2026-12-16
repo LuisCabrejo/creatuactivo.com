@@ -10,22 +10,44 @@
  * SEO de su layout; esta es la del prospecto, y NO nombra a Gano Excel arriba.
  * (En WhatsApp no pasa: el mensaje conserva el enlace pegado.)
  *
- * CADA ESPACIO HACE UN TRABAJO DISTINTO (Director, 30 sep 2026). Hasta ese día la
- * imagen, el título y la descripción repetían «una empresa de distribución
- * moderna», y el texto venía de «Por qué ahora», la pantalla que salió del deck.
- * Ahora la imagen detiene la mirada (los pares de la modernización, lo que tiene
- * calado en el 1-a-1), el título dice qué es (la promesa de la pantalla 5) y la
- * descripción da la razón para abrirlo. ⚠️ «Network marketing» NO va en la
- * tarjeta: viaja sin la voz del socio y se reenvía a cualquiera; se nombra en el
- * deck, donde el socio pone el contexto.
+ * CADA ESPACIO HACE UN TRABAJO DISTINTO (Director, 30 sep 2026; textos del 16 dic
+ * 2026): la imagen lleva la promesa («Ser dueño de un sistema de distribución que
+ * cabe en su celular»), el título dice en qué se apoya y la descripción nombra las
+ * tres piezas y los dos pasos. No se repiten entre sí. ⚠️ «Network marketing» NO va
+ * en la tarjeta: viaja sin la voz del socio y se reenvía a cualquiera; se nombra en
+ * el deck, donde el socio pone el contexto.
+ *
+ * Las imágenes salen de scripts/componer-tarjetas-presentacion.mjs. ⚠️ Una que
+ * cambia lleva nombre nuevo: Meta guarda la vista previa.
  */
+import type { PaisServilleta } from '@/lib/servilleta-pais'
+
+const IMAGENES = 'https://creatuactivo.com/images/servilleta'
+
 export const OG_PRESENTACION = {
-  title: 'Ser dueño de un sistema de distribución que cabe en su celular',
+  title: 'Usted no construye las piezas: se apoya en tres que ya existen',
   description:
-    'Los dos sectores donde vemos la oportunidad, y los tres elementos que se requieren para montar la suya.',
-  // La genera opengraph-image.tsx; la ruta sirve el PNG con o sin el hash que
-  // Next le añade como query.
-  image: 'https://creatuactivo.com/servilleta/opengraph-image?v=20261107',
+    'Un fabricante, un asistente en línea y saber qué hacer. Lo suyo son dos pasos: compartir y recibir.',
+  image: `${IMAGENES}/tarjeta-presentacion-es-v1.jpg`,
   // El texto alternativo describe la IMAGEN, no repite el título.
-  alt: 'Taxis a Uber, alquilar películas a Netflix, llamar al exterior a WhatsApp | CreaTuActivo',
-} as const
+  alt: 'Ser dueño de un sistema de distribución que cabe en su celular | CreaTuActivo',
+  pestana: 'Presentación',
+}
+
+/** La de Brasil, cuya Presentación está en portugués. */
+export const OG_PRESENTACION_PT: typeof OG_PRESENTACION = {
+  title: 'Você não constrói as peças: se apoia em três que já existem',
+  description:
+    'Um fabricante, um assistente on-line e saber o que fazer. Da sua parte, são dois passos: compartilhar e receber.',
+  image: `${IMAGENES}/tarjeta-presentacion-pt-v1.jpg`,
+  alt: 'Ser dono de um sistema de distribuição que cabe no seu celular | CreaTuActivo',
+  pestana: 'Apresentação',
+}
+
+export const ogPresentacion = (pais: PaisServilleta) => (pais === 'BR' ? OG_PRESENTACION_PT : OG_PRESENTACION)
+
+/** `openGraph.images` de las direcciones /servilleta y /servilleta/{país}. */
+export const imagenesPresentacion = (pais: PaisServilleta) => {
+  const og = ogPresentacion(pais)
+  return [{ url: og.image, width: 1200, height: 630, alt: og.alt }]
+}

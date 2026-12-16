@@ -17,6 +17,7 @@
 
 import type { Metadata } from 'next';
 import Presentacion from '../page';
+import { imagenesPresentacion } from '../og';
 import { IDIOMAS_SERVILLETA, RUTA_SERVILLETA } from '@/lib/servilleta-pais';
 
 const TITULO = 'Plano guardanapo Gano Excel no Brasil: apresentação 2026';
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     siteName: 'CreaTuActivo',
+    images: imagenesPresentacion('BR'),
   },
   twitter: {
     card: 'summary_large_image',

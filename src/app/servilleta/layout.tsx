@@ -5,6 +5,7 @@
 
 import { Metadata } from 'next';
 import { IDIOMAS_SERVILLETA } from '@/lib/servilleta-pais';
+import { imagenesPresentacion } from './og';
 
 const URL_PAGINA = 'https://creatuactivo.com/servilleta';
 const TITULO = 'Plan servilleta Gano Excel: presentación 2026';
@@ -85,7 +86,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_CO',
     siteName: 'CreaTuActivo',
-    // La imagen la genera opengraph-image.tsx (los pares de la modernización).
+    images: imagenesPresentacion('CO'),
   },
 
   twitter: {

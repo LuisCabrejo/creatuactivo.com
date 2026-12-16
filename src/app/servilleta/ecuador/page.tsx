@@ -14,6 +14,7 @@
 
 import type { Metadata } from 'next';
 import Presentacion from '../page';
+import { imagenesPresentacion } from '../og';
 import { IDIOMAS_SERVILLETA, RUTA_SERVILLETA } from '@/lib/servilleta-pais';
 
 const TITULO = 'Plan servilleta Gano Excel en Ecuador: presentación 2026';
@@ -41,6 +42,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_EC',
     siteName: 'CreaTuActivo',
+    images: imagenesPresentacion('EC'),
   },
   twitter: {
     card: 'summary_large_image',

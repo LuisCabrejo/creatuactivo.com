@@ -16,6 +16,7 @@
 
 import type { Metadata } from 'next';
 import Presentacion from '../page';
+import { imagenesPresentacion } from '../og';
 import { IDIOMAS_SERVILLETA, RUTA_SERVILLETA } from '@/lib/servilleta-pais';
 
 const TITULO = 'Plan servilleta Gano Excel en Chile: presentación 2026';
@@ -43,6 +44,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_CL',
     siteName: 'CreaTuActivo',
+    images: imagenesPresentacion('CL'),
   },
   twitter: {
     card: 'summary_large_image',

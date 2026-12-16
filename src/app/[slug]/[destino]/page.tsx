@@ -12,7 +12,7 @@ import { headers } from 'next/headers'
 import { WHATSAPP_LUIS } from '@/lib/telefonos-equipo'
 import { REEL_NICHOS, REEL_ASSETS, REEL_COPY, REEL_POSTER_OG, REEL_POSTER_OVERRIDE, type ReelNicho } from '@/lib/reels'
 import ReelPage from '@/components/ReelPage'
-import { OG_PRESENTACION } from '@/app/servilleta/og'
+import { OG_PRESENTACION, ogPresentacion } from '@/app/servilleta/og'
 import { conversaPorWhatsApp, dispositivoDe, esRobot, sistemaDe } from '@/lib/dispositivo'
 import { esHostLocal } from '@/lib/entorno-local'
 import { paisDeContactoWA } from '@/lib/paises'
@@ -104,9 +104,8 @@ function esScraperDePreview(): boolean {
   return SCRAPERS_DE_PREVIEW.test(headers().get('user-agent') ?? '')
 }
 
-// La tarjeta del enlace de Queswa (30 sep 2026, Director): la MISMA imagen y el
-// mismo título de la presentación (la imagen de los pares vive en
-// src/lib/og-modernizacion.tsx). Lo único propio es la descripción, porque este
+// La tarjeta del enlace de Queswa (30 sep 2026, Director): la imagen de los pares
+// (src/lib/og-modernizacion.tsx). La descripción avisa a dónde va, porque este
 // enlace abre un chat de WhatsApp y la tarjeta tiene que avisarlo: si no, quien
 // la toca se sorprende. Junta el título y la descripción que ya estaban
 // aprobados. El `?v=` de la imagen es para que las cachés de los scrapers no
@@ -119,7 +118,7 @@ const OG_QUESWA = {
   title: 'Hable con Queswa',
   description: 'Le explica y le responde a cualquier hora cómo usted puede ser dueño de un sistema de distribución que cabe en su celular.',
   image: 'https://creatuactivo.com/og/queswa?v=20261107',
-  alt: OG_PRESENTACION.alt,
+  alt: 'Taxis a Uber, alquilar películas a Netflix, llamar al exterior a WhatsApp | CreaTuActivo',
   // El <title> de la página (solo lo ven los robots: a la persona se le redirige).
   // Sin «| CreaTuActivo»: el layout raíz lo agrega con su template.
   pestana: 'Hable con Queswa',
@@ -174,6 +173,27 @@ async function resolverSlug(slug: string, destino: string) {
   }
 
   notFound()
+}
+
+/** El país de `?pais=`, si tiene Presentación propia. */
+function paisDelEnlace(valor: string | string[] | undefined): PaisServilleta | null {
+  const pedido = typeof valor === 'string' ? valor.trim().toUpperCase() : ''
+  return PAISES_SERVILLETA.includes(pedido as PaisServilleta) ? (pedido as PaisServilleta) : null
+}
+
+/** El país de la Presentación de un enlace: el que trae o, sin él (o sin versión
+ *  propia: MX, …), el del socio. El orden y su porqué, en DestinoRoute. Lo usan el
+ *  destino y la tarjeta, para que los dos digan lo mismo. */
+async function paisDePresentacion(constructorId: string, valor: string | string[] | undefined): Promise<PaisServilleta> {
+  const delEnlace = paisDelEnlace(valor)
+  if (delEnlace) return delEnlace
+  const { data: pu } = await supabase
+    .from('private_users')
+    .select('whatsapp, pais, mercado')
+    .eq('constructor_id', constructorId)
+    .maybeSingle()
+  const elegido = (pu?.mercado || pu?.pais || '').toUpperCase()
+  return elegido ? paisServilleta(elegido) : paisServilletaDeSocio(paisDeContactoWA(pu?.whatsapp))
 }
 
 export default async function DestinoRoute({
@@ -468,23 +488,7 @@ export default async function DestinoRoute({
   // en Colombia. Si la consulta falla, va la de Colombia: el botón del país sigue
   // a un toque. El `pais` del enlace no viaja al destino.
   if (esPresentacion(destino) && base.startsWith(`${RUTA_SERVILLETA.CO}?`)) {
-    // Bolivia tiene la suya desde el 6 dic 2026 (/servilleta/bolivia, en bolivianos),
-    // Brasil desde el 10 dic 2026 (/servilleta/brasil, en portugués) y Chile, Perú,
-    // Ecuador y Panamá desde el 13 dic 2026. Un `?pais=` sin versión propia (MX, …)
-    // sigue al paso 2, como antes.
-    const pedido = typeof searchParams?.pais === 'string' ? searchParams.pais.trim().toUpperCase() : ''
-    let paisDeck: PaisServilleta
-    if (PAISES_SERVILLETA.includes(pedido as PaisServilleta)) {
-      paisDeck = pedido as PaisServilleta
-    } else {
-      const { data: pu } = await supabase
-        .from('private_users')
-        .select('whatsapp, pais, mercado')
-        .eq('constructor_id', record.constructor_id)
-        .maybeSingle()
-      const elegido = (pu?.mercado || pu?.pais || '').toUpperCase()
-      paisDeck = elegido ? paisServilleta(elegido) : paisServilletaDeSocio(paisDeContactoWA(pu?.whatsapp))
-    }
+    const paisDeck = await paisDePresentacion(record.constructor_id, searchParams?.pais)
     if (paisDeck !== 'CO') {
       base = RUTA_SERVILLETA[paisDeck] + base.slice(RUTA_SERVILLETA.CO.length)
     }
@@ -512,8 +516,10 @@ export default async function DestinoRoute({
 // Metadata dinámica — OG de video para reels, mínima para redirects
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: { slug: string; destino: string }
+  searchParams?: Record<string, string | string[] | undefined>
 }) {
   const { slug, destino } = params
 
@@ -589,23 +595,28 @@ export async function generateMetadata({
   // es lo que Facebook publica. Ver el porqué en el componente, arriba. Un enlace
   // viejo (/{slug}/pitch-deck) publica ya la url con el nombre vigente.
   if (esPresentacion(destino)) {
+    // El país viaja en la url (16 dic 2026): Facebook vuelve a leer el `og:url` y lo
+    // publica; sin `?pais=`, un enlace de Brasil abriría el país del socio.
+    const delEnlace = paisDelEnlace(searchParams?.pais)
+    const pais = delEnlace ?? await paisDePresentacion((await resolverSlug(slug, destino)).constructor_id, undefined)
+    const og = ogPresentacion(pais)
     // «video» publica su propia url: quien toca la publicación debe llegar al video.
-    const url = `https://creatuactivo.com/${slug}/${destino === 'video' ? 'video' : 'presentacion'}`
+    const url = `https://creatuactivo.com/${slug}/${destino === 'video' ? 'video' : 'presentacion'}${delEnlace ? `?pais=${delEnlace.toLowerCase()}` : ''}`
     return {
-      title: 'Presentación', // el layout raíz agrega « | CreaTuActivo» (template)
-      description: OG_PRESENTACION.description,
+      title: og.pestana, // el layout raíz agrega « | CreaTuActivo» (template)
+      description: og.description,
       robots: { index: false },
       alternates: { canonical: url },
       openGraph: {
         type: 'website',
         siteName: 'CreaTuActivo.com',
-        locale: 'es_CO',
+        locale: pais === 'BR' ? 'pt_BR' : 'es_CO',
         url,
-        title: OG_PRESENTACION.title,
-        description: OG_PRESENTACION.description,
-        images: [{ url: OG_PRESENTACION.image, width: 1200, height: 630, alt: OG_PRESENTACION.alt }],
+        title: og.title,
+        description: og.description,
+        images: [{ url: og.image, width: 1200, height: 630, alt: og.alt }],
       },
-      twitter: { card: 'summary_large_image', title: OG_PRESENTACION.title, description: OG_PRESENTACION.description },
+      twitter: { card: 'summary_large_image', title: og.title, description: og.description, images: [og.image] },
     }
   }
 

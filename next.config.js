@@ -53,6 +53,13 @@ const nextConfig = {
   // ✅ Redirects permanentes (301)
   async redirects() {
     return [
+      // La tarjeta anterior de la Presentación (16 dic 2026): Meta puede tener guardada
+      // su dirección. La nueva es un JPG fijo (src/app/servilleta/og.ts).
+      {
+        source: '/servilleta/opengraph-image',
+        destination: '/images/servilleta/tarjeta-presentacion-es-v1.jpg',
+        permanent: false,
+      },
       // /video-plan-servilleta se eliminó (Director, 26 nov 2026): hablaba de «apalancamiento»,
       // y el video de la presentación vive en /servilleta (pantalla 1). El ?ref se conserva.
       {

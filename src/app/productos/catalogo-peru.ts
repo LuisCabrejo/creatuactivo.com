@@ -2,7 +2,8 @@
  * Copyright © 2026 CreaTuActivo.com
  * Todos los derechos reservados.
  *
- * LOS 12 PRODUCTOS DEL CATÁLOGO DE PERÚ — datos, sin presentación (12 dic 2026).
+ * LOS 14 PRODUCTOS DEL CATÁLOGO DE PERÚ — datos, sin presentación (12 dic 2026;
+ * el jabón Kibnabalu y el ShokoRico entraron el 16 dic).
  *
  * Es el catálogo de un socio inscrito en Gano iTouch Perú (`private_users.pais =
  * 'PE'`, ver ../socio.ts); el primero, José Luis León. Se revisa con
@@ -11,18 +12,31 @@
  *
  * DE DÓNDE SALE CADA COSA (las fuentes completas, en docs/gano/peru/ del Dashboard):
  *   · Los productos y el precio: el back office de Perú (peru.ganoitouch.biz,
- *     act11), leído el 12 dic 2026 con la cuenta de José Luis. Es un solo precio,
- *     en dólares: el del distribuidor es también el público. Gano suma un cargo
- *     administrativo de US$ 4 por pedido que no va en la lista ni aquí.
+ *     act11), leído el 12 dic 2026 con la cuenta de José Luis, y la lista oficial
+ *     vigente desde el 19 dic 2025, que coincide. En dólares. La lista trae también
+ *     un «P. Retail»; aquí va el del distribuidor, como en todos los países (Director,
+ *     13 dic 2026). Gano suma el envío de Olva (US$ 4 hasta 8 productos), que no va
+ *     aquí.
  *   · La presentación (sobres y gramos) se lee en la caja, en las fotos del back
- *     office, y coincide con la del registro sanitario. MochaRico y LatteRico: la
- *     foto no muestra el peso neto, y la ficha no inventa uno. Kibnabalu: tubo de
- *     150 g, como en Colombia (Director, 12 dic 2026).
+ *     office, y coincide con la del registro sanitario. MochaRico (sobres de 18 g) y
+ *     LatteRico (sobres de 15 g): la foto no muestra el peso, lo dio Gano iTouch Perú
+ *     el 16 dic 2026. Kibnabalu: tubo de 150 g, como en Colombia (Director, 12 dic).
+ *   · El PIOIR ShokoRico (16 dic 2026, pedido del Director): igual que el jabón, se
+ *     vende según el stock de cada sede, a US$ 27 (lista oficial del 19 dic 2025).
+ *     Registro DIGESA P2998126E/NAGNIO, que lo describe con crema no láctea, cacao
+ *     y Ganoderma. Foto y tarjeta, las de Ecuador: la misma caja negra de la lista
+ *     de Perú. Los sobres por caja no se han leído en Perú: la ficha no los dice.
+ *   · El jabón Kibnabalu Transparent Soap (16 dic 2026): no está en la lista de
+ *     pedidos en línea; Gano iTouch Perú lo vende según el stock de cada sede, a
+ *     US$ 17. El Director pidió tenerlo en el catálogo; el socio confirma la
+ *     disponibilidad con el call center antes de cobrarlo. Son 12 PV. La foto es la de Ecuador
+ *     (la misma caja Kibnabalu de Gano iTouch).
  *   · El registro de cada alimento: la consulta pública de DIGESA, el 12 dic 2026.
  *     Los ocho están vigentes a nombre de Gano iTouch S.A.C. El C'real tiene dos
- *     registros vigentes y no se sabe cuál imprime la caja de hoy: van los dos. Los
- *     cosméticos se notifican ante DIGEMID, que no se consultó: la ficha no muestra
- *     un número. Si un registro vence, se cambia aquí.
+ *     registros vigentes; la caja que se vende lleva el I8900425E/NAGNIO (Gano
+ *     iTouch Perú, 16 dic 2026), y es el que va. Los
+ *     cosméticos se notifican ante DIGEMID, cuya consulta pública no cubre
+ *     cosméticos (16 dic 2026): la ficha no muestra un número. Si un registro vence, se cambia aquí.
  *   · Qué lleva: la descripción del registro DIGESA y la ficha de gano-itouch.com.pe.
  *     Ninguna de las dos es la etiqueta completa: por eso la lista termina en «la
  *     lista completa está en la caja».
@@ -119,7 +133,7 @@ export const productDataPE: Record<string, Product> = {
     name: 'PIOIR LatteRico',
     price: 26,
     image: '/productos/peru/latterico.png',
-    presentacion: 'Caja de 20 sobres',
+    presentacion: 'Caja de 20 sobres de 15 g',
     categoria: 'Café',
     shortDescription: 'El latte cremoso que pide cuando sale, ahora en la mesa de su casa, sin cafetera ni cola. Café, crema no láctea y extracto de Ganoderma: un sobre y agua caliente.',
     taglineEstrategico: 'La textura de cafetería, en su cocina',
@@ -145,7 +159,7 @@ export const productDataPE: Record<string, Product> = {
     name: 'PIOIR MochaRico',
     price: 26,
     image: '/productos/peru/mocharico.png',
-    presentacion: 'Caja de 20 sobres',
+    presentacion: 'Caja de 20 sobres de 18 g',
     categoria: 'Café',
     shortDescription: 'Para quien nunca ha podido elegir entre café y chocolate: el cacao le quita el filo al café y el café le quita lo empalagoso al chocolate. Con crema no láctea y extracto de Ganoderma, en un sobre.',
     taglineEstrategico: 'Café y chocolate, sin tener que elegir',
@@ -187,6 +201,32 @@ export const productDataPE: Record<string, Product> = {
     ],
     combinacionSugerida: ['mocharico', 'cafe-3-en-1'],
   },
+  'shokorico': {
+    ...alimento,
+    invima: digesa('P2998126E/NAGNIO'),
+    name: 'PIOIR ShokoRico',
+    price: 27,
+    image: '/productos/peru/shokorico.png',
+    presentacion: 'Caja de sobres · según el stock de Gano iTouch Perú',
+    categoria: 'Chocolate',
+    shortDescription: 'Seis y media de la mañana, uniforme puesto y la mochila en la puerta: una taza de chocolate caliente antes del colegio y nadie pone mala cara. Cacao, crema no láctea y extracto de Ganoderma, sin café.',
+    taglineEstrategico: 'El desayuno que los chicos no dejan',
+    usage: 'Vacíe el contenido de un sobre en una taza, agregue agua o leche caliente y mezcle.',
+    ingredients: ['Cacao', 'Crema no láctea', 'Extracto de Ganoderma lucidum', EN_LA_CAJA],
+    benefits: [
+      'Sabor a cacao, sin café',
+      'En agua o en leche, como se tome en su casa',
+      'Cacao, crema no láctea y extracto de Ganoderma',
+    ],
+    perfilIdeal: 'Para las familias con chicos, y para quien no toma café',
+    momentoConsumo: 'El desayuno, antes del colegio o del trabajo',
+    ritual: [
+      'En leche caliente queda espeso, como lo piden los chicos',
+      'Con un pan con mantequilla recién salido de la panadería',
+      'El PIOIR Chocolate es su pariente: ese ya trae la crema dulce',
+    ],
+    combinacionSugerida: ['chocolate', 'creal-spirulina'],
+  },
   'rooibos': {
     ...alimento,
     invima: digesa('Q3300120E/NAGNIO'),
@@ -215,7 +255,7 @@ export const productDataPE: Record<string, Product> = {
   },
   'creal-spirulina': {
     ...alimento,
-    invima: digesa('I8900220E/NAGNIO', 'I8900425E/NAGNIO'),
+    invima: digesa('I8900425E/NAGNIO'),
     name: "PIOIR C'real Spirulina",
     price: 26,
     image: '/productos/peru/creal-spirulina.png',
@@ -340,6 +380,30 @@ export const productDataPE: Record<string, Product> = {
     ],
     combinacionSugerida: ['champu-piel-brillo', 'kibnabalu-crema-dental'],
   },
+  'jabon-transparente': {
+    ...cuidado,
+    name: 'Kibnabalu Transparent Soap',
+    price: 17,
+    image: '/productos/peru/jabon-transparente.png',
+    presentacion: 'Una barra, en su caja · según el stock de Gano iTouch Perú',
+    shortDescription: 'Llega a la casa después de la combi y el polvo de la calle: agua tibia, espuma suave, y el día se va por el desagüe. Un jabón transparente con aloe vera y extracto de Ganoderma, de fragancia delicada.',
+    taglineEstrategico: 'Agua tibia, espuma suave, y el día se va',
+    usage: 'Sobre la piel húmeda, haga espuma y enjuague con agua tibia.',
+    ingredients: ['Aloe vera', 'Extracto de Ganoderma lucidum', 'La lista completa está en el envase'],
+    benefits: [
+      'Espuma suave y fragancia delicada',
+      'Deja la piel limpia, sin sensación áspera',
+      'Con aloe vera y extracto de Ganoderma',
+    ],
+    perfilIdeal: 'Para quien quiere cerrar el día con la piel limpia y suave',
+    momentoConsumo: 'Al llegar a la casa, y en la ducha de la mañana',
+    ritual: [
+      'Con agua tibia, nunca caliente',
+      'Haga la espuma en las manos antes de llevarla a la piel',
+      'Déjelo secar en una jabonera con escurridor: así le dura más',
+    ],
+    combinacionSugerida: ['exfoliante-piel-brillo', 'champu-piel-brillo'],
+  },
   'exfoliante-piel-brillo': {
     ...cuidado,
     name: 'Exfoliante para la ducha Piel8Brillo',
@@ -360,16 +424,16 @@ export const productDataPE: Record<string, Product> = {
     ritual: [
       'Sobre la piel húmeda, con movimientos circulares',
       'La noche antes de un compromiso o de una salida especial',
-      'Después, el shampoo y el acondicionador cierran la ducha',
+      'Después, el jabón transparente deja la piel suave',
     ],
-    combinacionSugerida: ['champu-piel-brillo', 'acondicionador-piel-brillo'],
+    combinacionSugerida: ['jabon-transparente', 'champu-piel-brillo'],
   },
 }
 
 export const LINEAS_PE: { id: string; nombre: string; ids: string[] }[] = [
-  { id: 'cafe', nombre: 'Café y chocolate', ids: ['cafe-3-en-1', 'cafe-negro', 'latterico', 'mocharico', 'chocolate'] },
+  { id: 'cafe', nombre: 'Café y chocolate', ids: ['cafe-3-en-1', 'cafe-negro', 'latterico', 'mocharico', 'chocolate', 'shokorico'] },
   { id: 'bebidas', nombre: 'Rooibos, cereal y colágeno', ids: ['rooibos', 'creal-spirulina', 'reskine'] },
-  { id: 'cuidado', nombre: 'Cuidado personal', ids: ['kibnabalu-crema-dental', 'champu-piel-brillo', 'acondicionador-piel-brillo', 'exfoliante-piel-brillo'] },
+  { id: 'cuidado', nombre: 'Cuidado personal', ids: ['kibnabalu-crema-dental', 'jabon-transparente', 'champu-piel-brillo', 'acondicionador-piel-brillo', 'exfoliante-piel-brillo'] },
 ]
 
 /** Sin dato de cuál se pide más en Perú: la vitrina no pone el sello. */

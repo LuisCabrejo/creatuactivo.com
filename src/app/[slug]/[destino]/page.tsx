@@ -53,6 +53,7 @@ const DESTINO_MAP: Record<string, (constructorId: string) => string> = {
   // guardados siguen funcionando y llevan a la Home con el ref del socio.
   'calculadora':   (id) => `/?ref=${id}`,
   'productos':     (id) => `/productos/${id}`,
+  'catalogo':      (id) => `/productos/${id}`,
   'servilleta':    (id) => `/servilleta?ref=${id}`,
   'home':          (id) => `/?ref=${id}`,
   'fundadores':    (id) => `/?ref=${id}`,
@@ -400,7 +401,9 @@ export default async function DestinoRoute({
     redirect(`/productos/${slug}${paisQr ? `?pais=${paisQr}` : linea ? `?linea=${linea}` : ''}`)
   }
 
-  if (destino === 'productos') {
+  // `catalogo` (16 dic 2026): el mismo, por la dirección que comparte queswa.app. Meta
+  // tenía guardada la tarjeta de Colombia para /{slug}/productos?pais=us (productos/og.ts).
+  if (destino === 'productos' || destino === 'catalogo') {
     const consulta = new URLSearchParams()
     for (const [k, v] of Object.entries(searchParams ?? {})) if (typeof v === 'string') consulta.set(k, v)
     const producto = consulta.get('producto')

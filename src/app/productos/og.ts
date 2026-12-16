@@ -5,101 +5,75 @@
  * La declaran /productos (layout.tsx) y el catálogo de cada socio
  * (/productos/{slug}, [ref]/page.tsx).
  *
- * ESTILO DE VIDA, NO TEXTO (Director, 25 oct 2026). Hasta ese día la tarjeta era
- * texto sobre carbón («Catálogo de Productos»), y la tienda que abre es crema y
- * cálida. Ahora es una mesa con luz de mañana, una taza de café con leche y la
- * caja del Ganocafé 3 en 1 a su lado, sin texto: el titular de la v1 ensuciaba
- * la imagen, y el título ya viaja debajo de ella.
+ * UNA POR PAÍS, AL ESTILO DE LOS HABLADORES (Director, 16 dic 2026): fondo negro, la
+ * ceja en oro, el nombre del país y los productos reales de allá. Hasta ese día la de
+ * Colombia y la de Estados Unidos eran la misma mesa con una taza: se confundían en el
+ * teléfono y el Director la vio ficticia, «hecha con IA». ⛔ No volver a esa escena.
  *
- * Es un JPG fijo y no un opengraph-image.tsx: con una foto de fondo el PNG que
- * genera next/og pesa cerca de 1 MB, y WhatsApp —por donde el socio comparte el
- * catálogo— suele dejar sin imagen las vistas previas pesadas. El JPG pesa ~90 KB.
- * Lo compone scripts/componer-tarjeta-catalogo.mjs, que lee de aquí el nombre.
+ * Son JPG fijos y no un opengraph-image.tsx: WhatsApp suele dejar sin imagen las
+ * vistas previas pesadas. Los compone scripts/componer-tarjetas-catalogo-pais.mjs.
  *
  * ⚠️ UNA IMAGEN QUE CAMBIA LLEVA NOMBRE NUEVO (-v2, -v3…): el CDN guarda los
- * archivos de public/ un día y Facebook guarda la tarjeta por su URL.
+ * archivos de public/ un día. ⚠️ Y Meta guarda la tarjeta entera por la dirección
+ * COMPARTIDA: /{slug}/productos?pais=us siguió saliendo con la de Colombia semanas
+ * después del cambio. Por eso queswa.app comparte /{slug}/catalogo desde ese día.
  */
 import type { PaisCatalogo } from './catalogo'
 
 export const TARJETA_CATALOGO = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-v2.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-co-v3.jpg',
   width: 1200,
   height: 630,
-  // El texto alternativo describe la IMAGEN, no repite el título.
-  alt: 'Una taza de café con leche junto a la caja de Ganocafé 3 en 1, en una mesa con luz de mañana',
+  alt: 'Catálogo Gano Excel Colombia: la caja de Ganocafé 3 en 1, el Gano Schokoladde y las Cápsulas de Ganoderma',
 } as const
 
-/**
- * La del catálogo de Estados Unidos (27 nov 2026): la misma escena con la foto del
- * Gano Café 3-in-1 de allá. La compone scripts/componer-tarjeta-catalogo-usa.mjs.
- */
 export const TARJETA_CATALOGO_US = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-us-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-us-v2.jpg',
   width: 1200,
   height: 630,
-  alt: 'Una taza de café con leche junto a la caja de Gano Café 3-in-1, en una mesa con luz de mañana',
+  alt: 'Catálogo Gano Excel Estados Unidos: las cajas de Gano Café 3-in-1 y Schokolade y el frasco de Ganoderma',
 } as const
 
-/**
- * La del catálogo de Brasil (5 dic 2026): las cuatro cajas de la línea trufada sobre
- * el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-brasil.mjs.
- */
 export const TARJETA_CATALOGO_BO = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-bo-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-bo-v2.jpg',
   width: 1200,
   height: 630,
-  alt: 'Las cajas del PIOIR Café 3 en 1, Café Negro y Chocolate, y los frascos de cápsulas Ganoderma y Excellium',
+  alt: 'Catálogo Gano iTouch Bolivia: las cajas del PIOIR Café 3 en 1 y Chocolate y las Cápsulas Ganoderma',
 } as const
 
-/**
- * La del catálogo de Chile (7 dic 2026): las tres cajas de Ganocafé y el cuidado
- * personal sobre el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-chile.mjs.
- */
 export const TARJETA_CATALOGO_CL = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-cl-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-cl-v2.jpg',
   width: 1200,
   height: 630,
-  alt: 'Las cajas de Ganocafé LatteRico, ClassiRico y ShokoRico Truffle, entre el shampoo Piel&Brillo y el Gano Transparent Soap',
+  alt: 'Catálogo Gano iTouch Chile: las cajas de Ganocafé LatteRico y ShokoRico Truffle y el shampoo Piel&Brillo',
 } as const
 
-/**
- * La del catálogo de Perú (12 dic 2026): las cajas de la línea PIOIR y el cuidado
- * personal sobre el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-peru.mjs.
- */
 export const TARJETA_CATALOGO_PE = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-pe-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-pe-v2.jpg',
   width: 1200,
   height: 630,
-  alt: 'Las cajas del PIOIR Café 3 en 1, LatteRico, Chocolate y Rooibos, junto al shampoo Piel8Brillo',
+  alt: 'Catálogo Gano iTouch Perú: las cajas del PIOIR Café 3 en 1 y LatteRico y el shampoo Piel&Brillo',
 } as const
 
-/**
- * La del catálogo de Ecuador (13 dic 2026): las cajas de la línea PIOIR y un frasco
- * de cápsulas sobre el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-ecuador.mjs.
- */
 export const TARJETA_CATALOGO_EC = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-ec-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-ec-v2.jpg',
   width: 1200,
   height: 630,
-  alt: "Las cajas del PIOIR Café 3 en 1, C'real Spirulina y Chocolate, junto a las Cápsulas Ganoderma",
+  alt: "Catálogo Gano iTouch Ecuador: las cajas del PIOIR Café 3 en 1 y C'real Spirulina y las Cápsulas Ganoderma",
 } as const
 
-/**
- * La del catálogo de Panamá (13 dic 2026): tres cajas de la línea PIOIR y la de
- * RESkINE sobre el crema de la tienda. La compone scripts/componer-tarjeta-catalogo-panama.mjs.
- */
 export const TARJETA_CATALOGO_PA = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-pa-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-pa-v2.jpg',
   width: 1200,
   height: 630,
-  alt: 'Las cajas del PIOIR Café 3 en 1, Chocolate y ShokoRico, junto a la de RESkINE',
+  alt: 'Catálogo Gano iTouch Panamá: las cajas del PIOIR Café 3 en 1, ShokoRico y RESkINE',
 } as const
 
 export const TARJETA_CATALOGO_BR = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-br-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-br-v2.jpg',
   width: 1200,
   height: 630,
-  alt: 'As caixas do GanoCafé 3 em 1, Clássico, Latte e Chocolate Trufado',
+  alt: 'Catálogo Gano Excel Brasil: as caixas do GanoCafé 3 em 1, Clássico e Chocolate Trufado',
 } as const
 
 /** La tarjeta del catálogo de ese país. */

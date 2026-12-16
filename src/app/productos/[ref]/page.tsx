@@ -62,6 +62,8 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     : pais === 'EC' ? 'Catálogo Gano iTouch Ecuador 2026: café, chocolate, cereal y cápsulas'
     // Panamá (13 dic 2026): Gano iTouch, la línea PIOIR y Luvoco, en dólares.
     : pais === 'PA' ? 'Catálogo Gano iTouch Panamá 2026: café, chocolate, cereal y cápsulas'
+    // Estados Unidos (16 dic 2026): nombra su país; antes era idéntico al de Colombia.
+    : esUS ? 'Catálogo Gano Excel USA 2026: café, bebidas y suplementos con Ganoderma'
     : 'Catálogo Gano Excel 2026: café, bebidas y suplementos con Ganoderma'
   // El país va en la dirección de la tarjeta: Facebook abre el og:url, y sin él un
   // catálogo de Estados Unidos compartido por un socio de Colombia abría el de aquí.
@@ -101,7 +103,7 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     // la de /productos y la tarjeta salía sin imagen. Es la misma (og.ts).
     openGraph: {
       title: titulo, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'BO' ? 'es_BO' : pais === 'CL' ? 'es_CL' : pais === 'PE' ? 'es_PE' : pais === 'EC' ? 'es_EC' : pais === 'PA' ? 'es_PA' : esUS ? 'es_US' : 'es_CO', type: 'website',
-      // Cada país con su tarjeta (27 nov 2026): la de allá lleva la caja del Gano Café 3-in-1.
+      // Cada país con su tarjeta (og.ts).
       images: [linea ?? tarjetaCatalogo(pais)],
     },
     twitter: { card: 'summary_large_image', title: titulo, description: descripcion },

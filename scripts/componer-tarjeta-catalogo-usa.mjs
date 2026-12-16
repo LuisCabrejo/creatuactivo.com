@@ -16,7 +16,8 @@
  * Sin texto ni precio, como la de Colombia. El centro resiste el recorte
  * cuadrado de WhatsApp (x 285–915).
  *
- * El nombre del archivo sale de src/app/productos/og.ts (TARJETA_CATALOGO_US).
+ * 🛑 RETIRADA el 16 dic 2026: la tarjeta de hoy la hace componer-tarjetas-catalogo-pais.mjs.
+ * Este escribe siempre la v1, para no pisar la nueva.
  * Si la imagen cambia, se sube la versión allí antes de correr esto.
  *
  * node scripts/componer-tarjeta-catalogo-usa.mjs
@@ -33,8 +34,7 @@ const W = 1200, H = 630;
 const CX = 790, BASE = 545, ALTO = 470;
 
 function nombreTarjeta() {
-  const m = readFileSync(join(RAIZ, 'src/app/productos/og.ts'), 'utf8').match(/\/productos\/(tarjeta-catalogo-us-v\d+\.jpg)/);
-  if (!m) throw new Error('No encontré el nombre de la tarjeta de Estados Unidos en src/app/productos/og.ts');
+  const m = [null, 'tarjeta-catalogo-us-v1.jpg'];
   return m[1];
 }
 

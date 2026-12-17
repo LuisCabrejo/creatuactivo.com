@@ -168,7 +168,8 @@ export const VIDEO_PLAN_SERVILLETA = 'https://tydh3stq7cgynabr.public.blob.verce
 // hace», el piano en la apertura, la registradora en cada % de la propiedad y la voz igualada; y la 2 con dos cifras
 // (sale la renta). armar_usa5.py (gen_armar_usa5.py). 4:15. La -usa-v5 queda sin uso.
 // usa-v7 (13 dic 2026, Director: «aprobado»): la usa-v6 con la música de fondo como la v35 (armar_usa7.py). La -usa-v6 queda sin uso.
-export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v7.mp4'
+// usa-v8 (17 dic 2026, Director): «Queswa» se entiende en «cada día Queswa le marca» y «y Queswa conversa» (armar_usa8.py). La -usa-v7 queda sin uso.
+export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-usa-v8.mp4'
 // PERÚ y ECUADOR (13 dic 2026, Director: guiones y videos aprobados): la receta de la v35 (gen_armar_pais.py) con las
 // cifras de cada país, los dólares, sus líneas de Gano iTouch y el bono que paga Gano iTouch. Perú con la voz de
 // Roxas (peruano), acelerada un 10 %; Ecuador con Andrés Felipe, la de Colombia. 4:28 y 4:29.
@@ -207,7 +208,8 @@ export const VIDEO_DOCE_NIVELES_WA = 'https://tydh3stq7cgynabr.public.blob.verce
 // tabla en dólares en la invitación—, la cifra sin «consumiendo» y sin «Y ese nivel es la base, no el techo» (NIVELES_01_US),
 // la voz de Alejandro igualada y sin rótulo. 54,9 s con la marca. Receta: captions/work/doce-niveles-usa/armar_vo_v3.py →
 // doce-niveles-usa/v4/ (tiempos.py → armar.py). La v1 queda sin uso.
-export const VIDEO_DOCE_NIVELES_US_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/doce-niveles-usa-v2.mp4'
+// v3 (17 dic 2026): la v2 sin el golpe del segundo 15 en la voz (doce-niveles-usa/v6/chat_audio.py). La v2 queda sin uso.
+export const VIDEO_DOCE_NIVELES_US_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/doce-niveles-usa-v3.mp4'
 
 // «Cómo entra el dinero» para el canal (50 s, 720×1280, 7,7 MB; 27 sep 2026). La voz
 // es WHY_04 palabra por palabra, sin la pregunta de cierre, que va como pie. Lo

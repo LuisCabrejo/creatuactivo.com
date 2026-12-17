@@ -36,8 +36,8 @@ Para `FREQ_34` («¿dónde quedan las oficinas?») fuera de Colombia. Alguien pu
 | Perú | Chiclayo | Calle Vicente de la Vega 671 | ídem | ídem |
 | Perú | Arequipa | Av. Lima 100, Edificio Nasya II, Yanahuara | ídem | ídem |
 | Perú | Huancayo (punto de recogida) | Jr. Arequipa 744 | ídem | ídem |
-| Bolivia | Santa Cruz | Av. Cañoto 44, entre Libertad y 21 de Mayo | sin publicar | ganoitouch.com.bo/contactanos |
-| Bolivia | La Paz | Av. 20 de Octubre, Edificio Manantial, oficina 4, entre Rosendo Gutiérrez y Guachalla | sin publicar | ídem |
+| Bolivia | Santa Cruz | Av. Cañoto 44, entre Libertad y 21 de Mayo (oficina central) | L-V 9-18 h, S 9-14 h | ganoitouch.com.bo/contactanos; horario: WhatsApp de Gano iTouch Bolivia, 14 dic 2026 |
+| Bolivia | La Paz | Av. 20 de Octubre, Edificio Manantial, local 4, entre Rosendo Gutiérrez y Guachalla | ídem | ídem |
 | Chile | Santiago, Las Condes | Av. Apoquindo 6792, local 1 | sin publicar en el sitio | ganoitouch.cl/contacto |
 
 ## Sin oficina abierta al público, o sin confirmar

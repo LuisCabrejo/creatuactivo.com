@@ -169,7 +169,7 @@ const OFICINAS: Record<string, { pais: string; sedes: [string, string][] }> = {
   ] },
   BO: { pais: 'Bolivia', sedes: [
     ['Santa Cruz', 'Av. Cañoto 44, entre Libertad y 21 de Mayo'],
-    ['La Paz', 'Av. 20 de Octubre, Edificio Manantial, oficina 4, entre Rosendo Gutiérrez y Guachalla'],
+    ['La Paz', 'Av. 20 de Octubre, Edificio Manantial, local 4, entre Rosendo Gutiérrez y Guachalla'],
   ] },
   CL: { pais: 'Chile', sedes: [['Santiago — Las Condes', 'Av. Apoquindo 6792, local 1']] },
   CR: { pais: 'Costa Rica', sedes: [['San José', 'Paseo Colón, Av. 3 con Calle 38, Centro Comercial Los Alcázares, locales 2 y 3']] },

@@ -167,7 +167,7 @@ export const PREGUNTAS_BR: { p: string; r: string }[] = [
   },
   {
     p: 'Como eu pago e como recebo o pedido?',
-    r: 'Monte o seu pedido aqui e mostre ao seu distribuidor: ele ajuda você a concluir a compra. A Gano Excel Brasil aceita Pix, cartão de débito ou crédito e transferência; não trabalha com boleto. Para a entrega, você escolhe PAC, mais econômico, ou SEDEX, mais rápido. O frete é cobrado à parte e, como o prazo, depende da cidade, do estado e da quantidade.',
+    r: 'Monte o seu pedido aqui e mostre ao seu distribuidor: ele ajuda você a concluir a compra. Antes de pagar, você recebe o valor total, já com o frete. A Gano Excel Brasil aceita Pix, cartão de débito ou crédito e transferência; não trabalha com boleto. Para a entrega, você escolhe PAC, mais econômico, ou SEDEX, mais rápido. O frete é cobrado à parte e, como o prazo, depende da cidade, do estado e da quantidade. Confirmado o pagamento, você recebe a nota fiscal e, quando o pacote é entregue à transportadora, o código de rastreio.',
   },
   {
     p: 'Onde fica a Gano Excel no Brasil?',

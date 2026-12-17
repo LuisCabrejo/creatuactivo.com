@@ -46,16 +46,22 @@ contrato), no se publica la lista entera.
   sale de vender por encima.
 - El «R$ 115,53 de São Paulo» que mandó el diamante el 5 dic es en realidad el
   precio de **Paraná y Rondônia** (19,5 %).
-- **Sin resolver:** si el precio lo pone el estado de la cuenta del
-  distribuidor o el del envío. Mientras tanto, el catálogo muestra el de São
+- **Qué estado cuenta:** el que indica el cliente al momento de la compra (la
+  filial, 17 dic 2026). El precio es el mismo para clientes nuevos y antiguos. El catálogo muestra el de São
   Paulo y lo dice («Preços de São Paulo»), con el rango en «Quanto custa?».
 
-### 1.2 ⚠️ Cómo compra el cliente
+### 1.2 ✅ Cómo compra el cliente (la filial, 17 dic 2026)
 
-El sitio no tiene tienda ni publica Pix, boleto o tarjeta: solo la filial
-(§5). Falta saber si un cliente puede comprar directo a Gano Brasil (como en
-Colombia con la cuenta del distribuidor) o solo por medio del distribuidor, y
-cómo se despacha. Se pregunta junto con los precios.
+El sitio no tiene tienda ni publica cómo se paga: solo la filial (§5). **Se paga
+a la compañía por Pix** (la filial le dio la clave al Director el 17 dic 2026;
+está en queswa.app, `docs/gano/brasil/README.md`, y no se publica) o por
+transferencia (contrato, pág. 1). También aceptan tarjeta; boleto, no. Desde otro
+país puede no haber Pix, y queda tarjeta de débito o crédito. El comprobante va al
+mismo WhatsApp de atención.
+
+- **Quién compra:** solo los registrados, o quien lo haga a través de un distribuidor.
+- **Despacho:** el cliente elige PAC (más lento y económico) o SEDEX (más rápido y
+  costoso). Costo y plazo dependen de la ciudad, el estado y la cantidad.
 
 ### 1.3 ⚠️ El catálogo se escribe en portugués
 
@@ -128,8 +134,10 @@ sino las cinco cajas.
 ### 3.2 Contenido (página `/paquetes-empresariales/`)
 
 La página trae **dos versiones de cada paquete, con cantidades distintas**
-(imágenes `4.-ESP-N_N.jpg` y `4.-fondo-ESP-N.jpg`). No se cita ninguna hasta
-que la filial confirme la vigente:
+(imágenes `4.-ESP-N_N.jpg` y `4.-fondo-ESP-N.jpg`). ✅ **La vigente es la A:** la
+filial envió el 17 dic 2026 las tres imágenes «Combinação ESP», válidas desde el
+2 ene 2026 (queswa.app, `docs/gano/brasil/originales/composicion-esp-*.jpeg`).
+Ningún ESP trae Chocolate. La B no se cita:
 
 | | Versión A | Versión B |
 |---|---|---|
@@ -183,8 +191,8 @@ produtos comercializados pela Gano Excel que geram Volume Comissionável (CV).»
   insulina» y «redução do colesterol»; volvió al mercado reformulado
   ([Gazeta SP](https://www.gazetasp.com.br/cotidiano/anvisa-suspende-venda-de-cafe-com-cogumelo-e-rotulo-confuso/1165863/),
   [NSC Total](https://www.nsctotal.com.br/cotidiano/cafe-com-extrato-de-cogumelo-barrado-pela-anvisa-volta-ao-mercado-veja-o-que-se-sabe)).
-  La notificación de cada producto ante Anvisa sigue sin confirmar (pendiente
-  de mercados.md).
+  Sobre Anvisa, la filial dijo el 17 dic 2026 que el producto está exento de
+  registro. Lo dijo por WhatsApp, sin documento: no se usa como aval ni se publica.
 - Se vende por lo que sí es: el sabor, el aroma, la presentación y el momento,
   igual que en Colombia y Estados Unidos.
 
@@ -210,7 +218,8 @@ de los productos; el Ganoderma queda solo en la historia de la empresa.
   trufas […] apreciadas internacionalmente como alimentos valiosos devido ao seu
   sabor característico e aromas exclusivos.» y «A principal razão pela qual são
   consumidos é por causa dos seus maravilhosos sabores e aromas quando combinados
-  com outros alimentos.» **No dice qué especie de trufa usan ni de dónde viene.**
+  com outros alimentos.» **No dice qué especie de trufa usan ni de dónde viene;** la
+  filial respondió el 17 dic 2026 que es **trufa negra de Malasia**.
 - **Abajo, en la misma página, va un texto del Ganoderma** con declaraciones de
   salud («desintoxicar», «sistema imunológico», «analgésicas»). Ese texto **no
   se usa**.
@@ -280,7 +289,8 @@ decisión del Director.
 GANO EXCEL COMERCIO DE ALIMENTOS LTDA · CNPJ 26.509.923/0001-67 · Av. Rebouças,
 2455, Pinheiros, São Paulo/SP, CEP 05401-300 · Fone +55 11 3145-2250 ·
 WhatsApp +55 11 93738-7333 · sac@ganoexcel.com.br · lunes a viernes 09:00–18:00,
-sábado 09:00–13:00. Folleto: «Presença no Brasil desde 2025».
+sábado 09:00–15:00 (horario y dirección confirmados por la filial el 17 dic 2026;
+el sitio decía 13:00 el sábado). Folleto: «Presença no Brasil desde 2025».
 
 El contrato de afiliación 2026 da la sede de la cabecera (Av. Rebouças 2455) y,
 en la cláusula 1.2, Rua Líbero Badaró 293, 21.º andar: las dos son de la filial;

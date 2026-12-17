@@ -32,6 +32,9 @@
  * En Brasil «trufa» casi siempre es el bombón de chocolate: la ficha y las
  * preguntas aclaran una vez que es el cogumelo comestível, como hace Gano Brasil.
  *
+ * Pago, entrega, horario y origen de la trufa: Atendimento ao Cliente de la filial,
+ * 17 dic 2026 (BRASIL_2026.md §1.2, §4.2.1 y §5).
+ *
  * Portugués de Brasil, con «você». El Director no lee portugués y dejó el texto
  * a criterio de Claude con las reglas del catálogo (5 dic 2026). Queswa es «o
  * Queswa», el asistente, en masculino como en español.
@@ -154,17 +157,21 @@ export const PREGUNTAS_BR: { p: string; r: string }[] = [
   },
   {
     p: 'É trufa de chocolate?',
-    r: 'Não. A trufa daqui não é o bombom: é o cogumelo comestível, apreciado no mundo inteiro como uma iguaria pelo sabor e pelo aroma. Ela entra em pó em cada sachê.',
+    r: 'Não. A trufa daqui não é o bombom: é o cogumelo comestível, apreciado no mundo inteiro como uma iguaria pelo sabor e pelo aroma. Segundo a Gano Excel Brasil, é trufa negra da Malásia. Ela entra em pó em cada sachê.',
   },
   {
     p: 'Quanto custa?',
     r: precio3em1
-      ? `Os preços deste catálogo são os de São Paulo: o GanoCafé 3 em 1 Trufado (caixa com 15 sachês) custa ${reais(precio3em1)}. No Brasil o preço muda de um estado para outro por causa do ICMS: a caixa de café vai de ${reais(112.05)} a ${reais(120.78)}. O seu distribuidor confirma o valor do seu estado. No Chocolate, a nota fiscal soma 3,25 % de IPI.`
+      ? `Os preços deste catálogo são os de São Paulo: o GanoCafé 3 em 1 Trufado (caixa com 15 sachês) custa ${reais(precio3em1)}. No Brasil o preço muda de um estado para outro por causa do ICMS: a caixa de café vai de ${reais(112.05)} a ${reais(120.78)}. Vale o preço do estado que você informa na compra, e o seu distribuidor confirma o valor. No Chocolate, a nota fiscal soma 3,25 % de IPI.`
       : 'Os preços em reais estão sendo confirmados com a Gano Excel Brasil. O seu distribuidor informa o valor de cada produto.',
   },
   {
     p: 'Como eu pago e como recebo o pedido?',
-    r: 'Monte o seu pedido aqui e mostre ao seu distribuidor: ele combina com você o pagamento e a entrega.',
+    r: 'Monte o seu pedido aqui e mostre ao seu distribuidor: ele ajuda você a concluir a compra. A Gano Excel Brasil aceita Pix, cartão de débito ou crédito e transferência; não trabalha com boleto. Para a entrega, você escolhe PAC, mais econômico, ou SEDEX, mais rápido. O frete é cobrado à parte e, como o prazo, depende da cidade, do estado e da quantidade.',
+  },
+  {
+    p: 'Onde fica a Gano Excel no Brasil?',
+    r: 'Em São Paulo, na Av. Rebouças, 2455, Pinheiros. O atendimento é de segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 15h.',
   },
   {
     p: 'Quem fabrica estes produtos?',

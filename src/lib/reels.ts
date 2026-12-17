@@ -231,7 +231,8 @@ export const VIDEO_DOCE_NIVELES_US_WA = 'https://tydh3stq7cgynabr.public.blob.ve
 // v9 (29 nov 2026, Director: «de acuerdo con todo», «súbelos»): la auditoría de los reels con las investigaciones (la misma vara de la Presentación v28-v34): la voz igualada (timbre por toma y LUFS por frase, captions/work/nivelar_reel.py), sin el rótulo de marca (la tarjeta de entrada del compartible ya lo dice) y la registradora —solo su «ching»— cada vez que un % le llega a usted. Antes la registradora sonaba con
 // las cajas que llegan al comprador. Además, 0,8 s de silencio después de «Y no es una sola vez:» (el ajá). 50,9 s con
 // el outro. Receta: captions/work/como-entra-el-dinero/v9/ (voz.py → armar.py). La v4 queda sin uso.
-export const VIDEO_COMO_ENTRA_EL_DINERO_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-entra-el-dinero-v9.mp4'
+// v10 (17 dic 2026, Director): «Arranca su propio sistema» ya no se sale por el borde derecho (rotulo_paquete.py); el audio, el de la v9. La v9 queda sin uso.
+export const VIDEO_COMO_ENTRA_EL_DINERO_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-entra-el-dinero-v10.mp4'
 
 // «Qué debo hacer yo» para el canal (42 s, 720×1280, 6,4 MB; 28 sep 2026). La voz es
 // EAM_01 palabra por palabra, sin los emojis ni la pregunta de cierre, que va como

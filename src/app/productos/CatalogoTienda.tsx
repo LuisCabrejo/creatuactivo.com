@@ -817,7 +817,8 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
             {/* Panamá (13 dic 2026): la leyenda que Gano iTouch Panamá pone en su servilleta y sus fichas. */}
             {pais === 'PA' && descargoPanama(p) && <p className="tienda-ficha-descargo">{descargoPanama(p)}</p>}
 
-            {id === 'maquina-luvoco' && (
+            {/* Los documentos son los de Colombia: en Ecuador la ficha va sin ellos (16 dic 2026). */}
+            {id === 'maquina-luvoco' && pais === 'CO' && (
               <>
                 <h3>Documentos de la máquina</h3>
                 <div className="tienda-descargas">

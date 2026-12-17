@@ -2,7 +2,7 @@
  * Copyright © 2026 CreaTuActivo.com
  * Todos los derechos reservados.
  *
- * LOS 16 PRODUCTOS DEL CATÁLOGO DE ECUADOR — datos, sin presentación (13 dic 2026).
+ * LOS 17 PRODUCTOS DEL CATÁLOGO DE ECUADOR — datos, sin presentación (13 dic 2026).
  *
  * Es el catálogo de un socio inscrito en Gano iTouch Ecuador (`private_users.pais =
  * 'EC'`, ver ../socio.ts); la primera, Adriana Zúñiga. Se revisa con
@@ -19,6 +19,9 @@
  *     Adriana, sin finalizar): los 16 productos y los 6 paquetes del back office
  *     llevan el 15 %, también los de código NONE. Las cápsulas: 51,30 + 7,69 = 58,99
  *     (no 59).
+ *   · La máquina Luvoco (16 dic 2026) es el código 997 del back office, «ESP1 GEN5
+ *     LUVOCO Maquina»: 198,26 + 29,74 = 228,00 en el carrito (Director), 0 PV. Si el
+ *     código trae cápsulas no está confirmado, y la ficha no las promete.
  *   · La presentación se lee en la caja, en la foto del back office de Ecuador:
  *     3 en 1, Café Negro y Chocolate son las cajas de Bolivia; el C'real dice «450 g
  *     (30 g x 15 sobres)»; las cápsulas, 90 por frasco (275 mg y 425 mg). MochaRico y
@@ -278,6 +281,23 @@ export const productDataEC: Record<string, Product> = {
     ritual: ['Con el desayuno, a la misma hora cada día', 'Alterne con las Cápsulas Ganoderma si quiere conocer las dos', 'El frasco cabe en cualquier maleta de viaje'],
     combinacionSugerida: ['capsulas-ganoderma', 'cafe-3-en-1'],
   },
+  'maquina-luvoco': {
+    invima: '', goals: [], llevaGanoderma: false,
+    name: 'Máquina Luvoco',
+    price: 228,
+    image: '/productos/ecuador/maquina-luvoco.png',
+    presentacion: 'Máquina de espresso para cápsulas Luvoco',
+    categoria: 'Electrodoméstico',
+    shortDescription: 'Termina el almuerzo y nadie se levanta de la mesa: suena la máquina, llega el aroma y sale el primer espresso con su crema. Con bomba de 15 bares, para las tres cápsulas Luvoco.',
+    taglineEstrategico: 'La cafetería, en su cocina',
+    usage: 'Llene el depósito de agua, ponga una cápsula y presione el botón. Solo con cápsulas Luvoco.',
+    ingredients: ['Máquina de espresso', 'Bomba de 15 bares', 'Compatible únicamente con cápsulas Luvoco'],
+    benefits: ['El espresso con su crema, con solo presionar un botón', 'Se compra una vez; después, solo las cápsulas', 'Bomba de 15 bares, para el Suave, el Medio y el Fuerte'],
+    perfilIdeal: 'Para quien quiere en casa el espresso de la cafetería',
+    momentoConsumo: 'La mañana, la sobremesa y cuando llega visita',
+    ritual: ['Empiece por el Medio: ni tan suave ni tan intenso', 'Pida con ella una caja de cápsulas y estrénela el mismo día', 'Cada cápsula es de un solo uso'],
+    combinacionSugerida: ['luvoco-suave', 'luvoco-medio', 'luvoco-fuerte'],
+  },
   'luvoco-suave': {
     ...luvoco,
     name: 'Luvoco Suave · 15 cápsulas',
@@ -290,7 +310,7 @@ export const productDataEC: Record<string, Product> = {
     perfilIdeal: 'Para quien recibe visita, y para quien toma el café sin que le pese',
     momentoConsumo: 'La mañana, y cuando llega visita',
     ritual: ['Con un poco de leche espumada queda un cortado', 'En taza tibia, el aroma dura más', 'Una cápsula, un espresso'],
-    combinacionSugerida: ['luvoco-medio', 'latterico'],
+    combinacionSugerida: ['maquina-luvoco', 'luvoco-medio', 'latterico'],
   },
   'luvoco-medio': {
     ...luvoco,
@@ -304,7 +324,7 @@ export const productDataEC: Record<string, Product> = {
     perfilIdeal: 'Para quien toma varios espressos al día y quiere uno que no canse',
     momentoConsumo: 'Todo el día',
     ritual: ['El del diario: en la mañana y después del almuerzo', 'Sobre hielo y con un poco de azúcar morena, queda un shakerato', 'Si el Suave le resulta ácido, este es el suyo'],
-    combinacionSugerida: ['luvoco-fuerte', 'cafe-negro'],
+    combinacionSugerida: ['maquina-luvoco', 'luvoco-fuerte', 'cafe-negro'],
   },
   'luvoco-fuerte': {
     ...luvoco,
@@ -318,7 +338,7 @@ export const productDataEC: Record<string, Product> = {
     perfilIdeal: 'Para quien lleva años tomando café y ya sabe lo que quiere',
     momentoConsumo: 'La mañana exigente, y después del almuerzo',
     ritual: ['Corto y sin azúcar es como mejor se aprecia', 'Con leche caliente queda un capuchino con cuerpo', 'Con una onza de chocolate amargo al lado'],
-    combinacionSugerida: ['luvoco-medio', 'chocolate'],
+    combinacionSugerida: ['maquina-luvoco', 'luvoco-medio', 'chocolate'],
   },
   'jabon-transparente': {
     ...cuidado,
@@ -400,7 +420,7 @@ export const PENDIENTES_EC: { nombre: string; idGano: number[]; conIva: number }
 export const LINEAS_EC: { id: string; nombre: string; ids: string[] }[] = [
   { id: 'cafe', nombre: 'Café y chocolate', ids: ['cafe-3-en-1', 'cafe-negro', 'latterico', 'mocharico', 'chocolate', 'shokorico'] },
   { id: 'cereal-capsulas', nombre: 'Cereal, colágeno y cápsulas', ids: ['creal-spirulina', 'reskine', 'capsulas-ganoderma', 'capsulas-excellium'] },
-  { id: 'luvoco', nombre: 'Café en cápsula Luvoco', ids: ['luvoco-suave', 'luvoco-medio', 'luvoco-fuerte'] },
+  { id: 'luvoco', nombre: 'Café en cápsula Luvoco', ids: ['maquina-luvoco', 'luvoco-suave', 'luvoco-medio', 'luvoco-fuerte'] },
   { id: 'cuidado-personal', nombre: 'Cuidado personal', ids: ['jabon-transparente', 'acondicionador-piel-brillo', 'exfoliante-piel-brillo'] },
 ]
 
@@ -420,7 +440,7 @@ export function dolaresEcuador(n: number): string {
  * sin ninguna. El cuidado personal no llega aquí (page.tsx lo salta por cosmético).
  */
 export function descargoEcuador(p: Product): string {
-  if (p.categoria === 'Café en cápsula') return ''
+  if (p.categoria === 'Café en cápsula' || p.categoria === 'Electrodoméstico') return ''
   const pne = p.invima.includes('-PNE-')
   return `${pne ? 'Producto natural de uso medicinal. ' : ''}Este producto es un suplemento dietario, no suple una alimentación equilibrada.`
 }

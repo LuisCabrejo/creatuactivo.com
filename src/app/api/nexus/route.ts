@@ -20,7 +20,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { esPeticionLocal } from '@/lib/entorno-local';
 import { PRECIO_ESP_US, MIX_ESP_US, COMPOSICIONES_US, KIT_US, type CodigoEsp } from '@/lib/paquetes-usa';
 import { PIN_KIT_US } from '@/lib/doce-niveles-usa';
-import { candadoPorPais, fragmentoPorPais } from '@/lib/candados-por-pais';
+import { candadoPorPais, fragmentoPorPais, SUBIR_DE_PAQUETE_US } from '@/lib/candados-por-pais';
 import { paisDeContactoWA, NOMBRE_PAIS } from '@/lib/paises';
 import Anthropic from '@anthropic-ai/sdk';
 import { AnthropicStream, StreamingTextResponse } from 'ai';
@@ -4659,7 +4659,7 @@ function getPaquetesPricingPin(country: string): string {
 • ESP-1 Inicial = ${usd.e1}
 • ESP-2 Empresarial = ${usd.e2}
 • ESP-3 Visionario = ${usd.e3}
-${country === 'US' ? `• ${KIT_US.nombre} (la cuarta forma de empezar: en Estados Unidos no se llama Kit de Inicio; es una compra de los productos que la persona elige, a precio de distribuidor) = ${KIT_US.precio}. Solo si preguntan por la inversión mínima: ${KIT_US.minimo}` : '• Kit de Inicio (la entrada menor, solo si viene al caso) = $98 USD'}
+${country === 'US' ? `• ${KIT_US.nombre} (la cuarta forma de empezar: en Estados Unidos no se llama Kit de Inicio; es una compra de los productos que la persona elige, a precio de distribuidor) = ${KIT_US.precio}. Solo si preguntan por la inversión mínima: ${KIT_US.minimo}\n• Solo si preguntan por subir de paquete después: ${SUBIR_DE_PAQUETE_US}` : '• Kit de Inicio (la entrada menor, solo si viene al caso) = $98 USD'}
 🌎 COTIZA EN USD limpio. NO muestres COP (fuera de Colombia los pesos no le dicen nada al visitante).${otroPais ? ` El visitante parece estar en ${otroPais}: la oficina local de Gano Excel maneja el precio en su moneda — ofrécele confirmarlo.` : ''} Si el usuario indica que se registra en Colombia, cotiza en COP. NUNCA uses precios de tu entrenamiento (son datos 2023, incorrectos).\n\n⚠️ SI EL CONTEXTO TRAE UN FRAGMENTO CON CANDADO Y MARCADORES «[PRECIO]»: entregue ESE texto tal cual y reemplace cada «[PRECIO]» por el valor de arriba. NO componga su propia lista de paquetes, NO agregue líneas descriptivas bajo cada nivel, NO agregue comisiones ni proyecciones.`;
 }
 

@@ -128,7 +128,7 @@ function razonSocial(pais: string): string {
   return `En ${s.pais}, ${quien} está registrada como **${s.nombre}**, con ${s.numero}.`;
 }
 
-const codigoCorto = (id: string) => id.replace(/^arsenal_inicial_/, '');
+const codigoCorto = (id: string) => id.replace(/^arsenal_(?:inicial|compensacion)_/, '');
 
 // Las oficinas de Gano en cada país (5 dic 2026), para FREQ_34. Solo las que
 // publica el sitio oficial de cada país, verificadas ese día; fuentes en
@@ -235,7 +235,31 @@ function paisDelFragmento(id: string, pais: string | null | undefined, mensaje?:
 }
 
 /** Cada versión recibe si es Estados Unidos y el código del país (ISO de dos letras). */
-const VERSIONES: Record<string, (us: boolean, pais: string) => VersionPais> = {
+/**
+ * Subir de paquete en Estados Unidos (Director, 16 dic 2026): lista ESP 2026 de Gano
+ * Excel USA (USA_2026.md §3.3). COMP_PAQ_05 trae las diferencias de Colombia ($300 /
+ * $500 / $800) y productos que allá no se venden. Sin plazo: confirmado por el Director.
+ */
+export const SUBIR_DE_PAQUETE_US = [
+  'En Estados Unidos puede empezar con un paquete y subir después pagando la diferencia:',
+  '• De ESP-1 a ESP-2: $305 USD',
+  '• De ESP-2 a ESP-3: $510 USD',
+  '• De ESP-1 a ESP-3: $815 USD',
+  'No hay un plazo para hacerlo.',
+].join('\n');
+
+/** Lo que llega en cada subida, por si lo preguntan (USA_2026.md §3.3). */
+const QUE_LLEGA_AL_SUBIR_US = [
+  '**Si preguntan qué recibe al subir** (solo lo que falta para completar el paquete superior):',
+  '• De ESP-1 a ESP-2, 10 productos: Ganocafé 3 en 1 ×2, Ganocafé Clásico ×2, Ganocafé Tongkat Ali ×1, Gano Schokolade ×1, Gano C\'real ×1, Cápsulas Ganoderma ×1, Cápsulas Excellium ×1, Cápsulas Cordyceps ×1.',
+  '• De ESP-2 a ESP-3, 21 productos: Ganocafé 3 en 1 ×5, Ganocafé Clásico ×5, Ganocafé Tongkat Ali ×4, Ganocafé Mocha ×2, Gano Schokolade ×2, Gano Rooibos ×2, Gano C\'real ×1.',
+  '• De ESP-1 a ESP-3, 31 productos: Ganocafé 3 en 1 ×7, Ganocafé Clásico ×7, Ganocafé Tongkat Ali ×5, Ganocafé Mocha ×2, Gano Schokolade ×3, Gano Rooibos ×2, Gano C\'real ×2, Cápsulas Ganoderma ×1, Cápsulas Excellium ×1, Cápsulas Cordyceps ×1.',
+].join('\n');
+
+/** `null` = en ese país sirve el fragmento del arsenal tal cual. */
+const VERSIONES: Record<string, (us: boolean, pais: string) => VersionPais | null> = {
+  COMP_PAQ_05: (us) => us ? { cuerpo: p(SUBIR_DE_PAQUETE_US, QUE_LLEGA_AL_SUBIR_US), cierre: null } : null,
+
   FREQ_07: (us) => us
     ? {
       cuerpo: p(
@@ -315,7 +339,7 @@ const VERSIONES: Record<string, (us: boolean, pais: string) => VersionPais> = {
   }),
 };
 
-/** Los fragmentos de `arsenal_inicial` que cambian por país. */
+/** Los fragmentos del arsenal que cambian por país. */
 export const FRAGMENTOS_POR_PAIS = Object.keys(VERSIONES);
 
 

@@ -16,7 +16,9 @@
  * ⚠️ UNA IMAGEN QUE CAMBIA LLEVA NOMBRE NUEVO (-v2, -v3…): el CDN guarda los
  * archivos de public/ un día. ⚠️ Y Meta guarda la tarjeta entera por la dirección
  * COMPARTIDA: /{slug}/productos?pais=us siguió saliendo con la de Colombia semanas
- * después del cambio. Por eso queswa.app comparte /{slug}/catalogo desde ese día.
+ * después del cambio. Por eso el enlace cambió ese día a /{slug}/catalogo, y
+ * el 17 dic 2026 a /{slug}/catalogo-us (-co, -br…): WhatsApp seguía mostrando la de
+ * Colombia en /{slug}/catalogo?pais=us. El país va en la ruta, no después del «?».
  */
 import type { PaisCatalogo } from './catalogo'
 

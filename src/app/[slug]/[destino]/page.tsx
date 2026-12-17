@@ -11,6 +11,8 @@ import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { WHATSAPP_LUIS } from '@/lib/telefonos-equipo'
 import { REEL_NICHOS, REEL_ASSETS, REEL_COPY, REEL_POSTER_OG, REEL_POSTER_OVERRIDE, type ReelNicho } from '@/lib/reels'
+import { CATALOGOS, type PaisCatalogo } from '@/app/productos/catalogo'
+import { generateMetadata as tarjetaDelCatalogo } from '@/app/productos/[ref]/page'
 import ReelPage from '@/components/ReelPage'
 import { OG_PRESENTACION, ogPresentacion } from '@/app/servilleta/og'
 import { conversaPorWhatsApp, dispositivoDe, esRobot, sistemaDe } from '@/lib/dispositivo'
@@ -41,6 +43,15 @@ const OG_VER_COMO_FUNCIONA = {
 // «video» (12 nov 2026) abre la presentación con su video ya en ventana.
 const DESTINOS_PRESENTACION = ['presentacion', 'pitch-deck', 'deck', 'servilleta', '12-niveles', 'reto', 'video']
 const esPresentacion = (destino: string) => DESTINOS_PRESENTACION.includes(destino)
+
+// El catálogo de cada país, con el país EN LA DIRECCIÓN (17 dic 2026): /{slug}/catalogo-us,
+// -co, -br… WhatsApp mostraba la tarjeta de Colombia en /{slug}/catalogo?pais=us, como si
+// no existiera la consulta, mientras Facebook sí la respetaba. Lo comparte queswa.app.
+// ⚠️ Lo que deba cambiar la tarjeta en WhatsApp va en la ruta, no después del «?».
+function paisDelCatalogo(destino: string): PaisCatalogo | null {
+  const pais = /^catalogo-([a-z]{2})$/.exec(destino)?.[1].toUpperCase()
+  return pais && Object.prototype.hasOwnProperty.call(CATALOGOS, pais) ? (pais as PaisCatalogo) : null
+}
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -424,13 +435,25 @@ export default async function DestinoRoute({
 
   // `catalogo` (16 dic 2026): el mismo, por la dirección que comparte queswa.app. Meta
   // tenía guardada la tarjeta de Colombia para /{slug}/productos?pais=us (productos/og.ts).
-  if (destino === 'productos' || destino === 'catalogo') {
+  const paisCat = paisDelCatalogo(destino)
+  if (destino === 'productos' || destino === 'catalogo' || paisCat) {
     const consulta = new URLSearchParams()
     for (const [k, v] of Object.entries(searchParams ?? {})) if (typeof v === 'string') consulta.set(k, v)
+    if (paisCat) consulta.set('pais', paisCat.toLowerCase())
     const producto = consulta.get('producto')
     consulta.delete('producto')
     const resto = consulta.toString()
-    redirect(`/productos/${slug}${producto && /^[a-z0-9-]{2,60}$/.test(producto) ? `/${producto}` : ''}${resto ? `?${resto}` : ''}`)
+    const tienda = `/productos/${slug}${producto && /^[a-z0-9-]{2,60}$/.test(producto) ? `/${producto}` : ''}${resto ? `?${resto}` : ''}`
+    // Al robot de vista previa no se le redirige: volvería a una dirección con `?pais=`.
+    // Lee aquí la tarjeta del país (generateMetadata); la persona va directo a la tienda.
+    if (paisCat && esScraperDePreview()) {
+      return (
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0F1115', color: '#E5E5E5', fontFamily: 'sans-serif' }}>
+          <a href={tienda} style={{ color: '#C5A059' }}>Catálogo</a>
+        </div>
+      )
+    }
+    redirect(tienda)
   }
 
   // 2. Resolver destino → ruta real
@@ -619,6 +642,18 @@ export async function generateMetadata({
       },
       twitter: { card: 'summary_large_image', title: og.title, description: og.description, images: [og.image] },
     }
+  }
+
+  // El catálogo de un país: la misma tarjeta de /productos/{slug}, con la url de este enlace.
+  const paisCat = paisDelCatalogo(destino)
+  if (paisCat) {
+    const linea = typeof searchParams?.linea === 'string' ? searchParams.linea : undefined
+    const { other: _otros, ...meta } = await tarjetaDelCatalogo({
+      params: { ref: slug },
+      searchParams: { pais: paisCat.toLowerCase(), ...(linea ? { linea } : {}) },
+    })
+    const url = `https://creatuactivo.com/${slug}/${destino}${linea ? `?linea=${encodeURIComponent(linea)}` : ''}`
+    return { ...meta, robots: { index: false }, alternates: { canonical: url }, openGraph: { ...meta.openGraph, url } }
   }
 
   return {

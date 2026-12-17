@@ -98,7 +98,10 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     description: descripcion,
     // La versión oficial es /productos: cada socio tiene su copia del catálogo, y
     // sin canonical competían entre sí como contenido duplicado (1 oct 2026).
-    alternates: { canonical: 'https://creatuactivo.com/productos' },
+    // ⚠️ Solo Colombia (17 dic 2026): /productos ES el catálogo de Colombia. El de otro
+    // país declara su propia dirección; si no, quien siga la canónica (un buscador, o un
+    // navegador al compartir) llega al catálogo y a la tarjeta de Colombia.
+    alternates: { canonical: pais === 'CO' ? 'https://creatuactivo.com/productos' : url },
     // La imagen se declara: al definir su propio openGraph, la página deja de heredar
     // la de /productos y la tarjeta salía sin imagen. Es la misma (og.ts).
     openGraph: {

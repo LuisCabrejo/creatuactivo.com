@@ -141,9 +141,9 @@ const DATOS_GUIA: Partial<Record<PaisServilleta, DatosGuia>> = {
     ],
     gastos: 'el arriendo, las cuotas, las cuentas',
     cifras: '8 de cada 10 hogares ecuatorianos dicen que su ingreso no les deja ahorrar (Latinobarómetro 2024), y 6 de cada 10 personas que trabajan lo hacen sin aportar al IESS para su jubilación (INEC, Registro de Empleo en la Seguridad Social, 2026).',
-    producto: 'Café, bebidas y suplementos con Ganoderma, las cápsulas Luvoco y una línea de cuidado personal: en Ecuador, 16 productos premium en cuatro líneas.',
+    producto: 'Café, bebidas y suplementos con Ganoderma, el espresso Luvoco con su máquina y una línea de cuidado personal: en Ecuador, 17 productos premium en cuatro líneas.',
     moneda: 'dólares',
-    faq: 'Sí, como Gano iTouch Ecuador, desde 2016. Hoy se pueden pedir 16 productos.',
+    faq: 'Sí, como Gano iTouch Ecuador, desde 2016. Hoy se pueden pedir 17 productos.',
   },
   PA: {
     nombre: 'Panamá',

@@ -5,7 +5,7 @@
  * La Presentación para Ecuador (13 dic 2026): el mismo deck de /servilleta, que se
  * reconoce en esta dirección (`paisDeRuta`) y cambia lo que es de allá: sus cifras
  * del dolor, los dólares, las cuatro líneas de Gano iTouch Ecuador y la guía en
- * texto, y su video (plan-servilleta-ec-v1, 13 dic 2026). Datos: queswa.app docs/gano/ecuador.
+ * texto, y su video (plan-servilleta-ec-v2, 16 dic 2026). Datos: queswa.app docs/gano/ecuador.
  *
  * Dirección propia para que Google la posicione en Ecuador; todas se declaran
  * con hreflang. Por qué y cómo → src/lib/servilleta-pais.ts. Es una ruta fija, así

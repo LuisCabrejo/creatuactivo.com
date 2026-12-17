@@ -173,7 +173,9 @@ export const VIDEO_PLAN_SERVILLETA_US = 'https://tydh3stq7cgynabr.public.blob.ve
 // cifras de cada país, los dólares, sus líneas de Gano iTouch y el bono que paga Gano iTouch. Perú con la voz de
 // Roxas (peruano), acelerada un 10 %; Ecuador con Andrés Felipe, la de Colombia. 4:28 y 4:29.
 export const VIDEO_PLAN_SERVILLETA_PE = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-pe-v1.mp4'
-export const VIDEO_PLAN_SERVILLETA_EC = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-ec-v1.mp4'
+// ec-v2 (16 dic 2026, Director): la lámina de las líneas dice 17 productos y Luvoco muestra la máquina; la voz y el resto,
+// los de la ec-v1 (armar_ec2.py). La -ec-v1 queda sin uso.
+export const VIDEO_PLAN_SERVILLETA_EC = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-ec-v2.mp4'
 
 // «Los 12 Niveles» para el canal (59,5 s, 720×1280, 8,4 MB). La voz es NIVELES_01
 // sin el precio del Kit; en pantalla, el simulador con su advertencia («Potencial

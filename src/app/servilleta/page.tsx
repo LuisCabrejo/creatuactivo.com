@@ -584,14 +584,18 @@ const LUVOCO_PIOIR: (typeof CATEGORIAS)[number] = {
   ],
 };
 
-/** LAS CUATRO LÍNEAS DE ECUADOR (13 dic 2026): los dieciséis productos de Gano iTouch
- *  Ecuador (LINEAS_EC en src/app/productos/catalogo-ecuador.ts). Imágenes de
+/** LAS CUATRO LÍNEAS DE ECUADOR (13 dic 2026): los diecisiete productos de Gano iTouch
+ *  Ecuador (LINEAS_EC en src/app/productos/catalogo-ecuador.ts); la máquina Luvoco, desde el 16 dic. Imágenes de
  *  `scripts/componer-imagenes-categoria-pioir.mjs ecuador`.
  *  ⛔ Sin declaraciones de salud (ARCSA): sabor, presentación y lo que trae. */
 const CATEGORIAS_EC: typeof CATEGORIAS = [
   { ...CAFE_PIOIR_6, img: '/productos/compuestas/ecuador/categoria-cafe-v1.jpg' },
   { ...CEREAL_CAPSULAS_PIOIR, img: '/productos/compuestas/ecuador/categoria-cereal-capsulas-v1.jpg' },
-  { ...LUVOCO_PIOIR, img: '/productos/compuestas/ecuador/categoria-luvoco-v1.jpg' },
+  {
+    ...LUVOCO_PIOIR, n: 4,
+    rasgos: [...LUVOCO_PIOIR.rasgos.slice(0, 1), ['Quince por caja', 'Una cápsula por espresso'], ['La máquina', 'De 15 bares, para las tres cápsulas']],
+    img: '/productos/compuestas/ecuador/categoria-luvoco-v2.jpg',
+  },
   {
     label: 'CUIDADO PERSONAL', img: '/productos/compuestas/ecuador/categoria-cuidado-personal-v1.jpg', n: 3,
     titulo: 'Para quien no toma café',

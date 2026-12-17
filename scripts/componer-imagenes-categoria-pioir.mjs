@@ -55,6 +55,12 @@ const LUVOCO = {
   slug: 'categoria-luvoco', titulo: 'Café en cápsula Luvoco',
   filas: [{ sube: 0, gap: 40, productos: [['luvoco-suave', 380, 200], ['luvoco-medio', 380, 200], ['luvoco-fuerte', 380, 200]] }],
 };
+/** Ecuador suma la máquina (16 dic 2026): las tres cajas y, a la derecha, la cafetera.
+ *  El cuarto dato la baja: su foto trae una sombra tenue debajo y sin él flota sobre la mesa. */
+const LUVOCO_EC = {
+  slug: 'categoria-luvoco', titulo: 'Espresso Luvoco', version: 'v2',
+  filas: [{ sube: 0, gap: 34, productos: [['luvoco-suave', 360, 190], ['luvoco-medio', 360, 190], ['luvoco-fuerte', 360, 190], ['maquina-luvoco', 440, 260, 17]] }],
+};
 const CEREAL_CAPSULAS = {
   slug: 'categoria-cereal-capsulas', titulo: 'Cereal, colágeno y cápsulas',
   filas: [
@@ -86,11 +92,11 @@ const PAISES = {
     ],
   },
   ecuador: {
-    total: 16,
+    total: 17,
     familias: [
       CAFE_6,
       CEREAL_CAPSULAS,
-      LUVOCO,
+      LUVOCO_EC,
       {
         slug: 'categoria-cuidado-personal', titulo: 'Cuidado personal',
         filas: [{ sube: 0, gap: 30, productos: [['jabon-transparente', 220, 330], ['acondicionador-piel-brillo', 440, 115], ['exfoliante-piel-brillo', 440, 115]] }],
@@ -139,15 +145,16 @@ async function componer(fam) {
     const fila = fam.filas[r];
     const base = MESA - fila.sube;
     const imgs = await Promise.all(fila.productos.map(([slug, alto, ancho]) => cargar(slug, alto, ancho)));
+    const bajas = fila.productos.map((p) => p[3] || 0);
     const desde = 60, hasta = W - 60, n = imgs.length;
     const total = imgs.reduce((a, i) => a + i.width, 0);
     const gap = n > 1 ? Math.min(fila.gap, (hasta - desde - total) / (n - 1)) : 0;
     let cursor = desde + (hasta - desde - (total + gap * (n - 1))) / 2;
-    const pos = imgs.map((img) => { const x = Math.round(cursor); cursor += img.width + gap; return { img, x, y: base - img.height }; });
+    const pos = imgs.map((img, i) => { const x = Math.round(cursor); cursor += img.width + gap; return { img, x, y: base - img.height + bajas[i], baja: bajas[i] }; });
     console.log(`    ${fam.slug} fila ${r + 1}: ancho ${Math.round(total + gap * (n - 1))} sobre ${hasta - desde}`);
     const orden = ordenCentro(n);
     if (r === ultima) {
-      for (const i of orden) capas.push({ input: await reflejoDe(pos[i].img, 1080 - base - 2), left: pos[i].x, top: base + 2 });
+      for (const i of orden) capas.push({ input: await reflejoDe(pos[i].img, 1080 - base - 2), left: pos[i].x, top: base + 2 - pos[i].baja });
     }
     for (const i of orden) capas.push({ input: pos[i].img.buf, left: pos[i].x, top: pos[i].y });
   }

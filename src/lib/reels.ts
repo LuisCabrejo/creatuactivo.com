@@ -178,6 +178,10 @@ export const VIDEO_PLAN_SERVILLETA_PE = 'https://tydh3stq7cgynabr.public.blob.ve
 // los de la ec-v1 (armar_ec2.py). La -ec-v1 queda sin uso.
 export const VIDEO_PLAN_SERVILLETA_EC = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-ec-v2.mp4'
 
+// BRASIL · br-v1 (17 dic 2026): en portugués, con la voz de Beto, reales y la línea Trufado. Sin Ganoderma ni
+// promesa de entrega; cierra con «fale com quem compartilhou este vídeo». Receta: gen_armar_br.py → armar_br.py.
+export const VIDEO_PLAN_SERVILLETA_BR = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/plan-servilleta-br-v1.mp4'
+
 // «Los 12 Niveles» para el canal (59,5 s, 720×1280, 8,4 MB). La voz es NIVELES_01
 // sin el precio del Kit; en pantalla, el simulador con su advertencia («Potencial
 // matemático… No es un resultado garantizado»). Lo manda el nodo 2.34 del conductor

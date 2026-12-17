@@ -26,6 +26,7 @@ import { VIDEO_COMO_FUNCIONA_WA, VIDEO_COMO_ENTRA_EL_DINERO_WA, VIDEO_QUE_DEBO_H
 import { NIVELES_01_US, CIERRE_NIVELES_01_US } from '@/lib/doce-niveles-usa';
 import { videoQuePide } from '@/lib/queswa-videos-intencion';
 import { transcribirNotaDeVoz } from '@/lib/wa-audio';
+import { atiendeEnPortugues, turnoEnPortugues, historialDe, esBrasil, AUDIO_ILEGIBLE_PT, NO_PROCESABLE_PT } from '@/lib/wa-portugues';
 import {
   construirApertura,
   aperturaRetorno,
@@ -93,7 +94,7 @@ import {
   esGanocafeSinVariante, preguntarCualGanocafe, leerVarianteGanocafe, RE_PREGUNTO_CUAL_GANOCAFE, RE_NO_ENTENDI,
   optinYaOfrecido, esCierreDeConversacion, ofrecerOptin, leerRespuestaOptin, respuestaOptin, RE_OFRECIO_OPTIN,
   nombreCorto, RE_PEDIDO_CARGADO,
-  RE_OFERTA_PEDIDO_SEDE, esAceptacion,
+  RE_OFERTA_PEDIDO_SEDE, esAceptacion, avisarPidePersona,
 } from '@/lib/wa-pedido';
 import { pideImagen, detectarProducto, detectarFamilia, urlImagenFamilia, pieDeFotoFamilia, FAMILIAS_WA,
   detectarNegativaDeImagen, urlImagen, pieDeFoto, pieDeFotoSocio } from '@/lib/wa-productos';
@@ -668,7 +669,7 @@ async function procesarEntrante(body: any): Promise<void> {
     }
 
     if (!messageText && audioId) {
-      const transcrito = await transcribirNotaDeVoz(audioId);
+      const transcrito = await transcribirNotaDeVoz(audioId, esBrasil(phoneNumber) ? 'pt' : 'es');
       if (transcrito) {
         messageText = transcrito;
         console.log(`🎙 [WA Webhook] Nota de voz de ${phoneNumber} transcrita`);
@@ -679,7 +680,7 @@ async function procesarEntrante(body: any): Promise<void> {
         // ninguna auditoría pudiera saber qué mandó. No crea ficha a propósito:
         // la apertura de primer contacto la decide la ficha, y abrirla aquí le
         // quitaría la bienvenida al primer mensaje escrito.
-        const acuseAudio = 'Perdón, no logré escuchar bien su nota de voz. ¿Me la escribe en un mensaje?';
+        const acuseAudio = esBrasil(phoneNumber) ? AUDIO_ILEGIBLE_PT : 'Perdón, no logré escuchar bien su nota de voz. ¿Me la escribe en un mensaje?';
         await sendWhatsAppMessage(phoneNumber, acuseAudio);
         await persistirTurnoDictado(getSupabase(), `wa_${phoneNumber}`, '[nota de voz que no se pudo transcribir]', acuseAudio, 'acuse: nota de voz');
         return;
@@ -760,7 +761,7 @@ async function procesarEntrante(body: any): Promise<void> {
     }
     if (!messageText) {
       const tipo = message.type as string | undefined;
-      const acuse = ACUSE_NO_PROCESABLE[tipo ?? ''] ?? ACUSE_NO_PROCESABLE.default;
+      const acuse = esBrasil(phoneNumber) ? NO_PROCESABLE_PT : ACUSE_NO_PROCESABLE[tipo ?? ''] ?? ACUSE_NO_PROCESABLE.default;
       await sendWhatsAppMessage(phoneNumber, acuse, { wamid, citar: true });
       // Registrado desde el 5 oct 2026 (ver la nota de voz, arriba): sin fila,
       // quien solo manda una foto no aparece en ninguna auditoría.
@@ -1234,7 +1235,11 @@ async function procesarEntrante(body: any): Promise<void> {
     // agendado. «Actívelos» lo deshace, solo si hay una pausa. Va antes del aviso
     // de regreso y de cualquier nodo del socio: el 2.228 se llevaría el turno.
     // Niveles, textos aprobados y quién lee la marca → wa-pausa-mensajes.ts.
-    if (messageText) {
+    // Quien escribe en portugués (1.395) pide la pausa en su idioma: la lee su nodo.
+    const _enPortugues = !socioQueEscribe && !!messageText && atiendeEnPortugues({
+      contacto: phoneNumber, texto: messageText, guardado: existingProspect?.device_info?.idioma ?? null,
+    });
+    if (messageText && !_enPortugues) {
       const _pidePausa = pedidoDePausa(messageText);
       const _pausaActual: NivelPausa | null = socioQueEscribe
         ? await pausaDelSocio(supabase, socioQueEscribe.constructorId)
@@ -1367,6 +1372,61 @@ async function procesarEntrante(body: any): Promise<void> {
       await sendWhatsAppMessage(phoneNumber, texto);
       await persistirTurnoDictado(supabase, waFingerprint, messageText!, texto, '1.393 cortesía (socio)');
       console.log(`🙏 [WA Webhook] 1.393 el socio /${socioQueEscribe.slug} agradeció — cortesía`);
+      return;
+    }
+
+    // ─── 1.395 Queswa atiende en portugués (Director, 17 dic 2026) ────────────
+    // De aquí para abajo todo está en español y es de Colombia: los textos
+    // dictados, los precios y el arsenal. Quien escribe desde Brasil, o en
+    // portugués desde donde sea, se atiende completo aquí: emergencia, salud,
+    // llegada y respuesta. Reglas y doctrina → wa-portugues.ts y queswa-brasil.ts.
+    if (_enPortugues && messageText) {
+      const _socioPT = patrocinador ?? await resolverSocioDelProspecto(supabase, existingProspect?.constructor_id);
+      const _slugPT = _socioPT ? await slugDelSocio(supabase, _socioPT.constructorId) : null;
+      const { mensajes: _historialPT, avisado: _avisadoPT } = await historialDe(supabase, waFingerprint);
+      const turno = await turnoEnPortugues({
+        texto: messageText,
+        historial: _historialPT,
+        avisado: _avisadoPT,
+        primerContacto: esPrimerContacto,
+        nome: contactName,
+        socio: _socioPT ? { nombre: _socioPT.nombre, slug: _slugPT } : null,
+      });
+      if (turno.botones) {
+        await pisoDeEscritura(turno.texto.length);
+        const envio = await sendReplyButtons(phoneNumber, turno.texto, turno.botones);
+        if (!envio.ok) await sendWhatsAppMessage(phoneNumber, turno.texto, { wamid });
+      } else {
+        await sendWhatsAppMessage(phoneNumber, turno.texto, { wamid });
+      }
+      await persistirTurnoDictado(supabase, waFingerprint, messageText, turno.texto, turno.nodo, turno.consumo);
+      if (existingProspect?.device_info?.idioma !== 'pt') {
+        try {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          await (supabase as any).rpc('update_prospect_data', { p_fingerprint_id: waFingerprint, p_data: { idioma: 'pt' }, p_constructor_id: undefined });
+        } catch { /* best-effort */ }
+      }
+      if (turno.pausar) {
+        await pausarProspecto(supabase, waFingerprint);
+        await cancelarAcuerdosPendientes(supabase, waFingerprint);
+      }
+      // El nodo corta antes del aviso de llegada (1.5): se manda desde aquí.
+      if (esPrimerContacto) {
+        waitUntil(avisarLlegada(supabase, {
+          dest: destinatarioDe(_socioPT),
+          nombre: contactName,
+          contacto: phoneNumber,
+          origen: origenDeLlegada({ porEnlace: !!patrocinador, compartidoPor: compartidor?.nombre ?? null, anuncio: isCTWA, texto: messageText }),
+          primerMensaje: messageText,
+        }));
+      }
+      if (turno.aviso) {
+        const QUE: Record<string, string> = { pedido: 'Quiere comprar', comecar: 'Quiere empezar', pessoa: 'Pide una persona' };
+        await avisarPidePersona(phoneNumber, contactName === 'Constructor' ? undefined : contactName,
+          _socioPT ? { nombre: _socioPT.nombre, whatsapp: _socioPT.whatsapp, constructorId: _socioPT.constructorId } : null,
+          `${QUE[turno.aviso.motivo]} (Brasil): ${turno.aviso.resumen}`);
+      }
+      console.log(`🇧🇷 [WA Webhook] ${turno.nodo} · ${waFingerprint}`);
       return;
     }
 
@@ -4343,6 +4403,7 @@ async function persistirTurnoDictado(
   // ⚠️ `nodo === 'radicacion'` sigue siendo exclusivo del cierre, que tiene su
   // propio insert: aquí nunca se usa ese valor.
   nodo?: string,
+  consumo?: unknown[],
 ): Promise<void> {
   // Se guarda lo que la persona RECIBIÓ: si la red de ofertas cambió la pregunta
   // final, el historial tiene que tener la nueva (ver `_ofertaRenovada`).
@@ -4357,7 +4418,7 @@ async function persistirTurnoDictado(
         { role: 'user',      content: textoUsuario, timestamp: new Date().toISOString() },
         { role: 'assistant', content: guardado,     timestamp: new Date().toISOString() },
       ],
-      metadata: { search_method: 'webhook_dictado', ...(nodo ? { nodo } : {}) },
+      metadata: { search_method: 'webhook_dictado', ...(nodo ? { nodo } : {}), ...(consumo?.length ? { consumo } : {}) },
     });
   } catch (err) {
     console.error('⚠️ [WA Guardrail Salud] No se pudo persistir el turno dictado:', err);

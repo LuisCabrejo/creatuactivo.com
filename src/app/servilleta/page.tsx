@@ -186,7 +186,7 @@ import { paisDeRuta, RUTA_SERVILLETA, PAISES_SERVILLETA, NOMBRE_PAIS_SERVILLETA,
 import CicloPropiedad from './CicloPropiedad';
 import ImagenAmpliable from './ImagenAmpliable';
 import GuiaPlanServilletaBR from './GuiaPlanServilletaBR';
-import { VIDEO_PLAN_SERVILLETA, VIDEO_PLAN_SERVILLETA_US, VIDEO_PLAN_SERVILLETA_PE, VIDEO_PLAN_SERVILLETA_EC } from '@/lib/reels';
+import { VIDEO_PLAN_SERVILLETA, VIDEO_PLAN_SERVILLETA_US, VIDEO_PLAN_SERVILLETA_PE, VIDEO_PLAN_SERVILLETA_EC, VIDEO_PLAN_SERVILLETA_BR } from '@/lib/reels';
 import { marcarVioComoFunciona } from '@/lib/orbe-config';
 import { dispositivoDe } from '@/lib/dispositivo';
 
@@ -1079,11 +1079,10 @@ export default function PitchDeckPage() {
     document.documentElement.lang = 'pt-BR';
     return () => { document.documentElement.lang = antes; };
   }, [pt]);
-  // Tienen video Colombia, Estados Unidos, Perú y Ecuador (13 dic 2026): cada uno dice
+  // Tienen video Colombia, Estados Unidos, Perú, Ecuador (13 dic 2026) y Brasil (17 dic 2026, en portugués): cada uno dice
   // sus cifras y su moneda. Sin video, no va el botón ni se abre con `?video=1`.
-  // Bolivia, Chile y Panamá esperan el suyo, con su voz (memoria «voz por país»);
-  // Brasil, el suyo en portugués.
-  const hayVideo = pais === 'CO' || enUS || pais === 'PE' || pais === 'EC';
+  // Bolivia, Chile y Panamá esperan el suyo, con su voz (memoria «voz por país»).
+  const hayVideo = pais === 'CO' || enUS || pais === 'PE' || pais === 'EC' || pt;
   // Las líneas del producto de cada país: cuatro en Colombia, tres en Estados Unidos,
   // dos en Bolivia, una en Brasil (Trufado), dos en Chile, tres en Perú, cuatro en
   // Ecuador y tres en Panamá.
@@ -1437,7 +1436,8 @@ export default function PitchDeckPage() {
     // WhatsApp del socio para cuando lo cierre. En /servilleta el chat es el web en
     // todos los dispositivos (DeferredOrb), así que no hay salto a otra app. Con el
     // botón de la pantalla 1 no se abre: ahí suele presentar el socio en vivo.
-    if (porEnlace) {
+    // En Brasil no se abre: el chat de la web atiende en español; el de WhatsApp sí habla portugués.
+    if (porEnlace && !pt) {
       setTimeout(() => window.dispatchEvent(new CustomEvent('open-queswa', { detail: { origen: 'video', enfocar: true } })), 350);
     }
   };
@@ -1481,8 +1481,9 @@ export default function PitchDeckPage() {
   const videoPlan = enUS ? VIDEO_PLAN_SERVILLETA_US
     : pais === 'PE' ? VIDEO_PLAN_SERVILLETA_PE
     : pais === 'EC' ? VIDEO_PLAN_SERVILLETA_EC
+    : pt ? VIDEO_PLAN_SERVILLETA_BR
     : VIDEO_PLAN_SERVILLETA;
-  const versionVideo = videoPlan.match(/-((?:usa-|pe-|ec-)?v\d+)\.mp4$/)?.[1] ?? 'v0';
+  const versionVideo = videoPlan.match(/-((?:usa-|pe-|ec-|br-)?v\d+)\.mp4$/)?.[1] ?? 'v0';
   const enviarVideoVisto = useCallback(() => {
     const r = videoVisto.current;
     if (!r.dur || r.seg <= r.enviado) return;
@@ -3123,7 +3124,7 @@ export default function PitchDeckPage() {
                 className={`pd-demo pd-ver-video ${videoPrincipal ? 'pd-ver-video--principal' : ''}`}
                 onClick={(e) => { e.stopPropagation(); setVideoPresentacion(true); }}
               >
-                VER LA PRESENTACIÓN EN VIDEO →
+                {t('VER LA PRESENTACIÓN EN VIDEO →', 'VER A APRESENTAÇÃO EM VÍDEO →')}
               </button>
             )}
           </div>
@@ -3633,7 +3634,7 @@ export default function PitchDeckPage() {
                   que el titular pasa a ser lo nuevo —la proyección— y los
                   distribuidores, que la 5 no nombró, quedan en la línea de abajo. */}
               <h2 className="pd-h2">
-                {t('Así se ve su activo si crece de a dos.', 'Assim fica o seu ativo se ele cresce de dois em dois.')}
+                {t('Así se ve su activo si crece de a dos.', 'Seu ativo, se cresce de dois em dois.')}
               </h2>
               <p className="pd-p pd-numeros-lead">
                 {t('Suma lo que vuelven a pedir sus clientes y sus distribuidores.', 'Soma o que seus clientes e distribuidores voltam a pedir.')}
@@ -4035,7 +4036,7 @@ export default function PitchDeckPage() {
             className="pd-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label="Video: la presentación"
+            aria-label={t('Video: la presentación', 'Vídeo: a apresentação')}
             onClick={() => setVideoPresentacion(false)}
           >
             <div className="pd-modal pd-modal--video" onClick={(e) => e.stopPropagation()}>
@@ -4043,7 +4044,7 @@ export default function PitchDeckPage() {
                 type="button"
                 className="pd-close"
                 onClick={() => setVideoPresentacion(false)}
-                aria-label="Cerrar el video"
+                aria-label={t('Cerrar el video', 'Fechar o vídeo')}
               >
                 ×
               </button>
@@ -4054,7 +4055,7 @@ export default function PitchDeckPage() {
                   onClick={() => { videoPresentacionRef.current?.play().catch(() => { /* queda el botón */ }); }}
                 >
                   <span className="pd-video-toque-icono" aria-hidden="true">▶</span>
-                  VER EL VIDEO
+                  {t('VER EL VIDEO', 'VER O VÍDEO')}
                   <span className="pd-video-toque-sub">4 minutos</span>
                 </button>
               )}

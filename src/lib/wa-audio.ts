@@ -49,7 +49,7 @@ function extensionPara(mimeType: string): string {
  * responderle a la persona. Degradar a "no le entendí" es aceptable; dejar el
  * webhook caído no lo es.
  */
-export async function transcribirNotaDeVoz(mediaId: string): Promise<string | null> {
+export async function transcribirNotaDeVoz(mediaId: string, idioma: 'es' | 'pt' = 'es'): Promise<string | null> {
   const { media, error } = await downloadMedia(mediaId);
   if (!media) {
     console.error('❌ [WA Audio] No se pudo descargar la nota de voz:', error);
@@ -66,7 +66,7 @@ export async function transcribirNotaDeVoz(mediaId: string): Promise<string | nu
     let resultado;
     try {
       resultado = await getOpenAI().audio.transcriptions.create({
-        file: archivo, model: 'gpt-4o-mini-transcribe', language: 'es',
+        file: archivo, model: 'gpt-4o-mini-transcribe', language: idioma,
       });
     } catch (e) {
       // Con la llave revocada (401) el segundo modelo falla idéntico: directo a Scribe.
@@ -75,7 +75,7 @@ export async function transcribirNotaDeVoz(mediaId: string): Promise<string | nu
       console.warn('[WA Audio] gpt-4o-mini-transcribe falló — fallback a whisper-1:',
         e instanceof Error ? e.message : e);
       resultado = await getOpenAI().audio.transcriptions.create({
-        file: archivo, model: 'whisper-1', language: 'es',
+        file: archivo, model: 'whisper-1', language: idioma,
       });
     }
 
@@ -89,14 +89,14 @@ export async function transcribirNotaDeVoz(mediaId: string): Promise<string | nu
     console.error('❌ [WA Audio] OpenAI falló — se intenta con Scribe:', err instanceof Error ? err.message : err);
   }
 
-  return transcribirConScribe(archivo);
+  return transcribirConScribe(archivo, idioma);
 }
 
 /**
  * ElevenLabs Scribe como tercera pata. Verificado el 2 sep 2026 con audio real:
  * transcripción exacta en español. Nunca lanza.
  */
-async function transcribirConScribe(archivo: File): Promise<string | null> {
+async function transcribirConScribe(archivo: File, idioma: 'es' | 'pt'): Promise<string | null> {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) {
     console.error('❌ [WA Audio] Sin ELEVENLABS_API_KEY — no hay respaldo de transcripción');
@@ -106,7 +106,7 @@ async function transcribirConScribe(archivo: File): Promise<string | null> {
     const form = new FormData();
     form.append('model_id', 'scribe_v1');
     form.append('file', archivo);
-    form.append('language_code', 'es');
+    form.append('language_code', idioma);
     const res = await fetch('https://api.elevenlabs.io/v1/speech-to-text', {
       method: 'POST', headers: { 'xi-api-key': key }, body: form,
     });

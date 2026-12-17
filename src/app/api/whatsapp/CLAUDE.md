@@ -18,6 +18,7 @@
 - ⚠️ **El cierre no cobra peaje**: los datos de la radicación nunca condicionan una respuesta.
 - ⚠️ **Fotos de producto**: la real, nunca generada; 1080×1080; sin precio ni declaración de salud. Quien dice «catálogo» recibe el enlace con el ref del socio.
 - ⛔ **Quien pide no recibir mensajes, no los recibe** (nodo 1.3857, [wa-pausa-mensajes.ts](src/lib/wa-pausa-mensajes.ts)): `private_users.mensajes_pausados` es `recordatorios` o `todos`, y todo envío proactivo al socio la lee con `detiene()`.
+- ⚠️ **En portugués atiende el nodo 1.395** (17 dic 2026, [wa-portugues.ts](src/lib/wa-portugues.ts) + [queswa-brasil.ts](src/lib/queswa-brasil.ts)), completo y antes de los demás: quien escribe desde Brasil, o en portugués desde donde sea. No usa el arsenal ni `wa-pedido.ts` (son de Colombia). Los totales los suma `totalBR`, nunca el modelo; no confirma entregas. Prueba: `npx tsx scripts/prueba-portugues.mts [--modelo N]`.
 - ⚠️ **Antes de bloquear un número**, compruebe que no sea socio ni prospecto real.
 
 **El canal**: el [webhook](src/app/api/whatsapp/webhook/route.ts) (Node, 150 s) entrega botones, el Flow del simulador, fotos, la radicación y los avisos al socio. Su lógica vive en `src/lib/wa-*.ts`.

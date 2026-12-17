@@ -394,9 +394,10 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
     if (productData[id]?.promocion) return null
     const ref = socio?.slug || socio?.constructorId
     // El catálogo de Estados Unidos viaja con su país (27 nov 2026): un socio inscrito en
-    // Colombia lo comparte con ?pais=us, y sin él el enlace abriría el de Colombia.
-    // Brasil igual (5 dic 2026): solo se abre con ?pais=br.
-    const conPais = pais === 'CO' ? '' : `?pais=${pais.toLowerCase()}`
+    // Colombia lo comparte con su país, y sin él el enlace abriría el de Colombia.
+    // Va en la ruta y no en `?pais=` (17 dic 2026): WhatsApp no distinguía la consulta y
+    // mostraba la tarjeta de otro país ([ref]/[producto]/[pais]/page.tsx).
+    const conPais = pais === 'CO' ? '' : `/${pais.toLowerCase()}`
     return ref ? `${window.location.origin}/productos/${ref}/${id}${conPais}` : `${window.location.origin}/productos?producto=${id}`
   }
 

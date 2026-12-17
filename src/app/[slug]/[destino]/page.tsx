@@ -17,6 +17,7 @@ import ReelPage from '@/components/ReelPage'
 import { OG_PRESENTACION, ogPresentacion } from '@/app/servilleta/og'
 import { conversaPorWhatsApp, dispositivoDe, esRobot, sistemaDe } from '@/lib/dispositivo'
 import { esHostLocal } from '@/lib/entorno-local'
+import { esScraperDePreview as esRobotDePreview } from '@/lib/scraper-preview'
 import { paisDeContactoWA } from '@/lib/paises'
 import { PAISES_SERVILLETA, RUTA_SERVILLETA, paisServilleta, paisServilletaDeSocio, type PaisServilleta } from '@/lib/servilleta-pais'
 import AbrirQueswaEnWhatsApp from '@/components/AbrirQueswaEnWhatsApp'
@@ -51,6 +52,14 @@ const esPresentacion = (destino: string) => DESTINOS_PRESENTACION.includes(desti
 function paisDelCatalogo(destino: string): PaisCatalogo | null {
   const pais = /^catalogo-([a-z]{2})$/.exec(destino)?.[1].toUpperCase()
   return pais && Object.prototype.hasOwnProperty.call(CATALOGOS, pais) ? (pais as PaisCatalogo) : null
+}
+
+// La Presentación de cada país, igual (17 dic 2026): /{slug}/presentacion-br, y también
+// video-xx y 12-niveles-xx. La de Brasil es la que tiene tarjeta distinta, en portugués.
+// Devuelve el destino de siempre y el país; `?pais=` sigue funcionando en los enlaces viejos.
+function presentacionConPais(destino: string): { base: string; pais: string } | null {
+  const m = /^(presentacion|video|12-niveles)-([a-z]{2})$/.exec(destino)
+  return m && PAISES_SERVILLETA.includes(m[2].toUpperCase() as PaisServilleta) ? { base: m[1], pais: m[2] } : null
 }
 
 const supabase = createClient(
@@ -106,13 +115,8 @@ function isReelNicho(destino: string): destino is ReelNicho {
   return (REEL_NICHOS as readonly string[]).includes(destino)
 }
 
-// Los robots que arman la tarjeta de vista previa al pegar un enlace. Se
-// reconocen por el user-agent — WhatsApp, Facebook/Instagram/Messenger,
-// iMessage (usa el de Facebook), Telegram, X, LinkedIn, Slack, Discord, Skype.
-const SCRAPERS_DE_PREVIEW = /whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|skypeuripreview|pinterestbot|applebot/i
-
 function esScraperDePreview(): boolean {
-  return SCRAPERS_DE_PREVIEW.test(headers().get('user-agent') ?? '')
+  return esRobotDePreview(headers().get('user-agent'))
 }
 
 // La tarjeta del enlace de Queswa. La imagen es un JPG fijo desde el 16 dic 2026
@@ -215,7 +219,9 @@ export default async function DestinoRoute({
   params: { slug: string; destino: string }
   searchParams?: Record<string, string | string[] | undefined>
 }) {
-  const { slug, destino } = params
+  const { slug } = params
+  const conPais = presentacionConPais(params.destino)
+  const destino = conPais?.base ?? params.destino
 
   // ── Caso Reel: renderiza la página (NO redirige) ───────────────
   if (isReelNicho(destino)) {
@@ -386,7 +392,7 @@ export default async function DestinoRoute({
 
   // ── Caso redirect (comportamiento original) ────────────────────
   // 1. Resolver constructor_id desde el slug
-  const record = await resolverSlug(slug, destino)
+  const record = await resolverSlug(slug, params.destino)
 
   // El catálogo va al slug (17 oct 2026, Director: cada catálogo lleva el slug de
   // su distribuidor). /productos/{slug} lo resuelve en el servidor y publica el
@@ -502,7 +508,7 @@ export default async function DestinoRoute({
   // CADA PAÍS ABRE SU VERSIÓN (26-27 nov 2026): la Presentación tiene una dirección
   // por país (src/lib/servilleta-pais.ts). «video» también: cada país rueda su video.
   // Decide, en este orden (Director, 27 nov 2026):
-  //   1. `?pais=` del enlace (co, us, bo, br, cl, pe, ec, pa): el país para el que el socio compartió ESE
+  //   1. El del enlace, en la ruta (`presentacion-br`) o en `?pais=` (co, us, bo, br, cl, pe, ec, pa): el país para el que el socio compartió ESE
   //      enlace (lo pone el Dashboard), así un enlace ya enviado no cambia después.
   //   2. `private_users.mercado`: el país para el que comparte hoy («Comparto
   //      para», en Centro de Expansión).
@@ -512,7 +518,7 @@ export default async function DestinoRoute({
   // en Colombia. Si la consulta falla, va la de Colombia: el botón del país sigue
   // a un toque. El `pais` del enlace no viaja al destino.
   if (esPresentacion(destino) && base.startsWith(`${RUTA_SERVILLETA.CO}?`)) {
-    const paisDeck = await paisDePresentacion(record.constructor_id, searchParams?.pais)
+    const paisDeck = await paisDePresentacion(record.constructor_id, conPais?.pais ?? searchParams?.pais)
     if (paisDeck !== 'CO') {
       base = RUTA_SERVILLETA[paisDeck] + base.slice(RUTA_SERVILLETA.CO.length)
     }
@@ -545,7 +551,9 @@ export async function generateMetadata({
   params: { slug: string; destino: string }
   searchParams?: Record<string, string | string[] | undefined>
 }) {
-  const { slug, destino } = params
+  const { slug } = params
+  const conPais = presentacionConPais(params.destino)
+  const destino = conPais?.base ?? params.destino
 
   if (isReelNicho(destino)) {
     const copy = REEL_COPY[destino]
@@ -620,12 +628,13 @@ export async function generateMetadata({
   // viejo (/{slug}/pitch-deck) publica ya la url con el nombre vigente.
   if (esPresentacion(destino)) {
     // El país viaja en la url (16 dic 2026): Facebook vuelve a leer el `og:url` y lo
-    // publica; sin `?pais=`, un enlace de Brasil abriría el país del socio.
-    const delEnlace = paisDelEnlace(searchParams?.pais)
-    const pais = delEnlace ?? await paisDePresentacion((await resolverSlug(slug, destino)).constructor_id, undefined)
+    // publica; sin él, un enlace de Brasil abriría el país del socio. Va en la ruta
+    // desde el 17 dic 2026 (presentacionConPais).
+    const delEnlace = paisDelEnlace(conPais?.pais ?? searchParams?.pais)
+    const pais = delEnlace ?? await paisDePresentacion((await resolverSlug(slug, params.destino)).constructor_id, undefined)
     const og = ogPresentacion(pais)
     // «video» publica su propia url: quien toca la publicación debe llegar al video.
-    const url = `https://creatuactivo.com/${slug}/${destino === 'video' ? 'video' : 'presentacion'}${delEnlace ? `?pais=${delEnlace.toLowerCase()}` : ''}`
+    const url = `https://creatuactivo.com/${slug}/${destino === 'video' ? 'video' : 'presentacion'}${delEnlace ? `-${delEnlace.toLowerCase()}` : ''}`
     return {
       title: og.pestana, // el layout raíz agrega « | CreaTuActivo» (template)
       description: og.description,

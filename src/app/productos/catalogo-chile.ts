@@ -26,6 +26,10 @@
  *     (public/productos/_set/limpios), y la presentación (100 g, 300 ml) y el
  *     «extracto de Ganoderma» se leen en el envase. Los 150 g del Gano Fresh salen
  *     de la ficha colombiana. Los registros INVIMA de Colombia no se citan.
+ *   · Pago, retiro y envío (17 dic 2026): contrato 2025, cl. 16, público. Los días de
+ *     despacho y los medios de pago de las Políticas son del back office: no se citan.
+ *     El peso del Gano Fresh y la papaya del jabón vienen de Colombia y no se leen en el
+ *     envase chileno: pedidos a Gano iTouch Chile (Dashboard docs/gano/chile/README.md).
  *   · El volante de Gano iTouch Chile («Oportunidad de negocio») dice que los
  *     productos tienen autorización de uso y disposición de la SEREMI. No publica
  *     un número de registro: la ficha no muestra uno.
@@ -287,7 +291,15 @@ export const PREGUNTAS_CL: { p: string; r: string }[] = [
   },
   {
     p: '¿Cómo pago y cómo recibo el pedido?',
-    r: 'Arme aquí su pedido y envíelo por WhatsApp: le llega a su distribuidor con los productos y el total. Con él acuerda el pago y la entrega.',
+    r: 'Arme aquí su pedido y envíelo por WhatsApp: le llega a su distribuidor con los productos y el total, y con él acuerda el pago y la entrega. A Gano iTouch Chile se le paga en pesos chilenos, por ejemplo por transferencia bancaria. El pedido se retira en la oficina de Las Condes o se manda con el operador logístico de la compañía; el envío se cobra aparte y usted sabe el valor antes de pagar. Se vende por caja completa, no por sobre.',
+  },
+  {
+    p: '¿Los Ganocafé llevan leche o cereales?',
+    r: 'ClassiRico es solo café y trufa en polvo. LatteRico contiene leche, y puede contener soja, trigo y cebada. ShokoRico contiene leche y cebada, y puede contener soja y trigo. Si tiene una alergia o una intolerancia, lea la etiqueta antes de tomarlos.',
+  },
+  {
+    p: '¿Dónde queda la oficina de Gano iTouch en Chile?',
+    r: 'En Santiago: Av. Apoquindo 6792, Local 1, Las Condes. La línea de atención es +56 22 386 4388; llame antes de ir para confirmar el horario.',
   },
   {
     p: '¿Quién los trae a Chile?',

@@ -36,6 +36,9 @@
  * Panamá (13 dic 2026, catalogo-panama.ts) igual: catorce productos en dólares y el
  * Rooibos como «No disponible», con la leyenda de Gano iTouch Panamá en cada ficha,
  * y el pedido directo al socio.
+ *
+ * México (17 dic 2026, catalogo-mexico.ts) igual: siete productos en pesos mexicanos y
+ * el pedido directo al socio. Allá la marca es Gano Excel: no va en MARCA_ITOUCH.
  */
 
 import { productData, LINEAS, PREGUNTAS, MAS_PEDIDO, imagenVitrina, pesos, type Product } from './catalogo-datos'
@@ -46,9 +49,10 @@ import { productDataCL, LINEAS_CL, PREGUNTAS_CL, MAS_PEDIDO_CL, pesosChilenos } 
 import { productDataPE, LINEAS_PE, PREGUNTAS_PE, MAS_PEDIDO_PE, dolaresPeru } from './catalogo-peru'
 import { productDataEC, LINEAS_EC, PREGUNTAS_EC, MAS_PEDIDO_EC, dolaresEcuador } from './catalogo-ecuador'
 import { productDataPA, LINEAS_PA, PREGUNTAS_PA, MAS_PEDIDO_PA, dolaresPanama } from './catalogo-panama'
+import { productDataMX, LINEAS_MX, PREGUNTAS_MX, MAS_PEDIDO_MX, pesosMexicanos } from './catalogo-mexico'
 import { TEXTOS, type TextosTienda } from './textos-tienda'
 
-export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO' | 'CL' | 'PE' | 'EC' | 'PA'
+export type PaisCatalogo = 'CO' | 'US' | 'BR' | 'BO' | 'CL' | 'PE' | 'EC' | 'PA' | 'MX'
 
 export interface Catalogo {
   pais: PaisCatalogo
@@ -176,6 +180,17 @@ export const CATALOGOS: Record<PaisCatalogo, Catalogo> = {
       paso3Texto: () => 'Acuerdan el pago y la entrega.',
     },
   },
+  MX: {
+    pais: 'MX', productos: productDataMX, lineas: LINEAS_MX, preguntas: PREGUNTAS_MX, masPedido: MAS_PEDIDO_MX,
+    imagen: (id) => productDataMX[id]?.image ?? '', precio: pesosMexicanos, claveCarrito: 'carrito_catalogo_mx',
+    idioma: 'es', moneda: 'pesos mexicanos', pedidoPorWhatsApp: true, pedidoAlSocio: true,
+    textos: {
+      bajada: 'Café, chocolate, cereal y cuidado personal de Gano Excel. Elija aquí y envíe su pedido por WhatsApp.',
+      rol: 'Distribuidor independiente · Fabrica Gano Excel',
+      paso2: ['Envíelo por WhatsApp', 'Le llega directo a su distribuidor, con los productos y el total en pesos.'],
+      paso3Texto: () => 'Acuerdan el pago y la entrega.',
+    },
+  },
 }
 
 /** Los textos de la vitrina de un catálogo: los de su idioma, con los propios del país encima. */
@@ -184,9 +199,9 @@ export function textosDe(cat: Catalogo): TextosTienda {
 }
 
 /**
- * El país del catálogo a partir del de la cuenta del socio («US», «BO», «BR», «CL», «PE», «EC», «PA», «CO», null…).
+ * El país del catálogo a partir del de la cuenta del socio («US», «BO», «BR», «CL», «PE», «EC», «PA», «MX», «CO», null…).
  */
 export function paisCatalogo(pais: string | null | undefined): PaisCatalogo {
   const p = (pais || '').toUpperCase()
-  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'BR' ? 'BR' : p === 'CL' ? 'CL' : p === 'PE' ? 'PE' : p === 'EC' ? 'EC' : p === 'PA' ? 'PA' : 'CO'
+  return p === 'US' ? 'US' : p === 'BO' ? 'BO' : p === 'BR' ? 'BR' : p === 'CL' ? 'CL' : p === 'PE' ? 'PE' : p === 'EC' ? 'EC' : p === 'PA' ? 'PA' : p === 'MX' ? 'MX' : 'CO'
 }

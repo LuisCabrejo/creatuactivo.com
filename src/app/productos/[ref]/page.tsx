@@ -62,6 +62,8 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     : pais === 'EC' ? 'Catálogo Gano iTouch Ecuador 2026: café, chocolate, cereal y cápsulas'
     // Panamá (13 dic 2026): Gano iTouch, la línea PIOIR y Luvoco, en dólares.
     : pais === 'PA' ? 'Catálogo Gano iTouch Panamá 2026: café, chocolate, cereal y cápsulas'
+    // México (17 dic 2026): Gano Excel, siete productos en pesos mexicanos.
+    : pais === 'MX' ? 'Catálogo Gano Excel México 2026: café, chocolate y cuidado personal'
     // Estados Unidos (16 dic 2026): nombra su país; antes era idéntico al de Colombia.
     : esUS ? 'Catálogo Gano Excel USA 2026: café, bebidas y suplementos con Ganoderma'
     : 'Catálogo Gano Excel 2026: café, bebidas y suplementos con Ganoderma'
@@ -88,6 +90,8 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     ? `Café, chocolate, cereal y cápsulas de Gano iTouch, con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : pais === 'PA'
     ? `Café, chocolate, cereal y café en cápsula de Gano iTouch, con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
+    : pais === 'MX'
+    ? `Café, chocolate, cereal, jabón y crema dental de Gano Excel, con su precio en pesos mexicanos.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido le llega a ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : esUS
     ? `Los 17 productos de Gano Excel USA con su precio en dólares.${r ? ` Le atiende ${aSocio(r).nombre}: el pedido se hace con ${aSocio(r).primerNombre} por WhatsApp.` : ' El pedido se hace con su distribuidor por WhatsApp.'}`
     : r
@@ -105,7 +109,7 @@ export async function generateMetadata({ params, searchParams }: { params: { ref
     // La imagen se declara: al definir su propio openGraph, la página deja de heredar
     // la de /productos y la tarjeta salía sin imagen. Es la misma (og.ts).
     openGraph: {
-      title: titulo, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'BO' ? 'es_BO' : pais === 'CL' ? 'es_CL' : pais === 'PE' ? 'es_PE' : pais === 'EC' ? 'es_EC' : pais === 'PA' ? 'es_PA' : esUS ? 'es_US' : 'es_CO', type: 'website',
+      title: titulo, description: descripcion, url, siteName: 'CreaTuActivo', locale: pais === 'BR' ? 'pt_BR' : pais === 'BO' ? 'es_BO' : pais === 'CL' ? 'es_CL' : pais === 'PE' ? 'es_PE' : pais === 'EC' ? 'es_EC' : pais === 'PA' ? 'es_PA' : pais === 'MX' ? 'es_MX' : esUS ? 'es_US' : 'es_CO', type: 'website',
       // Cada país con su tarjeta (og.ts).
       images: [linea ?? tarjetaCatalogo(pais)],
     },

@@ -97,7 +97,7 @@ import { esReporteDelSimulador } from '@/lib/wa-simulador';
 import { ejecutarWarmHandoff } from '@/lib/handoff-sumario';
 import { reescribirConsultaConversacional } from '@/lib/query-rewrite';
 import { videoQuePide, type VideoIntencion } from '@/lib/queswa-videos-intencion';
-import { VIDEOS_QUESWA, videoDeUrl, videoDeCandado, separarVozYPie, textoWebDelVideo, filaDelVideo, type VideoQueswa } from '@/lib/queswa-videos';
+import { VIDEOS_QUESWA, videoDeUrl, videoDeCandado, videoDelPais, separarVozYPie, textoWebDelVideo, filaDelVideo, type VideoQueswa } from '@/lib/queswa-videos';
 import { expandirVideosDelHistorial, videoDeMaestra, atenderVideoPorIntencion } from '@/lib/queswa-videos-web';
 import { detectarIntencionCompra } from '@/lib/wa-pedido';
 import { promocionesVigentes, promocionesVigentesIds, bloquePromocionesParaPrompt } from '@/lib/promociones-gano';
@@ -5064,7 +5064,7 @@ export async function POST(req: Request) {
       // Queswa atiende los productos.
       const _idVideoMaestra = canalWeb && pageContext !== 'catalogo_productos' ? videoDeMaestra(respuestaMaestra) : null;
       if (_idVideoMaestra) {
-        const _v = VIDEOS_QUESWA[_idVideoMaestra];
+        const _v = videoDelPais(VIDEOS_QUESWA[_idVideoMaestra], visitorCountry);
         return _responderConVideoWeb(_v, respuestaMaestra, _v.entrada, `botón o pregunta canónica: ${_v.titulo}`, ['VERBATIM_LOCK_BACKEND_DICTATOR', _v.candado], null);
       }
       const bypassStartTime = Date.now();
@@ -5598,7 +5598,7 @@ ${summaryParts.join('\n')}
         .some((t) => detectarIntencionCompra(t));
       if (!_hiloDeCompraWeb) {
         const _vistos = new Set([...(_bitacora?.temasMostrados ?? []), ..._temasVistosEnElHilo()]);
-        const _nodoVideo = await atenderVideoPorIntencion(latestUserMessage, _vistos);
+        const _nodoVideo = await atenderVideoPorIntencion(latestUserMessage, _vistos, visitorCountry);
         if (_nodoVideo) return _entregarDictado(_nodoVideo);
       }
     }
@@ -7547,7 +7547,7 @@ ${visitorCountry === 'CO'
           // (la red 3.85 del webhook). No en la página de productos.
           const _videoCandado = canalWeb && pageContext !== 'catalogo_productos' ? videoDeCandado(String(_idFrag)) : null;
           if (_videoCandado && _videoCandado.id !== 'doce-niveles') {
-            return _responderConVideoWeb(_videoCandado, _cuerpo, _videoCandado.entrada, `${_metodo} con video`, [String(_idFrag)], _bitacora, mergedProspectData);
+            return _responderConVideoWeb(videoDelPais(_videoCandado, visitorCountry), _cuerpo, _videoCandado.entrada, `${_metodo} con video`, [String(_idFrag)], _bitacora, mergedProspectData);
           }
           // ── La envoltura (24 sep 2026) ────────────────────────────────────
           // El texto aprobado sale LITERAL; lo que va alrededor lo escribe el

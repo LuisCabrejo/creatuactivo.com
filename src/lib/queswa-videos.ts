@@ -28,10 +28,12 @@
 
 import {
   VIDEO_COMO_FUNCIONA_WA, VIDEO_COMO_ENTRA_EL_DINERO_WA, VIDEO_QUE_DEBO_HACER_YO_WA, VIDEO_DOCE_NIVELES_WA,
-  VIDEO_DOCE_NIVELES_US_WA,
+  VIDEO_DOCE_NIVELES_US_WA, VIDEO_COMO_FUNCIONA_US_WA, VIDEO_COMO_ENTRA_EL_DINERO_US_WA, VIDEO_QUE_DEBO_HACER_YO_US_WA,
 } from '@/lib/reels';
 
-export type VideoQueswaId = 'como-funciona' | 'como-entra-el-dinero' | 'que-debo-hacer-yo' | 'doce-niveles' | 'doce-niveles-us';
+/** Los que no dependen del país. */
+export type VideoBaseId = 'como-funciona' | 'como-entra-el-dinero' | 'que-debo-hacer-yo' | 'doce-niveles';
+export type VideoQueswaId = VideoBaseId | `${VideoBaseId}-us`;
 
 export interface VideoQueswa {
   id: VideoQueswaId;
@@ -80,7 +82,35 @@ export const VIDEOS_QUESWA: Record<VideoQueswaId, VideoQueswa> = {
     url: VIDEO_DOCE_NIVELES_US_WA, poster: '/videos/queswa/doce-niveles-poster-v2.jpg',
     entrada: 'Con gusto. Esta es la estrategia:', candado: 'arsenal_12_niveles_NIVELES_01', tema: 'estrategia',
   },
+  // Estados Unidos (17 dic 2026): mismo candado, tema y portada. Van DESPUÉS de los de Colombia:
+  // `videoDeCandado` devuelve el primero, y el país lo pone `videoDelPais`.
+  'como-funciona-us': {
+    id: 'como-funciona-us', titulo: 'Cómo funciona', duracion: 59,
+    url: VIDEO_COMO_FUNCIONA_US_WA, poster: '/videos/queswa/como-funciona-poster-v3.jpg',
+    entrada: 'Con gusto. Funciona así:', candado: 'arsenal_inicial_WHY_02', tema: 'como_funciona',
+  },
+  'como-entra-el-dinero-us': {
+    id: 'como-entra-el-dinero-us', titulo: 'Cómo entra el dinero', duracion: 48,
+    url: VIDEO_COMO_ENTRA_EL_DINERO_US_WA, poster: '/videos/queswa/como-entra-el-dinero-poster-v3.jpg',
+    entrada: 'Con gusto. Se lo muestro en menos de un minuto:', candado: 'arsenal_inicial_WHY_04', tema: 'dinero',
+  },
+  'que-debo-hacer-yo-us': {
+    id: 'que-debo-hacer-yo-us', titulo: 'Qué debo hacer yo', duracion: 34,
+    url: VIDEO_QUE_DEBO_HACER_YO_US_WA, poster: '/videos/queswa/que-debo-hacer-yo-poster-v2.jpg',
+    entrada: 'Con gusto. Se lo muestro:', candado: 'arsenal_inicial_EAM_01', tema: 'dia_a_dia',
+  },
 };
+
+/** El mismo video en la versión del país de la persona: Estados Unidos tiene los cuatro. */
+export function videoDelPais(video: VideoQueswa, pais?: string | null): VideoQueswa {
+  if (pais !== 'US' || video.id.endsWith('-us')) return video;
+  return VIDEOS_QUESWA[`${video.id}-us` as VideoQueswaId];
+}
+
+/** El id sin el país: los textos de la apertura son los mismos en los dos. */
+export function idBase(id: VideoQueswaId): VideoBaseId {
+  return id.replace(/-us$/, '') as VideoBaseId;
+}
 
 export function marcadorDe(id: VideoQueswaId): string {
   return `[[video:${id}]]`;

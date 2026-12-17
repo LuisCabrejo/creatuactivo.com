@@ -31,7 +31,7 @@ import { NIVELES_01_US } from '@/lib/doce-niveles-usa';
 import { videoQuePide, type VideoIntencion } from '@/lib/queswa-videos-intencion';
 import type { RespuestaConductor } from '@/lib/queswa-conductor';
 import {
-  VIDEOS_QUESWA, separarVozYPie, rotuloDeVoz, marcadorDe, type VideoQueswaId,
+  VIDEOS_QUESWA, separarVozYPie, rotuloDeVoz, marcadorDe, idBase, videoDelPais, type VideoQueswaId,
 } from '@/lib/queswa-videos';
 
 /** La pregunta canónica con que las respuestas maestras entregan cada video de la apertura. */
@@ -49,7 +49,7 @@ export const VIDEO_DE_INTENCION: Record<VideoIntencion, VideoQueswaId> = {
 
 /** La respuesta completa de un video de la apertura (voz + pregunta), en Markdown. */
 export function textoDelVideo(id: VideoQueswaId): string | null {
-  const chip = CHIP_DEL_VIDEO[id];
+  const chip = CHIP_DEL_VIDEO[idBase(id)];
   return chip ? getRespuestaMaestra(chip) : null;
 }
 
@@ -93,10 +93,10 @@ export function expandirVideosDelHistorial<T>(messages: T): T {
  * detector por significado del webhook (`videoQuePide`, con sus contrastes). No
  * repite un tema que la persona ya vio.
  */
-export async function atenderVideoPorIntencion(mensaje: string, temasMostrados: ReadonlySet<string>): Promise<RespuestaConductor | null> {
+export async function atenderVideoPorIntencion(mensaje: string, temasMostrados: ReadonlySet<string>, pais?: string | null): Promise<RespuestaConductor | null> {
   const intencion = await videoQuePide(mensaje);
   if (!intencion) return null;
-  const video = VIDEOS_QUESWA[VIDEO_DE_INTENCION[intencion]];
+  const video = videoDelPais(VIDEOS_QUESWA[VIDEO_DE_INTENCION[intencion]], pais);
   if (temasMostrados.has(video.tema)) {
     console.log(`🎬 [Video web] Pide «${video.titulo}» con sus palabras, pero ya lo vio — sigue al motor`);
     return null;

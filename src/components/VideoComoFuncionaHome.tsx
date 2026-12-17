@@ -20,7 +20,7 @@
  * video se vuelve a cortar, se saca la portada del corte nuevo, con nombre nuevo.
  */
 import VideoHome from '@/components/VideoHome'
-import { VIDEO_COMO_FUNCIONA_WA } from '@/lib/reels'
+import { VIDEO_COMO_FUNCIONA_WA, VIDEO_COMO_FUNCIONA_US_WA } from '@/lib/reels'
 
 // El reproductor es el de VideoHome (27 nov 2026): el mismo que usa «Cómo entra el
 // dinero» más abajo en la Home. Al terminar, en el computador abre el chat de Queswa.
@@ -32,6 +32,11 @@ export default function VideoComoFuncionaHome() {
       portada="/images/home/como-funciona-portada-v2.jpg"
       rotulo="Cómo funciona · 70 segundos"
       etiqueta="Reproducir el video «Cómo funciona», 70 segundos"
+      usa={{
+        src: VIDEO_COMO_FUNCIONA_US_WA,
+        rotulo: 'Cómo funciona · 59 segundos',
+        etiqueta: 'Reproducir el video «Cómo funciona», 59 segundos',
+      }}
       // La portada NO es decorativa: es el contenido principal del hero y, por su
       // tamaño, el elemento más grande de la primera pantalla.
       prioridad

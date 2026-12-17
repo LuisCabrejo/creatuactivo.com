@@ -263,7 +263,7 @@ import StrategicNavigation from '@/components/StrategicNavigation'
 import QueswaCTAButton from '@/components/QueswaCTAButton'
 import VideoComoFuncionaHome from '@/components/VideoComoFuncionaHome'
 import VideoHome from '@/components/VideoHome'
-import { VIDEO_COMO_ENTRA_EL_DINERO_WA } from '@/lib/reels'
+import { VIDEO_COMO_ENTRA_EL_DINERO_WA, VIDEO_COMO_ENTRA_EL_DINERO_US_WA } from '@/lib/reels'
 
 export const dynamic = 'force-static'
 
@@ -759,6 +759,11 @@ export default function HomePage() {
             portada="/images/home/como-entra-el-dinero-portada.jpg"
             rotulo="Cómo entra el dinero · 50 segundos"
             etiqueta="Reproducir el video «Cómo entra el dinero», 50 segundos"
+            usa={{
+              src: VIDEO_COMO_ENTRA_EL_DINERO_US_WA,
+              rotulo: 'Cómo entra el dinero · 48 segundos',
+              etiqueta: 'Reproducir el video «Cómo entra el dinero», 48 segundos',
+            }}
           />
         </div>
         </div>

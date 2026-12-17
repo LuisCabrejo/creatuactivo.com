@@ -251,6 +251,13 @@ export const VIDEO_COMO_ENTRA_EL_DINERO_WA = 'https://tydh3stq7cgynabr.public.bl
 // scripts/dankoe-video/captions/work/que-debo-hacer-yo/v3/ (voz.py → tiempos.py → armar.py). La v2 queda sin uso.
 export const VIDEO_QUE_DEBO_HACER_YO_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/que-debo-hacer-yo-v3.mp4'
 
+// Los tres para ESTADOS UNIDOS (17 dic 2026, Director: «si, hazlo»): los reels de Alejandro sin la invitación
+// hablada ni la tarjeta de entrada, con el logotipo al final. Los recibe quien escribe desde un +1 en WhatsApp o
+// entra a la página de Estados Unidos (`videoDelPais`, queswa-videos.ts). Receta: captions/work/chat_usa.py.
+export const VIDEO_COMO_FUNCIONA_US_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-funciona-usa-v1.mp4'
+export const VIDEO_COMO_ENTRA_EL_DINERO_US_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/como-entra-el-dinero-usa-v1.mp4'
+export const VIDEO_QUE_DEBO_HACER_YO_US_WA = 'https://tydh3stq7cgynabr.public.blob.vercel-storage.com/queswa/que-debo-hacer-yo-usa-v1.mp4'
+
 // Poster único (branded) para el <video> de todos los reels — local en /public,
 // servido desde el mismo dominio. Reemplaza los posters por-nicho del Blob.
 export const REEL_POSTER = '/videos/reels/poster.webp'

@@ -20,7 +20,7 @@
 import { config } from 'dotenv'; config({ path: '.env.local' });
 import { createClient } from '@supabase/supabase-js';
 import {
-  VIDEOS_QUESWA, partirVideos, separarVozYPie, textoWebDelVideo, filaDelVideo, quitarMarcadoresVideo,
+  VIDEOS_QUESWA, idBase, partirVideos, separarVozYPie, textoWebDelVideo, filaDelVideo, quitarMarcadoresVideo,
 } from '../src/lib/queswa-videos.ts';
 import {
   expandirVideosDelHistorial, videoDeMaestra, textoDelVideo, vozDelVideo,
@@ -37,10 +37,10 @@ const ok = (cond: unknown, que: string) => {
 // ── 1. Las piezas, sin red ───────────────────────────────────────────────────
 console.log('── Piezas ──');
 for (const v of Object.values(VIDEOS_QUESWA)) {
-  if (v.id === 'doce-niveles') continue;
+  if (idBase(v.id) === 'doce-niveles') continue;
   const texto = textoDelVideo(v.id)!;
   ok(!!texto, `${v.titulo}: la respuesta maestra existe`);
-  ok(videoDeMaestra(texto) === v.id, `${v.titulo}: la respuesta maestra se reconoce como su video`);
+  ok(videoDeMaestra(texto) === idBase(v.id), `${v.titulo}: la respuesta maestra se reconoce como su video`);
   const { voz, pie } = separarVozYPie(texto, v.entrada);
   ok(!!pie && pie.endsWith('?'), `${v.titulo}: tiene pregunta de pie («${pie}»)`);
   ok(voz.length > 120 && !voz.includes('?\n'), `${v.titulo}: la voz no trae la pregunta`);

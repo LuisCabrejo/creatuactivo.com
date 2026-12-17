@@ -22,7 +22,7 @@ import {
   sendText, sendReplyButtons, sendFlow, sendTemplate, sendImage, sendVideo,
   marcarLeidoYEscribiendo,
 } from '@/lib/wa-channel';
-import { VIDEO_COMO_FUNCIONA_WA, VIDEO_COMO_ENTRA_EL_DINERO_WA, VIDEO_QUE_DEBO_HACER_YO_WA, VIDEO_DOCE_NIVELES_WA, VIDEO_DOCE_NIVELES_US_WA } from '@/lib/reels';
+import { VIDEO_COMO_FUNCIONA_WA, VIDEO_COMO_ENTRA_EL_DINERO_WA, VIDEO_QUE_DEBO_HACER_YO_WA, VIDEO_DOCE_NIVELES_WA, VIDEO_DOCE_NIVELES_US_WA, VIDEO_COMO_FUNCIONA_US_WA, VIDEO_COMO_ENTRA_EL_DINERO_US_WA, VIDEO_QUE_DEBO_HACER_YO_US_WA } from '@/lib/reels';
 import { NIVELES_01_US, CIERRE_NIVELES_01_US } from '@/lib/doce-niveles-usa';
 import { videoQuePide } from '@/lib/queswa-videos-intencion';
 import { transcribirNotaDeVoz } from '@/lib/wa-audio';
@@ -1933,10 +1933,12 @@ async function procesarEntrante(body: any): Promise<void> {
     // su pregunta de cierre, que sale como pie. La entrada es una línea nueva
     // porque el candado no trae ninguna. «Qué debo hacer yo» desde el 28 sep 2026:
     // la voz es EAM_01 y el pie, su pregunta de cierre (los productos).
+    // Estados Unidos con los suyos (17 dic 2026): la voz de Alejandro, en dólares y sin el Kit.
+    const _videosUS = paisDeTelefono(phoneNumber) === 'US';
     const VIDEOS_APERTURA: Record<string, { url: string; intro: string; titulo: string; seg: number }> = {
-      apertura_sistema: { url: VIDEO_COMO_FUNCIONA_WA, intro: 'Con gusto. Funciona así:', titulo: 'Cómo funciona', seg: 63 },
-      apertura_dinero:  { url: VIDEO_COMO_ENTRA_EL_DINERO_WA, intro: 'Con gusto. Se lo muestro en menos de un minuto:', titulo: 'Cómo entra el dinero', seg: 50 },
-      apertura_rol:     { url: VIDEO_QUE_DEBO_HACER_YO_WA, intro: 'Con gusto. Se lo muestro:', titulo: 'Qué debo hacer yo', seg: 42 },
+      apertura_sistema: { url: _videosUS ? VIDEO_COMO_FUNCIONA_US_WA : VIDEO_COMO_FUNCIONA_WA, intro: 'Con gusto. Funciona así:', titulo: 'Cómo funciona', seg: 59 },
+      apertura_dinero:  { url: _videosUS ? VIDEO_COMO_ENTRA_EL_DINERO_US_WA : VIDEO_COMO_ENTRA_EL_DINERO_WA, intro: 'Con gusto. Se lo muestro en menos de un minuto:', titulo: 'Cómo entra el dinero', seg: _videosUS ? 48 : 51 },
+      apertura_rol:     { url: _videosUS ? VIDEO_QUE_DEBO_HACER_YO_US_WA : VIDEO_QUE_DEBO_HACER_YO_WA, intro: 'Con gusto. Se lo muestro:', titulo: 'Qué debo hacer yo', seg: _videosUS ? 34 : 37 },
     };
     // El tema de la bitácora que cuenta cada video: si ya se le mostró, no se repite.
     const TEMA_DE_VIDEO: Record<string, string> = { apertura_sistema: 'como_funciona', apertura_dinero: 'dinero', apertura_rol: 'dia_a_dia' };

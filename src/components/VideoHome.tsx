@@ -17,7 +17,7 @@
  * guarda los estáticos).
  */
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Play } from 'lucide-react'
 import { marcarVideoVisto, type VideoVisto } from '@/lib/orbe-config'
 import { conversaPorWhatsApp, dispositivoDelNavegador } from '@/lib/dispositivo'
@@ -37,17 +37,33 @@ function abrirQueswaAlTerminar(video: HTMLVideoElement) {
   window.dispatchEvent(new CustomEvent('open-queswa', { detail: { origen: 'video', enfocar: true } }))
 }
 
+/**
+ * El país de la conexión, una sola consulta para los dos videos de la página. La Home es
+ * estática, así que lo pregunta el navegador; sin respuesta, la versión de Colombia.
+ */
+let consultaPais: Promise<string | null> | null = null
+function paisDeConexion(): Promise<string | null> {
+  consultaPais ??= fetch('/api/pais')
+    .then((r) => r.json())
+    .then((d: { pais: string | null }) => d.pais)
+    .catch(() => null)
+  return consultaPais
+}
+
 export default function VideoHome({
   id,
-  src,
+  src: srcBase,
+  usa,
   portada,
-  rotulo,
-  etiqueta,
+  rotulo: rotuloBase,
+  etiqueta: etiquetaBase,
   prioridad = false,
 }: {
   /** Al 80 % cuenta como visto: el chat no le vuelve a ofrecer ese video. */
   id: VideoVisto
   src: string
+  /** La versión para quien entra desde Estados Unidos (Director, 17 dic 2026). */
+  usa?: { src: string; rotulo: string; etiqueta: string }
   portada: string
   /** Lo que se lee sobre la portada, p. ej. «Cómo funciona · 60 segundos». */
   rotulo: string
@@ -56,7 +72,17 @@ export default function VideoHome({
   /** Solo el del hero: ahí la portada es el elemento más grande de la primera pantalla. */
   prioridad?: boolean
 }) {
-  const [reproduciendo, setReproduciendo] = useState(false)
+  // El video que suena se fija al tocar: si el país llega después, no se cambia a mitad.
+  const [sonando, setSonando] = useState<string | null>(null)
+  const [enUS, setEnUS] = useState(false)
+  const tieneUsa = !!usa
+  useEffect(() => {
+    if (!tieneUsa) return
+    let vivo = true
+    paisDeConexion().then((p) => { if (vivo && p === 'US') setEnUS(true) })
+    return () => { vivo = false }
+  }, [tieneUsa])
+  const { src, rotulo, etiqueta } = enUS && usa ? usa : { src: srcBase, rotulo: rotuloBase, etiqueta: etiquetaBase }
 
   return (
     <div
@@ -71,9 +97,9 @@ export default function VideoHome({
         background: 'var(--color-bg-primary)',
       }}
     >
-      {reproduciendo ? (
+      {sonando ? (
         <video
-          src={src}
+          src={sonando}
           autoPlay
           controls
           playsInline
@@ -87,7 +113,7 @@ export default function VideoHome({
       ) : (
         <button
           type="button"
-          onClick={() => setReproduciendo(true)}
+          onClick={() => setSonando(src)}
           aria-label={etiqueta}
           className="group"
           style={{

@@ -53,6 +53,9 @@ const nextConfig = {
   // ✅ Redirects permanentes (301)
   async redirects() {
     return [
+      // La tarjeta anterior de Queswa (16 dic 2026): la de los pares, guardada por Meta y
+      // en tarjetas ya compartidas. La nueva es un JPG fijo (OG_QUESWA).
+      { source: '/og/queswa', destination: '/images/queswa/tarjeta-queswa-v1.jpg', permanent: false },
       // La tarjeta anterior de la Presentación (16 dic 2026): Meta puede tener guardada
       // su dirección. La nueva es un JPG fijo (src/app/servilleta/og.ts).
       {

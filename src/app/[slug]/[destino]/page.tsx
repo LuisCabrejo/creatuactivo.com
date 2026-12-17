@@ -104,12 +104,13 @@ function esScraperDePreview(): boolean {
   return SCRAPERS_DE_PREVIEW.test(headers().get('user-agent') ?? '')
 }
 
-// La tarjeta del enlace de Queswa (30 sep 2026, Director): la imagen de los pares
-// (src/lib/og-modernizacion.tsx). La descripción avisa a dónde va, porque este
+// La tarjeta del enlace de Queswa. La imagen es un JPG fijo desde el 16 dic 2026
+// (Director): scripts/componer-tarjeta-queswa.mjs; reemplazó los pares de marcas
+// (Taxis → Uber). La descripción avisa a dónde va, porque este
 // enlace abre un chat de WhatsApp y la tarjeta tiene que avisarlo: si no, quien
 // la toca se sorprende. Junta el título y la descripción que ya estaban
-// aprobados. El `?v=` de la imagen es para que las cachés de los scrapers no
-// sirvan la versión anterior (la URL de la ruta no cambió).
+// aprobados. Si la imagen cambia, lleva nombre nuevo: las cachés de los
+// scrapers guardan la versión anterior por su dirección.
 // 6 oct 2026 (Director, caso Felipe): el título en negrita dice ahora dónde
 // ocurre la conversación. Felipe tocó el enlace, se le abrió WhatsApp con el
 // mensaje escrito y creyó que había un error: esperaba la pantalla de un agente.
@@ -117,8 +118,8 @@ function esScraperDePreview(): boolean {
 const OG_QUESWA = {
   title: 'Hable con Queswa',
   description: 'Le explica y le responde a cualquier hora cómo usted puede ser dueño de un sistema de distribución que cabe en su celular.',
-  image: 'https://creatuactivo.com/og/queswa?v=20261107',
-  alt: 'Taxis a Uber, alquilar películas a Netflix, llamar al exterior a WhatsApp | CreaTuActivo',
+  image: 'https://creatuactivo.com/images/queswa/tarjeta-queswa-v1.jpg',
+  alt: 'Queswa le explica y le responde a cualquier hora | CreaTuActivo',
   // El <title> de la página (solo lo ven los robots: a la persona se le redirige).
   // Sin «| CreaTuActivo»: el layout raíz lo agrega con su template.
   pestana: 'Hable con Queswa',
@@ -568,8 +569,8 @@ export async function generateMetadata({
     }
   }
 
-  // Tarjeta propia para el enlace de Queswa. La imagen vive en /og/queswa
-  // (route handler propio: ver el porqué en ese archivo).
+  // Tarjeta propia para el enlace de Queswa. La imagen es la de
+  // OG_QUESWA (arriba).
   if (destino === 'queswa' || destino === 'acceso' || destino === 'como-funciona' || destino === 'estrategia' || destino === 'como-entra-el-dinero' || destino === 'que-debo-hacer-yo') {
     const url = `https://creatuactivo.com/${slug}/${destino}`
     return {

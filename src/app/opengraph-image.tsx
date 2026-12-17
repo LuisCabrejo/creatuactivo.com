@@ -2,7 +2,7 @@
  * Copyright © 2026 CreaTuActivo.com
  * Tarjeta (Open Graph) de la Home — Quiet Luxury, carbón + champán.
  *
- * 11 sep 2026 — quedó igual a la del enlace de Queswa (src/app/og/queswa/route.tsx)
+ * 11 sep 2026 — quedó igual a la del enlace de Queswa de ese día
  * por tres razones:
  *
  *  (1) El titular decía "Un segundo ingreso, en paralelo al que ya tiene" mientras

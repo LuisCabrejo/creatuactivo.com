@@ -79,10 +79,10 @@ export const TARJETA_CATALOGO_MX = {
 } as const
 
 export const TARJETA_CATALOGO_SV = {
-  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-sv-v1.jpg',
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-sv-v2.jpg',
   width: 1200,
   height: 630,
-  alt: 'Catálogo Gano iTouch El Salvador: las cajas del PIOIR Café 3 en 1, Café Negro y Chocolate',
+  alt: 'Catálogo Gano iTouch El Salvador: las cajas de Ganocafé 3 en 1, Ganocafé Classic y Gano Schokolade',
 } as const
 
 export const TARJETA_CATALOGO_BR = {

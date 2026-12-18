@@ -824,7 +824,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
             {/* México (17 dic 2026): descargo propio; la leyenda oficial está por confirmar con la filial. */}
             {pais === 'MX' && p.categoria !== 'Cosmético' && <p className="tienda-ficha-descargo">{DESCARGO_MX}</p>}
             {/* El Salvador (17 dic 2026): también propio, y avisa en los tres que llevan el precio por confirmar. */}
-            {pais === 'SV' && <p className="tienda-ficha-descargo">{descargoSalvador(p)}</p>}
+            {pais === 'SV' && <p className="tienda-ficha-descargo">{descargoSalvador()}</p>}
 
             {/* Los documentos son los de Colombia: en Ecuador la ficha va sin ellos (16 dic 2026). */}
             {id === 'maquina-luvoco' && pais === 'CO' && (

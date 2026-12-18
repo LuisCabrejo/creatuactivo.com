@@ -66,7 +66,7 @@ for (const f of readdirSync(PANAMA).filter((f) => f.endsWith('.png'))) fuentes.p
 // México (17 dic 2026): las cajas de Estados Unidos, en tarjetas/mexico/.
 const MEXICO = join(RAIZ, 'public/productos/mexico');
 for (const f of readdirSync(MEXICO).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(MEXICO, f), join(DESTINO, 'mexico')]);
-// El Salvador (17 dic 2026): las cajas PIOIR de Panamá, en tarjetas/el-salvador/.
+// El Salvador (17 dic 2026): las cajas de Gano Excel de Colombia, en tarjetas/el-salvador/.
 const EL_SALVADOR = join(RAIZ, 'public/productos/el-salvador');
 for (const f of readdirSync(EL_SALVADOR).filter((f) => f.endsWith('.png'))) fuentes.push([f.replace(/\.png$/, ''), join(EL_SALVADOR, f), join(DESTINO, 'el-salvador')]);
 

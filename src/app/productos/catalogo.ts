@@ -40,7 +40,7 @@
  * México (17 dic 2026, catalogo-mexico.ts) igual: siete productos en pesos mexicanos y
  * el pedido directo al socio. Allá la marca es Gano Excel: no va en MARCA_ITOUCH.
  *
- * El Salvador (17 dic 2026, catalogo-el-salvador.ts) igual: cinco productos PIOIR en
+ * El Salvador (17 dic 2026, catalogo-el-salvador.ts) igual: cinco cajas de Gano Excel en
  * dólares con IVA y el pedido directo al socio.
  */
 

@@ -49,6 +49,7 @@ import { HISTORIA_PE } from './catalogo-peru'
 import { HISTORIA_EC, descargoEcuador } from './catalogo-ecuador'
 import { HISTORIA_PA, descargoPanama } from './catalogo-panama'
 import { HISTORIA_MX, DESCARGO_MX } from './catalogo-mexico'
+import { HISTORIA_SV, descargoSalvador } from './catalogo-el-salvador'
 // «Pagar a Gano Excel» (17 oct 2026): la hoja de pago directo y el carrito con cantidades en la URL.
 import PagoGano, { ESTILOS_PAGO } from './PagoGano'
 import { ESTILOS } from './estilos-tienda'
@@ -166,6 +167,7 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
   const esEC = pais === 'EC'
   const esPA = pais === 'PA'
   const esMX = pais === 'MX'
+  const esSV = pais === 'SV'
   // Bolivia y Chile (7 dic 2026): el pedido va directo al socio; Queswa no conoce esos catálogos.
   const directoAlSocio = Boolean(cat.pedidoAlSocio)
   const T = textosDe(cat)
@@ -500,12 +502,12 @@ export default function CatalogoTienda({ socioInicial = null, fichaInicial = nul
         <section className="tienda-historia" aria-labelledby="titulo-historia">
           <h2 id="titulo-historia">{T.historiaTitulo}</h2>
           <p>
-            {esBR ? HISTORIA_BR : esBO ? HISTORIA_BO : esCL ? HISTORIA_CL : esPE ? HISTORIA_PE : esEC ? HISTORIA_EC : esPA ? HISTORIA_PA : esMX ? HISTORIA_MX : 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
+            {esBR ? HISTORIA_BR : esBO ? HISTORIA_BO : esCL ? HISTORIA_CL : esPE ? HISTORIA_PE : esEC ? HISTORIA_EC : esPA ? HISTORIA_PA : esMX ? HISTORIA_MX : esSV ? HISTORIA_SV : 'El fundador de Gano Excel, un micólogo malasio que estudia el Ganoderma desde 1983, reunió en un solo híbrido '
               + 'las seis variedades de mayor valor del Reishi y desarrolló un proceso propio para extraerlo. Ese extracto está '
               + 'en toda la línea: las bebidas, los suplementos y el cuidado personal. En el café y las bebidas se disuelve por '
               + 'completo: no queda nada en el fondo de la taza.'}
           </p>
-          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : esBO ? '; en Bolivia es Gano iTouch, con oficinas en Santa Cruz y La Paz' : esCL ? '; en Chile es Gano iTouch, con oficina en Santiago' : esPE ? '; en Perú es Gano iTouch, con oficina en Miraflores, Lima' : esEC ? '; en Ecuador es Gano iTouch, con matriz en Quito y sedes en Guayaquil, Santo Domingo, El Coca y Portoviejo' : esPA ? '; en Panamá es Gano iTouch, con sucursales en la Ciudad de Panamá, Santiago de Veraguas y David' : esMX ? '; en México desde 2013, con oficinas en Ciudad de México, Colima y Mérida' : ''}.</>}</p>
+          <p className="tienda-historia-pie"><Factory className="h-4 w-4" /> {esBR ? 'Gano Excel: 30 anos e presença em mais de 60 países, com filial em São Paulo.' : <>Gano Excel: 30 años y presencia en más de 60 países{esUS ? '; en Estados Unidos desde 2003' : esBO ? '; en Bolivia es Gano iTouch, con oficinas en Santa Cruz y La Paz' : esCL ? '; en Chile es Gano iTouch, con oficina en Santiago' : esPE ? '; en Perú es Gano iTouch, con oficina en Miraflores, Lima' : esEC ? '; en Ecuador es Gano iTouch, con matriz en Quito y sedes en Guayaquil, Santo Domingo, El Coca y Portoviejo' : esPA ? '; en Panamá es Gano iTouch, con sucursales en la Ciudad de Panamá, Santiago de Veraguas y David' : esMX ? '; en México desde 2013, con oficinas en Ciudad de México, Colima y Mérida' : esSV ? '; en El Salvador es Gano iTouch, con oficina en San Salvador' : ''}.</>}</p>
         </section>
 
         {/* ── Preguntas ─────────────────────────────────────────────────── */}
@@ -747,7 +749,7 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
                 {copiado ? <><Check className="h-4 w-4" /> {T.enlaceCopiado}</> : <><Share2 className="h-4 w-4" /> {T.compartir}</>}
               </button>
             )}
-            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'BR' || pais === 'BO' || pais === 'CL' || pais === 'PE' || pais === 'EC' || pais === 'PA' || pais === 'MX' ? '' : `${pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} `}{T.entregaAcuerda(atiende ?? T.suDistribuidorMin)}</>}</p>
+            <p className="tienda-ficha-entrega"><Truck className="h-4 w-4" /> {pagoGano ? 'Gano Excel lo despacha por Servientrega, normalmente de un día para otro, o lo recoge en una de sus oficinas.' : <>{pais === 'BR' || pais === 'BO' || pais === 'CL' || pais === 'PE' || pais === 'EC' || pais === 'PA' || pais === 'MX' || pais === 'SV' ? '' : `${pais === 'US' ? 'Entrega en persona, o por FedEx desde California.' : 'Entrega en persona o por Servientrega, normalmente de un día para otro.'} `}{T.entregaAcuerda(atiende ?? T.suDistribuidorMin)}</>}</p>
             <p className="tienda-ficha-desc">{p.shortDescription}</p>
             {p.benefits.length > 0 && (
               <ul className="tienda-ficha-beneficios">
@@ -821,6 +823,8 @@ function Ficha({ id, p, atiende, cantidad, fijar, abrirOtro, cantidadDe, enlace,
             {pais === 'PA' && descargoPanama(p) && <p className="tienda-ficha-descargo">{descargoPanama(p)}</p>}
             {/* México (17 dic 2026): descargo propio; la leyenda oficial está por confirmar con la filial. */}
             {pais === 'MX' && p.categoria !== 'Cosmético' && <p className="tienda-ficha-descargo">{DESCARGO_MX}</p>}
+            {/* El Salvador (17 dic 2026): también propio, y avisa en los tres que llevan el precio por confirmar. */}
+            {pais === 'SV' && <p className="tienda-ficha-descargo">{descargoSalvador(p)}</p>}
 
             {/* Los documentos son los de Colombia: en Ecuador la ficha va sin ellos (16 dic 2026). */}
             {id === 'maquina-luvoco' && pais === 'CO' && (

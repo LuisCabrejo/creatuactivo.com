@@ -104,10 +104,10 @@ export function aSocio(r: Resuelto): Socio {
  * desde el 10 dic 2026 también ve el socio inscrito allá (catalogo.ts), y `?pais=bo`
  * (6 dic 2026) el de Bolivia, `?pais=cl` (7 dic 2026) el de Chile, `?pais=pe` (12 dic
  * 2026) el de Perú, `?pais=ec` (13 dic 2026) el de Ecuador `?pais=pa` (13 dic
- * 2026) el de Panamá y `?pais=mx` (17 dic 2026) el de México. Sin socio, Colombia.
+ * 2026) el de Panamá `?pais=mx` (17 dic 2026) el de México y `?pais=sv` (17 dic 2026) el de El Salvador. Sin socio, Colombia.
  */
 export function paisDeLaVisita(r: Resuelto | null, busqueda?: Record<string, string | string[] | undefined>): PaisCatalogo {
   const forzado = typeof busqueda?.pais === 'string' ? busqueda.pais.toUpperCase() : ''
-  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR' || forzado === 'BO' || forzado === 'CL' || forzado === 'PE' || forzado === 'EC' || forzado === 'PA' || forzado === 'MX') return forzado
+  if (forzado === 'US' || forzado === 'CO' || forzado === 'BR' || forzado === 'BO' || forzado === 'CL' || forzado === 'PE' || forzado === 'EC' || forzado === 'PA' || forzado === 'MX' || forzado === 'SV') return forzado
   return r?.pais ?? 'CO'
 }

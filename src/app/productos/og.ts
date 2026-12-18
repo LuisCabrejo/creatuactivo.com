@@ -78,6 +78,13 @@ export const TARJETA_CATALOGO_MX = {
   alt: 'Catálogo Gano Excel México: las cajas de Gano Café 3 en 1, Schokolade y el jabón Gano Sense',
 } as const
 
+export const TARJETA_CATALOGO_SV = {
+  url: 'https://creatuactivo.com/productos/tarjeta-catalogo-sv-v1.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Catálogo Gano iTouch El Salvador: las cajas del PIOIR Café 3 en 1, Café Negro y Chocolate',
+} as const
+
 export const TARJETA_CATALOGO_BR = {
   url: 'https://creatuactivo.com/productos/tarjeta-catalogo-br-v2.jpg',
   width: 1200,
@@ -87,7 +94,7 @@ export const TARJETA_CATALOGO_BR = {
 
 /** La tarjeta del catálogo de ese país. */
 export function tarjetaCatalogo(pais: PaisCatalogo) {
-  return pais === 'US' ? TARJETA_CATALOGO_US : pais === 'BR' ? TARJETA_CATALOGO_BR : pais === 'BO' ? TARJETA_CATALOGO_BO : pais === 'CL' ? TARJETA_CATALOGO_CL : pais === 'PE' ? TARJETA_CATALOGO_PE : pais === 'EC' ? TARJETA_CATALOGO_EC : pais === 'PA' ? TARJETA_CATALOGO_PA : pais === 'MX' ? TARJETA_CATALOGO_MX : TARJETA_CATALOGO
+  return pais === 'US' ? TARJETA_CATALOGO_US : pais === 'BR' ? TARJETA_CATALOGO_BR : pais === 'BO' ? TARJETA_CATALOGO_BO : pais === 'CL' ? TARJETA_CATALOGO_CL : pais === 'PE' ? TARJETA_CATALOGO_PE : pais === 'EC' ? TARJETA_CATALOGO_EC : pais === 'PA' ? TARJETA_CATALOGO_PA : pais === 'MX' ? TARJETA_CATALOGO_MX : pais === 'SV' ? TARJETA_CATALOGO_SV : TARJETA_CATALOGO
 }
 
 /**
@@ -128,6 +135,8 @@ const TARJETAS_LINEA: Record<PaisCatalogo, Record<string, { archivo: string; alt
   PA: {},
   // México (17 dic 2026): tampoco.
   MX: {},
+  // El Salvador (17 dic 2026): una sola línea; deja la tarjeta del catálogo.
+  SV: {},
 }
 
 export function tarjetaLinea(linea: string, pais: PaisCatalogo) {
@@ -149,8 +158,8 @@ export const VERSION_TARJETAS_PRODUCTO = 'v1'
 
 export function tarjetaProducto(id: string, nombre: string, pais: PaisCatalogo = 'CO') {
   return {
-    // Las de Estados Unidos (27 nov 2026), Brasil (5 dic 2026), Bolivia (6 dic 2026), Chile (7 dic 2026), Perú (12 dic 2026), Ecuador y Panamá (13 dic 2026) y México (17 dic 2026), con la foto de allá, en su carpeta.
-    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : pais === 'BR' ? 'brasil/' : pais === 'BO' ? 'bolivia/' : pais === 'CL' ? 'chile/' : pais === 'PE' ? 'peru/' : pais === 'EC' ? 'ecuador/' : pais === 'PA' ? 'panama/' : pais === 'MX' ? 'mexico/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
+    // Las de Estados Unidos (27 nov 2026), Brasil (5 dic 2026), Bolivia (6 dic 2026), Chile (7 dic 2026), Perú (12 dic 2026), Ecuador y Panamá (13 dic 2026) y México y El Salvador (17 dic 2026), con la foto de allá, en su carpeta.
+    url: `https://creatuactivo.com/productos/tarjetas/${pais === 'US' ? 'usa/' : pais === 'BR' ? 'brasil/' : pais === 'BO' ? 'bolivia/' : pais === 'CL' ? 'chile/' : pais === 'PE' ? 'peru/' : pais === 'EC' ? 'ecuador/' : pais === 'PA' ? 'panama/' : pais === 'MX' ? 'mexico/' : pais === 'SV' ? 'el-salvador/' : ''}${id}-${VERSION_TARJETAS_PRODUCTO}.jpg`,
     width: 1200,
     height: 630,
     alt: `${nombre}, la foto del producto`,

@@ -48,6 +48,8 @@ const PAISES = {
     piezas: [['shokorico', 200, 430, 0], ['reskine', 265, 795, 0], ['cafe-3-en-1', 350, 618, 1]] },
   mx: { archivo: 'tarjeta-catalogo-mx-v1.jpg', ceja: 'Catálogo Gano Excel', pais: 'México', carpeta: 'mexico',
     piezas: [['schokolade', 285, 425, 0], ['ganosoap', 270, 800, 0], ['3-in-1', 350, 612, 1]] },
+  sv: { archivo: 'tarjeta-catalogo-sv-v1.jpg', ceja: 'Catálogo Gano iTouch', pais: 'El Salvador', carpeta: 'el-salvador',
+    piezas: [['cafe-negro', 125, 446, 0], ['chocolate', 125, 769, 0], ['cafe-3-en-1', 330, 608, 1]] },
 };
 
 const args = process.argv.slice(2);

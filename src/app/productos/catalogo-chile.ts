@@ -304,7 +304,7 @@ export const PREGUNTAS_CL: { p: string; r: string }[] = [
   },
   {
     p: '¿Dónde queda la oficina de Gano iTouch en Chile?',
-    r: 'En Santiago: Av. Apoquindo 6792, Local 1, Las Condes. La línea de atención es +56 22 386 4388; llame antes de ir para confirmar el horario.',
+    r: 'En Santiago: Av. Apoquindo 6792, Local 1, Las Condes. La línea de atención es +56 22 386 4388 y el correo, servicios@ganoitouch.cl; llame antes de ir para confirmar el horario.',
   },
   {
     p: '¿Quién los trae a Chile?',

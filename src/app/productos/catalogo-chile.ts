@@ -21,18 +21,23 @@
  *     (0.73%)»; la caja dice «Café Premezclado con Trufa», como la del ClassiRico,
  *     y aquí va «trufa en polvo».
  *     ⚠️ No se copian de Brasil: allá el Clássico trae 20 sobres; aquí, 30.
- *   · El cuidado personal no tiene ficha en ganoitouch.cl. Es el mismo producto de
- *     Gano Excel que en Colombia: las fotos son los recortes de la vitrina de allá
- *     (public/productos/_set/limpios), y la presentación (100 g, 300 ml) y el
- *     «extracto de Ganoderma» se leen en el envase. Los 150 g del Gano Fresh salen
- *     de la ficha colombiana. Los registros INVIMA de Colombia no se citan.
+ *   · El cuidado personal no tiene ficha en ganoitouch.cl. Las fotos son los recortes
+ *     de la vitrina de Colombia (public/productos/_set/limpios). Ingredientes, modo de
+ *     uso y contenido salen de las etiquetas chilenas que envió Gano iTouch Chile el
+ *     17 dic 2026 (Dashboard docs/gano/chile/originales/): Gano Fresh 150 g y «sin
+ *     flúor» (resolución del ISP); el jabón lleva papaya y aloe; el shampoo NO lleva
+ *     aloe (lleva proteína de trigo); el exfoliante raspa con semilla de damasco, no
+ *     con sílice; el acondicionador se deja 2 o 3 minutos. Reg. ISP 3246/23 (exfoliante
+ *     3246C-1/24). Los registros INVIMA de Colombia no se citan.
  *   · Pago, retiro y envío (17 dic 2026): contrato 2025, cl. 16, público. Los días de
  *     despacho y los medios de pago de las Políticas son del back office: no se citan.
- *     El peso del Gano Fresh y la papaya del jabón vienen de Colombia y no se leen en el
- *     envase chileno: pedidos a Gano iTouch Chile (Dashboard docs/gano/chile/README.md).
- *   · El volante de Gano iTouch Chile («Oportunidad de negocio») dice que los
- *     productos tienen autorización de uso y disposición de la SEREMI. No publica
- *     un número de registro: la ficha no muestra uno.
+ *   · Los Ganocafé entran con autorización de uso y disposición de la SEREMI de
+ *     Salud por partida (la de ene 2026 es la 261316725): no es un registro del
+ *     producto, así que no se cita el número. El cuidado personal sí tiene registro
+ *     del ISP, impreso en el envase.
+ *   · En Chile no hay Ganocafé con Ganoderma ni cápsulas: Gano iTouch Chile dice
+ *     (17 dic 2026) que la ley chilena trata el Ganoderma como fármaco. Se dice
+ *     «por la regulación sanitaria», sin más.
  *
  * EL COPY VENDE CON LA ESCENA, EN CHILENO (13 dic 2026, Director: textos que causen
  * emociones, con los giros de cada país). La regla y los rótulos aprobados son los de
@@ -146,14 +151,14 @@ export const productDataCL: Record<string, Product> = {
     price: 16000,
     image: '/productos/chile/gano-fresh.png',
     presentacion: 'Tubo de 150 g',
-    shortDescription: 'Hablar de cerca, reírse sin taparse la boca, saludar de beso sin pensarlo dos veces. La crema dental de la casa, con menta fresca y extracto de Ganoderma, para grandes y chicos.',
+    shortDescription: 'Hablar de cerca, reírse sin taparse la boca, saludar de beso sin pensarlo dos veces. La crema dental de la casa, con menta fresca y extracto de Ganoderma, para toda la casa.',
     taglineEstrategico: 'Hablar de cerca, tranquilo',
-    usage: 'Cepillado normal, dos o tres veces al día.',
-    ingredients: ['Menta', 'Extracto de Ganoderma lucidum'],
+    usage: 'Cepillado normal, dos o tres veces al día. Manténgala fuera del alcance de los niños y evite el contacto con los ojos.',
+    ingredients: ['Aceite de menta piperita y mentol', 'Extracto de Ganoderma lucidum', 'Sin flúor'],
     benefits: [
       'Aliento fresco desde el primer cepillado',
-      'Sabor a menta que gusta a grandes y chicos',
-      'Con extracto de Ganoderma; tubo de 150 g',
+      'Sabor a menta fresca',
+      'Sin flúor, con extracto de Ganoderma; tubo de 150 g',
     ],
     perfilIdeal: 'Para las familias que quieren una crema dental distinta para todos los días',
     momentoConsumo: 'Mañana y noche',
@@ -171,7 +176,7 @@ export const productDataCL: Record<string, Product> = {
     presentacion: 'Barra de 100 g',
     shortDescription: 'Llega a la casa, agua fresca en la cara y el día se va: el smog, el Metro y el maquillaje se van por el lavamanos, y la cara queda suave. Un jabón facial con papaya, aloe vera y extracto de Ganoderma, de fragancia suave.',
     taglineEstrategico: 'Se quita el día de la cara',
-    usage: 'Sobre el rostro húmedo, con movimientos suaves. Enjuague con agua tibia.',
+    usage: 'Sobre la piel húmeda, con movimientos suaves. Enjuague con agua tibia. Solo para uso externo.',
     ingredients: ['Extracto de papaya', 'Extracto de aloe vera', 'Extracto de Ganoderma lucidum'],
     benefits: ['Limpia sin dejar la piel tirante', 'Con papaya, aloe vera y extracto de Ganoderma', 'Fragancia suave; barra de 100 g'],
     perfilIdeal: 'Para quien quiere cerrar el día con la cara limpia y suave',
@@ -189,14 +194,14 @@ export const productDataCL: Record<string, Product> = {
     price: 16000,
     image: '/productos/chile/champu-piel-brillo.png',
     presentacion: 'Frasco de 300 ml',
-    shortDescription: 'Liviano, suelto y con ese brillo que se nota cuando le da el sol. Un shampoo para el lavado de todos los días, con aloe y extracto de Ganoderma; el acondicionador Piel&Brillo termina el trabajo.',
+    shortDescription: 'Liviano, suelto y con ese brillo que se nota cuando le da el sol. Un shampoo para el lavado de todos los días, con proteína de trigo y extracto de Ganoderma; el acondicionador Piel&Brillo termina el trabajo.',
     taglineEstrategico: 'Un cabello que brilla',
-    usage: 'Sobre el cabello mojado, masajee hasta hacer espuma y enjuague. Siga con el acondicionador.',
-    ingredients: ['Extracto de hoja de aloe', 'Extracto de Ganoderma lucidum'],
+    usage: 'Moje el cabello, aplique una cantidad suficiente, haga espuma masajeando y enjuague bien. Siga con el acondicionador.',
+    ingredients: ['Proteína de trigo hidrolizada', 'Alantoína', 'Extracto de Ganoderma lucidum'],
     benefits: [
       'Limpia con suavidad, sin dejarlo áspero',
       'Para todo tipo de cabello',
-      'Con aloe y extracto de Ganoderma; frasco de 300 ml',
+      'Con extracto de Ganoderma; frasco de 300 ml',
     ],
     perfilIdeal: 'Para quien quiere el cabello limpio, suelto y con brillo',
     momentoConsumo: 'La ducha',
@@ -213,20 +218,20 @@ export const productDataCL: Record<string, Product> = {
     price: 16000,
     image: '/productos/chile/acondicionador-piel-brillo.png',
     presentacion: 'Frasco de 300 ml',
-    shortDescription: 'Sale de la ducha, pasa el peine y no encuentra un nudo: sin tirones, sin apuro. Una fórmula ligera con extracto de Ganoderma que deja el cabello suave y fácil de peinar.',
+    shortDescription: 'Sale de la ducha, pasa el peine y no encuentra un nudo: sin tirones, sin apuro. Con aceite de oliva, pantenol y extracto de Ganoderma, deja el cabello suave y fácil de peinar.',
     taglineEstrategico: 'El peine pasa solo',
-    usage: 'Después del shampoo, de medios a puntas. Deje un minuto y enjuague.',
-    ingredients: ['Extracto de Ganoderma lucidum'],
+    usage: 'Después del shampoo, masajee el cabello con el acondicionador. Déjelo 2 o 3 minutos y enjuague con abundante agua.',
+    ingredients: ['Aceite de oliva', 'Aceite de semilla de comino negro (Nigella sativa)', 'Pantenol', 'Extracto de Ganoderma lucidum'],
     benefits: [
       'Se desenreda solo al salir de la ducha',
-      'Fórmula ligera, que no deja peso',
+      'Con aceite de oliva y pantenol',
       'Con extracto de Ganoderma; frasco de 300 ml',
     ],
     perfilIdeal: 'Para quien quiere el cabello suave sin pelearse con el peine',
     momentoConsumo: 'La ducha, después del shampoo',
     ritual: [
       'De medios a puntas, nunca en la raíz: así no deja peso',
-      'Un minuto antes de enjuagar',
+      'Dos o tres minutos antes de enjuagar',
       'Termine con agua fresca: el brillo se nota más',
     ],
     combinacionSugerida: ['champu-piel-brillo', 'jabon-transparente'],
@@ -237,13 +242,13 @@ export const productDataCL: Record<string, Product> = {
     price: 16000,
     image: '/productos/chile/exfoliante-piel-brillo.png',
     presentacion: 'Envase de 300 ml',
-    shortDescription: 'Dos veces por semana, una ducha sin apuro: las partículas suaves se llevan lo que el jabón no alcanza y, al pasar la mano, la piel se siente lisa. Con extracto de Ganoderma.',
+    shortDescription: 'Dos veces por semana, una ducha sin apuro: el grano fino de semilla de damasco se lleva lo que el jabón no alcanza y, al pasar la mano, la piel se siente lisa. Con extracto de Ganoderma.',
     taglineEstrategico: 'Una piel que se siente nueva',
-    usage: 'Dos o tres veces por semana, sobre la piel húmeda, con movimientos circulares. Enjuague.',
-    ingredients: ['Sílice hidratada (las partículas suaves)', 'Extracto de Ganoderma lucidum'],
+    usage: 'Sobre la piel húmeda, en la ducha: ponga una porción en la toallita, la esponja o la palma, frote con movimientos circulares, sobre todo en codos, rodillas y pies, y enjuague completamente.',
+    ingredients: ['Polvo de semilla de damasco (el grano)', 'Glicerina', 'Extracto de Ganoderma lucidum'],
     benefits: [
       'La piel lisa al tacto, desde la primera ducha',
-      'Partículas suaves que no raspan',
+      'Grano fino de semilla de damasco',
       'Con extracto de Ganoderma; envase de 300 ml',
     ],
     perfilIdeal: 'Para quien quiere la piel suave sin tratamientos largos',
@@ -303,7 +308,11 @@ export const PREGUNTAS_CL: { p: string; r: string }[] = [
   },
   {
     p: '¿Quién los trae a Chile?',
-    r: 'Gano Excel SpA, con la marca Gano iTouch y oficina en Las Condes, Santiago. Son productos importados, con autorización de uso y disposición de la SEREMI.',
+    r: 'Gano Excel SpA, con la marca Gano iTouch y oficina en Las Condes, Santiago. Los Ganocafé entran con autorización de uso y disposición de la SEREMI de Salud. La crema dental, el jabón y la línea Piel&Brillo tienen registro del Instituto de Salud Pública (ISP N.° 3246/23; el exfoliante, 3246C-1/24), impreso en el envase.',
+  },
+  {
+    p: '¿Por qué en Chile no hay Ganocafé con Ganoderma ni cápsulas?',
+    r: 'Por la regulación sanitaria chilena, Gano iTouch no los distribuye en el país. En Chile se venden ocho productos: los tres Ganocafé con trufa y cinco de cuidado personal, que sí llevan extracto de Ganoderma.',
   },
   {
     p: '¿Quién fabrica estos productos?',

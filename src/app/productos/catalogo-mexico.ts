@@ -12,7 +12,8 @@
  * DE DÓNDE SALE CADA COSA (las fuentes completas, en docs/gano/mexico/ del Dashboard):
  *   · Los productos, el precio y la presentación: la Solicitud de afiliación y la de
  *     Autoenvío 2026 que publica ganoexcel.mx (archivos de julio de 2026). En pesos
- *     mexicanos. Es el precio del afiliado; los papeles no dicen si incluye el IVA.
+ *     mexicanos. Es el precio del afiliado, con IVA incluido (lo confirmó la filial el
+ *     17 dic 2026). No hay lista al público: no se publica el +40 % sugerido.
  *   · Lo que lleva cada uno: el sitio de México, que nombra los ingredientes sin ser
  *     la etiqueta. ⛔ Las fichas de EE. UU. traen otra fórmula: no copiarlas aquí.
  *   · Las fotos: las cajas de Estados Unidos (public/productos/mexico), el mismo
@@ -186,11 +187,11 @@ const precio3en1 = productDataMX['3-in-1'].price
 export const PREGUNTAS_MX: { p: string; r: string }[] = [
   {
     p: '¿Cuánto cuesta?',
-    r: `Una caja de Gano Café 3 en 1 cuesta ${pesosMexicanos(precio3en1)}. Todos los precios están en pesos mexicanos y son los de la lista 2026 de Gano Excel México. El envío va aparte.`,
+    r: `Una caja de Gano Café 3 en 1 cuesta ${pesosMexicanos(precio3en1)}. Todos los precios están en pesos mexicanos, con IVA incluido, y son los de la lista 2026 de Gano Excel México. El envío va aparte.`,
   },
   {
     p: '¿Cómo pago y cómo recibo el pedido?',
-    r: 'Lo arma aquí, lo envía por WhatsApp y acuerda con su distribuidor el pago y la entrega.',
+    r: 'Lo arma aquí, lo envía por WhatsApp y acuerda con su distribuidor el pago y la entrega. Si llega por FedEx, tarda unos 7 días hábiles.',
   },
   {
     p: '¿Quién los trae a México?',
